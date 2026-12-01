@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="5" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="437" cy="80" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,427 75,394 150,422 225,418 300,433 375,411 450,408 525,424 600,402 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,463 75,447 150,493 225,491 300,466 375,455 450,454 525,494 600,483 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,509 75,501 150,556 225,523 300,542 375,537 450,504 525,524 600,519 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,559 75,587 150,583 225,598 300,576 375,573 450,589 525,567 600,596 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<path d="M64,120 Q77.0,104.4 90,120 Q103.0,104.4 116,120" fill="none" stroke="#17211f" stroke-width="3.9"/><path d="M362,361.5 Q357.65,387.6 362,425.3" stroke="#ef7566" stroke-width="5.22" fill="none"/><path d="M314,120 Q330.0,100.8 346,120 Q362.0,100.8 378,120" fill="none" stroke="#17211f" stroke-width="4.8"/>
+<circle cx="437" cy="681" r="1" fill="#f2d49b" opacity=".28"/><circle cx="520" cy="728" r="2" fill="#f2d49b" opacity=".28"/><circle cx="3" cy="15" r="3" fill="#f2d49b" opacity=".28"/><circle cx="86" cy="62" r="1" fill="#f2d49b" opacity=".28"/><circle cx="169" cy="109" r="2" fill="#f2d49b" opacity=".28"/><circle cx="252" cy="156" r="3" fill="#f2d49b" opacity=".28"/><circle cx="335" cy="203" r="1" fill="#f2d49b" opacity=".28"/><circle cx="418" cy="250" r="2" fill="#f2d49b" opacity=".28"/><circle cx="501" cy="297" r="3" fill="#f2d49b" opacity=".28"/><circle cx="584" cy="344" r="1" fill="#f2d49b" opacity=".28"/><circle cx="67" cy="391" r="2" fill="#f2d49b" opacity=".28"/><circle cx="150" cy="438" r="3" fill="#f2d49b" opacity=".28"/><circle cx="233" cy="485" r="1" fill="#f2d49b" opacity=".28"/><circle cx="316" cy="532" r="2" fill="#f2d49b" opacity=".28"/><circle cx="399" cy="579" r="3" fill="#f2d49b" opacity=".28"/><circle cx="482" cy="626" r="1" fill="#f2d49b" opacity=".28"/><circle cx="565" cy="673" r="2" fill="#f2d49b" opacity=".28"/><circle cx="48" cy="720" r="3" fill="#f2d49b" opacity=".28"/><circle cx="131" cy="7" r="1" fill="#f2d49b" opacity=".28"/><circle cx="214" cy="54" r="2" fill="#f2d49b" opacity=".28"/><circle cx="297" cy="101" r="3" fill="#f2d49b" opacity=".28"/><circle cx="380" cy="148" r="1" fill="#f2d49b" opacity=".28"/><circle cx="463" cy="195" r="2" fill="#f2d49b" opacity=".28"/><circle cx="546" cy="242" r="3" fill="#f2d49b" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">病蝉</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">黄雀并鸢鸟，俱怀害尔情。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">贾岛</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">04</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

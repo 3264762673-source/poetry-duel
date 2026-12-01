@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="1" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="383" cy="238" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,437 75,411 150,392 225,446 300,413 375,416 450,441 525,452 600,413 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,468 75,455 150,478 225,473 300,488 375,458 450,502 525,476 600,456 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,543 75,505 150,548 225,546 300,553 375,538 450,560 525,547 600,537 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,576 75,557 150,611 225,578 300,581 375,606 450,617 525,578 600,605 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<circle cx="218" cy="120" r="26" fill="#17211f" opacity=".82"/><circle cx="227.1" cy="116.1" r="21.32" fill="#11182c"/><path d="M179.72,120 L191.9,105.5 L204.08,120 V138.85 H179.72Z" fill="#f1d180" opacity="0.32"/><path d="M205.82,120 L218.0,105.5 L230.18,120 V138.85 H205.82Z" fill="#f1d180" opacity="0.42000000000000004"/><path d="M231.92,120 L244.1,105.5 L256.28,120 V138.85 H231.92Z" fill="#f1d180" opacity="0.52"/><circle cx="362" cy="103.2" r="8.96" fill="#17211f"/><path d="M362,112.8 L346.64,152.8 L377.36,152.8 Z" fill="#17211f" opacity=".72"/><path d="M234,331.0 L240.3,415 L227.7,415 Z" fill="#f1d180" opacity=".85"/><path d="M214.75,395.75 L253.25,395.75" stroke="#f1d180" stroke-width="4.9"/>
+<circle cx="23" cy="429" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="106" cy="476" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="189" cy="523" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="272" cy="570" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="355" cy="617" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="438" cy="664" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="521" cy="711" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="4" cy="758" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="87" cy="45" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="170" cy="92" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="253" cy="139" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="336" cy="186" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="419" cy="233" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="502" cy="280" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="585" cy="327" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="68" cy="374" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="151" cy="421" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="234" cy="468" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="317" cy="515" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="400" cy="562" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="483" cy="609" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="566" cy="656" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="49" cy="703" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="132" cy="750" r="3" fill="#7fb6ef" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">侠客行·节选</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">赵客缦胡缨，吴钩霜雪明。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">李白</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

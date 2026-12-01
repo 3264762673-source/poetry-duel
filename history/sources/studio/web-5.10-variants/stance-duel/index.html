@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>诗牌5.10实验一 · 花间问锋</title>
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="brand__seal">一</span><span><b>花间问锋</b><small>架势 × 距离</small></span></a>
+    <div class="topbar__actions">
+      <a class="ui-button" href="../index.html">五式总览</a>
+      <button class="ui-button" id="rulesButton">规则</button>
+      <button class="ui-button" id="guideButton">引导</button>
+      <button class="ui-button" id="soundButton">音效：开</button>
+      <button class="ui-button ui-button--danger" id="restartButton">重开</button>
+    </div>
+  </header>
+  <main class="game-shell">
+    <section class="mode-banner"><div><p>PROTOTYPE 01 / DUEL STANCE</p><h1>一张诗牌，两种吟法</h1></div><div class="mode-banner__rule">切换「雅」与「烈」架势，控制三档距离。雅势蓄韵守身，烈势抓住适宜距离发起锋芒。</div></section>
+    <div class="battle-grid">
+      <section class="arena">
+        <div class="combatant" id="enemyHud"></div>
+        <div class="board">
+          <div class="board-title">花间 · 距离轴</div>
+          <div class="stance-stage">
+            <div class="stance-token enemy-token" id="enemyToken"><span>杜</span></div>
+            <div class="distance-track" id="distanceTrack"></div>
+            <div class="stance-token player-token" id="playerToken"><span>李</span></div>
+          </div>
+          <div class="center-readout" id="centerReadout"></div>
+          <div class="last-play" id="lastPlay">尚未起句</div>
+        </div>
+        <div class="combatant combatant--player" id="playerHud"></div>
+        <div class="hand-zone"><div class="hand-zone__head"><h2>手中诗句</h2><span id="handHint">先选择架势，再选择合适距离的牌</span></div><div class="hand" id="playerHand"></div></div>
+        <div class="action-bar">
+          <button class="ui-button stance-choice is-active" id="graceStance">雅势</button>
+          <button class="ui-button stance-choice" id="fierceStance">烈势</button>
+          <span class="action-hint" id="actionHint">雅势：句效转为蓄韵与防守</span>
+          <button class="ui-button ui-button--primary" id="playButton" disabled>吟出所选诗句</button>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <section class="panel"><h2>架势诀</h2><p><b>雅：</b>无视攻击距离，获得风骨，并积攒1点韵。<br><b>烈：</b>按诗句射程造成伤害；消耗2韵可额外造成1点。</p></section>
+        <section class="panel"><h2>回合战报</h2><div class="battle-log" id="battleLog"></div></section>
+      </aside>
+    </div>
+  </main>
+  <div class="modal" id="rulesModal" hidden><article class="modal__card"><p>花间问锋 · 规则</p><h2>架势与距离</h2><ol><li>双方文心12，先归零者落败。</li><li>距离分为近、中、远；金火擅近、水木擅远，土可覆盖中距离。</li><li>雅势打牌时获得风骨与韵，不受射程限制。</li><li>烈势打牌时必须射程合适，造成1点锋芒；2韵可自动强化。</li><li>诗句还会推近或拉远距离。合理铺垫后再切烈势。</li></ol><footer><button class="ui-button ui-button--primary" id="closeRules">明白</button></footer></article></div>
+  <div class="modal" id="guideModal" hidden><article class="modal__card"><p>60秒引导</p><h2>先蓄韵，再问锋</h2><div class="guide-steps"><p>观察中央距离：亮起的格子就是当前距离。</p><p>用雅势打任意牌，获得风骨和1韵。</p><p>切换烈势；能命中当前距离的牌会高亮。</p><p>火金诗句倾向逼近，水木诗句倾向拉远。</p></div><footer><button class="ui-button ui-button--primary" id="closeGuide">开始试吟</button></footer></article></div>
+  <div class="modal" id="resultModal" hidden><article class="modal__card"><p>对局结算</p><h2 id="resultTitle"></h2><p id="resultText"></p><footer><button class="ui-button ui-button--primary" id="resultRestart">再来一局</button></footer></article></div>
+  <div class="toast" id="toast"></div>
+  <script src="../../web-5.9/game-data.js"></script>
+  <script src="../shared/core.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

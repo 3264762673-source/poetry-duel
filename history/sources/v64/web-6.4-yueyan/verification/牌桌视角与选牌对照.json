@@ -1,0 +1,139 @@
+{
+  "facts": {
+    "round": "public",
+    "opponentIds": [
+      "opponent"
+    ],
+    "ownHand": [
+      "player"
+    ],
+    "order": [
+      "player"
+    ],
+    "opponentCount": "public"
+  },
+  "version": 1,
+  "comparisons": [
+    {
+      "id": "order-badge",
+      "variable": "orderLabel",
+      "b": {
+        "state": "selected",
+        "moment": "after-select-before-confirm",
+        "variants": {
+          "orderLabel": "visible"
+        },
+        "locale": "zh-CN",
+        "viewport": [
+          1440,
+          900
+        ],
+        "snapshot": "round-1-lmspaw6",
+        "input": "pointer",
+        "evidence": "选牌对照B.png"
+      },
+      "status": "captured",
+      "a": {
+        "state": "selected",
+        "moment": "after-select-before-confirm",
+        "variants": {
+          "orderLabel": "hidden"
+        },
+        "locale": "zh-CN",
+        "viewport": [
+          1440,
+          900
+        ],
+        "snapshot": "round-1-lmspaw6",
+        "input": "pointer",
+        "evidence": "选牌对照A.png"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "selected",
+      "expects_input": true,
+      "viewer": "player",
+      "legal": [
+        "choose",
+        "clear",
+        "confirm",
+        "pass"
+      ],
+      "regions": [
+        {
+          "id": "opponent-seat",
+          "controls": [],
+          "shows": [
+            "opponentCount"
+          ]
+        },
+        {
+          "id": "hand",
+          "controls": [
+            {
+              "id": "choose",
+              "enabled": true
+            }
+          ],
+          "shows": [
+            "ownHand",
+            "order"
+          ]
+        },
+        {
+          "id": "controls",
+          "controls": [
+            {
+              "id": "clear",
+              "enabled": true
+            },
+            {
+              "id": "confirm",
+              "enabled": true
+            },
+            {
+              "id": "pass",
+              "enabled": true
+            }
+          ],
+          "shows": [
+            "round"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "expects_input": false,
+      "viewer": "player",
+      "legal": [],
+      "regions": [
+        {
+          "id": "table",
+          "controls": [],
+          "shows": [
+            "opponentCount",
+            "round"
+          ]
+        },
+        {
+          "id": "controls",
+          "controls": [
+            {
+              "id": "confirm",
+              "enabled": false
+            },
+            {
+              "id": "pass",
+              "enabled": false
+            }
+          ],
+          "shows": []
+        }
+      ]
+    }
+  ],
+  "kind": "capture"
+}

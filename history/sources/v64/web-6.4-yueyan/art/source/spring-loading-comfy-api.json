@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "masterpiece, best quality, safe, high quality anime illustration, 3boys, Chinese Tang dynasty scholars enjoying a poetry contest in an ornate Chang'an teahouse, from above, dynamic oblique high angle looking downward into the sunlit warm wood room. A young black-haired poet in ivory robes and a long turquoise stole sitting in the left foreground holds a wine cup and smiles up. An indigo-clad young man near the rear left looks at his friend. On the right a tall young man with tied black hair wearing cinnabar red hanfu leans over the table, brush in hand, laughing. Their wooden writing table covered in blank pages, teapot, brush stand and ink stone runs diagonally from lower left to upper right. A blossom branch peeks through the latticed windows. Suspended lanterns, ceramic tea cups, red textile awning, soft gold afternoon light through the windows, amber shadows and a lively social atmosphere, beautifully detailed hand-painted game illustration, broad panoramic composition."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "low quality, worst quality, modern clothing, photo, animals, logos, texts, UI, counters, signatures, letters, bad anatomy, duplicate body"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1216,
+      "height": 704,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 640947203,
+      "steps": 32,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "spring-loading-anima"
+    }
+  }
+}

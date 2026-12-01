@@ -1,0 +1,41 @@
+{
+  "version": "5.10",
+  "modeName": "曲水对令",
+  "startMind": 12,
+  "maxMind": 12,
+  "windCap": 3,
+  "startElegance": 1,
+  "eleganceCap": 2,
+  "normalChainCap": 3,
+  "completePoemCap": 4,
+  "maxRounds": 6,
+  "openingHand": 5,
+  "drawPerTurnFallback": 1,
+  "exchangeDraw": 1,
+  "responsePerTurn": 1,
+  "autoChapterEnabled": true,
+  "autoChapterAt": 3,
+  "autoChapterFromHand": true,
+  "autoChapterFromDeck": true,
+  "autoChapterShuffleDeck": true,
+  "autoChapterFourthRefutable": false,
+  "autoChapterFourthHarmony": true,
+  "topics": ["月", "酒", "山", "水", "花", "雪", "风", "雁", "舟", "思", "禅", "军", "情", "春", "秋"],
+  "counter": {
+    "金": "木",
+    "木": "土",
+    "土": "水",
+    "水": "火",
+    "火": "金"
+  },
+  "effectTuning": {
+    "attack": {"scale": 0.5, "min": 1, "max": 3},
+    "defense": {"scale": 0.5, "min": 1, "max": 2},
+    "draw": {"scale": 1.0, "min": 1, "max": 2},
+    "pierce": {"scale": 0.5, "min": 1, "max": 2},
+    "mend": {"scale": 0.5, "min": 1, "max": 2},
+    "seek": {"scale": 1.0, "min": 1, "max": 2},
+    "chainatk": {"scale": 1.0, "min": 1, "max": 3},
+    "shred": {"scale": 0.5, "min": 1, "max": 2}
+  }
+}

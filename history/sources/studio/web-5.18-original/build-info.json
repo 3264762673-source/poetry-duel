@@ -1,0 +1,17 @@
+{
+  "schema": "poemfight-build-info/v1",
+  "buildId": "web-5.18-original",
+  "edition": "original",
+  "protocol": "poemfight-peer/4.7-hostauth-5.18-r1",
+  "mechanismHash": "267BEBB255547D1EFD63DAD25F3ACD9A61E30CD00B5DDCED0D30031ED106107C",
+  "gameplayDataHash": "6581AFECA1A14C972787B155A312F98E370C13F36B594B778903AA9362DAC143",
+  "configMode": "official",
+  "activeConfigHash": "6581AFECA1A14C972787B155A312F98E370C13F36B594B778903AA9362DAC143",
+  "artManifestHash": "10DFF5E011147896DD40BD42370339C48F85A7A4C32175390B99732C4B96DFA0",
+  "storage": {
+    "pool": "poemfight:5.18:original:pool:v1",
+    "build": "poemfight:5.18:original:build:v1",
+    "ui": "poemfight:5.18:original:ui:v1"
+  },
+  "roomPrefix": "szy518o-"
+}

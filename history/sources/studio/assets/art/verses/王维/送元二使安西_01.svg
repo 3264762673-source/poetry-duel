@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffd48a" stop-opacity=".38"/><stop offset="1" stop-color="#9a5661" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="77" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#9a5661" opacity=".12"/>
+<circle cx="223" cy="198" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,421 75,401 150,399 225,399 300,415 375,393 450,430 525,443 600,436 600,760 0,760" fill="#132e4c" opacity="0.18"/><polygon points="0,542 0,492 75,482 150,481 225,481 300,457 375,478 450,465 525,503 600,500 600,760 0,760" fill="#132e4c" opacity="0.30"/><polygon points="0,584 0,523 75,518 150,518 225,550 300,506 375,516 450,542 525,529 600,559 600,760 0,760" fill="#132e4c" opacity="0.42"/><polygon points="0,626 0,566 75,564 150,564 225,580 300,558 375,595 450,608 525,601 600,584 600,760 0,760" fill="#132e4c" opacity="0.54"/>
+<path d="M71.67999999999999,124 L82.6,111.0 L93.52,124 V140.9 H71.67999999999999Z" fill="#17211f" opacity="0.32"/><path d="M95.08,124 L106.0,111.0 L116.92,124 V140.9 H95.08Z" fill="#17211f" opacity="0.42000000000000004"/><path d="M118.48,124 L129.4,111.0 L140.32,124 V140.9 H118.48Z" fill="#17211f" opacity="0.52"/><path d="M338.75,330.7 Q317,380 302.5,429.3 M353.25,330.7 Q366.3,380 383.7,429.3" fill="none" stroke="#73bdf0" stroke-width="2.61" opacity=".46"/><path d="M218,72.0 L184.4,129.6 H251.6Z M218,94.4 L174.8,148.8 H261.2Z" fill="#17211f" opacity=".42"/><path d="M218,104.0 Q213.2,132.8 218,174.4" stroke="#17211f" stroke-width="5.76" fill="none"/>
+<circle cx="503" cy="146" r="1" fill="#ffd48a" opacity=".28"/><circle cx="586" cy="193" r="2" fill="#ffd48a" opacity=".28"/><circle cx="69" cy="240" r="3" fill="#ffd48a" opacity=".28"/><circle cx="152" cy="287" r="1" fill="#ffd48a" opacity=".28"/><circle cx="235" cy="334" r="2" fill="#ffd48a" opacity=".28"/><circle cx="318" cy="381" r="3" fill="#ffd48a" opacity=".28"/><circle cx="401" cy="428" r="1" fill="#ffd48a" opacity=".28"/><circle cx="484" cy="475" r="2" fill="#ffd48a" opacity=".28"/><circle cx="567" cy="522" r="3" fill="#ffd48a" opacity=".28"/><circle cx="50" cy="569" r="1" fill="#ffd48a" opacity=".28"/><circle cx="133" cy="616" r="2" fill="#ffd48a" opacity=".28"/><circle cx="216" cy="663" r="3" fill="#ffd48a" opacity=".28"/><circle cx="299" cy="710" r="1" fill="#ffd48a" opacity=".28"/><circle cx="382" cy="757" r="2" fill="#ffd48a" opacity=".28"/><circle cx="465" cy="44" r="3" fill="#ffd48a" opacity=".28"/><circle cx="548" cy="91" r="1" fill="#ffd48a" opacity=".28"/><circle cx="31" cy="138" r="2" fill="#ffd48a" opacity=".28"/><circle cx="114" cy="185" r="3" fill="#ffd48a" opacity=".28"/><circle cx="197" cy="232" r="1" fill="#ffd48a" opacity=".28"/><circle cx="280" cy="279" r="2" fill="#ffd48a" opacity=".28"/><circle cx="363" cy="326" r="3" fill="#ffd48a" opacity=".28"/><circle cx="446" cy="373" r="1" fill="#ffd48a" opacity=".28"/><circle cx="529" cy="420" r="2" fill="#ffd48a" opacity=".28"/><circle cx="12" cy="467" r="3" fill="#ffd48a" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#73bdf0" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">送元二使安西</text>
+<text x="76" y="710" fill="#73bdf0" font-size="17" font-family="serif">渭城朝雨浥轻尘，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">王维</text>
+<text x="78" y="94" fill="#73bdf0" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

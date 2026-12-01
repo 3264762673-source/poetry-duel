@@ -1,0 +1,974 @@
+{
+  "purpose": "16/20/24 张（4/5/6 首）纯数值构筑候选的可复算只读审计；整诗概率为原始可见性上界，不是实战触发率。",
+  "source": {
+    "gameDataSha256": "1a4649d9abd32fc7797ff85c7fdcbeacc12d909df8efa64b29fcb3d8bdeef043",
+    "engineSha256": "4521c0ec64589e2fa9efefdd75b8039da183c87f3d0430f360e4f3117badc367",
+    "sourceChecks": [
+      {
+        "file": "engine.js",
+        "needle": "const lightArmor=Math.max(0,(4-nP))*4",
+        "meaning": "轻装公式",
+        "found": true
+      },
+      {
+        "file": "engine.js",
+        "needle": "while(n-- >0 && p.deck.length && p.hand.length<cap)",
+        "meaning": "抽牌受手牌上限约束",
+        "found": true
+      },
+      {
+        "file": "engine.js",
+        "needle": "while(left>0 && target.deck.length)",
+        "meaning": "普通攻击先削牌库",
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "needle": "{\"initHand\": 6, \"drawPerTurn\": 3, \"maxPoems\": 3, \"handCap\": 7}",
+        "meaning": "原快英雄",
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "needle": "{\"initHand\": 5, \"drawPerTurn\": 2, \"maxPoems\": 4, \"handCap\": 7}",
+        "meaning": "原中英雄",
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "needle": "{\"initHand\": 4, \"drawPerTurn\": 1, \"maxPoems\": 4, \"handCap\": 9}",
+        "meaning": "原慢英雄",
+        "found": true
+      }
+    ]
+  },
+  "formulas": {
+    "rawVisibility": "m_r = min(4n, initHand + (r-1)*drawPerTurn)",
+    "firstWhole": "P(K>=1) from exact inclusion-exclusion over n disjoint 4-card poems",
+    "secondWhole": "P(K>=2) from exact sieve identity over the same hypergeometric sample",
+    "lightArmor": "max(0, (4-n)*4)",
+    "initialEffectiveLife": "4n + max(0, (4-n)*4)"
+  },
+  "limitations": [
+    "未计入出牌、伤害、抽牌、寻句、归卷、颜色链、AI 留诗与随机卡组；故概率是“前 m 张中存在整诗”的上界。",
+    "快/中手牌上限为7，慢为9；不出牌时抽牌会分别停在7/9张，实际要达到表中更高可见数必须主动清手。",
+    "两首整诗需要8张；快/中7手牌上限不能同时持有两首，必须先打出第一首才有空间形成第二首。"
+  ],
+  "candidates": [
+    {
+      "poems": 4,
+      "cards": 16,
+      "lightArmor": 0,
+      "deckAndInitialArmor": 16,
+      "extraCardsVs16": 0,
+      "extraLifeVs16": 0,
+      "relativeLifeVs16": 1,
+      "byOriginalHero": [
+        {
+          "id": "原快",
+          "initHand": 6,
+          "drawPerTurn": 3,
+          "maxPoems": 3,
+          "handCap": 7,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 6,
+              "probability": 0.033
+            },
+            {
+              "round": 2,
+              "visible": 9,
+              "probability": 0.2727
+            },
+            {
+              "round": 3,
+              "visible": 12,
+              "probability": 0.8593
+            },
+            {
+              "round": 4,
+              "visible": 15,
+              "probability": 1
+            },
+            {
+              "round": 5,
+              "visible": 16,
+              "probability": 1
+            },
+            {
+              "round": 6,
+              "visible": 16,
+              "probability": 1
+            },
+            {
+              "round": 7,
+              "visible": 16,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 16,
+              "probability": 1
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 6,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 9,
+              "probability": 0.0042
+            },
+            {
+              "round": 3,
+              "visible": 12,
+              "probability": 0.2264
+            },
+            {
+              "round": 4,
+              "visible": 15,
+              "probability": 1
+            },
+            {
+              "round": 5,
+              "visible": 16,
+              "probability": 1
+            },
+            {
+              "round": 6,
+              "visible": 16,
+              "probability": 1
+            },
+            {
+              "round": 7,
+              "visible": 16,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 16,
+              "probability": 1
+            }
+          ],
+          "firstWholeRaw50PercentRound": 3,
+          "secondWholeRaw50PercentRound": 4,
+          "noPlayHandCapPlateau": {
+            "visible": 7,
+            "firstWholeUpperBound": 0.0769,
+            "secondWholeUpperBound": 0
+          }
+        },
+        {
+          "id": "原中",
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 5,
+              "probability": 0.011
+            },
+            {
+              "round": 2,
+              "visible": 7,
+              "probability": 0.0769
+            },
+            {
+              "round": 3,
+              "visible": 9,
+              "probability": 0.2727
+            },
+            {
+              "round": 4,
+              "visible": 11,
+              "probability": 0.6484
+            },
+            {
+              "round": 5,
+              "visible": 13,
+              "probability": 1
+            },
+            {
+              "round": 6,
+              "visible": 15,
+              "probability": 1
+            },
+            {
+              "round": 7,
+              "visible": 16,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 16,
+              "probability": 1
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 5,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 7,
+              "probability": 0
+            },
+            {
+              "round": 3,
+              "visible": 9,
+              "probability": 0.0042
+            },
+            {
+              "round": 4,
+              "visible": 11,
+              "probability": 0.0769
+            },
+            {
+              "round": 5,
+              "visible": 13,
+              "probability": 0.5429
+            },
+            {
+              "round": 6,
+              "visible": 15,
+              "probability": 1
+            },
+            {
+              "round": 7,
+              "visible": 16,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 16,
+              "probability": 1
+            }
+          ],
+          "firstWholeRaw50PercentRound": 4,
+          "secondWholeRaw50PercentRound": 5,
+          "noPlayHandCapPlateau": {
+            "visible": 7,
+            "firstWholeUpperBound": 0.0769,
+            "secondWholeUpperBound": 0
+          }
+        },
+        {
+          "id": "原慢",
+          "initHand": 4,
+          "drawPerTurn": 1,
+          "maxPoems": 4,
+          "handCap": 9,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 4,
+              "probability": 0.0022
+            },
+            {
+              "round": 2,
+              "visible": 5,
+              "probability": 0.011
+            },
+            {
+              "round": 3,
+              "visible": 6,
+              "probability": 0.033
+            },
+            {
+              "round": 4,
+              "visible": 7,
+              "probability": 0.0769
+            },
+            {
+              "round": 5,
+              "visible": 8,
+              "probability": 0.1534
+            },
+            {
+              "round": 6,
+              "visible": 9,
+              "probability": 0.2727
+            },
+            {
+              "round": 7,
+              "visible": 10,
+              "probability": 0.4406
+            },
+            {
+              "round": 8,
+              "visible": 11,
+              "probability": 0.6484
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 4,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 5,
+              "probability": 0
+            },
+            {
+              "round": 3,
+              "visible": 6,
+              "probability": 0
+            },
+            {
+              "round": 4,
+              "visible": 7,
+              "probability": 0
+            },
+            {
+              "round": 5,
+              "visible": 8,
+              "probability": 0.0005
+            },
+            {
+              "round": 6,
+              "visible": 9,
+              "probability": 0.0042
+            },
+            {
+              "round": 7,
+              "visible": 10,
+              "probability": 0.021
+            },
+            {
+              "round": 8,
+              "visible": 11,
+              "probability": 0.0769
+            }
+          ],
+          "firstWholeRaw50PercentRound": 8,
+          "secondWholeRaw50PercentRound": 10,
+          "noPlayHandCapPlateau": {
+            "visible": 9,
+            "firstWholeUpperBound": 0.2727,
+            "secondWholeUpperBound": 0.0042
+          }
+        }
+      ]
+    },
+    {
+      "poems": 5,
+      "cards": 20,
+      "lightArmor": 0,
+      "deckAndInitialArmor": 20,
+      "extraCardsVs16": 4,
+      "extraLifeVs16": 4,
+      "relativeLifeVs16": 1.25,
+      "byOriginalHero": [
+        {
+          "id": "原快",
+          "initHand": 6,
+          "drawPerTurn": 3,
+          "maxPoems": 3,
+          "handCap": 7,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 6,
+              "probability": 0.0155
+            },
+            {
+              "round": 2,
+              "visible": 9,
+              "probability": 0.1293
+            },
+            {
+              "round": 3,
+              "visible": 12,
+              "probability": 0.4716
+            },
+            {
+              "round": 4,
+              "visible": 15,
+              "probability": 0.934
+            },
+            {
+              "round": 5,
+              "visible": 18,
+              "probability": 1
+            },
+            {
+              "round": 6,
+              "visible": 20,
+              "probability": 1
+            },
+            {
+              "round": 7,
+              "visible": 20,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 20,
+              "probability": 1
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 6,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 9,
+              "probability": 0.0007
+            },
+            {
+              "round": 3,
+              "visible": 12,
+              "probability": 0.0391
+            },
+            {
+              "round": 4,
+              "visible": 15,
+              "probability": 0.4386
+            },
+            {
+              "round": 5,
+              "visible": 18,
+              "probability": 1
+            },
+            {
+              "round": 6,
+              "visible": 20,
+              "probability": 1
+            },
+            {
+              "round": 7,
+              "visible": 20,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 20,
+              "probability": 1
+            }
+          ],
+          "firstWholeRaw50PercentRound": 4,
+          "secondWholeRaw50PercentRound": 5,
+          "noPlayHandCapPlateau": {
+            "visible": 7,
+            "firstWholeUpperBound": 0.0361,
+            "secondWholeUpperBound": 0
+          }
+        },
+        {
+          "id": "原中",
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 5,
+              "probability": 0.0052
+            },
+            {
+              "round": 2,
+              "visible": 7,
+              "probability": 0.0361
+            },
+            {
+              "round": 3,
+              "visible": 9,
+              "probability": 0.1293
+            },
+            {
+              "round": 4,
+              "visible": 11,
+              "probability": 0.3275
+            },
+            {
+              "round": 5,
+              "visible": 13,
+              "probability": 0.6367
+            },
+            {
+              "round": 6,
+              "visible": 15,
+              "probability": 0.934
+            },
+            {
+              "round": 7,
+              "visible": 17,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 19,
+              "probability": 1
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 5,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 7,
+              "probability": 0
+            },
+            {
+              "round": 3,
+              "visible": 9,
+              "probability": 0.0007
+            },
+            {
+              "round": 4,
+              "visible": 11,
+              "probability": 0.0131
+            },
+            {
+              "round": 5,
+              "visible": 13,
+              "probability": 0.1001
+            },
+            {
+              "round": 6,
+              "visible": 15,
+              "probability": 0.4386
+            },
+            {
+              "round": 7,
+              "visible": 17,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 19,
+              "probability": 1
+            }
+          ],
+          "firstWholeRaw50PercentRound": 5,
+          "secondWholeRaw50PercentRound": 7,
+          "noPlayHandCapPlateau": {
+            "visible": 7,
+            "firstWholeUpperBound": 0.0361,
+            "secondWholeUpperBound": 0
+          }
+        },
+        {
+          "id": "原慢",
+          "initHand": 4,
+          "drawPerTurn": 1,
+          "maxPoems": 4,
+          "handCap": 9,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 4,
+              "probability": 0.001
+            },
+            {
+              "round": 2,
+              "visible": 5,
+              "probability": 0.0052
+            },
+            {
+              "round": 3,
+              "visible": 6,
+              "probability": 0.0155
+            },
+            {
+              "round": 4,
+              "visible": 7,
+              "probability": 0.0361
+            },
+            {
+              "round": 5,
+              "visible": 8,
+              "probability": 0.0722
+            },
+            {
+              "round": 6,
+              "visible": 9,
+              "probability": 0.1293
+            },
+            {
+              "round": 7,
+              "visible": 10,
+              "probability": 0.2131
+            },
+            {
+              "round": 8,
+              "visible": 11,
+              "probability": 0.3275
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 4,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 5,
+              "probability": 0
+            },
+            {
+              "round": 3,
+              "visible": 6,
+              "probability": 0
+            },
+            {
+              "round": 4,
+              "visible": 7,
+              "probability": 0
+            },
+            {
+              "round": 5,
+              "visible": 8,
+              "probability": 0.0001
+            },
+            {
+              "round": 6,
+              "visible": 9,
+              "probability": 0.0007
+            },
+            {
+              "round": 7,
+              "visible": 10,
+              "probability": 0.0036
+            },
+            {
+              "round": 8,
+              "visible": 11,
+              "probability": 0.0131
+            }
+          ],
+          "firstWholeRaw50PercentRound": 10,
+          "secondWholeRaw50PercentRound": 13,
+          "noPlayHandCapPlateau": {
+            "visible": 9,
+            "firstWholeUpperBound": 0.1293,
+            "secondWholeUpperBound": 0.0007
+          }
+        }
+      ]
+    },
+    {
+      "poems": 6,
+      "cards": 24,
+      "lightArmor": 0,
+      "deckAndInitialArmor": 24,
+      "extraCardsVs16": 8,
+      "extraLifeVs16": 8,
+      "relativeLifeVs16": 1.5,
+      "byOriginalHero": [
+        {
+          "id": "原快",
+          "initHand": 6,
+          "drawPerTurn": 3,
+          "maxPoems": 3,
+          "handCap": 7,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 6,
+              "probability": 0.0085
+            },
+            {
+              "round": 2,
+              "visible": 9,
+              "probability": 0.071
+            },
+            {
+              "round": 3,
+              "visible": 12,
+              "probability": 0.2694
+            },
+            {
+              "round": 4,
+              "visible": 15,
+              "probability": 0.6429
+            },
+            {
+              "round": 5,
+              "visible": 18,
+              "probability": 0.9696
+            },
+            {
+              "round": 6,
+              "visible": 21,
+              "probability": 1
+            },
+            {
+              "round": 7,
+              "visible": 24,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 24,
+              "probability": 1
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 6,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 9,
+              "probability": 0.0002
+            },
+            {
+              "round": 3,
+              "visible": 12,
+              "probability": 0.0101
+            },
+            {
+              "round": 4,
+              "visible": 15,
+              "probability": 0.1245
+            },
+            {
+              "round": 5,
+              "visible": 18,
+              "probability": 0.6272
+            },
+            {
+              "round": 6,
+              "visible": 21,
+              "probability": 1
+            },
+            {
+              "round": 7,
+              "visible": 24,
+              "probability": 1
+            },
+            {
+              "round": 8,
+              "visible": 24,
+              "probability": 1
+            }
+          ],
+          "firstWholeRaw50PercentRound": 4,
+          "secondWholeRaw50PercentRound": 5,
+          "noPlayHandCapPlateau": {
+            "visible": 7,
+            "firstWholeUpperBound": 0.0198,
+            "secondWholeUpperBound": 0
+          }
+        },
+        {
+          "id": "原中",
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 5,
+              "probability": 0.0028
+            },
+            {
+              "round": 2,
+              "visible": 7,
+              "probability": 0.0198
+            },
+            {
+              "round": 3,
+              "visible": 9,
+              "probability": 0.071
+            },
+            {
+              "round": 4,
+              "visible": 11,
+              "probability": 0.183
+            },
+            {
+              "round": 5,
+              "visible": 13,
+              "probability": 0.3776
+            },
+            {
+              "round": 6,
+              "visible": 15,
+              "probability": 0.6429
+            },
+            {
+              "round": 7,
+              "visible": 17,
+              "probability": 0.8935
+            },
+            {
+              "round": 8,
+              "visible": 19,
+              "probability": 1
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 5,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 7,
+              "probability": 0
+            },
+            {
+              "round": 3,
+              "visible": 9,
+              "probability": 0.0002
+            },
+            {
+              "round": 4,
+              "visible": 11,
+              "probability": 0.0034
+            },
+            {
+              "round": 5,
+              "visible": 13,
+              "probability": 0.0261
+            },
+            {
+              "round": 6,
+              "visible": 15,
+              "probability": 0.1245
+            },
+            {
+              "round": 7,
+              "visible": 17,
+              "probability": 0.4053
+            },
+            {
+              "round": 8,
+              "visible": 19,
+              "probability": 0.8554
+            }
+          ],
+          "firstWholeRaw50PercentRound": 6,
+          "secondWholeRaw50PercentRound": 8,
+          "noPlayHandCapPlateau": {
+            "visible": 7,
+            "firstWholeUpperBound": 0.0198,
+            "secondWholeUpperBound": 0
+          }
+        },
+        {
+          "id": "原慢",
+          "initHand": 4,
+          "drawPerTurn": 1,
+          "maxPoems": 4,
+          "handCap": 9,
+          "firstWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 4,
+              "probability": 0.0006
+            },
+            {
+              "round": 2,
+              "visible": 5,
+              "probability": 0.0028
+            },
+            {
+              "round": 3,
+              "visible": 6,
+              "probability": 0.0085
+            },
+            {
+              "round": 4,
+              "visible": 7,
+              "probability": 0.0198
+            },
+            {
+              "round": 5,
+              "visible": 8,
+              "probability": 0.0395
+            },
+            {
+              "round": 6,
+              "visible": 9,
+              "probability": 0.071
+            },
+            {
+              "round": 7,
+              "visible": 10,
+              "probability": 0.1177
+            },
+            {
+              "round": 8,
+              "visible": 11,
+              "probability": 0.183
+            }
+          ],
+          "secondWholeByRoundR1toR8": [
+            {
+              "round": 1,
+              "visible": 4,
+              "probability": 0
+            },
+            {
+              "round": 2,
+              "visible": 5,
+              "probability": 0
+            },
+            {
+              "round": 3,
+              "visible": 6,
+              "probability": 0
+            },
+            {
+              "round": 4,
+              "visible": 7,
+              "probability": 0
+            },
+            {
+              "round": 5,
+              "visible": 8,
+              "probability": 0
+            },
+            {
+              "round": 6,
+              "visible": 9,
+              "probability": 0.0002
+            },
+            {
+              "round": 7,
+              "visible": 10,
+              "probability": 0.0009
+            },
+            {
+              "round": 8,
+              "visible": 11,
+              "probability": 0.0034
+            }
+          ],
+          "firstWholeRaw50PercentRound": 11,
+          "secondWholeRaw50PercentRound": 15,
+          "noPlayHandCapPlateau": {
+            "visible": 9,
+            "firstWholeUpperBound": 0.071,
+            "secondWholeUpperBound": 0.0002
+          }
+        }
+      ]
+    }
+  ]
+}

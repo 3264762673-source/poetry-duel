@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="14" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="267" cy="115" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,425 75,450 150,405 225,431 300,427 375,394 450,438 525,428 600,450 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,494 75,507 150,484 225,465 300,463 375,447 450,469 525,496 600,475 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,556 75,531 150,519 225,510 300,509 375,533 450,512 525,557 600,547 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,615 75,570 150,596 225,592 300,559 375,603 450,593 525,615 600,578 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<path d="M427.2,146 L455.8,101.8 L474,123.9 L492.2,94 L520.8,146 Z" fill="#17211f" opacity=".38"/><path d="M210.75,74.7 Q189,124 174.5,173.3 M225.25,74.7 Q238.3,124 255.7,173.3" fill="none" stroke="#f1d180" stroke-width="2.61" opacity=".46"/><circle cx="346" cy="103.2" r="8.96" fill="#17211f"/><path d="M346,112.8 L330.64,152.8 L361.36,152.8 Z" fill="#17211f" opacity=".72"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">闻官军收河南河北</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">剑外忽传收蓟北，初闻涕泪满衣裳。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">杜甫</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,13 @@
+{
+  "name": "poemfight-relay",
+  "version": "5.10.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node relay_server.mjs",
+    "test": "node relay.integration.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

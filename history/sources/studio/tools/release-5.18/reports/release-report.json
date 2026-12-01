@@ -1,0 +1,132 @@
+{
+  "schema": "poemfight-release-qa-5.18/v1",
+  "generatedAt": "2026-09-01T21:38:35.366Z",
+  "projectRoot": "D:\\个人作品\\来自C盘\\Desktop\\游概作业版本\\2.0\\godotpoemfight",
+  "readOnly": true,
+  "passed": true,
+  "passedChecks": 8,
+  "checks": [
+    {
+      "id": "project-root",
+      "label": "项目根目录存在",
+      "status": "pass",
+      "durationMs": 2,
+      "detail": "D:\\个人作品\\来自C盘\\Desktop\\游概作业版本\\2.0\\godotpoemfight"
+    },
+    {
+      "id": "web-static",
+      "label": "两版网页关键文件与既有测试可静态调用",
+      "status": "pass",
+      "durationMs": 1142,
+      "detail": {
+        "staticSyntaxChecked": 16,
+        "testCommands": [
+          "node web-5.18-shared/tests/run-original-518.mjs",
+          "node web-5.18-shared/tests/run-balanced-518.mjs",
+          "node web-5.18-portal/tests/portal-edition.test.mjs",
+          "node web-5.18-portal/tests/downloads.test.mjs",
+          "node web-5.18-portal/tests/mobile-layout.test.mjs"
+        ]
+      }
+    },
+    {
+      "id": "cards-original",
+      "label": "原典全卡、参考卡与卡背",
+      "status": "pass",
+      "durationMs": 966,
+      "detail": {
+        "cards": 288,
+        "reference": 10,
+        "back": "cards-5.18-original\\card-back.png",
+        "cleanArt": {
+          "masters": 72,
+          "slices": 288
+        }
+      }
+    },
+    {
+      "id": "cards-balanced",
+      "label": "衡制全卡、参考卡与卡背",
+      "status": "pass",
+      "durationMs": 690,
+      "detail": {
+        "cards": 288,
+        "reference": 10,
+        "back": "cards-5.18-balanced\\card-back.png",
+        "cleanArt": {
+          "masters": 72,
+          "slices": 288
+        }
+      }
+    },
+    {
+      "id": "cards-cross-edition",
+      "label": "O/B 同源字段，B 仅白名单数值",
+      "status": "pass",
+      "durationMs": 16,
+      "detail": {
+        "cards": {
+          "numericChanges": 512,
+          "whitelistedPoolChanges": 137
+        },
+        "modeledSnapshot": {
+          "uniqueSystemHeroChanges": 43,
+          "systemChanges": 8,
+          "heroChanges": 36
+        }
+      }
+    },
+    {
+      "id": "print-original",
+      "label": "原典两份 A3 PDF 与 layout",
+      "status": "pass",
+      "durationMs": 3078,
+      "detail": {
+        "pages": 25,
+        "pdf": [
+          "outputs\\print-5.18\\original\\poemfight-5.18-original-fronts-a3.pdf",
+          "outputs\\print-5.18\\original\\poemfight-5.18-original-backs-a3.pdf"
+        ]
+      }
+    },
+    {
+      "id": "print-balanced",
+      "label": "衡制两份 A3 PDF 与 layout",
+      "status": "pass",
+      "durationMs": 2610,
+      "detail": {
+        "pages": 25,
+        "pdf": [
+          "outputs\\print-5.18\\balanced\\poemfight-5.18-balanced-fronts-a3.pdf",
+          "outputs\\print-5.18\\balanced\\poemfight-5.18-balanced-backs-a3.pdf"
+        ]
+      }
+    },
+    {
+      "id": "zip-delivery",
+      "label": "三份 ZIP、manifest/SHA、安全路径与交付闭包",
+      "status": "pass",
+      "durationMs": 102,
+      "detail": [
+        {
+          "kind": "website",
+          "filename": "D:\\个人作品\\来自C盘\\Desktop\\游概作业版本\\2.0\\godotpoemfight\\deliverables\\5.18\\poemfight-5.18-website.zip",
+          "entries": 414,
+          "bytes": 110152544
+        },
+        {
+          "kind": "all-card-images",
+          "filename": "D:\\个人作品\\来自C盘\\Desktop\\游概作业版本\\2.0\\godotpoemfight\\deliverables\\5.18\\poemfight-5.18-all-card-images.zip",
+          "entries": 2478,
+          "bytes": 5549794718
+        },
+        {
+          "kind": "complete-delivery",
+          "filename": "D:\\个人作品\\来自C盘\\Desktop\\游概作业版本\\2.0\\godotpoemfight\\deliverables\\5.18\\poemfight-5.18-complete-delivery.zip",
+          "entries": 2896,
+          "bytes": 9286759329
+        }
+      ]
+    }
+  ]
+}

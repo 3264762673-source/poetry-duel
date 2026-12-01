@@ -1,0 +1,67 @@
+{
+  "version": "6.4test",
+  "baseline": "6.35test",
+  "rules": "5.12",
+  "three": "0.185.1",
+  "blender": "4.2.0",
+  "runtime": "v24.20.0",
+  "models": "web-6.4test/models",
+  "artFiles": 648,
+  "offlineSolo": true,
+  "heroStats": "fixed-base",
+  "drawerMs": 300,
+  "chainHints": true,
+  "tableEffects": true,
+  "entry": "home",
+  "poets": 6,
+  "forms": 18,
+  "presets": 36,
+  "poems": 72,
+  "carryMin": 4,
+  "carryCaps": {
+    "李白": [
+      4,
+      5,
+      4
+    ],
+    "杜甫": [
+      5,
+      4,
+      5
+    ],
+    "王维": [
+      5,
+      5,
+      4
+    ],
+    "白居易": [
+      5,
+      5,
+      4
+    ],
+    "贾岛": [
+      6,
+      5,
+      4
+    ],
+    "高适": [
+      6,
+      5,
+      5
+    ]
+  },
+  "carrySixForms": [
+    "贾岛/云房无本",
+    "高适/梁宋浪游"
+  ],
+  "cardEffectProfile": "card-profile-635.js",
+  "battleResolutionChanged": false,
+  "carryCapsChanged": true,
+  "cpuDraftsFromPresets": true,
+  "localPresetStartCounts": true,
+  "pairedValidationGames": 21600,
+  "scoreRateRange": [
+    0.41583333333333333,
+    0.6179166666666667
+  ]
+}

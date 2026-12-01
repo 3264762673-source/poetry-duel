@@ -1,0 +1,18 @@
+{
+  "version": "6.3",
+  "baseline": "5.20last",
+  "rules": "5.12",
+  "three": "0.185.1",
+  "blender": "4.2.0",
+  "runtime": "v24.20.0",
+  "models": "web-6.3/models",
+  "artFiles": 648,
+  "offlineSolo": true,
+  "heroStats": "fixed-base",
+  "drawerMs": 300,
+  "chainHints": true,
+  "tableEffects": true,
+  "balanceRevision": "2026-09-08-r2",
+  "simulationGames": 46440,
+  "presetDecks": 72
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f0a45a" stop-opacity=".38"/><stop offset="1" stop-color="#743849" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="2" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#743849" opacity=".12"/>
+<circle cx="296" cy="293" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,390 75,438 150,396 225,406 300,416 375,401 450,439 525,452 600,429 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,445 75,469 150,448 225,485 300,490 375,450 450,501 525,476 600,496 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,532 75,512 150,533 225,552 300,522 375,534 450,560 525,515 600,525 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,603 75,561 150,571 225,581 300,566 375,604 450,617 525,594 600,599 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<circle cx="474" cy="120" r="26" fill="#17211f" opacity=".82"/><circle cx="483.1" cy="116.1" r="21.32" fill="#11182c"/><path d="M307.71999999999997,376 L319.9,361.5 L332.08,376 V394.85 H307.71999999999997Z" fill="#f1d180" opacity="0.32"/><path d="M333.82,376 L346.0,361.5 L358.18,376 V394.85 H333.82Z" fill="#f1d180" opacity="0.42000000000000004"/><path d="M359.92,376 L372.1,361.5 L384.28000000000003,376 V394.85 H359.92Z" fill="#f1d180" opacity="0.52"/><path d="M307.6,120 Q336.4,102.4 362,120 T416.4,120" fill="none" stroke="#17211f" stroke-width="5.12" opacity=".8"/><path d="M302.5,376 Q334.0,356.75 362,376 T421.5,376" fill="none" stroke="#f1d180" stroke-width="5.6000000000000005" opacity=".8"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">金城北楼</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">湍上急流声若箭，城头残月势如弓。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">高适</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

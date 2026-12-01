@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="12" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="444" cy="228" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,402 75,399 150,447 225,397 300,414 375,449 450,405 525,439 600,396 600,760 0,760" fill="#49311e" opacity="0.18"/><polygon points="0,542 0,483 75,481 150,473 225,480 300,489 375,506 450,452 525,469 600,480 600,760 0,760" fill="#49311e" opacity="0.30"/><polygon points="0,584 0,519 75,550 150,514 225,549 300,554 375,530 450,535 525,512 600,517 600,760 0,760" fill="#49311e" opacity="0.42"/><polygon points="0,626 0,564 75,612 150,562 225,579 300,614 375,570 450,604 525,561 600,595 600,760 0,760" fill="#49311e" opacity="0.54"/>
+<path d="M90,339.6 L94.68,402 L85.32,402 Z" fill="#17211f" opacity=".85"/><path d="M75.7,387.7 L104.3,387.7" stroke="#17211f" stroke-width="3.6400000000000006"/><path d="M354.75,330.7 Q333,380 318.5,429.3 M369.25,330.7 Q382.3,380 399.7,429.3" fill="none" stroke="#c69a62" stroke-width="2.61" opacity=".46"/><path d="M202,376 Q218.0,356.8 234,376 Q250.0,356.8 266,376" fill="none" stroke="#17211f" stroke-width="4.8"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#c69a62" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">月夜忆舍弟</text>
+<text x="76" y="710" fill="#c69a62" font-size="17" font-family="serif">戍鼓断人行，边秋一雁声。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">杜甫</text>
+<text x="78" y="94" fill="#c69a62" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b11" />
+  <meta name="description" content="诗战5.16墨卷古风版：可替换角色立绘与四卡长卷的六轮轻策略卡牌对决。" />
+  <title>诗战 5.16 · 墨卷古风｜可编辑卡图</title>
+  <script src="theme-config.js?v=5.16-art"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=5.14-art-ui" />
+  <link rel="stylesheet" href="vfx.css" />
+  <link rel="stylesheet" href="../web-5.16-shared/theme-5.16.css?v=5.16-art" />
+  <link rel="stylesheet" href="../web-5.16-shared/art-editor-5.16.css?v=5.16-art" />
+</head>
+<body class="remaster513 poem516" data-art-theme="gufeng">
+
+<div id="remasterBackdrop" aria-hidden="true"><div class="shaderNoise"></div><div class="shaderSweep"></div><div class="gridPerspective"></div><div class="cornerMark cmA">诗</div><div class="cornerMark cmB">战</div></div><div id="bgArt"></div>
+<canvas id="fxCanvas"></canvas>
+<div id="screenFlash"></div>
+<div id="inkWipe"></div>
+
+<nav id="nav">
+  <div class="brand" data-page="home" aria-label="返回首页"><div class="seal">宴</div><span class="brandCopy"><b>诗战 · 千秋诗宴</b><small>5.16 EDITABLE ART EDITION</small></span></div><span class="editionTag">墨卷古风</span>
+  <button class="navBtn" data-page="home">首页</button>
+  <button class="navBtn" data-page="hero">选将</button>
+  <button class="navBtn" data-page="deck">藏诗阁</button>
+  <button class="navBtn" data-page="battle">对战</button>
+  <button class="navBtn" data-page="online">联机</button>
+  <button class="navBtn" data-page="codex">图鉴</button>
+  <button class="navBtn" data-page="forge">工坊</button>
+  <button class="navBtn" data-page="guide">教学</button>
+  <div class="spacer"></div>
+  <select id="themeSwitcher516" class="themeSwitcher516" aria-label="切换卡图版本"><option value="gufeng">墨卷古风</option><option value="male">战意英侠（偏男频）</option><option value="female">人物风雅（偏女频）</option></select>
+  <button class="navBtn" id="fullscreenToggle" type="button" title="全屏 / 退出全屏" aria-label="切换全屏">⛶</button>
+  <span id="netBadge" class="off">未联机</span>
+</nav>
+
+<!-- ============ 首页 ============ -->
+<section class="page" id="page-home">
+  <div class="homeWrap">
+    <div class="homeEyebrow">POETIC TACTICAL CARD DUEL</div><div class="homeTitle" data-text="千秋诗宴">千秋诗宴</div>
+    <div class="homeSub">五 · 一 五 凑 句 攻 杀　｜　对 峙 · 吟 诗 · 破 阵</div>
+    <div class="homePoets" id="homePoets"></div>
+    <div class="homeBtns">
+      <button class="big" id="homeSolo">单机对战</button>
+      <button class="big secondary" id="homeOnline">联机对战</button>
+      <button class="secondary" id="homeGuide">上手教学</button>
+      <button class="secondary" id="homeCodex">诗人图鉴</button>
+    </div>
+    <div class="homeFoot">六位诗人 · 四诗十六句 · 公开诗稿 · 三句引章 · 四句成章 · 双章即胜 · 六轮决胜</div>
+  </div>
+</section>
+
+<!-- ============ 选将 ============ -->
+<section class="page" id="page-hero">
+  <div class="heroLayout">
+    <div class="panel">
+      <h2>第一步 · 择一位诗人</h2>
+      <div class="poetGrid" id="poetGrid"></div>
+    </div>
+    <div class="panel">
+      <h2>第二步 · 选择固定形态</h2>
+      <div class="heroForms" id="heroForms"></div>
+      <div class="heroAlloc" id="heroAlloc"></div>
+      <div class="heroNext">
+        <button class="secondary" data-page="home">返回</button>
+        <button id="heroToDeck">下一步 · 藏诗阁选诗 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 藏诗阁 ============ -->
+<section class="page" id="page-deck">
+  <div class="panel">
+    <div class="deckTop">
+      <h2 style="margin:0">藏诗阁 · <span id="deckPoetName">李白</span>的诗集</h2>
+      <div class="deckMeta" id="deckCount"></div>
+      <div style="display:flex;gap:9px">
+        <button class="secondary" data-page="hero">← 换英雄</button>
+        <button id="deckAuto" class="secondary">一键成军</button>
+        <button id="deckBattle">确认构筑 · 开始对战 →</button>
+      </div>
+    </div>
+    <div class="hint" style="margin-bottom:8px"><b>标准构筑固定选择4首完整诗，共16张。</b>每次打出的句子会永久写入对应公开诗稿：同诗累计3句<b>引章</b>并优先寻回缺句，累计4句<b>成章</b>；先完成两章立即获胜。优先检查前后接色，也要规划四份诗稿的完成顺序。</div>
+    <div class="synergyBar" id="synergyBar"></div>
+    <div class="poemGrid" id="deckPoemGrid"></div>
+    <div class="deckFoot">
+      <div class="deckMeta" id="deckCount2"></div>
+      <div style="display:flex;gap:9px">
+        <button id="deckBattle2">确认构筑 · 开始对战 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 对战 ============ -->
+<section class="page" id="page-battle">
+  <div class="battleGrid">
+    <div class="arena" id="arena">
+      <div class="sideStrip" id="enemyStrip">
+        <div class="portrait" id="enemyPortrait"></div>
+        <div class="who"><div class="nm" id="enemyName">对方</div><div class="sub" id="enemySub"></div></div>
+        <div class="stats" id="enemyStats"></div>
+      </div>
+      <div class="zones">
+        <div id="roundBadge"></div>
+        <div id="enemyManuscriptBoard513" class="manuscriptBoard513 enemy" aria-label="对方四份公开诗稿">
+          <div class="manuscriptHead513"><span>对方公开诗稿</span><b id="enemyChapterCount513">成章 0 / 2</b></div>
+          <div id="enemyManuscriptGrid513" class="manuscriptGrid513"></div>
+        </div>
+        <div class="playzone"><h2>对方出牌 <span id="enemyAction" class="hint"></span></h2><div class="played" id="enemyPlayed"></div></div>
+        <div id="phase513Hud" class="phase513Hud phase-opening stance-duel" role="status" aria-live="polite" aria-atomic="true">
+          <div class="phase513Chapter">
+            <span>DUEL TEMPO</span>
+            <b id="macroPhase513">开局 · 试探</b>
+            <small id="macroDetail513">先接成句，争夺第一波吟破</small>
+          </div>
+          <div class="momentum513 enemy" aria-label="对方句势">
+            <div class="momentum513Head"><span data-kw="momentum">对方句势</span><em id="enemyBreaks513">吟破 0</em><b id="enemyMomentum513">6 / 6</b></div>
+            <div class="momentum513Track" id="enemyMomentumTrack513" aria-hidden="true"></div>
+          </div>
+          <div class="stance513">
+            <span id="stanceKicker513">当前立回</span>
+            <b id="stanceName513">对峙</b>
+            <small id="stanceDetail513">双方比连携，长者压势</small>
+          </div>
+          <div class="momentum513 player" aria-label="我方句势">
+            <div class="momentum513Head"><span data-kw="momentum">我方句势</span><em id="playerBreaks513">吟破 0</em><b id="playerMomentum513">6 / 6</b></div>
+            <div class="momentum513Track" id="playerMomentumTrack513" aria-hidden="true"></div>
+          </div>
+          <div class="chainMath513" id="chainMath513">
+            <span>本次基础句压</span>
+            <b id="chainCount513">×0</b>
+            <strong id="chainPower513">尚未起句</strong>
+            <small id="chainFormula513">实际净压还会比较双方链长</small>
+          </div>
+          <div class="burst513" id="burstHint513" aria-hidden="true"><b>三句成势</b><span>基础句压 6 · 对手仅出一／零句可吟破</span></div>
+          <div class="chapterRace513"><span>DOUBLE CHAPTER</span><b id="chapterRace513">我方 0 / 2 · 对方 0 / 2</b></div>
+        </div>
+        <div id="playerManuscriptBoard513" class="manuscriptBoard513 player" aria-label="我方四份公开诗稿">
+          <div class="manuscriptHead513"><span>我方公开诗稿</span><b id="playerChapterCount513">成章 0 / 2</b></div>
+          <div id="playerManuscriptGrid513" class="manuscriptGrid513"></div>
+        </div>
+        <div class="playzone"><h2>我方出牌 <span id="comboInfo" class="hint"></span></h2><div class="played" id="playerPlayed"></div></div>
+      </div>
+      <div class="sideStrip">
+        <div class="portrait" id="playerPortrait"></div>
+        <div class="who"><div class="nm" id="playerName">我方</div><div class="sub" id="playerSub"></div></div>
+        <div class="stats" id="playerStats"></div>
+      </div>
+      <div class="handWrap">
+        <div class="handBar">
+          <h2>我的手牌 <span class="hint">围绕诗稿凑句 · <b class="guideFrontText">青光=接前</b> · <b class="guideBackText">金光=接后</b> · <b class="guideBothText">翠光=两端</b> · 同诗三句引章 / 四句成章</span></h2>
+          <div class="hbtns">
+            <button id="handSort" class="secondary" type="button" title="按诗分组排序手牌" style="width:auto;padding:0 12px;font-size:13px">理牌</button>
+            <button id="handLeft" class="secondary" type="button">‹</button>
+            <button id="handRight" class="secondary" type="button">›</button>
+          </div>
+        </div>
+        <div id="chainGuide" class="chainGuide is-idle" role="status" aria-live="polite" aria-atomic="true">
+          <div class="chainGuideLead"><span>5.15 接句预演</span><b id="chainGuideTitle">选择任意诗句作为起点</b></div>
+          <div class="chainGuideFlow" id="chainGuideFlow" aria-hidden="true"></div>
+          <div class="chainGuideLegend" aria-hidden="true"><i class="front">◀ 接前</i><i class="back">接后 ▶</i><i class="both">◀ 两端 ▶</i><i class="invalid">× 不可接</i></div>
+          <span id="chainGuideDetail" class="srOnly">尚未选择诗句。</span>
+        </div>
+        <div class="handScroller"><div class="hand" id="hand"></div></div>
+      </div>
+      <div class="actionRow">
+        <div class="msg" id="message">从「选将」开始你的诗宴。</div>
+        <div class="btns"><button id="playBtn" disabled>打出选中诗句</button> <button id="endBtn" class="secondary" disabled>让句（高风险）</button> <button id="quitBtn" class="ghost">离开对局</button></div>
+      </div>
+    </div>
+    <aside class="battleSide">
+      <div class="panel"><h2>成章记录 · 双章胜利</h2><div class="resList" id="resList"></div></div>
+      <div class="panel"><h2>战报</h2><div class="log" id="log"></div></div>
+      <div class="panel"><h2>墓地（近14张）</h2><div class="miniList" id="graveList"></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 联机 ============ -->
+<section class="page" id="page-online">
+  <div class="onlineWrap">
+    <div class="panel">
+      <h2>联机对战 · 房号连接</h2>
+      <div class="hint" style="margin-bottom:12px">双方都先在「选将 → 藏诗阁」完成<b>严格4首 / 16张</b>标准构筑。一方创建房间，另一方输入房号加入，即可进行房主权威、双方暗置后同时亮牌的 PeerJS/WebRTC 对决。</div>
+      <div class="buildCardSum" id="myBuildSum" style="margin-bottom:12px"></div>
+      <div class="onlineRow">
+        <input type="text" id="roomCode" placeholder="房号，例如 shiyan888" maxlength="24" />
+        <button id="hostBtn">创建房间</button>
+        <button id="joinBtn" class="secondary">加入房间</button>
+        <button id="netDiscBtn" class="ghost">断开</button>
+      </div>
+      <div class="onlineStatus" style="margin-top:12px">状态：<span id="netStatus">未连接</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 图鉴 ============ -->
+<section class="page" id="page-codex">
+  <div class="panel">
+    <h2>诗人图鉴</h2>
+    <div class="codexTabs" id="codexTabs"></div>
+    <div class="codexHero" id="codexHero"></div>
+    <div class="codexGrid" id="codexGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 工坊 ============ -->
+<section class="page" id="page-forge">
+  <div class="panel">
+    <h2>卡牌工坊 · 高度自定义</h2>
+    <div class="hint" style="margin-bottom:12px">每首诗固定<b>起承转合4个句位</b>；句文、数值、五行、额外可接色、意境标签、成章绝技与共鸣仍全部字段化可编辑。导入时会自动规范为四句，标准构筑只接纳四句诗。</div>
+    <div class="forgeLayout">
+      <div>
+        <div class="forgeNav" id="forgeNav"></div>
+        <div class="forgeTools">
+          <button id="forgeApply">应用保存</button>
+          <button id="forgeAddPoem" class="secondary">＋新诗</button>
+          <button id="forgeExport" class="secondary">导出</button>
+          <button id="forgeImport" class="secondary">导入</button>
+          <button id="forgeReset" class="danger">恢复默认</button>
+        </div>
+      </div>
+      <div class="forgeBody" id="forgeBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 教学 ============ -->
+<section class="page" id="page-guide">
+  <div class="guideWrap">
+    <div class="panel guideCard guide513Core">
+      <h3>核心循环 · 一切围绕凑句</h3>
+      <p>每次出牌都先把诗句接成合法连携，再比较双方本轮的<b>连携长度</b>。接得更长的一方会压低对手的<b>句势槽</b>；只有清空6格并完成吟破，才取得下一轮优势。目标是在六轮内把连携持续转化为诗稿与攻势。</p>
+      <div class="tempoFlow513" aria-label="对局节奏">
+        <div><i>01</i><b>开局试探</b><span>找起句 · 抢句势</span></div><em>→</em>
+        <div><i>02</i><b>中盘对峙</b><span>比链长 · 找破绽</span></div><em>→</em>
+        <div><i>03</i><b>优势吟诗</b><span>倍率攻杀 · 扩大领先</span></div><em>→</em>
+        <div><i>04</i><b>残局决胜</b><span>引章补句 · 双章定音</span></div>
+      </div>
+    </div>
+    <div class="panel guideCard">
+      <h3>一 · 文心、护势与六轮决胜</h3>
+      <p>双方各有<b>18点文心</b>。攻击先消耗<b>护势</b>，剩余伤害才扣文心；文心归零立即败北。牌库与手牌是凑句资源，不再充当生命，牌库见底也不会直接输。</p>
+      <p><b>护势上限6点</b>，标准手牌上限固定8张。对局最多进行<b>6轮</b>；若六轮后双方都未分出胜负，则依次比较成章数、剩余文心、吟破次数、累计伤害、诗稿进度、句势与护势。</p>
+      <div class="demo"><div class="tutMini">文心 18</div><span class="tutArrow">⚔</span><div class="tutMini">护势先挡</div><span class="tutArrow">→</span><div class="tutMini">六轮决胜</div></div>
+    </div>
+    <div class="panel guideCard">
+      <h3>二 · 接句与连携压力</h3>
+      <p>每张牌左上是<b>自身色</b>玉佩，右下「接」后的彩珠是<b>可接色</b>。上一张的可接色包含下一张的自身色，即可连成一串一起打出——<b>可以跨诗连接</b>。选牌不用管顺序，系统会寻找合法链，并明确标出接前、接后、两端或中插。</p>
+      <p><b>基础句压 P(L)＝句数 ×（句数−1）</b>：一、二、三、四句分别为 <b>0 / 2 / 6 / 12</b>。实际净压＝长链句压−短链句压＋焦灼加成，例如3句对1句为6、3句对2句为4、4句对3句为6。三句抓到对方只出一／零句时即可一次吟破满槽。</p>
+      <p><b class="kw" data-kw="standard">标准诗匣</b>：每位玩家必须选择4首完整诗，共16张句牌；不存在少携诗换护势，也不能用牌库耗尽直接取胜。</p>
+      <div class="demo">
+        <div class="tutMini">日照香炉<i style="background:#cf3e32">火</i><u style="background:#8a6135">土</u></div>
+        <span class="tutArrow">➤</span>
+        <div class="tutMini">遥看瀑布<i style="background:#8a6135">土</i><u style="background:#d9a314">金</u></div>
+        <span class="tutArrow">➤</span>
+        <div class="tutMini">飞流直下<i style="background:#d9a314">金</i><u style="background:#2f7fbd">水</u></div>
+      </div>
+    </div>
+    <div class="panel guideCard">
+      <h3>三 · 对峙、立回与优势吟诗</h3>
+      <p>双方连携同长时进入<b>对峙</b>：本轮互不压势，并累积1层紧张，最多2层。下一次有人以更长连携破局时，每层紧张会让胜方额外增加<b>2点压力</b>，因此僵持不是空过，而是在为下一波攻势蓄力。</p>
+      <p>只有把对方6格句势清空并完成<b>吟破</b>，才取得下一轮<b>优势</b>。优势方下一轮句效优先结算，进攻倍率额外<b>+0.25</b>；守方只要打出等长或更长连携即可终止优势。基础倍率按1—4句依次为×1 / ×1 / ×1 / ×1.25，残局再+0.5；前中期保留周旋，终局明确收束。</p>
+      <div class="demo"><div class="tutMini">等长连携<br><b>对峙 +1</b></div><span class="tutArrow">→</span><div class="tutMini">更长连携<br><b>净压破局</b></div><span class="tutArrow">→</span><div class="tutMini">优势轮<br><b>倍率 +0.25</b></div></div>
+    </div>
+    <div class="panel guideCard">
+      <h3>四 · 公开诗稿：引章、成章、双章</h3>
+      <p>双方各有4份公开诗稿，对应构筑中的4首诗。打出一句后，它会跨轮永久写入对应诗稿；重复句不会重复计数。同一诗稿累计<b>3句即引章</b>，系统会优先寻回该诗缺少的一句；累计<b>4句即成章</b>并结算整诗绝技。先完成<b>两章</b>立即获胜。</p>
+      <p>引章/成章看的是跨轮累计诗稿，不要求四句在同一轮一次打出。单轮连携仍负责压低句势：任意三句链基础句压6、四句链基础句压12。若同轮恰好一次打出同诗四句，则记为“一气呵成”，但不会绕过双章胜利条件。</p>
+    </div>
+    <div class="panel guideCard">
+      <h3>五 · 八种句效</h3>
+      <table class="kwTable">
+        <tr><td><span class="kw" data-kw="attack">锋N</span></td><td>按进攻倍率放大并向上取整；先扣护势，余下伤害进入文心。</td></tr>
+        <tr><td><span class="kw" data-kw="defense">守N</span></td><td>获得⌈N÷2⌉点护势，护势上限6。</td></tr>
+        <tr><td><span class="kw" data-kw="draw">观句N</span></td><td>从诗囊抽N张，增加接句选择；手牌上限固定8。</td></tr>
+        <tr><td><span class="kw" data-kw="pierce">破N</span></td><td>不乘连携倍率，并<b>无视护势</b>，稳定削减N点文心。</td></tr>
+        <tr><td><span class="kw" data-kw="mend">回句N</span></td><td>从墓地取N句放回诗囊底；同次连携至多恢复1文心。</td></tr>
+        <tr><td><span class="kw" data-kw="seek">寻句N</span></td><td>检索本诗尚未写入诗稿的N句入手。</td></tr>
+        <tr><td><span class="kw" data-kw="chainatk">连势N</span></td><td>造成“本次连携张数×N”的伤害；<b>连势不再二次乘进攻倍率</b>，避免长链平方放大。</td></tr>
+        <tr><td><span class="kw" data-kw="shred">削势N</span></td><td>直接削减对方N点护势，为后续锋打开文心窗口。</td></tr>
+      </table>
+      <p class="hint" style="margin-top:8px">提示：对局中把鼠标悬停在任何<span class="kw" data-kw="pierce">虚线词条</span>、五行玉佩、可接彩珠或血条上，都会弹出解释框。</p>
+    </div>
+    <div class="panel guideCard">
+      <h3>六 · 诗人绝艺</h3>
+      <p>每位诗人自带一条<b>专属被动</b>，全程生效，决定流派：</p>
+      <table class="kwTable">
+        <tr><td><span class="kw" data-kw="pas_李白">李白·酒剑豪情</span></td><td>每局首次四句连携，追加锋1。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_杜甫">杜甫·沉郁顿挫</span></td><td>每次成章后获得2护势并恢复1文心。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_王维">王维·辋川心印</span></td><td>每次成章的第一项绝技数值+1。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_白居易">白居易·歌行流转</span></td><td>跨诗连携时观句1。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_贾岛">贾岛·苦吟推敲</span></td><td>每首诗首次写到两句，提前寻来一条缺句。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_高适">高适·边塞铁马</span></td><td>以至少两句赢下对抗时，追加破1。</td></tr>
+      </table>
+    </div>
+    <div class="panel guideCard">
+      <h3>七 · 英雄与构筑</h3>
+      <p>所有形态的竞技数值固定为<b>起手6、回抽2、携诗4、手牌上限8</b>，不再自由加点。三种形态提供易读、低频的玩法差异：<b>疾吟</b>每轮首次以2—3句写入新诗稿时追加锋1（四句成章不叠加）；<b>守章</b>每轮首次写入新诗稿时护势+1；<b>推敲</b>每局首次把任一诗稿写到两句时观句1。</p>
+      <p><b class="kw" data-kw="yield">让句（高风险）</b>只在手牌为空时可用，并按0句提交；只要手中还有句牌，每轮就必须至少吟出1句。让句会让对手无阻建立连携压力、优势与诗稿进度，绝不是可主动反复使用的安全空过。</p>
+      <p>六位诗人套路各异：<b>李白</b>豪放爆发 · <b>杜甫</b>沉郁守御 · <b>王维</b>禅心绝技 · <b>白居易</b>跨诗叙事 · <b>贾岛</b>苦吟凑句 · <b>高适</b>边塞破军。去图鉴逐一品读，去工坊亲手改卡！</p>
+      <div style="display:flex;justify-content:center;margin-top:12px"><button id="guideStart" class="big">这就开战 →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 结束浮层 -->
+<div id="endOverlay" class="overlay endOverlay">
+  <div class="endBox">
+    <div id="endSeal" class="endSeal">勝</div>
+    <div id="endTitle" class="endTitle">胜 利</div>
+    <div id="endSub" class="endSub"></div>
+    <div class="endBtns">
+      <button id="endRestart">再来一局</button>
+      <button id="endClose" class="secondary">查看战场</button>
+    </div>
+  </div>
+</div>
+
+<!-- 整诗爆发过场 -->
+<div id="cineOverlay">
+  <div class="cineArt" id="cineArt"></div>
+  <div class="cineTitle" id="cineTitle"></div>
+  <div class="cineVerses" id="cineVerses"></div>
+  <div class="cineSkill" id="cineSkill"></div>
+  <div class="cineReso" id="cineReso" style="display:none"></div>
+  <div class="cineActor" id="cineActor"></div>
+</div>
+
+<!-- 图鉴卡牌放大 -->
+<div id="zoomOverlay" class="overlay">
+  <div class="cardZoomBox" id="zoomBox"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div><div id="centerPrompt" role="status" aria-live="assertive"><span class="promptKicker">5.15 TACTICAL NOTICE</span><b id="centerPromptText"></b></div>
+<div id="clashResolve513" class="clashResolve513" role="status" aria-live="assertive" aria-atomic="true">
+  <div class="clashResolve513Frame">
+    <span id="resolveKicker513">CLASH RESOLUTION</span>
+    <b id="resolveTitle513">对峙结算</b>
+    <div id="resolveCompare513" class="resolveCompare513"><i>我方 0句</i><em>对峙</em><i>对方 0句</i></div>
+    <strong id="resolvePressure513">本轮互不压势</strong>
+    <small id="resolveDetail513">继续接句，下一次胜方会获得更高压力。</small>
+  </div>
+</div>
+<div id="chapterResolve513" class="chapterResolve513" role="status" aria-live="assertive" aria-atomic="true">
+  <div class="chapterResolve513Frame">
+    <span id="chapterKicker513">MANUSCRIPT MILESTONE</span>
+    <b id="chapterTitle513">三句引章</b>
+    <strong id="chapterPoem513">《诗稿》3 / 4</strong>
+    <div class="chapterScroll513" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <small id="chapterDetail513">引章已尝试从诗囊寻回缺句，请查看手牌与战报。</small>
+  </div>
+</div>
+<div id="cursorAura" aria-hidden="true"></div>
+
+  <script src="game-data.js?v=5.16-art"></script>
+  <script src="../web-5.16-shared/art-runtime-5.16.js?v=5.16-art"></script>
+  <script src="engine.js"></script>
+  <script src="netcode.js"></script>
+  <script src="app.js?v=5.16-art"></script>
+  <script src="guidance.js"></script>
+  <script src="vfx.js"></script>
+  <script src="../web-5.16-shared/art-editor-5.16.js?v=5.16-art"></script>
+</body>
+</html>

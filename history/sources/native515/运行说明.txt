@@ -1,0 +1,12 @@
+诗战 5.15 · 千秋诗宴（Windows 便携运行包）
+
+双击“启动诗战5.15.bat”进入游戏。
+
+本包由 Godot 4.7.2 官方运行时和已导出的 5.15 PCK 组成。当前主机未安装 Windows 导出模板，所以不是改写图标/版本资源后的传统单 EXE；游戏逻辑与资源已经打入 PCK，并已直接从 PCK 运行 smoke 5.15 验证。
+
+若安全软件拦截 BAT，可在终端进入本目录后执行：
+
+  .\PoemFight-5.15.exe --main-pack .\PoemFight-5.15.pck
+
+规则验收边界与已知双端差异见完整项目包中的：
+docs\balance-5.15\06_validation\acceptance_report.md

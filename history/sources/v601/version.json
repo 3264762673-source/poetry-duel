@@ -1,0 +1,11 @@
+{
+  "version": "6.0.1",
+  "baseline": "5.20last",
+  "rules": "5.12",
+  "three": "0.185.1",
+  "blender": "4.2.0",
+  "runtime": "v24.20.0",
+  "models": "web-6.0.1/models",
+  "artFiles": 648,
+  "offlineSolo": true
+}

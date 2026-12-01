@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "masterpiece, best quality, safe, highres, 1boy, solo, full body, standing, simple neutral pale background, full figure visible including both feet and head with comfortable margin, premium anime character pose sheet, elegant fine black linework and carefully modeled cel shadows, fantasy art based in Tang dynasty. Du Fu, dignified middle-aged and somewhat elderly Chinese male poet, warm and visibly weathered expressive face with age lines, tired kind dark eyes, aquiline nose, short iron-grey beard and salt-and-pepper hair tied simply, slightly bent scholar figure. His two hands hold a folded family letter at his chest while his head lowers slightly. A much-patched cinnamon brown thick travel cloak over charcoal pleated scholar robes, oxblood undercollar and aged ochre sash, Tang era sturdy practical footwear."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "low quality, woman, little boy, child, cropped legs, close-up, chopped feet, cropped body, group, logo, text, watermark, modern clothes, blank face, wings, background scenery"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 704,
+      "height": 1088,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 642302,
+      "steps": 32,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "poets-v2-du-fu-anima"
+    }
+  }
+}

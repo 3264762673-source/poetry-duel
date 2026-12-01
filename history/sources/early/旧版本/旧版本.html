@@ -1,0 +1,3547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>推背·唐 · 旧版本 — 字段化 TCG</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{
+  --ink:#0b0f0e; --ink2:#111917; --gold:#e5be62; --gold2:#ffe9b8; --gold-dim:#d5b15f;
+  --line:rgba(229,190,98,.3); --line2:rgba(229,190,98,.5);
+  --jin:#d9a314; --mu:#36a565; --shui:#2f7fbd; --huo:#cf3e32; --tu:#8a6135;
+  --libai:#c98adf; --dufu:#5aa9e6; --gaoshi:#e07a4a; --meng:#5fc9a8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 50% -10%, #16211d, #070b0a 70%);color:#eadfc4;font-family:"Noto Serif SC","Songti SC","STSong",serif;min-height:100vh}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:.04em}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--gold2)}
+.hidden{display:none !important}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:rgba(229,190,98,.35);border-radius:8px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,.25)}
+
+/* ===== 顶栏 ===== */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;padding:12px 22px;
+  background:linear-gradient(180deg,rgba(12,18,16,.98),rgba(8,12,11,.9));border-bottom:1px solid var(--line2);backdrop-filter:blur(6px)}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#1a1206;
+  background:linear-gradient(180deg,#ffe8a5,#c99628);box-shadow:0 4px 16px rgba(201,150,40,.4)}
+.brand .t{font-size:20px;color:var(--gold2)}
+.brand .s{font-size:12px;color:#b9a874;opacity:.85}
+.nav{display:flex;gap:8px;margin-left:8px;flex-wrap:wrap}
+.nav button{padding:9px 16px;border-radius:11px;border:1px solid var(--line);background:rgba(20,28,24,.7);color:#e6d6ab;font-size:14px;font-weight:700;transition:.15s}
+.nav button:hover{border-color:var(--line2);transform:translateY(-1px)}
+.nav button.active{background:linear-gradient(180deg,#ffe8a5,#c99628);color:#1a1206;border-color:transparent}
+.topbar .spacer{flex:1}
+.topbar .tool{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:rgba(20,28,24,.6);color:#d7c79b;font-size:12.5px}
+.topbar .tool:hover{border-color:var(--line2)}
+
+.page{max-width:1500px;margin:0 auto;padding:20px 22px 60px}
+.pageHead{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.pageHead h2{font-size:24px;color:var(--gold2)}
+.pageHead .desc{font-size:13px;color:#b9a874;line-height:1.6}
+
+/* ===== 筛选条 ===== */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(17,25,22,.6);margin-bottom:16px}
+.filters label{font-size:12px;color:#c9ba90;display:flex;align-items:center;gap:6px}
+.filters select,.filters input{font-family:inherit;background:#0e1513;color:#eadfc4;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px}
+.filters input[type=text]{min-width:150px}
+.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(20,28,24,.6);color:#d7c79b;font-size:12px;cursor:pointer}
+.chip.on{background:linear-gradient(180deg,#ffe8a5,#c99628);color:#1a1206;border-color:transparent;font-weight:700}
+
+/* ===== 卡片网格 ===== */
+.cardGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px}
+.tcard{position:relative;border-radius:16px;padding:0;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(22,30,26,.95),rgba(10,15,13,.97));box-shadow:inset 0 0 26px rgba(0,0,0,.4);transition:.16s;cursor:pointer}
+.tcard:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tcard .band{height:6px;background:var(--fc,#d5b15f)}
+.tcard .body{padding:12px 14px 13px}
+.tcard .crow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.tcard .cname{font-size:16px;font-weight:800;color:var(--gold2);line-height:1.25}
+.tcard .cost{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;color:#1a1206;background:linear-gradient(180deg,#ffe8a5,#c99628)}
+.tcard .meta{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 8px}
+.tag{font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:#e7d7ab;background:rgba(0,0,0,.28)}
+.tag.pw{background:linear-gradient(180deg,rgba(207,62,50,.35),rgba(120,30,25,.35));border-color:rgba(207,62,50,.5);color:#ffd7c8;font-weight:700}
+.tag.field{color:#ffdf9c}
+.tcard .verse{font-size:12px;color:#c7b88c;font-style:italic;line-height:1.5;margin-bottom:8px;min-height:34px}
+.tcard .eff{font-size:12.5px;line-height:1.62;color:#ddcfa4}
+.tcard .fxchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.fxchip{font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:#cdbf95}
+.fxchip.txt{border-style:dashed;color:#b7a878}
+.tcard .editBtn{position:absolute;bottom:10px;right:10px;font-size:11px;padding:4px 9px;border-radius:8px;border:1px solid var(--line2);background:rgba(20,28,24,.85);color:var(--gold2)}
+.miniStamp{position:absolute;top:9px;right:9px;font-size:10px;color:#7fd18a;background:rgba(0,0,0,.4);border-radius:6px;padding:1px 6px}
+
+/* faction colors */
+.fc-李白{--fc:var(--libai)} .fc-杜甫{--fc:var(--dufu)} .fc-高适{--fc:var(--gaoshi)} .fc-孟浩然{--fc:var(--meng)}
+
+/* ===== overlay/modal ===== */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(4,7,6,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{width:min(1080px,96vw);max-height:92vh;display:flex;flex-direction:column;border-radius:22px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,rgba(17,25,22,.99),rgba(8,12,11,.99));box-shadow:0 30px 90px rgba(0,0,0,.7);animation:pop .32s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modalHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.modalHead h3{font-size:19px;color:var(--gold2)}
+.modalBody{padding:16px 22px;overflow:auto}
+.modalFoot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{padding:9px 16px;border-radius:11px;border:1px solid transparent;background:linear-gradient(180deg,#ffe8a5,#c99628);color:#1a1206;font-weight:800;font-size:14px}
+.btn.ghost{background:rgba(20,28,24,.7);color:#e6d6ab;border-color:var(--line)}
+.btn.danger{background:linear-gradient(180deg,#f0a68a,#b6472f);color:#2a0d06}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ===== 积木编辑器 ===== */
+.editorLayout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+@media(max-width:840px){.editorLayout{grid-template-columns:1fr}}
+.blockStack{display:flex;flex-direction:column;gap:10px;min-height:60px}
+.triggerBar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line2);background:rgba(0,0,0,.25);margin-bottom:12px}
+.triggerBar .lbl{font-size:12px;color:#b9a874}
+.brick{position:relative;border-radius:12px;padding:11px 12px 11px 16px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(28,38,32,.95),rgba(14,20,17,.95));box-shadow:inset 3px 0 0 var(--bc,#d5b15f), 0 4px 12px rgba(0,0,0,.3)}
+.brick .btitle{display:flex;align-items:center;gap:8px;font-size:12px;color:#c9ba90;margin-bottom:7px}
+.brick .dragHandle{cursor:grab;color:#8a8471;font-size:14px;letter-spacing:-2px;user-select:none}
+.brick.dragging{opacity:.45}
+.brick.dragOver{box-shadow:inset 3px 0 0 var(--bc,#d5b15f), 0 -3px 0 var(--gold2), 0 4px 12px rgba(0,0,0,.3)}
+.brick .bcat{font-size:10px;padding:1px 7px;border-radius:6px;background:var(--bc,#d5b15f);color:#12100a;font-weight:800}
+.brick .bctrl{margin-left:auto;display:flex;gap:4px}
+.brick .bctrl button{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#e6d6ab;font-size:13px;line-height:1;padding:0}
+.brick .bctrl button:hover{border-color:var(--line2)}
+.brick .bline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:#e7d9ae;line-height:2}
+.brick .bline .kw{color:#ffdf9c;font-weight:700}
+.slot{font-family:inherit;background:#0c1210;color:var(--gold2);border:1px solid var(--line2);border-radius:7px;padding:3px 7px;font-size:13px;font-weight:700}
+.slot.num{width:52px;text-align:center}
+.slot.txt{min-width:180px;flex:1;color:#eadfc4;font-weight:400}
+.slot:focus{outline:1px solid var(--gold)}
+.cat-资源{--bc:#c98adf}.cat-抽卡{--bc:#5aa9e6}.cat-伤害{--bc:#cf3e32}.cat-增益{--bc:#36a565}
+.cat-控制{--bc:#e07a4a}.cat-生成{--bc:#d9a314}.cat-移动{--bc:#5fc9a8}.cat-关键词{--bc:#b78be0}.cat-其他{--bc:#8a8471}
+.palette{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.palette .pbtn{font-size:12px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:rgba(20,28,24,.7);color:#e6d6ab;display:flex;align-items:center;gap:5px}
+.palette .pbtn:hover{border-color:var(--line2);transform:translateY(-1px)}
+.palette .pdot{width:9px;height:9px;border-radius:3px;background:var(--bc,#d5b15f)}
+.previewBox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(0,0,0,.28)}
+.previewBox h4{font-size:13px;color:#b9a874;margin-bottom:8px}
+.previewText{font-size:14.5px;line-height:1.85;color:var(--gold2)}
+.rawText{font-size:12.5px;line-height:1.7;color:#a99d76;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);white-space:pre-wrap}
+.editorCardPreview{margin-bottom:14px}
+
+/* ===== 组卡组 ===== */
+.deckLayout{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+@media(max-width:1050px){.deckLayout{grid-template-columns:1fr}}
+.deckSide{position:sticky;top:76px;border:1px solid var(--line2);border-radius:16px;background:linear-gradient(180deg,rgba(20,28,24,.95),rgba(9,14,12,.97));overflow:hidden}
+.deckSide .dsHead{padding:14px 16px;border-bottom:1px solid var(--line)}
+.deckSide .dsHead h3{font-size:17px;color:var(--gold2)}
+.meters{display:flex;flex-direction:column;gap:9px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.meter{font-size:12px;color:#c9ba90}
+.meter .bar{height:8px;border-radius:6px;background:rgba(0,0,0,.4);overflow:hidden;margin-top:4px}
+.meter .fill{height:100%;background:linear-gradient(90deg,#c99628,#ffe8a5);transition:width .25s}
+.meter.bad .fill{background:linear-gradient(90deg,#b6472f,#f0a68a)}
+.meter .v{float:right;font-weight:800;color:var(--gold2)}
+.deckList{max-height:44vh;overflow:auto;padding:8px 12px}
+.dItem{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;border:1px solid transparent;font-size:13px}
+.dItem:hover{border-color:var(--line);background:rgba(0,0,0,.25)}
+.dItem .dcost{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#1a1206;background:linear-gradient(180deg,#ffe8a5,#c99628);flex:0 0 auto}
+.dItem .dn{flex:1;color:#e7d9ae;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dItem .dq{color:var(--gold2);font-weight:800;font-size:12px}
+.dItem .dx{width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:#f0a68a;font-size:12px;line-height:1;padding:0}
+.deckFoot{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.leaderPick{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px}
+.leaderCard{flex:1;min-width:150px;border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer;background:rgba(0,0,0,.22)}
+.leaderCard.sel{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(255,226,148,.4)}
+.leaderCard .ln{font-size:14px;font-weight:800;color:var(--gold2)}
+.leaderCard .lk{font-size:11px;color:#ffdf9c;margin:2px 0}
+.leaderCard .lt{font-size:11px;color:#b9a874;line-height:1.5}
+.addBtnRow{display:flex;gap:6px;margin-top:8px}
+.qbtn{width:26px;height:26px;border-radius:7px;border:1px solid var(--line2);background:rgba(20,28,24,.8);color:var(--gold2);font-weight:900;font-size:15px;line-height:1;padding:0}
+.tcard .qrow{display:flex;align-items:center;gap:8px;margin-top:9px}
+.tcard .inDeck{font-size:12px;color:#7fd18a;font-weight:700}
+
+/* ===== 对战 ===== */
+.battleWrap{display:grid;grid-template-rows:auto auto auto auto auto;gap:12px}
+.scoreBar{display:flex;align-items:center;justify-content:center;gap:24px;padding:12px;border:1px solid var(--line2);border-radius:14px;background:rgba(17,25,22,.7)}
+.scoreBar .sp{text-align:center}
+.scoreBar .sp .nm{font-size:13px;color:#b9a874}
+.scoreBar .sp .pts{display:flex;gap:5px;justify-content:center;margin-top:4px}
+.pdot{width:16px;height:16px;border-radius:50%;border:1px solid var(--line2);background:rgba(0,0,0,.4)}
+.pdot.win{background:linear-gradient(180deg,#ffe8a5,#c99628);border-color:transparent}
+.scoreBar .vs{font-size:22px;color:var(--gold);font-weight:900}
+.scoreBar .powr{font-size:26px;font-weight:900;color:var(--gold2)}
+.scoreBar .round{font-size:13px;color:#c9ba90}
+.board{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:linear-gradient(180deg,rgba(20,28,24,.55),rgba(9,14,12,.7))}
+.board.enemy{background:linear-gradient(180deg,rgba(40,20,18,.4),rgba(14,9,8,.6))}
+.board .rowLabel{font-size:11px;color:#b9a874;margin-bottom:6px;display:flex;justify-content:space-between}
+.slotRow{display:flex;gap:8px;flex-wrap:wrap;min-height:96px}
+.unit{width:118px;border-radius:11px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(28,38,32,.95),rgba(12,18,15,.95));padding:8px;position:relative;transition:.15s}
+.unit .un{font-size:12px;font-weight:800;color:var(--gold2);line-height:1.2;margin-bottom:3px;height:29px;overflow:hidden}
+.unit .up{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#12100a;background:linear-gradient(180deg,#ffe8a5,#c99628)}
+.unit .ukw{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+.unit .k{font-size:9px;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.4);border:1px solid var(--line);color:#ffdf9c}
+.unit.sleep{opacity:.55;filter:grayscale(.4)}
+.unit.gang{box-shadow:0 0 0 2px rgba(255,226,148,.5)}
+.unit .uv{font-size:10px;color:#a99d76;font-style:italic;height:26px;overflow:hidden}
+.spellUnit{border-left:3px solid var(--shui)}
+.handZone{border:1px solid var(--line2);border-radius:14px;padding:12px;background:rgba(17,25,22,.7)}
+.handRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.handCard{flex:0 0 auto;width:170px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(26,36,30,.97),rgba(11,16,14,.98));padding:10px;cursor:pointer;transition:.14s}
+.handCard:hover{transform:translateY(-5px);border-color:var(--gold2)}
+.handCard.dis{opacity:.45;cursor:not-allowed}
+.handCard .hn{font-size:13px;font-weight:800;color:var(--gold2);height:32px;overflow:hidden;line-height:1.2}
+.handCard .hmeta{display:flex;gap:5px;margin:5px 0}
+.handCard .heff{font-size:11px;color:#c7b88c;line-height:1.5;height:66px;overflow:hidden}
+.battleCtrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px}
+.battleLog{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(0,0,0,.3);font-size:12.5px;line-height:1.7}
+.battleLog p{margin:0 0 4px}
+.battleLog b{color:var(--gold2)}
+.turnFlag{text-align:center;font-size:15px;color:var(--gold2);font-weight:800;padding:6px}
+
+.emptyHint{padding:40px;text-align:center;color:#8a8471;font-size:14px}
+.callout{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:rgba(0,0,0,.25);font-size:13px;line-height:1.7;color:#c9ba90;margin-bottom:14px}
+.callout b{color:var(--gold2)}
+.glossaryGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.gloss{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:rgba(0,0,0,.22)}
+.gloss .gk{font-size:14px;font-weight:800;color:var(--gold2)}
+.gloss .gv{font-size:12px;color:#b9a874;line-height:1.55;margin-top:3px}
+.onlinePanel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+@media(max-width:760px){.onlinePanel{grid-template-columns:1fr}}
+.onlineCard{border:1px solid var(--line2);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,rgba(20,28,24,.9),rgba(9,14,12,.95))}
+.onlineCard h3{font-size:17px;color:var(--gold2);margin-bottom:6px}
+.onlineCard .oHint{font-size:12.5px;color:#b9a874;line-height:1.6;margin:0 0 12px}
+.oRow{display:flex;gap:8px}
+.oRow input{flex:1;font-family:inherit;background:#0e1513;color:#eadfc4;border:1px solid var(--line2);border-radius:9px;padding:9px 12px;font-size:14px}
+.netStatusBox{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:rgba(0,0,0,.28);font-size:14px;color:#d7c79b}
+.netStatusBox b{color:var(--gold2)}
+.netStatusBox .warn{color:#f0a24a}
+.netBadge{position:fixed;top:64px;right:16px;z-index:60;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);background:rgba(20,28,24,.95);color:#7fd18a}
+.netBadge.off{display:none}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;background:rgba(20,28,24,.97);border:1px solid var(--gold2);border-radius:12px;padding:12px 20px;color:var(--gold2);font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;bottom:34px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">
+    <div class="seal">唐</div>
+    <div><div class="t">推背·唐 <span style="font-size:13px;color:#b9a874">旧版本</span></div><div class="s">字段化积木 · 超大卡组编辑器 · 昆特式对战</div></div>
+  </div>
+  <div class="nav" id="nav">
+    <button data-page="library" class="active">卡库 · 字段编辑</button>
+    <button data-page="deck">组卡组</button>
+    <button data-page="battle">对战 (AI)</button>
+    <button data-page="online">联机对战</button>
+    <button data-page="rules">规则 / 术语</button>
+  </div>
+  <div class="spacer"></div>
+  <button class="tool" id="exportBtn">导出卡表</button>
+  <button class="tool" id="importBtn">导入</button>
+  <button class="tool" id="resetBtn">恢复默认</button>
+</div>
+
+<!-- ============ 卡库页 ============ -->
+<div class="page" id="page-library">
+  <div class="pageHead">
+    <h2>卡库 · 字段化效果编辑</h2>
+    <div class="desc">共 <b id="libCount">0</b> 张卡，全部来自《1.0数据》。每张卡的默认效果与表格一致；点「字段化编辑」用积木自由改写效果（每个方框都可改，如 卡组 / 墓地 / 手卡）。</div>
+  </div>
+  <div class="filters" id="libFilters"></div>
+  <div class="cardGrid" id="libGrid"></div>
+</div>
+
+<!-- ============ 组卡组页 ============ -->
+<div class="page hidden" id="page-deck">
+  <div class="pageHead">
+    <h2>超大卡组编辑器</h2>
+    <div class="desc">构筑规则：主卡组 <b>20~30</b> 张 · 总费用 <b>90~100</b> · 同名卡 ≤ <b>2</b> 张 · 只用 <b>1 位</b>诗人的卡。选好诗人牌与卡组后即可「开始对战」。</div>
+  </div>
+  <div class="deckLayout">
+    <div>
+      <div class="filters" id="deckFilters"></div>
+      <div class="cardGrid" id="deckGrid"></div>
+    </div>
+    <div class="deckSide">
+      <div class="dsHead"><h3 id="deckTitle">我的卡组</h3></div>
+      <div class="leaderPick" id="leaderPick"></div>
+      <div class="meters" id="deckMeters"></div>
+      <div class="deckList" id="deckListBox"></div>
+      <div class="deckFoot">
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" id="clearDeck" style="flex:1">清空</button>
+          <button class="btn ghost" id="autoDeck" style="flex:1">一键补齐</button>
+        </div>
+        <button class="btn" id="toBattle">确认卡组，开始对战 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 对战页 ============ -->
+<div class="page hidden" id="page-battle">
+  <div class="pageHead"><h2>对战</h2><div class="desc">三局两胜 · 每回合比拼场上总诗力 · 召唤意象 / 发动志趣 / 放弃跟牌</div></div>
+  <div id="battleEmpty" class="emptyHint">尚未开始对战。请先到「组卡组」确认卡组后点“开始对战”。</div>
+  <div id="battleArea" class="battleWrap hidden">
+    <div class="scoreBar" id="scoreBar"></div>
+    <div class="board enemy"><div class="rowLabel"><span>对方 · 意象区</span><span id="enemyInfo"></span></div><div class="slotRow" id="enemyImg"></div>
+      <div class="rowLabel" style="margin-top:8px">对方 · 志趣区</div><div class="slotRow" id="enemySpell" style="min-height:60px"></div></div>
+    <div class="turnFlag" id="turnFlag"></div>
+    <div class="board"><div class="rowLabel"><span>我方 · 意象区</span><span id="myInfo"></span></div><div class="slotRow" id="myImg"></div>
+      <div class="rowLabel" style="margin-top:8px">我方 · 志趣区</div><div class="slotRow" id="mySpell" style="min-height:60px"></div></div>
+    <div class="battleCtrl" id="battleCtrl"></div>
+    <div class="handZone"><div class="rowLabel" style="margin-bottom:8px">我的手牌（<span id="handCount">0</span>）· 点击卡牌打出</div><div class="handRow" id="myHand"></div></div>
+    <div class="battleLog" id="battleLog"></div>
+  </div>
+</div>
+
+<!-- ============ 联机对战页 ============ -->
+<div class="page hidden" id="page-online">
+  <div class="pageHead"><h2>联机对战</h2><div class="desc">远程双人联机（非局域网）：一方<b>创建房间</b>得到房号，另一方<b>输入相同房号加入</b>即可跨互联网对战。基于 WebRTC 点对点，需要能访问外网。</div></div>
+  <div class="callout" id="onlineDeckInfo"></div>
+  <div class="onlinePanel">
+    <div class="onlineCard">
+      <h3>① 创建房间（房主）</h3>
+      <p class="oHint">房主运行完整对战逻辑。设置一个房号，把它告诉对方。</p>
+      <div class="oRow"><input type="text" id="hostCode" placeholder="自定房号，如 tang888" maxlength="24"><button class="btn" id="hostBtn">创建房间</button></div>
+    </div>
+    <div class="onlineCard">
+      <h3>② 加入房间（访客）</h3>
+      <p class="oHint">输入房主给你的房号，点击加入。连接后自动发送你的卡组并开始。</p>
+      <div class="oRow"><input type="text" id="joinCode" placeholder="输入房号" maxlength="24"><button class="btn" id="joinBtn">加入房间</button></div>
+    </div>
+  </div>
+  <div class="netStatusBox">连接状态：<span id="netStatus">未连接</span> <button class="btn ghost" id="netDisc" style="font-size:12px;padding:5px 10px;margin-left:10px">断开</button></div>
+  <div class="callout" style="margin-top:14px"><b>玩法</b>：双方先各自到「组卡组」确认合法卡组（20~30张/费90~100）。房主创建房间→访客输房号加入→自动进入「对战」页开打。轮到你时点手牌召唤意象、或用诗人技、或放弃跟牌；比拼诗力、三局两胜。<br><span style="color:#8a8471">提示：若房号被占用，请换一个更独特的房号；对局中卡牌效果以房主的卡表为准。</span></div>
+</div>
+
+<!-- ============ 规则页 ============ -->
+<div class="page hidden" id="page-rules">
+  <div class="pageHead"><h2>规则 / 术语</h2><div class="desc">摘自《对战规则书》。这是一套类昆特牌（比诗力抢分、三局两胜）+ 类游戏王卡牌效果（冲/镇/罡/煞）的对战桌游。</div></div>
+  <div id="rulesBody"></div>
+</div>
+
+<div class="netBadge off" id="netBadge"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ============ 字段编辑器 modal ============ -->
+<div class="overlay" id="editorOverlay">
+  <div class="modal">
+    <div class="modalHead"><h3 id="edTitle">字段化效果编辑器</h3><button class="btn ghost" id="edClose">关闭</button></div>
+    <div class="modalBody">
+      <div class="editorCardPreview" id="edCardPreview"></div>
+      <div class="editorLayout">
+        <div>
+          <div class="triggerBar"><span class="lbl">触发时机</span><select class="slot" id="edTrigger"></select>
+            <span class="lbl" style="margin-left:auto">积木自上而下依次结算</span></div>
+          <div class="blockStack" id="edStack"></div>
+          <div class="palette" id="edPalette"></div>
+        </div>
+        <div>
+          <div class="previewBox">
+            <h4>效果预览（重构自积木）</h4>
+            <div class="previewText" id="edPreview"></div>
+            <div class="rawText" id="edRaw"></div>
+          </div>
+          <div class="callout" style="margin-top:12px">提示：每个 <span class="slot">方框</span> 都可点开修改——区域（卡组/墓地/手卡/场上/酒…）、目标、数量、关键词都能改。无法结构化的句子会保留为「自定义文本」积木，仍可编辑。</div>
+        </div>
+      </div>
+    </div>
+    <div class="modalFoot">
+      <button class="btn danger" id="edRestore">恢复默认（重新解析原文）</button>
+      <button class="btn ghost" id="edCancel">取消</button>
+      <button class="btn" id="edSave">保存到此卡</button>
+    </div>
+  </div>
+</div>
+
+<script id="carddata" type="application/json">{
+ "cards": [
+  {
+   "id": 1,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "将进酒（1",
+   "verse": "烹羊宰牛且为乐，会须一饮三百杯。",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "饮酒3，使自己场上一个意象诗力+4。检索：将进酒（2"
+  },
+  {
+   "id": 2,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "月下独酌四首·其一（1",
+   "verse": "花间一壶酒，独酌无相亲。",
+   "cost": 1,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "消耗酒：1。冲：饮酒2"
+  },
+  {
+   "id": 3,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "将进酒（2",
+   "verse": "呼儿将出换美酒，与尔同销万古愁。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "检索：将近酒（3。耗酒：X，饮酒：X+1"
+  },
+  {
+   "id": 4,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "山中与幽人对酌（花）",
+   "verse": "两人对酌山花开，一杯一杯复一杯。",
+   "cost": 2,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "镇：每次自己饮酒，对对方一个意象造成1点伤害。"
+  },
+  {
+   "id": 5,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "宣州谢脁楼饯别校书叔云（愁）",
+   "verse": "抽刀断水水更流，举杯销愁愁更愁。",
+   "cost": 2,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "镇：每次自己饮酒，诗力+1。"
+  },
+  {
+   "id": 6,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "襄阳歌",
+   "verse": "百年三万六千日，一日须倾三百杯。",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 10,
+   "effect": "消耗酒：6。冲：饮酒3并破坏场上一张卡。"
+  },
+  {
+   "id": 7,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "将进酒（4",
+   "verse": "君不见黄河之水天上来，奔流到海不复回。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：饮酒3，检索：将近酒（2"
+  },
+  {
+   "id": 8,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "把酒问月",
+   "verse": "唯愿当歌对酒时，月光长照金樽里。",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "饮酒：1，检索：一个诗名包含“月”的卡。"
+  },
+  {
+   "id": 9,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "山中与幽人对酌（琴）",
+   "verse": "我醉欲眠卿且去，明朝有意抱琴来。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "冲：饮酒3并从自己“酒”中选一张加入手卡。"
+  },
+  {
+   "id": 10,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "待酒不至",
+   "verse": "叫妇开大瓶，盆中为吾取。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "冲：饮酒4并从自己“酒”中选一张加入手卡。"
+  },
+  {
+   "id": 11,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "宣州谢脁楼饯别校书叔云（楼）",
+   "verse": "长风万里送秋雁，对此可以酣高楼。",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "饮酒2，自己诗力+4"
+  },
+  {
+   "id": 12,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "陪侍郎叔游洞庭醉后三首",
+   "verse": "巴陵无限酒，醉杀洞庭秋。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：消耗X张酒，诗力提升X。"
+  },
+  {
+   "id": 13,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "将进酒（3",
+   "verse": "高堂明镜悲白发，朝如青丝暮成雪",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "速攻",
+   "power": null,
+   "effect": "对场上一个意象造成自己“酒”的数量的伤害"
+  },
+  {
+   "id": 14,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "月下独酌四首·其一（2",
+   "verse": "举杯邀明月，对饮成三人",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：饮酒1。煞：从自己的“酒”中选一张加入手卡。"
+  },
+  {
+   "id": 15,
+   "poet": "李白",
+   "series": "酒中仙",
+   "field": "饮酒",
+   "poem": "行路难·其一（3",
+   "verse": "金樽清酒斗十千，玉盘珍馐直万钱。",
+   "cost": 9,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "消耗酒：X，自己场上所有意象诗力提升2*X。"
+  },
+  {
+   "id": 16,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "梦游天姥吟留别（1",
+   "verse": "霓为衣兮风为马，云之君兮纷纷而来下。",
+   "cost": 9,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "己方场上所有的“影”攻击力翻倍"
+  },
+  {
+   "id": 17,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "蜀道难（1",
+   "verse": "磨牙吮血，杀人如麻",
+   "cost": 8,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "对对方场上所有的意象各造成3点伤害。"
+  },
+  {
+   "id": 18,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "古朗月行（1",
+   "verse": "蟾蜍蚀圆影，大明夜已残。",
+   "cost": 2,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "冲：生成2个“影”"
+  },
+  {
+   "id": 19,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "夜宿山寺",
+   "verse": "危楼高百尺，手可摘星辰。",
+   "cost": 2,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "镇：己方场上所有的“影”的攻击力+1"
+  },
+  {
+   "id": 20,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "望庐山瀑布",
+   "verse": "飞流直下三千尺，疑是银河落九天。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "（双方）同纵列的卡效果无效化。"
+  },
+  {
+   "id": 21,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "峨眉山月歌",
+   "verse": "峨眉山月半轮秋，影入平羌江水流。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "冲：使场上一张卡的效果无效化"
+  },
+  {
+   "id": 22,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "蜀道难（2",
+   "verse": "上有六龙回日之高标，下有冲波逆折之回川",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "苏生自己墓地的一个意象。"
+  },
+  {
+   "id": 23,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "上李邕（1",
+   "verse": "大鹏一日同风起，扶摇直上九万里。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 10,
+   "effect": "消耗：5个“影”登场。罡。"
+  },
+  {
+   "id": 24,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "早发白帝城",
+   "verse": "两岸猿声啼不住，轻舟已过万重山。",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "镇：每次自己有怪物登场，生成一个“影”。"
+  },
+  {
+   "id": 25,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "蜀道难（3",
+   "verse": "扪参历井仰胁息，以手抚膺坐长叹。",
+   "cost": 9,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "对方这一轮不能使用志趣卡"
+  },
+  {
+   "id": 26,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "古朗月行（2",
+   "verse": "小时不识月，呼作白玉盘",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "这张牌被从手牌丢弃的时候，从卡组或者手卡打出古朗月行（1"
+  },
+  {
+   "id": 27,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "梦游天姥吟留别（3",
+   "verse": "虎鼓瑟兮鸾回车，仙之人兮列如麻。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：苏生自己墓地的梦游天姥（1或（2。"
+  },
+  {
+   "id": 28,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "北风行",
+   "verse": "燕山雪花大如席，片片吹落轩辕台。",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "镇：每次自己召唤意象，生成2个“影”。"
+  },
+  {
+   "id": 29,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "梦游天姥吟留别（2",
+   "verse": "洞天石扉，訇然中开。",
+   "cost": 8,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "去除自己场上4个“影”，抽2张牌"
+  },
+  {
+   "id": 30,
+   "poet": "李白",
+   "series": "江中月",
+   "field": "玄想",
+   "poem": "日出入行",
+   "verse": "吾将囊括大块，浩然与溟涬同科。",
+   "cost": 9,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "自己可以在志趣区放置意象并结算。在这张卡上生成6个“影”。"
+  },
+  {
+   "id": 31,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "侠客行（1",
+   "verse": "十步杀一人，千里不留行。",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "速攻",
+   "power": null,
+   "effect": "将自己卡组上方3张牌送去墓地；若其中有志趣卡，使自己场上一个意象诗力+5。"
+  },
+  {
+   "id": 32,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "南陵别儿童入京",
+   "verse": "仰天大笑出门去，我辈岂是蓬蒿人。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "这张卡被自己卡的效果送去墓地时，返回手卡。"
+  },
+  {
+   "id": 33,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "行路难·其一（1",
+   "verse": "长风破浪会有时，直挂云帆济沧海。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "这张牌被从手牌丢弃的时候，抽两张牌。"
+  },
+  {
+   "id": 34,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "上李邕（2",
+   "verse": "宣父犹能畏后生，丈夫未可轻年少。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：从卡组抽一张卡，然后从手牌丢弃一张卡。"
+  },
+  {
+   "id": 35,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "侠客行（2",
+   "verse": "银鞍照白马，飒沓如流星。",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "冲：将一张手牌送去墓地，从卡组检索一张侠客行（1。"
+  },
+  {
+   "id": 36,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "庐山谣寄卢侍御虚舟",
+   "verse": "我本楚狂人，凤歌笑孔丘。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "冲：若对方总诗力高于己方5以上，破坏对方攻击力最高的意象"
+  },
+  {
+   "id": 37,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "答王十二寒夜独酌有怀",
+   "verse": "吟诗作赋北窗里，万言不值一杯水。",
+   "cost": 1,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "每回合可以从手中丢弃一张牌。这样两次后可以破坏对方场上一个意象。"
+  },
+  {
+   "id": 38,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "赠裴十四",
+   "verse": "如君赫赫燕赵风，也就是如剑如星。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 9,
+   "effect": "这张卡被从手卡丢弃的时候，抽一张卡"
+  },
+  {
+   "id": 39,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "梦游天姥吟留别（4",
+   "verse": "安能摧眉折腰事权贵，使我不得开心颜？",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "罡"
+  },
+  {
+   "id": 40,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "行路难·其一（2",
+   "verse": "欲渡黄河冰塞川，将登太行雪满山。",
+   "cost": 8,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "将自己墓地所有牌洗回卡组，那之后，弃置对手一张牌"
+  },
+  {
+   "id": 41,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "前有一樽酒行",
+   "verse": "胡姬貌如花，当炉笑春风。",
+   "cost": 7,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "将自己场上一张卡诗力+6，如果自己这轮弃置了牌，额外+6"
+  },
+  {
+   "id": 42,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "笑歌行",
+   "verse": "君不见曲如钩，古人知尔封公侯。",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：丢弃一张手牌，自己场上的“影”诗力全部+2。"
+  },
+  {
+   "id": 43,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "司马将军歌",
+   "verse": "手中电曳倚天剑，直斩长鲸海水开。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "弃掉自己一张手牌，那之后，自己场上一个意象诗力+8。"
+  },
+  {
+   "id": 44,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "蜀道难（4",
+   "verse": "一夫当关，万夫莫开。",
+   "cost": 9,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "这张卡在场的时候，对方场上的意象数量不能多于己方。"
+  },
+  {
+   "id": 45,
+   "poet": "李白",
+   "series": "天上人",
+   "field": "清狂",
+   "poem": "侠客行（3",
+   "verse": "谁能书阁下，白首太玄经。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "弃掉自己一张手牌，检索：侠客行（2"
+  },
+  {
+   "id": 46,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "望岳（1",
+   "verse": "会当凌绝顶，一览众山小",
+   "cost": 9,
+   "type": "意象",
+   "subtype": "",
+   "power": 9,
+   "effect": "冲：破坏对方场上战斗力最高的单位。（所有）"
+  },
+  {
+   "id": 47,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "房兵曹胡马（1",
+   "verse": "所向无空阔，真堪托死生",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "煞：使己方场上的一个意象获得“罡”，直到本回合结束。"
+  },
+  {
+   "id": 48,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "画鹰（2",
+   "verse": "何当击凡鸟，毛血洒平芜",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：双方各自从墓地将一个意象加入手卡。"
+  },
+  {
+   "id": 49,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "赠李白",
+   "verse": "痛饮狂歌空度日，飞扬跋扈为谁雄",
+   "cost": 8,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：使自己场上的一个意象获得“罡”。"
+  },
+  {
+   "id": 50,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "望岳（2",
+   "verse": "荡胸生曾云，决眦入归鸟。",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "从卡组把望岳（1加入手卡，把自己场上的一个意象返回手卡，那张卡本轮不可使用。"
+  },
+  {
+   "id": 51,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "夜宴左氏庄",
+   "verse": "诗罢闻吴咏，扁舟意不忘",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "使己方场上的一个意象诗力+1，获得“罡”"
+  },
+  {
+   "id": 52,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "壮游",
+   "verse": "放荡齐赵间，裘马颇清狂。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "将这张卡打到对方场上，那之后，自己抽两张牌。"
+  },
+  {
+   "id": 53,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "春日忆李白",
+   "verse": "渭北春天树，江东日暮云",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "冲：使对方所有意象的诗力减少1点"
+  },
+  {
+   "id": 54,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "登兖州城楼（1",
+   "verse": "孤嶂秦碑在，荒城鲁殿余",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "镇：若双方墓地有X个意象，这张卡诗力增加X。"
+  },
+  {
+   "id": 55,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "房兵曹胡马（2",
+   "verse": "骁腾有如此，万里可横行。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 10,
+   "effect": "冲：破坏自己场上的所有其他意象。"
+  },
+  {
+   "id": 56,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "登兖州城楼（2",
+   "verse": "浮云连海岱，平野入青徐。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "镇：若双方场上有X个意象，这张卡诗力增加X。"
+  },
+  {
+   "id": 57,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "夜宴左氏庄",
+   "verse": "检书烧烛短，看剑引杯长。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "使自己场上的所有“苍生”衍生物获得“罡”。"
+  },
+  {
+   "id": 58,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "咏怀古迹·其三",
+   "verse": "千载琵琶作胡语，分明怨恨曲中论",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "敌方所有意象和衍生物诗力-1。独创：改为诗力-2。"
+  },
+  {
+   "id": 59,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "画鹰（1",
+   "verse": "素练风霜起，苍鹰画作殊。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：从卡组把画鹰（2打出"
+  },
+  {
+   "id": 60,
+   "poet": "杜甫",
+   "series": "登高怀古",
+   "field": "壮怀",
+   "poem": "闻官军收河南河北（1",
+   "verse": "白日放歌须纵酒，青春作伴好还乡",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "镇：自己场上所有的意象诗力+1。"
+  },
+  {
+   "id": 61,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "茅屋为秋风破歌（2",
+   "verse": "安得广厦千万间，大庇天下寒士俱欢颜",
+   "cost": 9,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "镇：我方意象区的格子数量限制解除，所有“苍生”诗力+2。"
+  },
+  {
+   "id": 62,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "自京赴奉先咏怀",
+   "verse": "朱门酒肉臭，路有冻死骨",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "镇：如果我方意象比敌方多，这张卡诗力+10。"
+  },
+  {
+   "id": 63,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "春望（1",
+   "verse": "国破山河在，城春草木深",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "每回合开始时，在我方空位生成1个战力为2的“苍生”衍生物。"
+  },
+  {
+   "id": 64,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "春望（2",
+   "verse": "烽火连三月，家书抵万金。",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "每回合开始时，给我方“苍生”衍生物诗力+1"
+  },
+  {
+   "id": 65,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "兵车行（1",
+   "verse": "边庭流血成海水，武皇开边意未已。",
+   "cost": 8,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "将我方弃牌堆中的意象尽可能多的复活至场上。"
+  },
+  {
+   "id": 66,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "石壕吏",
+   "verse": "吏呼一何怒，妇啼一何苦",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "镇：如果自己场上有“潼关吏”或者“新安吏”，这张卡和所有苍生的诗力+4"
+  },
+  {
+   "id": 67,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "潼关吏",
+   "verse": "请嘱防关将，慎勿学哥舒",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "镇：如果自己场上有“石壕吏”或者“新安吏”，这张卡和所有苍生的诗力+4"
+  },
+  {
+   "id": 68,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "新安吏",
+   "verse": "白水暮东流，青山犹哭声",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "镇：如果自己场上有“潼关吏”或者“石壕吏”，这张卡和所有苍生的诗力+4"
+  },
+  {
+   "id": 69,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "新婚别",
+   "verse": "人事多错迕，与君永相望",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "我方所有“苍生”衍生物诗力+2。"
+  },
+  {
+   "id": 70,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "垂老别",
+   "verse": "此去必不归，还闻劝加餐",
+   "cost": 2,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "生成2个“苍生”衍生物。"
+  },
+  {
+   "id": 71,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "无家别",
+   "verse": "家乡既荡尽，远近理亦齐",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "生成5个“苍生”衍生物或者抽1张牌。"
+  },
+  {
+   "id": 72,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "茅屋为秋风所破歌（1",
+   "verse": "何时眼前突兀见此屋，吾庐独破受冻死亦足！",
+   "cost": 7,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "丢弃一张手牌发动。检索：茅屋（2并且在场上生成3个“苍生”衍生物"
+  },
+  {
+   "id": 73,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "北征",
+   "verse": "乾坤含疮痍，忧虞何时毕。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "场上的“苍生”衍生物不会受伤或被破坏。"
+  },
+  {
+   "id": 74,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "又呈吴郎（2",
+   "verse": "堂前扑枣任西邻，无食无儿一妇人。",
+   "cost": 2,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "冲：生成1个“苍生”衍生物。"
+  },
+  {
+   "id": 75,
+   "poet": "杜甫",
+   "series": "念苍生",
+   "field": "苍生",
+   "poem": "又呈吴郎（1",
+   "verse": "不为困穷宁有此，只缘恐惧转须亲",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "冲：生成2个“苍生”衍生物。"
+  },
+  {
+   "id": 76,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "登高（1",
+   "verse": "无边落木萧萧下，不尽长江滚滚来",
+   "cost": 9,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "镇：独创：每次自己行动结束，并使自身战力+2。"
+  },
+  {
+   "id": 77,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "旅夜书怀",
+   "verse": "星垂平野阔，月涌大江流",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "镇：独创：诗力+2，获得“罡”"
+  },
+  {
+   "id": 78,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "秋兴八首·其一",
+   "verse": "丛菊两开他日泪，孤舟一系故园心",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "独创：这张卡诗力+4，并在本回合结束时不会离场。"
+  },
+  {
+   "id": 79,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "旅夜书怀",
+   "verse": "飘飘何所似，天地一沙鸥。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "镇：独创：每回合对对方所有意象造成一点伤害"
+  },
+  {
+   "id": 80,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "登岳阳楼（1",
+   "verse": "吴楚东南坼，乾坤日夜浮",
+   "cost": 7,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "独创：使自己场上的意象诗力翻倍，并且获得“罡”"
+  },
+  {
+   "id": 81,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "登高（3",
+   "verse": "艰难苦恨繁霜鬓，潦倒新停浊酒杯",
+   "cost": 8,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "从卡组把登高（1和登高（2加入手卡，本轮放弃跟牌。"
+  },
+  {
+   "id": 82,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "梦李白（2",
+   "verse": "故人入我梦，明我长相忆。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "这张卡可以被作为志趣卡（诘）使用。冲：查看对方卡组并把其中一张卡送去墓地"
+  },
+  {
+   "id": 83,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "登楼",
+   "verse": "锦江春色来天地，玉垒浮云变古今",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "独创：从墓地将一张“独怆”卡加入手卡。"
+  },
+  {
+   "id": 84,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "北征",
+   "verse": "猛虎立我前，苍崖吼时裂",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常",
+   "power": null,
+   "effect": "对对方一个意象造成等同自己墓地卡牌数量的伤害"
+  },
+  {
+   "id": 85,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "蜀相",
+   "verse": "出师未捷身先死，长使英雄泪满襟",
+   "cost": 8,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "这张卡可以被作为志趣卡（嘲）使用。独创：使你场上的“独怆”意象攻击力翻倍。"
+  },
+  {
+   "id": 86,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "登高（2",
+   "verse": "万里悲秋常作客，百年多病独登台",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "速攻",
+   "power": null,
+   "effect": "独创：对对方场上所有意象造成2点伤害。"
+  },
+  {
+   "id": 87,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "登岳阳楼（2",
+   "verse": "戎马关山北，凭轩涕泗流",
+   "cost": 2,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "这张卡可以被作为志趣卡（嘲）使用。独创：对方场上所有的意象诗力-1。"
+  },
+  {
+   "id": 88,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "秋兴",
+   "verse": "江间波浪兼天涌，塞上风云接地阴。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "永续",
+   "power": null,
+   "effect": "独创：对方手牌上限-1。"
+  },
+  {
+   "id": 89,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "梦李白（1",
+   "verse": "千秋万岁名，寂寞身后事",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "冲：独创：破坏一张自己场上的卡和一张对方场上的卡"
+  },
+  {
+   "id": 90,
+   "poet": "杜甫",
+   "series": "国殇",
+   "field": "独怆",
+   "poem": "江南逢李龟年",
+   "verse": "正是江南好风景，落花时节又逢君",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "这张卡可以被作为志趣卡（诘）使用。独创：苏生自己墓地的一个意象"
+  },
+  {
+   "id": 91,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "燕歌行",
+   "verse": "汉家烟尘在东北，汉将辞家破残贼。",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "使自己的场上的所有意象获得“铁衣”"
+  },
+  {
+   "id": 92,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "燕歌行",
+   "verse": "男儿本自重横行，天子非常赐颜色。",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "速攻志趣",
+   "power": null,
+   "effect": "使己方场上的一个意象诗力+3及“铁衣”"
+  },
+  {
+   "id": 93,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "燕歌行",
+   "verse": "挝金伐鼓下榆关，旌旆逶迤碣石间。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "冲：在相邻的格子上召唤两个有“铁衣”的“边兵”。"
+  },
+  {
+   "id": 94,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "燕歌行",
+   "verse": "校尉羽书飞瀚海，单于猎火照狼山。",
+   "cost": 7,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "弃掉对方一张手牌，使自己场上一个意象获得“铁衣”"
+  },
+  {
+   "id": 95,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "燕歌行",
+   "verse": "山川萧条极边土，胡骑凭陵杂风雨。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "每次自己回合结束时，对场上所有没有“铁衣”的的意象造成1点伤害。"
+  },
+  {
+   "id": 96,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "燕歌行",
+   "verse": "战士军前半死生，美人帐下犹歌舞。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：消灭己方场上所有战力小于等于6的意象（不含衍生物）。"
+  },
+  {
+   "id": 97,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "蓟门行·其一",
+   "verse": "边城十一月，雨雪乱霏霏。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "对场上所有没有“铁衣”的意象各自造成3点伤害。"
+  },
+  {
+   "id": 98,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "蓟门行·其五",
+   "verse": "黯黯长城外，日没更烟尘。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "镇：己方场上除这张卡以外的所有的意象获得“罡”。"
+  },
+  {
+   "id": 99,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "蓟门行·其五",
+   "verse": "汉甲连胡骑，沙场战骨深。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：获得“铁衣”。"
+  },
+  {
+   "id": 100,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "塞上",
+   "verse": "总戎扫大漠，一战擒单于。",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 7,
+   "effect": "冲：使除此卡外的一个意象获得“铁衣”"
+  },
+  {
+   "id": 101,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "塞下曲",
+   "verse": "万里不惜死，一朝得成功。",
+   "cost": 2,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "这张卡只能召唤到对方的场上，那之后，自己抽两张卡。"
+  },
+  {
+   "id": 102,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "塞下曲",
+   "verse": "画图麒麟阁，入朝明光宫。",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "苏生自己墓地中的一个意象，使其诗力翻倍。"
+  },
+  {
+   "id": 103,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "蓟中作",
+   "verse": "策马自沙漠，长驱登塞垣。",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "镇：如果己方场上有其他有“铁衣”的意象，此卡获得“铁衣”。"
+  },
+  {
+   "id": 104,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "蓟中作",
+   "verse": "边城何萧条，白日黄云昏。",
+   "cost": 8,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "自己场上的意象数量在4以下的时候才能发动，使对方结算时诗力减半（向下取整）。"
+  },
+  {
+   "id": 105,
+   "poet": "高适",
+   "series": "大器晚成",
+   "field": "边塞",
+   "poem": "答侯少府",
+   "verse": "边兵若刍狗，战骨成埃尘。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "对对方场上所有意象造成2点伤害。"
+  },
+  {
+   "id": 106,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "燕歌行",
+   "verse": "相看白刃血纷纷，死节从来岂顾勋。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 7,
+   "effect": "手牌上限小于7才能召唤，冲：破坏场上诗力比自己低的卡。"
+  },
+  {
+   "id": 107,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "别韦参军",
+   "verse": "丈夫贫贱应未足，今日相逢无酒钱。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "手牌上限小于5时可以发动，苏生墓地的一个意象"
+  },
+  {
+   "id": 108,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "封丘作",
+   "verse": "我本渔樵孟诸野，一生自是悠悠者。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "冲：残卷：2"
+  },
+  {
+   "id": 109,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "封丘作",
+   "verse": "乍可狂歌草泽中，宁堪作吏风尘下。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "手牌上限小于7时可以发动，破坏场上的一张卡"
+  },
+  {
+   "id": 110,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "人日寄杜二拾遗",
+   "verse": "故乡今夜思千里，愁鬓明朝又一年。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "每次自己回合结束时，对对方一个意象造成1点伤害。"
+  },
+  {
+   "id": 111,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "别董大二首·其一",
+   "verse": "莫愁前路无知己，天下谁人不识君。",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "冲：残卷：3。这张卡诗力+4获得“铁衣”。"
+  },
+  {
+   "id": 112,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "淇上酬薛三据",
+   "verse": "青云当自致，何必求知音。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "手牌上限小于等于3时才能召唤，冲：诗力+10并获得“铁衣”"
+  },
+  {
+   "id": 113,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "自淇涉黄河途中作",
+   "verse": "徘徊旷野秋，惆怅故山云。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "冲：残卷：2，对对方所有的卡造成1点"
+  },
+  {
+   "id": 114,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "哭单父梁九少府",
+   "verse": "忆昔相逢俱少年，两君未悟白头年。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "残卷：2，自己场上所有意象诗力+4"
+  },
+  {
+   "id": 115,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "行路难·其一",
+   "verse": "人生意气须及早，莫负当年行乐心。",
+   "cost": 8,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "残卷：3，苏生：我方墓地的最多3个意象"
+  },
+  {
+   "id": 116,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "行路难·其一",
+   "verse": "丈夫皆有志，会见立功勋。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "镇：你的墓地每有一个意象，该意象+2诗力。"
+  },
+  {
+   "id": 117,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "营州歌",
+   "verse": "虏酒千钟不醉人，胡儿十岁能骑马。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "“罡”。冲：对场上意象区的一张卡造成2点伤害"
+  },
+  {
+   "id": 118,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "蓟北五首·其一",
+   "verse": "五陵游侠儿，暮逐金羁驰。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "冲：残卷：1，对对方一只意象造成3点伤害。"
+  },
+  {
+   "id": 119,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "自蓟北归",
+   "verse": "驱马蓟北归，北风边马哀。",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "手牌上限小于7时可以发动，从墓地苏生一个意象并从卡组将一张卡送去墓地"
+  },
+  {
+   "id": 120,
+   "poet": "高适",
+   "series": "百战金甲",
+   "field": "咏怀",
+   "poem": "自蓟北归",
+   "verse": "寒云护长城，杀气冷征衣。",
+   "cost": 8,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "双方手牌上限设为5，对对方场上所有的意象造成1点伤害。"
+  },
+  {
+   "id": 121,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "封丘作",
+   "verse": "拜迎官长心欲碎，鞭挞黎庶令人悲。",
+   "cost": 2,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "合成场上所有的“边兵”并在场上生成三个“边兵”。"
+  },
+  {
+   "id": 122,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "蓟中作",
+   "verse": "一到征战处，每愁胡虏翻。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "每次我方回合开始，合成我方场上所有的“边兵”。"
+  },
+  {
+   "id": 123,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "东平路中遇大水",
+   "verse": "天灾自古有，昏垫弥今秋。",
+   "cost": 7,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "将场上所有的意象返回牌库，然后我方结束跟牌。"
+  },
+  {
+   "id": 124,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "东平路中遇大水",
+   "verse": "霖霪溢川原，漭泱涵田畴。",
+   "cost": 8,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "镇：消除除自己以外的场上所有的镇且双方不能召唤基础战力大于6的意象"
+  },
+  {
+   "id": 125,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "东平路中遇大水",
+   "verse": "平生怀慷慨，独欲济时难。",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "冲：若己方场上意象数量少于对方，则生成3个“边兵”"
+  },
+  {
+   "id": 126,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "古歌行",
+   "verse": "高皇旧臣多富贵，庙堂拱手无余议。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "镇：只要此卡在场上，自己场上不能有超过3个意象。"
+  },
+  {
+   "id": 127,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "蓟门行·其五",
+   "verse": "边城万里屋，征战几家全。",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "本轮自己手牌上限+2"
+  },
+  {
+   "id": 128,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "自淇涉黄河途中作·其七",
+   "verse": "田家老翁住东陂，说道平生隐在兹。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "镇：每回合开始时，在自己场上生成一个诗力为1的“边兵”。"
+  },
+  {
+   "id": 129,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "自淇涉黄河途中作·其九",
+   "verse": "试共野人言，深觉农夫苦。",
+   "cost": 2,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "生成3个“边兵”，然后丢弃1张手牌。"
+  },
+  {
+   "id": 130,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "自淇涉黄河途中作·其九",
+   "verse": "耕耘日勤劳，租税兼舄卤。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "每次自己回合开始时，合成自己场上所有的边兵。"
+  },
+  {
+   "id": 131,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "自淇涉黄河途中作·其九",
+   "verse": "苍生未苏息，边尘尚扰攘。",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "这张卡视为“边兵”。"
+  },
+  {
+   "id": 132,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "行路难·其二",
+   "verse": "前门长揖后门关，今日结交明日改。",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 9,
+   "effect": "自己场上“边兵”数量大于2时才可以召唤。"
+  },
+  {
+   "id": 133,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "苦雨寄房四昆季",
+   "verse": "端居不出户，满目望秋云。",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "在对方场上生成2个“边兵”。双方各抽一张牌。"
+  },
+  {
+   "id": 134,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "苦雨寄房四昆季",
+   "verse": "东入黄河水，茫茫泛纡直。",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "生成2个“边兵”并合成所有边兵。"
+  },
+  {
+   "id": 135,
+   "poet": "高适",
+   "series": "莫愁别离",
+   "field": "民生",
+   "poem": "燕歌行",
+   "verse": "君不见沙场征战苦，至今犹忆李将军。",
+   "cost": 10,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "去除自己场上5个“边兵”。生成一个“飞将·李广”（20诗力，“铁衣”，“罡”）"
+  },
+  {
+   "id": 136,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "春晓",
+   "verse": "春眠不觉晓，处处闻啼鸟",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "使自己场上所有意象“睡眠”。你抽取一张牌。"
+  },
+  {
+   "id": 137,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "春晓",
+   "verse": "夜来风雨声，花落知多少",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "使对方场上一个意象“睡眠”，将对方卡组上方三张卡送去墓地"
+  },
+  {
+   "id": 138,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "晚泊浔阳望庐山",
+   "verse": "泊舟浔阳郭，始见香炉峰",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "冲：查看牌库顶的3张牌，将其中一张加入手牌，其余按任意顺序放回牌库顶。"
+  },
+  {
+   "id": 139,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "晚泊浔阳望庐山",
+   "verse": "东林精舍近，日暮空闻钟",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "速攻志趣",
+   "power": null,
+   "effect": "去除所有场上意象的“睡眠”，并且抽一张牌"
+  },
+  {
+   "id": 140,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "过故人庄",
+   "verse": "绿树村边合，青山郭外斜",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "镇：你场上其他所有意象受到的伤害降为0。"
+  },
+  {
+   "id": 141,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "过故人庄",
+   "verse": "开轩面场圃，把酒话桑麻",
+   "cost": 3,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "若你场上有两只以上“睡眠”的意象，从卡组中摸一张牌。"
+  },
+  {
+   "id": 142,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "宿建德江",
+   "verse": "移舟泊烟渚，日暮客愁新",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "镇：此卡及相邻的意象，不会成为敌方志趣卡的目标。"
+  },
+  {
+   "id": 143,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "宿建德江",
+   "verse": "野旷天低树，江清月近人",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "冲：若你的手牌数量少于对手，此卡获得+3战力。"
+  },
+  {
+   "id": 144,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "夜归鹿门山歌",
+   "verse": "山寺钟鸣昼已昏，渔梁渡头争渡喧",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "将场上所有战力低于4的意象洗回各自持有者的牌库。"
+  },
+  {
+   "id": 145,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "夜归鹿门山歌",
+   "verse": "岩扉松径长寂寥，惟有幽人自来去",
+   "cost": 8,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "此卡在场时，对方本轮只能使用一张志趣卡。"
+  },
+  {
+   "id": 146,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "夏日南亭怀辛大",
+   "verse": "荷风送香气，竹露滴清响",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：让自己场上的一张卡解除“睡眠”。"
+  },
+  {
+   "id": 147,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "夏日南亭怀辛大",
+   "verse": "欲取鸣琴弹，恨无知音赏",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：可以让这张卡“睡眠”，那之后，把场上的一张卡返回手卡。"
+  },
+  {
+   "id": 148,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "万山潭作",
+   "verse": "垂钓坐盘石，水清心亦闲",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "获得对方一个怪物的控制权，本轮结束后送回对方场上。"
+  },
+  {
+   "id": 149,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "秋登兰山寄张五",
+   "verse": "时见归村人，沙行渡头歇",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "对对方一只意象造成4点伤害，且将对方卡组上方3张卡送去墓地"
+  },
+  {
+   "id": 150,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "清澹",
+   "poem": "秋登兰山寄张五",
+   "verse": "天边树若荠，江畔洲如月",
+   "cost": 6,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "选择一个敌方的意象，使其“睡眠”。"
+  },
+  {
+   "id": 151,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "望洞庭湖赠张丞相",
+   "verse": "八月湖水平，涵虚混太清",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "冲：使对方的一个意象失去镇和煞。"
+  },
+  {
+   "id": 152,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "望洞庭湖赠张丞相",
+   "verse": "气蒸云梦泽，波撼岳阳城",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 7,
+   "effect": "冲：若自己场上有X个意象，则对所有敌方意象造成X点伤害。"
+  },
+  {
+   "id": 153,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "望洞庭湖赠张丞相",
+   "verse": "欲济无舟楫，端居耻圣明",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "从卡组将一张“望洞庭”卡送去墓地。"
+  },
+  {
+   "id": 154,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "望洞庭湖赠张丞相",
+   "verse": "坐观垂钓者，徒有羡鱼情",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "如果我方率先放弃跟牌，则诗力-3"
+  },
+  {
+   "id": 155,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "留别王维",
+   "verse": "寂寂竟何待，朝朝空自归",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "煞：抽一张卡。"
+  },
+  {
+   "id": 156,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "留别王维",
+   "verse": "欲寻芳草去，惜与故人违",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "将己方场上一个意象洗回牌库，抽一张牌"
+  },
+  {
+   "id": 157,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "留别王维",
+   "verse": "当路谁相假，知音世所稀",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 9,
+   "effect": "把自己场上一张卡送去墓地才能登场。冲：从卡组将一张卡送去墓地。"
+  },
+  {
+   "id": 158,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "留别王维",
+   "verse": "只应守寂寞，还掩故园扉",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 8,
+   "effect": "镇：若我方场上意象数量小于3，则将这张卡返回手卡。"
+  },
+  {
+   "id": 159,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "与诸子登岘山",
+   "verse": "人事有代谢，往来成古今",
+   "cost": 8,
+   "type": "意象",
+   "subtype": "",
+   "power": 2,
+   "effect": "冲：将双方玩家各将场上，墓地的卡全部洗回牌库。抽一张卡，自己结束本轮。"
+  },
+  {
+   "id": 160,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "与诸子登岘山",
+   "verse": "江山留胜迹，我辈复登临",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "冲：触发己方场上所有意象的“冲”效果一次。"
+  },
+  {
+   "id": 161,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "与诸子登岘山",
+   "verse": "水落鱼梁浅，天寒梦泽深",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "冲：使所有敌方意象诗力-2，如果降为0则移回手牌。"
+  },
+  {
+   "id": 162,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "与诸子登岘山",
+   "verse": "羊公碑尚在，读罢泪沾襟",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "镇：如果墓地的卡超过10张，则对方所有意象诗力-2"
+  },
+  {
+   "id": 163,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "送杜十四之江南",
+   "verse": "日暮征帆何处泊，天涯一望断人肠",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 5,
+   "effect": "冲：选择己方场上的一个意象，将其放逐，下个回合回到己方场上。"
+  },
+  {
+   "id": 164,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "送陈七赴西军",
+   "verse": "一闻边烽动，万里忽争先",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：破坏对方场上一个战力大于10的意象。"
+  },
+  {
+   "id": 165,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "应景",
+   "poem": "与颜钱塘登樟亭望潮作",
+   "verse": "惊涛来似雪，一坐凛生寒",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 1,
+   "effect": "冲：使场上所有意象“睡眠”。"
+  },
+  {
+   "id": 166,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "岁暮归南山",
+   "verse": "北阙休上书，南山归敝庐",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：本回合下一张志趣卡发动无效。"
+  },
+  {
+   "id": 167,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "岁暮归南山",
+   "verse": "不才明主弃，多病故人疏",
+   "cost": 4,
+   "type": "意象",
+   "subtype": "",
+   "power": 3,
+   "effect": "冲：摧毁己方场上其他所有意象，从牌库中抽取1张牌。"
+  },
+  {
+   "id": 168,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "岁暮归南山",
+   "verse": "白发催年老，青阳逼岁除",
+   "cost": 9,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "5回合后，破坏场上所有卡。"
+  },
+  {
+   "id": 169,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "岁暮归南山",
+   "verse": "永怀愁不寐，松月夜窗虚",
+   "cost": 2,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "将自己场上的两张卡返回手卡。"
+  },
+  {
+   "id": 170,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "宿桐庐江寄广陵旧游",
+   "verse": "山暝听猿愁，沧江急夜流",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：双方各弃置一张手牌。"
+  },
+  {
+   "id": 171,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "宿桐庐江寄广陵旧游",
+   "verse": "风鸣两岸叶，月照一孤舟",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "永续志趣",
+   "power": null,
+   "effect": "若你场上只有一个意象，该意象受到伤害减2且每回合+1战力成长。"
+  },
+  {
+   "id": 172,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "宿桐庐江寄广陵旧游",
+   "verse": "建德非吾土，维扬忆旧游",
+   "cost": 5,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "从己方墓地中选择一张卡牌返回手牌。"
+  },
+  {
+   "id": 173,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "宿桐庐江寄广陵旧游",
+   "verse": "还将两行泪，遥寄海西头",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "冲：将场上的一张卡返回手卡。"
+  },
+  {
+   "id": 174,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "洛中访袁拾遗不遇",
+   "verse": "洛阳访才子，江岭作流人",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "宣言一张卡名，查看牌库顶5张牌，若存在则加入手卡，否则丢弃一张手牌。"
+  },
+  {
+   "id": 175,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "洛中访袁拾遗不遇",
+   "verse": "闻说梅花早，何如北地春",
+   "cost": 3,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "镇：如果我方总诗力小于对方则这张卡送去墓地"
+  },
+  {
+   "id": 176,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "秦中感秋寄远上人",
+   "verse": "黄金燃桂尽，壮志逐年衰",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 10,
+   "effect": "双方每次使用志趣卡，此卡诗力-2。"
+  },
+  {
+   "id": 177,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "秦中感秋寄远上人",
+   "verse": "日夕凉风至，闻蝉但益悲",
+   "cost": 4,
+   "type": "志趣",
+   "subtype": "通常志趣",
+   "power": null,
+   "effect": "把秦中（1加入手卡"
+  },
+  {
+   "id": 178,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "自洛之越",
+   "verse": "山水寻吴越，风尘厌洛京",
+   "cost": 5,
+   "type": "意象",
+   "subtype": "",
+   "power": 4,
+   "effect": "冲：可将任意数量手牌洗回牌库底并抽取相同数量。"
+  },
+  {
+   "id": 179,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "早寒江上有怀",
+   "verse": "木落雁南度，北风江上寒",
+   "cost": 7,
+   "type": "意象",
+   "subtype": "",
+   "power": 6,
+   "effect": "冲：将自己场上所有战力低于此卡的其他意象移回手牌。"
+  },
+  {
+   "id": 180,
+   "poet": "孟浩然",
+   "series": "",
+   "field": "感怀",
+   "poem": "早寒江上有怀",
+   "verse": "乡泪客中尽，孤帆天际看",
+   "cost": 6,
+   "type": "意象",
+   "subtype": "",
+   "power": 9,
+   "effect": "冲：若手牌数量大于3，此卡诗力+3。"
+  }
+ ],
+ "glossary": {
+  "饮酒": "从自己卡组上方将卡扣置于面前作为「酒」，酒可用来发动效果。",
+  "影": "1诗力的白板衍生物，不占格子，与生成它的卡同格；生成卡死亡时一起送墓。",
+  "苍生": "1诗力的白板衍生物。",
+  "边兵": "边塞系列的白板衍生物。",
+  "铁衣": "抵御一次「破坏 / 伤害 / 回合结束送墓」。",
+  "残卷": "减少自己对应数量的手牌上限。",
+  "睡眠": "使该意象的「镇」与「煞」无效。",
+  "罡": "登场后不受任何卡效果影响（含己方）。",
+  "冲": "战吼——意象召唤到场上后立刻发动。",
+  "镇": "光环——意象在场上时持续存在的效果。",
+  "煞": "亡语——意象进入墓地时立刻发动。",
+  "独创": "该字段的专属强化条件。"
+ }
+}</script>
+<script>
+/* =====================================================================
+   推背·唐 · 旧版本 —— 字段化 TCG
+   数据：180 张卡（李白/杜甫/高适/孟浩然 各45），来自《1.0数据.xlsx》
+   ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RAW=JSON.parse(document.getElementById('carddata').textContent);
+const GLOSSARY=RAW.glossary;
+const STORE_KEY='推背唐_旧版本_v1';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function cnNum(s){const m={'零':0,'一':1,'两':2,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10};if(/^\d+$/.test(s))return +s;if(m[s]!=null)return m[s];return null;}
+const FACTIONS=['李白','杜甫','高适','孟浩然'];
+const FACTION_FIELDS={'李白':['饮酒','玄想','清狂'],'杜甫':['壮怀','苍生','独怆'],'高适':['边塞','咏怀','民生'],'孟浩然':['清澹','应景','感怀']};
+const LEADERS={
+  '李白':{name:'诗仙 · 李白',skill:'谪仙醉月',text:'每回合一次(消耗行动)：饮酒2，抽1张牌。',fx:{trigger:'手动发动',blocks:[{op:'DRINK',s:{n:2}},{op:'DRAW',s:{n:1}}]}},
+  '杜甫':{name:'诗圣 · 杜甫',skill:'致君尧舜',text:'每回合一次(消耗行动)：生成2个「苍生」衍生物。',fx:{trigger:'手动发动',blocks:[{op:'TOKEN',s:{n:2,token:'苍生'}}]}},
+  '高适':{name:'诗侯 · 高适',skill:'燕歌铁衣',text:'每回合一次(消耗行动)：使己方一个意象获得「铁衣」。',fx:{trigger:'手动发动',blocks:[{op:'GRANT',s:{target:'己方一个意象',keyword:'铁衣'}}]}},
+  '孟浩然':{name:'诗隐 · 孟浩然',skill:'松月夜眠',text:'每回合一次(消耗行动)：使对方一个意象「睡眠」。',fx:{trigger:'手动发动',blocks:[{op:'GRANT',s:{target:'对方一个意象',keyword:'睡眠'}}]}},
+};
+
+/* ============ 字段化：词表 ============ */
+const ZONES=['卡组','手卡','墓地','场上','酒','放逐','牌库顶','牌库底'];
+const SIDES=['自己','对方','双方'];
+const TARGETS=['一个意象','所有意象','战力最高意象','战力最低意象','自身','相邻意象','一张卡','对方一个意象','己方一个意象','对方所有意象','己方所有意象'];
+const KEYWORDS=['冲','镇','煞','罡','铁衣','睡眠','独创'];
+const TOKENS=['影','苍生','边兵'];
+const FILTERS=['意象','志趣','任意卡','同名卡','该字段卡','该系列卡','诗名含「月」'];
+const TRIGGERS=['冲(登场)','镇(在场)','煞(离场)','罡(免疫)','永续','速攻','手动发动','丢弃时','效果'];
+/* op 定义：cat=积木类别（决定配色）；tpl=模板；slots=可编辑字段 */
+const OPS={
+  DRINK:  {cat:'资源', label:'饮酒',    tpl:'饮酒 {n}',                         slots:{n:{t:'num',def:1}}},
+  CONSUME:{cat:'资源', label:'消耗资源',tpl:'消耗 {n} 个「{res}」',              slots:{n:{t:'num',def:1},res:{t:'pick',opt:['酒','影','边兵','苍生'],def:'酒'}}},
+  DRAW:   {cat:'抽卡', label:'抽牌',    tpl:'{side}抽 {n} 张牌',                 slots:{side:{t:'side',def:'自己'},n:{t:'num',def:1}}},
+  DISCARD:{cat:'抽卡', label:'弃牌',    tpl:'弃置 {side} {n} 张手牌',            slots:{side:{t:'side',def:'自己'},n:{t:'num',def:1}}},
+  MILL:   {cat:'抽卡', label:'磨牌',    tpl:'将 {side} 牌库顶 {n} 张送去墓地',   slots:{side:{t:'side',def:'自己'},n:{t:'num',def:1}}},
+  DAMAGE: {cat:'伤害', label:'造成伤害',tpl:'对 {target} 造成 {n} 点伤害',       slots:{target:{t:'target',def:'对方一个意象'},n:{t:'num',def:1}}},
+  DESTROY:{cat:'控制', label:'破坏',    tpl:'破坏 {target}',                     slots:{target:{t:'target',def:'对方一个意象'}}},
+  BOUNCE: {cat:'控制', label:'返回手卡',tpl:'将 {target} 返回手卡',              slots:{target:{t:'target',def:'一个意象'}}},
+  BUFF:   {cat:'增益', label:'诗力增减',tpl:'使 {target} 诗力 {sign}{n}',        slots:{target:{t:'target',def:'一个意象'},sign:{t:'sign',def:'+'},n:{t:'num',def:1}}},
+  DOUBLE: {cat:'增益', label:'诗力翻倍',tpl:'使 {target} 诗力翻倍',              slots:{target:{t:'target',def:'一个意象'}}},
+  TOKEN:  {cat:'生成', label:'生成衍生物',tpl:'生成 {n} 个「{token}」',          slots:{n:{t:'num',def:1},token:{t:'token',def:'影'}}},
+  MOVE:   {cat:'移动', label:'选卡移动',tpl:'从 {from} 选 {n} 张 {filter} 加入 {to}',slots:{from:{t:'zone',def:'卡组'},n:{t:'num',def:1},filter:{t:'filter',def:'任意卡'},to:{t:'zone',def:'手卡'}}},
+  REVIVE: {cat:'移动', label:'苏生',    tpl:'从墓地苏生 {n} 个 {filter}',        slots:{n:{t:'num',def:1},filter:{t:'filter',def:'意象'}}},
+  GRANT:  {cat:'关键词',label:'赋予关键词',tpl:'使 {target} 获得「{keyword}」',   slots:{target:{t:'target',def:'一个意象'},keyword:{t:'keyword',def:'罡'}}},
+  COND:   {cat:'其他', label:'条件',    tpl:'若 {cond}，则：',                    slots:{cond:{t:'txt',def:'满足条件'}}},
+  TEXT:   {cat:'其他', label:'自定义文本',tpl:'{raw}',                           slots:{raw:{t:'txt',def:''}}},
+};
+const SLOT_OPTS={zone:ZONES,side:SIDES,target:TARGETS,keyword:KEYWORDS,token:TOKENS,filter:FILTERS,sign:['+','-']};
+
+/* ============ 效果解析器：原文 → 触发 + 积木 ============ */
+function detectTrigger(text,card){
+  if(/^冲[:：]/.test(text)||/冲[:：]/.test(text.slice(0,3)))return '冲(登场)';
+  if(/^镇[:：]/.test(text))return '镇(在场)';
+  if(/^煞[:：]/.test(text))return '煞(离场)';
+  if(/^罡/.test(text))return '罡(免疫)';
+  const st=card.subtype||'';
+  if(card.type==='志趣'){ if(/永续/.test(st))return '永续'; if(/速攻/.test(st))return '速攻'; return '手动发动';}
+  if(/丢弃|弃/.test(text.slice(0,12))&&/这张|此卡/.test(text.slice(0,8)))return '丢弃时';
+  return '效果';
+}
+const NUM='[一两二三四五六七八九十百千\\dX]+';
+// 从子句判断作用目标（供 BUFF/DAMAGE/DESTROY/BOUNCE/DOUBLE/GRANT 共用）
+function targetFrom(cl,defAnon){
+  const all=/所有|全部|全体|各/.test(cl);
+  const foe=/对方|敌方|敌人|对手/.test(cl);
+  const selfword=/自身|此卡|这张卡|该(意象|卡)|其(战力|诗力)?|使自身/.test(cl);
+  if(selfword&&!all)return '自身';
+  if(all)return foe?'对方所有意象':(/自己|己方|我方/.test(cl)?'己方所有意象':'对方所有意象');
+  if(foe)return '对方一个意象';
+  if(/自己|己方|我方/.test(cl))return '己方一个意象';
+  return defAnon||'一个意象';
+}
+function parseClause(cl){
+  cl=cl.trim().replace(/^[，。；：、\s]+|[，。；：、\s]+$/g,''); if(!cl)return null;
+  cl=cl.replace(/^[冲镇煞][:：]?/,'').replace(/^(独创|残卷)[:：]/,'').trim();
+  if(!cl)return null;
+  const orig=cl; cl=cl.replace(/[“”"『』「」]/g,'');  // 归一化引号后再匹配
+  let m;
+  // 饮酒N
+  if((m=cl.match(/饮酒[:：]?\s*(\d+|[一两二三四五六七八九十X])/))){const n=cnNum(m[1]); return {op:'DRINK',s:{n:n==null?1:n}};}
+  if(/^饮酒/.test(cl))return {op:'DRINK',s:{n:1}};
+  // 检索 / 加入手卡 / 送去墓地
+  if(/检索/.test(cl))return {op:'MOVE',s:{from:'卡组',n:1,filter:'任意卡',to:'手卡'}};
+  if(/苏生|复活/.test(cl)){const nm=cl.match(new RegExp('('+NUM+')\\s*个|最多\\s*('+NUM+')'));const n=nm?cnNum(nm[1]||nm[2]):1;return {op:'REVIVE',s:{n:n==null?1:n,filter:'意象'}};}
+  // 抽N张
+  if(/抽[取]?\s*[一两二三四五六七八九十\d]*\s*张|各抽/.test(cl)){const nm=cl.match(new RegExp('抽[取]?\\s*('+NUM+')?\\s*张'));const n=nm&&nm[1]?cnNum(nm[1]):1;const side=/双方|各抽|各自/.test(cl)?'双方':(/对方|敌/.test(cl)&&!/自己|己方|我方/.test(cl)?'对方':'自己');return {op:'DRAW',s:{side,n:n==null?1:n}};}
+  // 造成N点伤害
+  if((m=cl.match(new RegExp('造成\\s*('+NUM+')\\s*点?伤害')))){const n=cnNum(m[1]);return {op:'DAMAGE',s:{target:targetFrom(cl,'对方一个意象'),n:n==null?1:n}};}
+  // 诗力/战力 翻倍
+  if(/(诗力|攻击力|战力).*翻倍|翻倍/.test(cl)&&/诗力|战力|攻击/.test(cl))return {op:'DOUBLE',s:{target:targetFrom(cl,'一个意象')}};
+  // 诗力 +/- N（含“提升/增加/减少 N”“+N诗力”“诗力+N”）
+  if(/诗力|战力|攻击力/.test(cl)&&/[+＋\-－]|提升|增加|减少|翻/.test(cl)){
+    let sign=/减少|[-－]/.test(cl)&&!/[+＋]/.test(cl)?'-':'+';
+    const nm=cl.match(new RegExp('[+＋\\-－]\\s*('+NUM+')'))||cl.match(new RegExp('(?:提升|增加|减少)\\s*('+NUM+')'))||cl.match(new RegExp('('+NUM+')\\s*诗力'));
+    let n=nm?cnNum(nm[1]):1; if(n==null)n=1;
+    return {op:'BUFF',s:{target:targetFrom(cl,'一个意象'),sign,n}};
+  }
+  // 生成N个衍生物
+  if((m=cl.match(new RegExp('生成\\s*('+NUM+')?\\s*个?[”"「]?(影|苍生|边兵)')))){const n=m[1]?cnNum(m[1]):1;return {op:'TOKEN',s:{n:n==null?1:n,token:m[2]}};}
+  if((m=cl.match(/召唤\s*(两|[一二三四五六七八九十\d]+)?\s*个?.*?(边兵|苍生|影)/))){const n=m[1]?cnNum(m[1]):1;return {op:'TOKEN',s:{n:n==null?1:n,token:m[2]}};}
+  // 破坏 / 消灭 / 摧毁
+  if(/破坏|消灭|摧毁/.test(cl)){let t=targetFrom(cl,'对方一个意象');if(/战斗力最高|战力最高|诗力最高|最高的/.test(cl))t='战力最高意象';else if(/战力最低|诗力最低|最低的/.test(cl))t='战力最低意象';return {op:'DESTROY',s:{target:t}};}
+  // 返回手卡
+  if(/返回手[卡牌]|移回手[卡牌]|回到.*手[卡牌]|洗回.*手/.test(cl))return {op:'BOUNCE',s:{target:targetFrom(cl,'一个意象')}};
+  // 磨牌：卡组上方N张送墓
+  if((m=cl.match(new RegExp('卡组上方\\s*('+NUM+')\\s*张')))&&/送去?墓地|墓地/.test(cl)){const n=cnNum(m[1]);const side=/对方|敌/.test(cl)?'对方':'自己';return {op:'MILL',s:{side,n:n==null?3:n}};}
+  // 弃牌
+  if(/弃掉|丢弃|弃置/.test(cl)&&/手[卡牌]/.test(cl)){const nm=cl.match(new RegExp('('+NUM+')\\s*张'));const n=nm?cnNum(nm[1]):1;const side=/对方|敌/.test(cl)?'对方':'自己';return {op:'DISCARD',s:{side,n:n==null?1:n}};}
+  // 睡眠
+  if(/睡眠/.test(cl)&&/使|让|陷入|进入/.test(cl))return {op:'GRANT',s:{target:targetFrom(cl,'一个意象'),keyword:'睡眠'}};
+  // 获得关键词
+  if((m=cl.match(/获得[”"「]?(铁衣|罡|睡眠|镇|煞)/))){const t=/自(身)|此卡|这张|该意象|其/.test(cl)?'自身':targetFrom(cl,'己方一个意象');return {op:'GRANT',s:{target:t,keyword:m[1]}};}
+  // 消耗资源
+  if((m=cl.match(new RegExp('消耗\\s*('+NUM+')?\\s*[张个]?\\s*[”"「]?(酒|影|边兵|苍生)')))){const n=m[1]?cnNum(m[1]):1;return {op:'CONSUME',s:{n:n==null?1:n,res:m[2]}};}
+  if((m=cl.match(new RegExp('去除.*?('+NUM+')\\s*个?[”"「]?(影|边兵|苍生)')))){const n=m[1]?cnNum(m[1]):1;return {op:'CONSUME',s:{n:n==null?1:n,res:m[2]}};}
+  // 送去墓地（泛）
+  if(/送去墓地/.test(cl))return {op:'MOVE',s:{from:'场上',n:1,filter:'任意卡',to:'墓地'}};
+  return {op:'TEXT',s:{raw:orig}};
+}
+function parseEffect(card){
+  const text=(card.effect||'').trim();
+  if(!text)return {trigger:card.type==='志趣'?'手动发动':'效果',blocks:[]};
+  const trigger=detectTrigger(text,card);
+  let body=text.replace(/^[冲镇煞][:：]/,'').trim();
+  // 拆句：先按 。；！？ 分句，再按 ，、 分片，逐片解析（尽量不丢信息）
+  const blocks=[];
+  const sentences=body.split(/[。；！？\n]/).map(s=>s.trim()).filter(Boolean);
+  for(const sen of sentences){
+    const frags=sen.split(/[，、]/).map(s=>s.trim()).filter(Boolean);
+    for(const f of frags){const b=parseClause(f);if(b)blocks.push(b);}
+  }
+  if(!blocks.length)blocks.push({op:'TEXT',s:{raw:body}});
+  return {trigger,blocks};
+}
+
+/* ============ 卡数据归一化 + 持久化 ============ */
+let CARDS=[];
+function normalize(){
+  CARDS=RAW.cards.map(c=>{
+    const isImg=c.type==='意象';
+    let sub=c.subtype||'';
+    sub=sub.replace('志趣','')||(isImg?'':'通常');
+    return {...c, isImg, isSpell:!isImg, subN:sub, fx:parseEffect(c)};
+  });
+}
+function loadStore(){
+  try{const s=JSON.parse(localStorage.getItem(STORE_KEY));
+    if(s&&s.fx){for(const c of CARDS){if(s.fx[c.id])c.fx=s.fx[c.id];}}
+    if(s&&s.deck)DECK=s.deck; if(s&&s.leader)DECK_LEADER=s.leader;
+  }catch(e){}
+}
+function saveStore(){
+  const fx={};for(const c of CARDS){fx[c.id]=c.fx;}
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({fx,deck:DECK,leader:DECK_LEADER}));}catch(e){}
+}
+
+/* ============ 积木 → 自然语言 ============ */
+function slotVal(block,key){const def=OPS[block.op].slots[key].def;return block.s[key]!=null?block.s[key]:def;}
+function blockToText(block){
+  const op=OPS[block.op];let t=op.tpl;
+  t=t.replace(/\{(\w+)\}/g,(_,k)=>slotVal(block,k));
+  return t;
+}
+function fxToText(fx){
+  if(!fx.blocks.length)return '（无效果）';
+  const trig=fx.trigger.replace(/\(.*\)/,'');
+  const body=fx.blocks.map(blockToText).join('，');
+  return (trig&&trig!=='效果'&&trig!=='手动发动'?`【${trig}】`:'')+body+'。';
+}
+function fxChips(fx){
+  return fx.blocks.slice(0,6).map(b=>`<span class="fxchip ${b.op==='TEXT'?'txt':''}">${esc(OPS[b.op].label)}</span>`).join('');
+}
+
+/* ============ 卡片渲染 ============ */
+function cardTagsHTML(c){
+  let h='';
+  if(c.isImg)h+=`<span class="tag pw">战力 ${c.power!=null?c.power:'?'}</span>`;
+  h+=`<span class="tag">${esc(c.type)}${c.subN?' · '+esc(c.subN):''}</span>`;
+  h+=`<span class="tag field">${esc(c.field)}</span>`;
+  return h;
+}
+function cardHTML(c,opts={}){
+  const edited=c._edited?'<div class="miniStamp">已改写</div>':'';
+  return `<div class="tcard fc-${c.poet}" data-id="${c.id}">
+    <div class="band"></div>${edited}
+    <div class="body">
+      <div class="crow"><div class="cname">《${esc(c.poem)}》</div><div class="cost">${c.cost}</div></div>
+      <div class="meta">${cardTagsHTML(c)}<span class="tag">${esc(c.poet)}${c.series?' · '+esc(c.series):''}</span></div>
+      <div class="verse">${esc(c.verse)}</div>
+      <div class="eff">${esc(c._edited?fxToText(c.fx):(c.effect||'（无效果）'))}</div>
+      <div class="fxchips">${fxChips(c.fx)}</div>
+      ${opts.editBtn?`<div class="qrow"><button class="btn ghost" style="font-size:12px;padding:6px 10px" data-edit="${c.id}">字段化编辑</button></div>`:''}
+      ${opts.deckBtn?deckBtnHTML(c):''}
+    </div>
+  </div>`;
+}
+
+/* ============ 页面切换 ============ */
+let curPage='library';
+function showPage(p){
+  curPage=p;
+  $$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  ['library','deck','battle','online','rules'].forEach(x=>$('#page-'+x).classList.toggle('hidden',x!==p));
+  if(p==='library')renderLibrary();
+  if(p==='deck')renderDeckPage();
+  if(p==='battle')renderBattlePage();
+  if(p==='online')renderOnlinePage();
+  if(p==='rules')renderRules();
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPage(b.dataset.page);});
+
+/* ============ 卡库页 ============ */
+let libFilter={poet:'',field:'',type:'',q:''};
+function buildFilterBar(box,f,onChange,poetOnly){
+  const poetOpts=`<option value="">全部诗人</option>`+FACTIONS.map(p=>`<option value="${p}">${p}</option>`).join('');
+  const fieldOpts=`<option value="">全部字段</option>`+[...new Set(CARDS.map(c=>c.field))].map(x=>`<option value="${x}">${x}</option>`).join('');
+  box.innerHTML=`
+    <label>诗人 <select data-k="poet">${poetOpts}</select></label>
+    <label>字段 <select data-k="field">${fieldOpts}</select></label>
+    <label>类型 <select data-k="type"><option value="">全部</option><option value="意象">意象</option><option value="志趣">志趣</option></select></label>
+    <label>搜索 <input type="text" data-k="q" placeholder="诗名 / 诗句 / 效果关键词"></label>
+    <span class="chip" data-k="clear">清空筛选</span>`;
+  box.querySelectorAll('[data-k]').forEach(el=>{
+    if(el.dataset.k==='clear'){el.onclick=()=>{f.poet=f.field=f.type=f.q='';box.querySelectorAll('select,input').forEach(x=>x.value='');onChange();};return;}
+    el.value=f[el.dataset.k]||'';
+    el.oninput=()=>{f[el.dataset.k]=el.value;onChange();};
+  });
+}
+function filterCards(f,poetLock){
+  return CARDS.filter(c=>{
+    if(poetLock&&c.poet!==poetLock)return false;
+    if(f.poet&&c.poet!==f.poet)return false;
+    if(f.field&&c.field!==f.field)return false;
+    if(f.type&&c.type!==f.type)return false;
+    if(f.q){const q=f.q.toLowerCase();if(!(c.poem+c.verse+c.effect+c.field+fxToText(c.fx)).toLowerCase().includes(q))return false;}
+    return true;
+  });
+}
+function renderLibrary(){
+  buildFilterBar($('#libFilters'),libFilter,renderLibraryGrid);
+  renderLibraryGrid();
+}
+function renderLibraryGrid(){
+  const list=filterCards(libFilter);
+  $('#libCount').textContent=CARDS.length;
+  $('#libGrid').innerHTML=list.map(c=>cardHTML(c,{editBtn:true})).join('')||`<div class="emptyHint">没有匹配的卡。</div>`;
+  $('#libGrid').querySelectorAll('[data-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();openEditor(+b.dataset.edit);});
+  $('#libGrid').querySelectorAll('.tcard').forEach(el=>el.onclick=()=>openEditor(+el.dataset.id));
+}
+
+/* ============ 字段化编辑器 ============ */
+let editing=null, editFx=null;
+function openEditor(id){
+  editing=CARDS.find(c=>c.id===id);
+  editFx=JSON.parse(JSON.stringify(editing.fx));
+  $('#edTitle').textContent=`字段化编辑 · 《${editing.poem}》`;
+  $('#edCardPreview').innerHTML=cardHTML(editing);
+  $('#edTrigger').innerHTML=TRIGGERS.map(t=>`<option ${t===editFx.trigger?'selected':''}>${t}</option>`).join('');
+  $('#edTrigger').onchange=()=>{editFx.trigger=$('#edTrigger').value;renderPreview();};
+  $('#edRaw').textContent='表格原文：'+(editing.effect||'（空）');
+  buildPalette();
+  renderStack();
+  $('#editorOverlay').classList.add('show');
+}
+function buildPalette(){
+  $('#edPalette').innerHTML='<span style="font-size:12px;color:#b9a874;width:100%;margin-bottom:2px">点击下方按钮添加积木；积木可用 ⠿ 拖拽排序：</span>'+
+    Object.keys(OPS).map(k=>`<button class="pbtn cat-${OPS[k].cat}" data-op="${k}"><span class="pdot"></span>${OPS[k].label}</button>`).join('');
+  $('#edPalette').querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{addBlock(b.dataset.op);});
+}
+function addBlock(op){
+  const s={};for(const k in OPS[op].slots)s[k]=OPS[op].slots[k].def;
+  editFx.blocks.push({op,s});renderStack();
+}
+function slotControl(block,key){
+  const spec=OPS[block.op].slots[key];const v=slotVal(block,key);
+  let opts=null;
+  if(spec.t==='zone')opts=ZONES; else if(spec.t==='side')opts=SIDES; else if(spec.t==='target')opts=TARGETS;
+  else if(spec.t==='keyword')opts=KEYWORDS; else if(spec.t==='token')opts=TOKENS; else if(spec.t==='filter')opts=FILTERS;
+  else if(spec.t==='sign')opts=['+','-']; else if(spec.t==='pick')opts=spec.opt;
+  if(opts){
+    return `<select class="slot" data-sk="${key}">${opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  }
+  if(spec.t==='num')return `<input class="slot num" type="number" data-sk="${key}" value="${esc(v)}">`;
+  return `<input class="slot txt" type="text" data-sk="${key}" value="${esc(v)}" placeholder="自定义文本…">`;
+}
+function brickHTML(block,i){
+  const op=OPS[block.op];
+  let line=op.tpl;const parts=[];let last=0;
+  line.replace(/\{(\w+)\}/g,(match,k,idx)=>{
+    parts.push({text:op.tpl.slice(last,idx)});parts.push({slot:k});last=idx+match.length;return match;
+  });
+  parts.push({text:op.tpl.slice(last)});
+  const inner=parts.map(p=>p.slot?slotControl(block,p.slot):`<span class="kw">${esc(p.text)}</span>`).join('');
+  return `<div class="brick cat-${op.cat}" data-i="${i}" draggable="true">
+    <div class="btitle"><span class="dragHandle" title="拖拽排序">⠿</span><span class="bcat">${esc(op.cat)}</span><span>${esc(op.label)}</span>
+      <span class="bctrl"><button data-mv="up" title="上移">↑</button><button data-mv="down" title="下移">↓</button><button data-mv="del" title="删除">✕</button></span></div>
+    <div class="bline">${inner}</div>
+  </div>`;
+}
+function renderStack(){
+  const box=$('#edStack');
+  box.innerHTML=editFx.blocks.map((b,i)=>brickHTML(b,i)).join('')||`<div class="emptyHint" style="padding:20px">暂无积木，点下方按钮添加，或选「恢复默认」重新解析原文。</div>`;
+  box.querySelectorAll('.brick').forEach(br=>{
+    const i=+br.dataset.i;
+    br.querySelectorAll('[data-sk]').forEach(inp=>{
+      inp.onchange=inp.oninput=()=>{let v=inp.value;if(inp.type==='number')v=+v;editFx.blocks[i].s[inp.dataset.sk]=v;renderPreview();};
+    });
+    br.querySelectorAll('[data-mv]').forEach(btn=>btn.onclick=()=>{
+      const m=btn.dataset.mv;
+      if(m==='del')editFx.blocks.splice(i,1);
+      else if(m==='up'&&i>0)[editFx.blocks[i-1],editFx.blocks[i]]=[editFx.blocks[i],editFx.blocks[i-1]];
+      else if(m==='down'&&i<editFx.blocks.length-1)[editFx.blocks[i+1],editFx.blocks[i]]=[editFx.blocks[i],editFx.blocks[i+1]];
+      renderStack();
+    });
+    // 拖拽排序
+    br.addEventListener('dragstart',e=>{dragIdx=i;br.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+    br.addEventListener('dragend',()=>{br.classList.remove('dragging');box.querySelectorAll('.brick').forEach(x=>x.classList.remove('dragOver'));});
+    br.addEventListener('dragover',e=>{e.preventDefault();br.classList.add('dragOver');});
+    br.addEventListener('dragleave',()=>br.classList.remove('dragOver'));
+    br.addEventListener('drop',e=>{e.preventDefault();const to=+br.dataset.i;if(dragIdx==null||dragIdx===to)return;
+      const [m]=editFx.blocks.splice(dragIdx,1);editFx.blocks.splice(to,0,m);dragIdx=null;renderStack();});
+  });
+  renderPreview();
+}
+let dragIdx=null;
+function renderPreview(){$('#edPreview').textContent=fxToText(editFx);}
+$('#edClose').onclick=$('#edCancel').onclick=()=>$('#editorOverlay').classList.remove('show');
+$('#edRestore').onclick=()=>{editFx=parseEffect(editing);$('#edTrigger').value=editFx.trigger;renderStack();toast('已按表格原文重新解析');};
+$('#edSave').onclick=()=>{
+  editing.fx=JSON.parse(JSON.stringify(editFx));editing._edited=true;saveStore();
+  $('#editorOverlay').classList.remove('show');
+  if(curPage==='library')renderLibraryGrid(); if(curPage==='deck')renderDeckPage();
+  toast('已保存到《'+editing.poem+'》');
+};
+
+/* ============ 组卡组页 ============ */
+let DECK={}, DECK_LEADER='李白';   // DECK: {cardId: qty}
+let deckFilter={poet:'',field:'',type:'',q:''};
+function deckPoet(){return DECK_LEADER;}
+function deckCards(){return Object.keys(DECK).map(id=>({card:CARDS.find(c=>c.id==id),qty:DECK[id]})).filter(x=>x.card);}
+function deckStats(){
+  let n=0,cost=0,img=0,spell=0;const curve={};
+  for(const {card,qty} of deckCards()){n+=qty;cost+=card.cost*qty;if(card.isImg)img+=qty;else spell+=qty;curve[card.cost]=(curve[card.cost]||0)+qty;}
+  return {n,cost,img,spell,curve};
+}
+function deckBtnHTML(c){
+  const q=DECK[c.id]||0;
+  const dim=c.poet!==DECK_LEADER;
+  return `<div class="qrow">
+    <button class="qbtn" data-dm="-1" data-id="${c.id}" ${q<=0?'disabled':''}>−</button>
+    <span class="inDeck">${q} / 2</span>
+    <button class="qbtn" data-dm="1" data-id="${c.id}" ${q>=2||dim?'disabled':''}>＋</button>
+    ${dim?'<span style="font-size:11px;color:#8a8471">非当前诗人</span>':''}
+    <button class="btn ghost" style="font-size:11px;padding:4px 8px;margin-left:auto" data-edit="${c.id}">编辑</button>
+  </div>`;
+}
+function renderDeckPage(){
+  $('#deckTitle').textContent=`我的卡组 · ${LEADERS[DECK_LEADER].name}`;
+  // leaders
+  $('#leaderPick').innerHTML=FACTIONS.map(p=>{const L=LEADERS[p];return `<div class="leaderCard ${p===DECK_LEADER?'sel':''}" data-leader="${p}">
+    <div class="ln">${esc(L.name)}</div><div class="lk">技·${esc(L.skill)}</div><div class="lt">${esc(L.text)}<br><span style="color:#8a8471">字段：${FACTION_FIELDS[p].join('/')}</span></div></div>`;}).join('');
+  $('#leaderPick').querySelectorAll('[data-leader]').forEach(el=>el.onclick=()=>{
+    if(el.dataset.leader!==DECK_LEADER&&Object.keys(DECK).length){ if(!confirm('切换诗人将清空当前卡组，确定？'))return; DECK={}; }
+    DECK_LEADER=el.dataset.leader; deckFilter.poet=DECK_LEADER; renderDeckPage(); saveStore();
+  });
+  deckFilter.poet=DECK_LEADER;
+  buildFilterBar($('#deckFilters'),deckFilter,renderDeckGrid,true);
+  // lock poet select to leader
+  const psel=$('#deckFilters [data-k="poet"]'); if(psel){psel.value=DECK_LEADER;psel.disabled=true;}
+  renderDeckGrid();
+  renderDeckSide();
+}
+function renderDeckGrid(){
+  const list=filterCards(deckFilter,DECK_LEADER);
+  $('#deckGrid').innerHTML=list.map(c=>cardHTML(c,{deckBtn:true})).join('')||`<div class="emptyHint">没有匹配的卡。</div>`;
+  $('#deckGrid').querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{changeDeck(+b.dataset.id,+b.dataset.dm);});
+  $('#deckGrid').querySelectorAll('[data-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();openEditor(+b.dataset.edit);});
+}
+function changeDeck(id,d){
+  const q=(DECK[id]||0)+d;
+  if(q<=0)delete DECK[id]; else if(q<=2)DECK[id]=q;
+  renderDeckGrid();renderDeckSide();saveStore();
+}
+function meterHTML(label,val,min,max,unit){
+  const ok=val>=min&&val<=max;const pct=Math.min(100,max?val/max*100:0);
+  return `<div class="meter ${ok?'':'bad'}"><span class="v">${val}${unit||''} ${ok?'✓':`(需${min}~${max})`}</span>${label}<div class="bar"><div class="fill" style="width:${pct}%"></div></div></div>`;
+}
+function renderDeckSide(){
+  const s=deckStats();
+  $('#deckMeters').innerHTML=
+    meterHTML('卡组张数',s.n,20,30,'张')+
+    meterHTML('总费用',s.cost,90,100,'')+
+    `<div class="meter"><span class="v">意象 ${s.img} · 志趣 ${s.spell}</span>类型构成</div>`;
+  const items=deckCards().sort((a,b)=>a.card.cost-b.card.cost||a.card.id-b.card.id);
+  $('#deckListBox').innerHTML=items.length?items.map(({card,qty})=>`<div class="dItem">
+    <span class="dcost">${card.cost}</span><span class="dn">《${esc(card.poem)}》<span style="color:#8a8471">${card.isImg?'意象'+(card.power!=null?' '+card.power:''):'志趣'}</span></span>
+    <span class="dq">×${qty}</span><button class="dx" data-id="${card.id}">−</button></div>`).join(''):`<div class="emptyHint" style="padding:24px">卡组为空，从左侧添加卡牌。</div>`;
+  $('#deckListBox').querySelectorAll('.dx').forEach(b=>b.onclick=()=>changeDeck(+b.dataset.id,-1));
+  const valid=s.n>=20&&s.n<=30&&s.cost>=90&&s.cost<=100;
+  $('#toBattle').disabled=!valid;
+  $('#toBattle').textContent=valid?'确认卡组，开始对战 →':`还需满足构筑规则（${s.n}张/${s.cost}费）`;
+}
+$('#clearDeck').onclick=()=>{DECK={};renderDeckPage();saveStore();};
+$('#autoDeck').onclick=()=>{autoFillDeck(DECK_LEADER,true);renderDeckPage();saveStore();toast('已自动补齐卡组');};
+$('#toBattle').onclick=()=>{startBattle();showPage('battle');};
+function autoFillDeck(poet,intoMine){
+  // 从该诗人卡里凑合法卡组：20~30 张、总费 90~100、同名≤2
+  const pool=CARDS.filter(c=>c.poet===poet);
+  const byDesc=[...pool].sort((a,b)=>b.cost-a.cost||a.id-b.id);
+  const byMid=[...pool].sort((a,b)=>Math.abs(a.cost-4)-Math.abs(b.cost-4)||a.id-b.id);
+  const deck={};let n=0,cost=0;
+  const add=c=>{const q=deck[c.id]||0;if(q>=2||n>=30)return false;deck[c.id]=q+1;n++;cost+=c.cost;return true;};
+  const rem=c=>{const q=deck[c.id]||0;if(q<=0)return false;deck[c.id]=q-1;if(!deck[c.id])delete deck[c.id];n--;cost-=c.cost;return true;};
+  const inDeck=()=>Object.keys(deck).map(id=>pool.find(c=>c.id==id));
+  // 1) 先铺到 24 张（偏中费）
+  let i=0;while(n<24&&i<byMid.length*3){if(!add(byMid[i%byMid.length]))i++;else i++;}
+  // 2) 把总费调进 [90,100]
+  let g=0;
+  while((cost<90||cost>100)&&g++<500){
+    if(cost<90){
+      if(n<30){const c=byDesc.find(x=>(deck[x.id]||0)<2);if(!c)break;add(c);}
+      else{const low=inDeck().sort((a,b)=>a.cost-b.cost)[0];const high=byDesc.find(x=>(deck[x.id]||0)<2&&x.cost>low.cost);if(low&&high){rem(low);add(high);}else break;}
+    }else{ // cost>100
+      if(n>20){const hi=inDeck().sort((a,b)=>b.cost-a.cost)[0];if(!rem(hi))break;}
+      else{const hi=inDeck().sort((a,b)=>b.cost-a.cost)[0];const low=byDesc.slice().reverse().find(x=>(deck[x.id]||0)<2&&x.cost<hi.cost);if(hi&&low){rem(hi);add(low);}else break;}
+    }
+  }
+  if(intoMine)DECK=deck;
+  return deck;
+}
+
+/* ============ 规则页 ============ */
+function renderRules(){
+  const kw=['冲','镇','罡','煞','铁衣','睡眠','独创','饮酒','影','苍生','边兵','残卷'];
+  $('#rulesBody').innerHTML=`
+  <div class="callout"><b>胜负</b>：三局两胜。每回合双方在场上召唤意象、发动志趣，回合结束时<b>比拼场上总诗力</b>，高者得 1 分（平局各得 1 分），率先 <b>2 分</b>者获胜。</div>
+  <div class="callout"><b>回合流程</b>：① 准备阶段（定先后手→抽牌：首回合各9张，之后各3张→可重铸至多3张）→ ② 主要阶段（先手起，轮流「召唤1意象 / 发动志趣 / 放弃跟牌」，双方都放弃则结束）→ ③ 结束阶段（结算诗力、得分、弃至手牌上限9、判定胜利）。</div>
+  <div class="callout"><b>场地</b>：每方最多 6 意象 + 6 志趣。<b>卡牌三类</b>：意象牌（诗力来源）、志趣牌（永续「嘲」/通常「诂」/速攻「净」）、诗人牌（每组1位，决定流派，技能消耗一次行动）。</div>
+  <div class="callout"><b>构筑</b>：主卡组 20~30 张、总费 90~100、同名卡≤2、单一诗人（或中立）。</div>
+  <h3 style="margin:18px 0 10px;color:var(--gold2)">术语关键词</h3>
+  <div class="glossaryGrid">${kw.map(k=>`<div class="gloss"><div class="gk">${k}</div><div class="gv">${esc(GLOSSARY[k]||'')}</div></div>`).join('')}</div>`;
+}
+
+/* ============ 对战引擎 ============ 见下方 battle.js 区块 */
+</script>
+<script>
+/* =====================================================================
+   对战引擎（昆特式回合制 + 积木执行）
+   ===================================================================== */
+let G=null;   // game state
+function makeRuntimeDeck(deckMap,poet){
+  const arr=[];for(const id in deckMap){const c=CARDS.find(x=>x.id==id);for(let i=0;i<deckMap[id];i++)arr.push(instCard(c));}
+  return shuffle(arr);
+}
+let _uid=0;
+function instCard(c){return {uid:++_uid, ref:c, poem:c.poem, verse:c.verse, cost:c.cost, isImg:c.isImg, type:c.type, subN:c.subN, field:c.field, poet:c.poet, base:c.power||0, power:c.power||0, buff:0, kw:new Set(), sleep:false, fx:c.fx};}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function newSide(name,deckMap,poet,human){
+  return {name,human,poet,leader:LEADERS[poet],deck:makeRuntimeDeck(deckMap,poet),hand:[],img:[],spell:[],grave:[],
+    score:0,passed:false,wine:0,leaderUsed:false};
+}
+function aiDeck(){
+  // 敌方随机选一位诗人自动组卡
+  const p=FACTIONS[Math.floor(Math.random()*FACTIONS.length)];
+  return {map:autoFillDeck(p,false),poet:p};
+}
+function startBattle(){
+  const s=deckStats();
+  if(!(s.n>=20&&s.n<=30&&s.cost>=90&&s.cost<=100)){toast('卡组不合法');return;}
+  const ai=aiDeck();
+  G={me:newSide('我方',DECK,DECK_LEADER,true), foe:newSide('对方',ai.map,ai.poet,false),
+     round:0, first:null, turn:null, phase:'prep', over:false, log:[]};
+  gLog(`<b>对战开始！</b>我方【${LEADERS[DECK_LEADER].name}】 vs 对方【${LEADERS[ai.poet].name}】。三局两胜。`);
+  startRound();
+}
+function gLog(h){G.log.unshift(h);const box=$('#battleLog');if(box)box.innerHTML=G.log.slice(0,60).map(x=>`<p>${x}</p>`).join('');}
+function bothScore(){return `${G.me.score} : ${G.foe.score}`;}
+function startRound(){
+  G.round++;
+  for(const s of [G.me,G.foe]){s.img=[];s.spell=[];s.passed=false;s.leaderUsed=false;}
+  // 先后手
+  if(G.round===1)G.first=Math.random()<0.5?'me':'foe';
+  else G.first=G._lastWinner||G.first;
+  // 抽牌
+  const dn=G.round===1?9:3;
+  for(const s of [G.me,G.foe])drawN(s,dn);
+  G.phase='main';G.turn=G.first;
+  gLog(`<b>第 ${G.round} 回合 · 准备阶段</b>：双方各抽 ${dn} 张（先手：${G.first==='me'?'我方':'对方'}）。`);
+  if(G.turn==='foe'&&!NET.on)setTimeout(aiTurn,650);
+  renderBattle();
+}
+function drawN(s,n){let c=0;while(n-->0&&s.deck.length){s.hand.push(s.deck.shift());c++;}return c;}
+function other(who){return who==='me'?G.foe:G.me;}
+function sideOf(who){return who==='me'?G.me:G.foe;}
+function powerOf(u){return Math.max(0,u.base+u.buff);}
+function boardPower(s){
+  let p=0;for(const u of s.img)p+=powerOf(u);
+  // 持续志趣的诗力加成（简化：永续志趣若含 BUFF 己方所有意象，已在召唤时作用，这里只统计意象）
+  return p;
+}
+function applyAuras(){ /* 重算镇/持续（简化：召唤时一次性结算，这里仅确保衍生物power不为负） */ }
+
+/* ===== 积木执行引擎 ===== */
+function resolveTargets(ctx,targetSpec){
+  const {self,foe}=ctx;let list=[];
+  const T=targetSpec||'一个意象';
+  const pick=(arr,mode)=>{if(!arr.length)return [];if(/所有/.test(mode))return arr.slice();
+    if(/最高/.test(mode))return [arr.reduce((a,b)=>powerOf(b)>=powerOf(a)?b:a)];
+    if(/最低/.test(mode))return [arr.reduce((a,b)=>powerOf(b)<=powerOf(a)?b:a)];
+    return [arr[Math.floor(Math.random()*arr.length)]];};
+  if(T==='自身')return ctx.sourceUnit?[ctx.sourceUnit]:[];
+  if(/对方/.test(T))list=pick(foe.img,T);
+  else if(/己方|自(己|身)/.test(T))list=pick(self.img,T);
+  else list=pick(foe.img.length?foe.img:self.img,T); // 泛指默认打对方
+  return list;
+}
+function execBlocks(fx,ctx){
+  const notes=[];
+  for(const b of fx.blocks){
+    const op=b.op,s=b.s||{};
+    try{
+      if(op==='DRINK'){ctx.self.wine=(ctx.self.wine||0)+(+s.n||1);notes.push(`饮酒${s.n}`);}
+      else if(op==='DRAW'){const tgt=s.side==='对方'?ctx.foe:(s.side==='双方'?null:ctx.self);
+        if(tgt){const c=drawN(tgt,+s.n||1);notes.push(`${tgt===ctx.self?'我方':'对方'}抽${c}`);}
+        else{drawN(ctx.self,+s.n||1);drawN(ctx.foe,+s.n||1);notes.push(`双方各抽${s.n}`);}}
+      else if(op==='DISCARD'){const tgt=s.side==='对方'?ctx.foe:ctx.self;let k=+s.n||1;while(k-->0&&tgt.hand.length){tgt.grave.push(tgt.hand.pop());}notes.push(`弃${s.n}`);}
+      else if(op==='MILL'){const tgt=s.side==='对方'?ctx.foe:ctx.self;let k=+s.n||1;while(k-->0&&tgt.deck.length){tgt.grave.push(tgt.deck.shift());}notes.push(`磨${s.n}`);}
+      else if(op==='DAMAGE'){const ts=resolveTargets(ctx,s.target);for(const u of ts)dealDamage(u,+s.n||1,ctx);notes.push(`伤害${s.n}×${ts.length}`);}
+      else if(op==='BUFF'){const ts=resolveTargets(ctx,s.target);const d=(s.sign==='-'?-1:1)*(+s.n||1);for(const u of ts)u.buff+=d;notes.push(`诗力${s.sign}${s.n}×${ts.length}`);}
+      else if(op==='DOUBLE'){const ts=resolveTargets(ctx,s.target);for(const u of ts)u.buff+=powerOf(u);notes.push(`翻倍×${ts.length}`);}
+      else if(op==='DESTROY'){const ts=resolveTargets(ctx,s.target);for(const u of ts)destroyUnit(u,ctx);notes.push(`破坏×${ts.length}`);}
+      else if(op==='BOUNCE'){const ts=resolveTargets(ctx,s.target);for(const u of ts)bounceUnit(u,ctx);notes.push(`回手×${ts.length}`);}
+      else if(op==='TOKEN'){const n=+s.n||1;for(let i=0;i<n;i++)summonToken(ctx.self,s.token);notes.push(`生成${n}个${s.token}`);}
+      else if(op==='REVIVE'){let n=+s.n||1;const imgs=ctx.self.grave.filter(c=>c.isImg);for(const c of imgs){if(n<=0)break;if(ctx.self.img.length>=6)break;ctx.self.grave.splice(ctx.self.grave.indexOf(c),1);const u=c;u.buff=0;u.sleep=false;ctx.self.img.push(u);n--;}notes.push('苏生');}
+      else if(op==='GRANT'){const ts=resolveTargets(ctx,s.target);for(const u of ts){if(u.kw.has('罡'))continue;if(s.keyword==='睡眠')u.sleep=true;else u.kw.add(s.keyword);}notes.push(`赋予${s.keyword}×${ts.length}`);}
+      else if(op==='CONSUME'){if(s.res==='酒')ctx.self.wine=Math.max(0,(ctx.self.wine||0)-(+s.n||1));notes.push(`消耗${s.n}${s.res}`);}
+      else if(op==='MOVE'){moveSelect(ctx,s);notes.push('移动');}
+      else{notes.push('〔'+(s.raw||OPS[op].label)+'〕');} // TEXT/COND：手动结算，仅记录
+    }catch(e){notes.push('?');}
+  }
+  return notes;
+}
+function moveSelect(ctx,s){
+  const from=s.from,to=s.to;const self=ctx.self;
+  let srcArr= from==='卡组'||from==='牌库顶'?self.deck: from==='墓地'?self.grave: from==='手卡'?self.hand: from==='场上'?self.img:null;
+  if(!srcArr||!srcArr.length)return;
+  let n=+s.n||1;const picks=[];
+  for(let i=0;i<srcArr.length&&picks.length<n;i++){const c=srcArr[i];if(s.filter==='意象'&&!c.isImg)continue;if(s.filter==='志趣'&&c.isImg)continue;picks.push(c);}
+  for(const c of picks){srcArr.splice(srcArr.indexOf(c),1);
+    if(to==='手卡')self.hand.push(c); else if(to==='墓地')self.grave.push(c); else if(to==='场上'){if(c.isImg&&self.img.length<6)self.img.push(c);else self.grave.push(c);} else self.deck.push(c);}
+}
+function dealDamage(u,amt,ctx){
+  if(u.kw.has('罡'))return;
+  if(u.kw.has('铁衣')){u.kw.delete('铁衣');gLog(`　${u.poem}的「铁衣」抵御了伤害。`);return;}
+  u.buff-=amt;
+  if(powerOf(u)<=0)destroyUnit(u,ctx);
+}
+function destroyUnit(u,ctx){
+  if(u.kw.has('罡'))return;
+  if(u.kw.has('铁衣')){u.kw.delete('铁衣');gLog(`　${u.poem}的「铁衣」抵御了破坏。`);return;}
+  const s=findOwner(u);if(!s)return;
+  const idx=s.img.indexOf(u);if(idx<0)return;s.img.splice(idx,1);s.grave.push(u.ref?u:u);
+  // 煞：离场触发
+  if(u.fx&&u.fx.trigger&&u.fx.trigger.startsWith('煞')&&!u.sleep){
+    const ctx2={self:s,foe:other(s===G.me?'me':'foe'),sourceUnit:null};
+    const nt=execBlocks(u.fx,ctx2);gLog(`　【煞】${u.poem}：${nt.join('，')||'—'}`);
+  }
+}
+function findOwner(u){if(G.me.img.includes(u))return G.me;if(G.foe.img.includes(u))return G.foe;return null;}
+function bounceUnit(u,ctx){const s=findOwner(u);if(!s)return;const i=s.img.indexOf(u);if(i<0)return;s.img.splice(i,1);u.buff=0;u.sleep=false;u.kw.delete('铁衣');s.hand.push(u.ref?u:u);}
+function summonToken(s,name){if(s.img.length>=6)return;const power=1;s.img.push({uid:++_uid,poem:name,verse:'衍生物',cost:0,isImg:true,type:'意象',subN:'',field:'衍生物',poet:s.poet,base:power,power,buff:0,kw:new Set(),sleep:false,token:true,fx:{trigger:'',blocks:[]}});}
+
+/* ===== 出牌 ===== */
+function canPlay(s,card){
+  if(card.isImg)return s.img.length<6;
+  return s.spell.length<6;
+}
+function playCard(who,card,fromAI){
+  const s=sideOf(who),o=other(who);
+  const idx=s.hand.indexOf(card);if(idx<0)return;s.hand.splice(idx,1);
+  const ctx={self:s,foe:o,sourceUnit:card};
+  if(card.isImg){
+    s.img.push(card);
+    gLog(`<b>${s.name}</b>召唤意象《${card.poem}》(战力${card.power||0})。`);
+    // 冲/登场
+    if(card.fx.trigger&&(card.fx.trigger.startsWith('冲')||card.fx.trigger==='效果')){
+      const nt=execBlocks(card.fx,ctx);if(nt.length)gLog(`　【${card.fx.trigger.replace(/\(.*\)/,'')||'登场'}】${nt.join('，')}`);
+    } else if(card.fx.trigger.startsWith('镇')){
+      const nt=execBlocks(card.fx,ctx);if(nt.length)gLog(`　【镇】${nt.join('，')}`);
+    }
+  } else {
+    gLog(`<b>${s.name}</b>发动志趣《${card.poem}》。`);
+    const nt=execBlocks(card.fx,ctx);if(nt.length)gLog(`　${nt.join('，')}`);
+    if(card.subN==='永续')s.spell.push(card); else s.grave.push(card);
+  }
+  afterAction(who);
+}
+function useLeader(who){
+  const s=sideOf(who),o=other(who);
+  if(s.leaderUsed)return;s.leaderUsed=true;
+  gLog(`<b>${s.name}</b>发动诗人技【${s.leader.skill}】。`);
+  const nt=execBlocks(s.leader.fx,{self:s,foe:o,sourceUnit:null});if(nt.length)gLog(`　${nt.join('，')}`);
+  afterAction(who);
+}
+function passTurn(who){
+  const s=sideOf(who);s.passed=true;gLog(`<b>${s.name}</b>放弃跟牌。`);
+  afterAction(who,true);
+}
+function afterAction(who,passed){
+  renderBattle();
+  if(G.me.passed&&G.foe.passed){return endRound();}
+  // 轮转：若对方未pass则交给对方；否则同一方继续
+  let next=other(who)===G.me?'me':'foe';
+  if(sideOf(next).passed)next=who; // 对方已放弃，当前方继续行动
+  G.turn=next;
+  renderBattle();
+  if(G.turn==='foe'&&!G.over&&!NET.on)setTimeout(aiTurn,700);
+}
+function aiTurn(){
+  if(G.over||G.turn!=='foe')return;
+  const s=G.foe;
+  if(s.passed){return;}
+  // 简单AI：能召唤高战力意象就召唤；否则发动志趣；手牌空或场面已优且落后不多则放弃
+  const playable=s.hand.filter(c=>canPlay(s,c));
+  const myP=boardPower(G.foe),opP=boardPower(G.me);
+  // 若已明显领先且对方已pass，则pass锁分
+  if(G.me.passed&&myP>opP){return passTurn('foe');}
+  if(!playable.length){return passTurn('foe');}
+  // 优先意象（按战力），否则志趣
+  const imgs=playable.filter(c=>c.isImg).sort((a,b)=>(b.power||0)-(a.power||0));
+  let pick=null;
+  if(imgs.length)pick=imgs[0];
+  else pick=playable[0];
+  // 有一定概率用诗人技
+  if(!s.leaderUsed&&Math.random()<0.3){return useLeader('foe');}
+  playCard('foe',pick,true);
+}
+function endRound(){
+  G.phase='end';
+  const mp=boardPower(G.me),fp=boardPower(G.foe);
+  let winner=null;
+  if(mp>fp){G.me.score++;winner='me';gLog(`<b>第${G.round}回合结束</b>：我方诗力 ${mp} > 对方 ${fp}，我方 +1 分。`);}
+  else if(fp>mp){G.foe.score++;winner='foe';gLog(`<b>第${G.round}回合结束</b>：对方诗力 ${fp} > 我方 ${mp}，对方 +1 分。`);}
+  else {G.me.score++;G.foe.score++;winner=null;gLog(`<b>第${G.round}回合结束</b>：诗力相同(${mp})，双方各 +1 分。`);}
+  G._lastWinner=winner||G.first;
+  // 卡送墓
+  for(const s of [G.me,G.foe]){s.grave.push(...s.img,...s.spell);s.img=[];s.spell=[];
+    // 弃到手牌上限9
+    while(s.hand.length>9)s.grave.push(s.hand.pop());}
+  renderBattle();
+  if(G.me.score>=2||G.foe.score>=2){
+    G.over=true;const win=G.me.score>=2&&G.me.score>G.foe.score?'我方':(G.foe.score>=2&&G.foe.score>G.me.score?'对方':'双方');
+    gLog(`<b>★ 对战结束：${win==='双方'?'战平':win+'获胜'}（${bothScore()}）★</b>`);
+    renderBattle();return;
+  }
+  setTimeout(startRound,1200);
+}
+
+/* ===== 对战渲染 ===== */
+function renderBattlePage(){
+  if(!G){$('#battleEmpty').classList.remove('hidden');$('#battleArea').classList.add('hidden');return;}
+  $('#battleEmpty').classList.add('hidden');$('#battleArea').classList.remove('hidden');renderBattle();
+}
+function unitHTML(u){
+  const kws=[...u.kw].map(k=>`<span class="k">${k}</span>`).join('')+(u.sleep?'<span class="k">睡</span>':'');
+  return `<div class="unit ${u.sleep?'sleep':''} ${u.kw.has('罡')?'gang':''}">
+    <div class="up">${powerOf(u)}</div><div class="un">《${esc(u.poem)}》</div>
+    <div class="uv">${esc(u.verse||'')}</div><div class="ukw">${kws}</div></div>`;
+}
+function spellHTML(u){return `<div class="unit spellUnit"><div class="un">《${esc(u.poem)}》</div><div class="uv">${esc(u.subN||'')}志趣</div></div>`;}
+function renderBattle(){
+  if(!G)return;
+  const mp=boardPower(G.me),fp=boardPower(G.foe);
+  $('#scoreBar').innerHTML=`
+    <div class="sp"><div class="nm">我方 · ${esc(G.me.poet)}</div><div class="pts">${[0,1].map(i=>`<span class="pdot ${G.me.score>i?'win':''}"></span>`).join('')}</div></div>
+    <div class="powr">${mp}</div><div class="vs">诗力</div><div class="powr">${fp}</div>
+    <div class="sp"><div class="nm">对方 · ${esc(G.foe.poet)}</div><div class="pts">${[0,1].map(i=>`<span class="pdot ${G.foe.score>i?'win':''}"></span>`).join('')}</div></div>
+    <div class="round" style="margin-left:20px">第 ${G.round} 回合<br>比分 ${bothScore()}</div>`;
+  $('#enemyImg').innerHTML=G.foe.img.map(unitHTML).join('')||'<span style="color:#8a8471;font-size:12px">（空）</span>';
+  $('#enemySpell').innerHTML=G.foe.spell.map(spellHTML).join('')||'<span style="color:#8a8471;font-size:12px">（空）</span>';
+  $('#myImg').innerHTML=G.me.img.map(unitHTML).join('')||'<span style="color:#8a8471;font-size:12px">（空）</span>';
+  $('#mySpell').innerHTML=G.me.spell.map(spellHTML).join('')||'<span style="color:#8a8471;font-size:12px">（空）</span>';
+  $('#enemyInfo').textContent=`手牌 ${G.foe.hand.length} · 牌库 ${G.foe.deck.length} · 墓 ${G.foe.grave.length}`;
+  $('#myInfo').textContent=`手牌 ${G.me.hand.length} · 牌库 ${G.me.deck.length} · 墓 ${G.me.grave.length} · 酒 ${G.me.wine||0}`;
+  const myTurn=G.turn==='me'&&!G.over&&!G.me.passed;
+  $('#turnFlag').innerHTML=G.over?'对战结束':(G.me.passed&&!G.foe.passed?'我方已放弃跟牌，等待对方…':(myTurn?'▶ 轮到你行动：召唤意象 / 发动志趣 / 放弃':'对方行动中…'));
+  // hand
+  $('#handCount').textContent=G.me.hand.length;
+  $('#myHand').innerHTML=G.me.hand.map((c,i)=>{
+    const ok=myTurn&&canPlay(G.me,c);
+    return `<div class="handCard ${ok?'':'dis'}" data-h="${i}">
+      <div class="hn">《${esc(c.poem)}》</div>
+      <div class="hmeta"><span class="tag" style="font-size:9px">${c.cost}费</span>${c.isImg?`<span class="tag pw" style="font-size:9px">战${c.power||0}</span>`:`<span class="tag" style="font-size:9px">${esc(c.subN)}志趣</span>`}<span class="tag field" style="font-size:9px">${esc(c.field)}</span></div>
+      <div class="heff">${esc(fxToText(c.fx))}</div></div>`;
+  }).join('')||'<span style="color:#8a8471;padding:10px">手牌为空</span>';
+  $('#myHand').querySelectorAll('.handCard').forEach(el=>{
+    if(el.classList.contains('dis'))return;
+    el.onclick=()=>{const c=G.me.hand[+el.dataset.h];if(c)myAct('play',c.uid);};
+  });
+  // controls
+  const canAgain=!NET.on || NET.host;   // 联机时仅房主可重开
+  $('#battleCtrl').innerHTML=G.over
+    ?`${canAgain?`<button class="btn" id="againBtn">再来一局</button>`:`<button class="btn" disabled>等待房主重开…</button>`}<button class="btn ghost" id="backDeckBtn">返回组卡组</button>`
+    :`<button class="btn ghost" id="leaderBtn" ${(!myTurn||G.me.leaderUsed)?'disabled':''}>诗人技·${esc(G.me.leader.skill)}</button>
+      <button class="btn" id="passBtn" ${myTurn?'':'disabled'}>放弃跟牌</button>`;
+  const lb=$('#leaderBtn');if(lb)lb.onclick=()=>myAct('leader');
+  const pb=$('#passBtn');if(pb)pb.onclick=()=>myAct('pass');
+  const ab=$('#againBtn');if(ab)ab.onclick=()=>{ NET.on?startOnlineBattle():startBattle(); };
+  const bd=$('#backDeckBtn');if(bd)bd.onclick=()=>showPage(NET.on?'online':'deck');
+  $('#battleLog').innerHTML=G.log.slice(0,60).map(x=>`<p>${x}</p>`).join('');
+  // 房主广播权威状态给访客
+  if(NET.on&&NET.host){netSend({type:'state',st:serGameForGuest()});}
+}
+
+/* ============ 联机对战（PeerJS：远程房号 P2P，房主权威） ============ */
+const NET={on:false,host:false,peer:null,conn:null,foeDeck:null,code:''};
+function updateBadge(){const b=$('#netBadge');if(!b)return;if(NET.on){b.classList.remove('off');b.textContent=(NET.host?'房主':'访客')+' · 已联机'+(NET.code?(' · '+NET.code):'');}else b.classList.add('off');}
+function netStatus(h){const el=$('#netStatus');if(el)el.innerHTML=h;updateBadge();}
+function netSend(o){try{if(NET.conn&&NET.conn.open)NET.conn.send(o);}catch(e){}}
+function validDeckNow(){const s=deckStats();return s.n>=20&&s.n<=30&&s.cost>=90&&s.cost<=100;}
+function sanitizeCode(c){return (c||'').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24);}
+function cleanupNet(){try{NET.conn&&NET.conn.close();}catch(e){}try{NET.peer&&NET.peer.destroy();}catch(e){}NET.peer=NET.conn=null;NET.on=false;updateBadge();}
+// —— 状态序列化（Set→{__set}，剔除 ref）——
+function serGame(){return JSON.stringify(G,(k,v)=>{ if(k==='ref')return undefined; if(v instanceof Set)return {__set:[...v]}; return v; });}
+function serGameForGuest(){ const o=JSON.parse(serGame());
+  o.me.hand=o.me.hand.map(()=>({hidden:true}));   // 隐藏房主手牌具体内容
+  o.me.deck=o.me.deck.map(()=>({hidden:true})); o.foe.deck=o.foe.deck.map(()=>({hidden:true}));
+  return JSON.stringify(o); }
+function deserGame(str){return JSON.parse(str,(k,v)=>{ if(v&&typeof v==='object'&&Array.isArray(v.__set))return new Set(v.__set); return v; });}
+// —— 访客：接收房主权威状态，做「视角互换」后渲染 ——
+function applyNetState(str){
+  const st=deserGame(str);
+  const me=st.foe, foe=st.me;                       // 视角互换：房主的 foe 即访客自己
+  const turn= st.turn==='me'?'foe':(st.turn==='foe'?'me':st.turn);
+  G=Object.assign({},st,{me,foe,turn});
+  if(curPage!=='battle')showPage('battle');
+  $('#battleEmpty').classList.add('hidden');$('#battleArea').classList.remove('hidden');
+  renderBattle();
+}
+// —— 房主：开始联机对战 ——
+function startOnlineBattle(){
+  if(!NET.foeDeck){toast('未收到对方卡组');return;}
+  const meL=DECK_LEADER, foeL=NET.foeDeck.leader;
+  G={me:newSide('我方',DECK,meL,true), foe:newSide('对方',NET.foeDeck.deck,foeL,false),
+     round:0,first:null,turn:null,phase:'prep',over:false,log:[]};
+  gLog(`<b>联机对战开始！</b>我方【${LEADERS[meL].name}】 vs 对方【${LEADERS[foeL].name}】。三局两胜。`);
+  startRound();
+}
+function hostApplyAct(m){
+  if(!G||!NET.host)return;
+  if(G.turn!=='foe'||G.over||G.foe.passed)return;   // 仅在访客回合接受其动作
+  if(m.act==='play'){const c=G.foe.hand.find(x=>x.uid===m.uid);if(c)playCard('foe',c);}
+  else if(m.act==='leader')useLeader('foe');
+  else if(m.act==='pass')passTurn('foe');
+}
+// —— 本地/房主直接执行，访客把动作发给房主 ——
+function myAct(kind,uid){
+  if(!G)return;
+  if(NET.on&&!NET.host){ if(G.turn!=='me'||G.over||G.me.passed)return; netSend({type:'act',act:kind,uid}); return; }
+  if(G.turn!=='me'||G.over||G.me.passed)return;
+  if(kind==='play'){const c=G.me.hand.find(x=>x.uid===uid);if(c)playCard('me',c);}
+  else if(kind==='leader')useLeader('me');
+  else if(kind==='pass')passTurn('me');
+}
+function onNetData(m){
+  try{
+    if(NET.host){
+      if(m.type==='hello'){NET.foeDeck={deck:m.deck,leader:m.leader};netStatus('<b style="color:#7fd18a">对方已加入（'+LEADERS[m.leader].name+'）！</b>对战开始。');startOnlineBattle();showPage('battle');}
+      else if(m.type==='act')hostApplyAct(m);
+    }else{
+      if(m.type==='state')applyNetState(m.st);
+    }
+  }catch(e){if(G)gLog('网络数据处理异常：'+esc(e.message));}
+}
+function setupConn(c){
+  c.on('open',()=>{NET.on=true;updateBadge();
+    if(NET.host)netStatus('<b style="color:#7fd18a">对方已连接！</b>等待对方卡组…');
+    else{netStatus('<b style="color:#7fd18a">已连上房主！</b>发送我的卡组…');netSend({type:'hello',deck:DECK,leader:DECK_LEADER});}
+  });
+  c.on('data',onNetData);
+  c.on('close',()=>{NET.on=false;updateBadge();netStatus('<span class="warn">连接已断开。</span>');if(G&&!G.over){G.over=true;gLog('<b>⚠ 对方断开连接，对战中止。</b>');renderBattle();}});
+  c.on('error',()=>{});
+}
+function hostRoom(){
+  let code=sanitizeCode($('#hostCode').value); if(!code){code='tang'+Math.floor(Math.random()*9000+1000);$('#hostCode').value=code;}
+  if(typeof Peer==='undefined'){netStatus('<span class="warn">PeerJS 未能加载（需要联网访问 unpkg）。</span>');return;}
+  if(!validDeckNow()){netStatus('<span class="warn">请先到「组卡组」确认合法卡组（20~30张 / 费90~100）。</span>');return;}
+  cleanupNet();NET.host=true;NET.code=code;
+  netStatus('创建房间中… 房号 <b>'+esc(code)+'</b>');
+  NET.peer=new Peer('tbt-'+code);
+  NET.peer.on('open',()=>netStatus('✅ 房间已就绪：房号 <b>'+esc(code)+'</b>。把它告诉对方，等待加入…'));
+  NET.peer.on('connection',c=>{NET.conn=c;setupConn(c);});
+  NET.peer.on('error',e=>netStatus('<span class="warn">错误：'+esc(e.type)+'（房号可能被占用，换一个更独特的房号）</span>'));
+}
+function joinRoom(){
+  const code=sanitizeCode($('#joinCode').value);
+  if(!code){netStatus('<span class="warn">请输入房号。</span>');return;}
+  if(typeof Peer==='undefined'){netStatus('<span class="warn">PeerJS 未能加载（需要联网访问 unpkg）。</span>');return;}
+  if(!validDeckNow()){netStatus('<span class="warn">请先到「组卡组」确认合法卡组（20~30张 / 费90~100）。</span>');return;}
+  cleanupNet();NET.host=false;NET.code=code;
+  netStatus('连接房间 <b>'+esc(code)+'</b> 中…');
+  NET.peer=new Peer();
+  NET.peer.on('open',()=>{const c=NET.peer.connect('tbt-'+code,{reliable:true});NET.conn=c;setupConn(c);});
+  NET.peer.on('error',e=>netStatus('<span class="warn">错误：'+esc(e.type)+'（房号不存在 / 网络受限，稍后重试）</span>'));
+}
+function renderOnlinePage(){
+  const s=deckStats();const ok=validDeckNow();
+  $('#onlineDeckInfo').innerHTML=`我的出战卡组：<b>${esc(LEADERS[DECK_LEADER].name)}</b> · ${s.n} 张 · 总费 ${s.cost} · `+
+    (ok?'<span style="color:#7fd18a">合法 ✓ 可联机</span>':'<span style="color:#f0a24a">不合法，请先到「组卡组」调整（20~30张 / 费90~100）</span>');
+  updateBadge();
+}
+$('#hostBtn').onclick=hostRoom;
+$('#joinBtn').onclick=joinRoom;
+$('#netDisc').onclick=()=>{cleanupNet();netStatus('已断开。');};
+
+/* ============ 导入/导出/恢复 ============ */
+$('#exportBtn').onclick=()=>{
+  const fx={};for(const c of CARDS)fx[c.id]=c.fx;
+  const blob=new Blob([JSON.stringify({fx,deck:DECK,leader:DECK_LEADER},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='推背唐_旧版本_卡表.json';a.click();
+};
+$('#importBtn').onclick=()=>{
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json';
+  inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{const s=JSON.parse(r.result);if(s.fx)for(const c of CARDS){if(s.fx[c.id]){c.fx=s.fx[c.id];c._edited=true;}}
+      if(s.deck)DECK=s.deck;if(s.leader)DECK_LEADER=s.leader;saveStore();showPage(curPage);toast('导入成功');}catch(e){toast('导入失败：'+e.message);}};
+    r.readAsText(f);};
+  inp.click();
+};
+$('#resetBtn').onclick=()=>{if(!confirm('恢复所有卡的默认效果并清空卡组？'))return;localStorage.removeItem(STORE_KEY);normalize();DECK={};DECK_LEADER='李白';showPage(curPage);toast('已恢复默认');};
+
+/* ============ 启动 ============ */
+normalize();loadStore();showPage('library');
+</script>
+</body>
+</html>

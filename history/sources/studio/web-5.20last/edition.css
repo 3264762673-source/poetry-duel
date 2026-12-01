@@ -1,0 +1,42 @@
+/* 5.18 display-only edition chrome. No gameplay layout or card renderer overrides. */
+html[data-poem-edition="original"] nav#nav::after{
+  content:"4.7 ORIGINAL RULESET  //  5.18 ART EDITION";
+}
+
+html[data-poem-edition="original"] #page-home .homeWrap::before{
+  content:"04.7";
+}
+
+html[data-poem-edition="original"] #page-home .homeWrap::after{
+  content:"ORIGINAL RULESET / 05.18";
+}
+
+html[data-poem-edition="original"] .editionTag::after{
+  content:" · 原典";
+}
+
+html[data-poem-edition="original"] .editionTag{
+  letter-spacing:.12em;
+}
+
+html[data-poem-edition="balanced"] nav#nav::after{
+  content:"5.20last  //  5.12 RULES + BALANCED VALUES";
+}
+
+html[data-poem-edition="balanced"] #page-home .homeWrap::before{
+  content:"5.20last";
+}
+
+html[data-poem-edition="balanced"] #page-home .homeWrap::after{
+  content:"古风典藏 / 5.20last";
+}
+
+html[data-poem-edition="balanced"] .editionTag{
+  color:#0c1b27;
+  background:linear-gradient(90deg,#91d8ff,#9fe3bf);
+  letter-spacing:.12em;
+}
+
+html[data-poem-edition="balanced"] .editionTag::after{
+  content:" · 衡制";
+}

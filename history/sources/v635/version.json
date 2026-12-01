@@ -1,0 +1,21 @@
+{
+  "version": "6.35test",
+  "baseline": "6.3-balance-r2",
+  "rules": "5.12",
+  "three": "0.185.1",
+  "blender": "4.2.0",
+  "runtime": "v24.20.0",
+  "models": "web-6.35test/models",
+  "artFiles": 648,
+  "offlineSolo": true,
+  "heroStats": "fixed-base",
+  "drawerMs": 300,
+  "chainHints": true,
+  "tableEffects": true,
+  "mechanicsChanged": false,
+  "cardProfile": "card-profile-635.js",
+  "entry": "home",
+  "designArchetypes": 12,
+  "finalPairedGames": 6120,
+  "verseEffectsChanged": 263
+}

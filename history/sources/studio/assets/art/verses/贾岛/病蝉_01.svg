@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="18" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="198" cy="112" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,396 75,390 150,438 225,420 300,409 375,392 450,390 525,406 600,448 600,760 0,760" fill="#173e2a" opacity="0.18"/><polygon points="0,542 0,448 75,445 150,501 225,460 300,454 375,446 450,445 525,485 600,474 600,760 0,760" fill="#173e2a" opacity="0.30"/><polygon points="0,584 0,501 75,532 150,560 225,539 300,504 375,500 450,532 525,552 600,514 600,760 0,760" fill="#173e2a" opacity="0.42"/><polygon points="0,626 0,555 75,603 150,585 225,574 300,557 375,555 450,571 525,613 600,594 600,760 0,760" fill="#173e2a" opacity="0.54"/>
+<path d="M90,363.0 Q86.1,386.4 90,420.2" stroke="#17211f" stroke-width="4.68" fill="none"/><circle cx="106" cy="101.15" r="8.120000000000001" fill="#7ed39d"/><path d="M106,109.85 L92.08,146.1 L119.92,146.1 Z" fill="#7ed39d" opacity=".72"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#7ed39d" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">病蝉</text>
+<text x="76" y="710" fill="#7ed39d" font-size="17" font-family="serif">病蝉飞不得，向我掌中行。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">贾岛</text>
+<text x="78" y="94" fill="#7ed39d" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

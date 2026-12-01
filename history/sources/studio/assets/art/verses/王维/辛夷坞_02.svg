@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="80" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="488" cy="145" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,406 75,448 150,429 225,410 300,392 375,446 450,397 525,406 600,440 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,485 75,474 150,464 225,455 300,478 375,473 450,448 525,453 600,470 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,552 75,514 150,541 225,505 300,548 375,514 450,533 525,536 600,512 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,613 75,594 150,575 225,557 300,611 375,562 450,571 525,605 600,593 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<path d="M443.2,150 L471.8,105.8 L490,127.9 L508.2,98 L536.8,150 Z" fill="#17211f" opacity=".38"/><path d="M53.8,149 L85.7,99.7 L106,124.35 L126.3,91 L158.2,149 Z" fill="#ef7566" opacity=".38"/><circle cx="106.0" cy="356.8" r="12.2" fill="#17211f" opacity=".72"/><circle cx="124.3" cy="370.1" r="12.2" fill="#17211f" opacity=".72"/><circle cx="117.3" cy="391.5" r="12.2" fill="#17211f" opacity=".72"/><circle cx="94.7" cy="391.5" r="12.2" fill="#17211f" opacity=".72"/><circle cx="87.7" cy="370.1" r="12.2" fill="#17211f" opacity=".72"/><circle cx="106" cy="376" r="7.04" fill="#f8e4a8"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">辛夷坞</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">山中发红萼。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">王维</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="37" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="501" cy="279" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,435 75,451 150,437 225,419 300,417 375,425 450,402 525,399 600,415 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,499 75,507 150,500 225,491 300,458 375,494 450,483 525,481 600,457 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,559 75,531 150,559 225,555 300,506 375,524 450,519 525,550 600,506 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,616 75,602 150,584 225,582 300,590 375,567 450,564 525,580 600,558 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<path d="M427.2,146 L455.8,101.8 L474,123.9 L492.2,94 L520.8,146 Z" fill="#17211f" opacity=".38"/><circle cx="362" cy="361.15" r="8.120000000000001" fill="#ef7566"/><path d="M362,369.85 L348.08,406.1 L375.92,406.1 Z" fill="#ef7566" opacity=".72"/><path d="M218,331.2 L223.76,408 L212.24,408 Z" fill="#17211f" opacity=".85"/><path d="M200.4,390.4 L235.6,390.4" stroke="#17211f" stroke-width="4.48"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">剑客</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">今日把示君，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">贾岛</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

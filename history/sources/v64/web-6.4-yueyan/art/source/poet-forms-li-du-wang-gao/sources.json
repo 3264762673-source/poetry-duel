@@ -1,0 +1,287 @@
+{
+  "root": "art",
+  "generator": "image_gen.imagegen",
+  "comfyReferenceUsage": "The existing ComfyUI draft PNG for each poet was passed to the image generator as a visual input.",
+  "extraction": {
+    "bodyPadding": 12,
+    "alphaLowerCutoff": 12,
+    "alphaOpaqueAt": 252,
+    "faceCropSide": 216,
+    "faceAnchorAbove": 93,
+    "faceOutputSize": 384
+  },
+  "sheets": [
+    {
+      "poet": "li-bai",
+      "comfyReference": "source/poets-v2-li-bai-anima_00001_.png",
+      "comfyWorkflow": "source/poets-v2-li-bai-comfy-workflow.json",
+      "comfyApi": "source/poets-v2-li-bai-comfy-api.json",
+      "sourceSheet": "source/poet-forms-li-du-wang-gao/li-bai-imagegen.png",
+      "sourceGeneratedName": "exec-c599bf56-aa01-4b5f-9c3e-de01b9c2cac9.png",
+      "sourceSha256": "d8da799316916e12913c674ecc7014f8b9477c47591d4a22e180683b7ea22e26",
+      "comfyReferenceSha256": "bafb5e546d189b0196cf6f623f1fda635d7b24f40557a8d5f2aadb8c105f5d44",
+      "forms": [
+        {
+          "id": "1",
+          "name": "青莲剑侠",
+          "sheetXBounds": [
+            0,
+            453
+          ],
+          "faceAnchorOnSheet": [
+            204,
+            99
+          ],
+          "body": "poet-forms/li-bai-1.webp",
+          "face": "poet-forms/li-bai-1-face.webp"
+        },
+        {
+          "id": "2",
+          "name": "翰林谪仙",
+          "sheetXBounds": [
+            453,
+            850
+          ],
+          "faceAnchorOnSheet": [
+            655,
+            88
+          ],
+          "body": "poet-forms/li-bai-2.webp",
+          "face": "poet-forms/li-bai-2-face.webp"
+        },
+        {
+          "id": "3",
+          "name": "捉月狂客",
+          "sheetXBounds": [
+            850,
+            1334
+          ],
+          "faceAnchorOnSheet": [
+            1148,
+            109
+          ],
+          "body": "poet-forms/li-bai-3.webp",
+          "face": "poet-forms/li-bai-3-face.webp"
+        },
+        {
+          "id": "spring",
+          "name": "春庭礼服",
+          "sheetXBounds": [
+            1334,
+            1774
+          ],
+          "faceAnchorOnSheet": [
+            1531,
+            94
+          ],
+          "body": "poet-forms/li-bai-spring.webp",
+          "face": "poet-forms/li-bai-spring-face.webp"
+        }
+      ]
+    },
+    {
+      "poet": "du-fu",
+      "comfyReference": "source/poets-v2-du-fu-anima_00001_.png",
+      "comfyWorkflow": "source/poets-v2-du-fu-comfy-workflow.json",
+      "comfyApi": "source/poets-v2-du-fu-comfy-api.json",
+      "sourceSheet": "source/poet-forms-li-du-wang-gao/du-fu-imagegen.png",
+      "sourceGeneratedName": "exec-a0e14436-bcb8-4494-86ba-866918233db0.png",
+      "sourceSha256": "84f63526852f52a403ecaa72b5094ccabedc44a77a3c24f8b546631d5d040a18",
+      "comfyReferenceSha256": "ddef821e77bb61d67c38a382efa369ddca90ff9af0b8b8204bcbe5f2a2f950e0",
+      "forms": [
+        {
+          "id": "1",
+          "name": "裘马少年",
+          "sheetXBounds": [
+            0,
+            435
+          ],
+          "faceAnchorOnSheet": [
+            248,
+            71
+          ],
+          "body": "poet-forms/du-fu-1.webp",
+          "face": "poet-forms/du-fu-1-face.webp"
+        },
+        {
+          "id": "2",
+          "name": "困守长安",
+          "sheetXBounds": [
+            435,
+            833
+          ],
+          "faceAnchorOnSheet": [
+            679,
+            77
+          ],
+          "body": "poet-forms/du-fu-2.webp",
+          "face": "poet-forms/du-fu-2-face.webp"
+        },
+        {
+          "id": "3",
+          "name": "草堂诗圣",
+          "sheetXBounds": [
+            833,
+            1293
+          ],
+          "faceAnchorOnSheet": [
+            1103,
+            72
+          ],
+          "body": "poet-forms/du-fu-3.webp",
+          "face": "poet-forms/du-fu-3-face.webp"
+        },
+        {
+          "id": "spring",
+          "name": "春庭礼服",
+          "sheetXBounds": [
+            1293,
+            1774
+          ],
+          "faceAnchorOnSheet": [
+            1542,
+            81
+          ],
+          "body": "poet-forms/du-fu-spring.webp",
+          "face": "poet-forms/du-fu-spring-face.webp"
+        }
+      ]
+    },
+    {
+      "poet": "wang-wei",
+      "comfyReference": "source/poets-v2-wang-wei-anima_00001_.png",
+      "comfyWorkflow": "source/poets-v2-wang-wei-comfy-workflow.json",
+      "comfyApi": "source/poets-v2-wang-wei-comfy-api.json",
+      "sourceSheet": "source/poet-forms-li-du-wang-gao/wang-wei-imagegen.png",
+      "sourceGeneratedName": "exec-6e633c2d-6df1-4b61-a98a-8c56502cc187.png",
+      "sourceSha256": "717911a12584b14280dc235dd4bf84b4f24a44419bfa165dd57393f4d99fff6d",
+      "comfyReferenceSha256": "b5a81b81a51f24d550fae6c19e95f80999968584db87a079144c51a5bddc9db1",
+      "forms": [
+        {
+          "id": "1",
+          "name": "少年及第",
+          "sheetXBounds": [
+            0,
+            470
+          ],
+          "faceAnchorOnSheet": [
+            254,
+            91
+          ],
+          "body": "poet-forms/wang-wei-1.webp",
+          "face": "poet-forms/wang-wei-1-face.webp"
+        },
+        {
+          "id": "2",
+          "name": "亦官亦隐",
+          "sheetXBounds": [
+            470,
+            867
+          ],
+          "faceAnchorOnSheet": [
+            676,
+            103
+          ],
+          "body": "poet-forms/wang-wei-2.webp",
+          "face": "poet-forms/wang-wei-2-face.webp"
+        },
+        {
+          "id": "3",
+          "name": "辋川居士",
+          "sheetXBounds": [
+            867,
+            1328
+          ],
+          "faceAnchorOnSheet": [
+            1094,
+            119
+          ],
+          "body": "poet-forms/wang-wei-3.webp",
+          "face": "poet-forms/wang-wei-3-face.webp"
+        },
+        {
+          "id": "spring",
+          "name": "春庭礼服",
+          "sheetXBounds": [
+            1328,
+            1774
+          ],
+          "faceAnchorOnSheet": [
+            1544,
+            81
+          ],
+          "body": "poet-forms/wang-wei-spring.webp",
+          "face": "poet-forms/wang-wei-spring-face.webp"
+        }
+      ]
+    },
+    {
+      "poet": "gao-shi",
+      "comfyReference": "source/poets-v2-gao-shi-anima_00001_.png",
+      "comfyWorkflow": "source/poets-v2-gao-shi-comfy-workflow.json",
+      "comfyApi": "source/poets-v2-gao-shi-comfy-api.json",
+      "sourceSheet": "source/poet-forms-li-du-wang-gao/gao-shi-imagegen.png",
+      "sourceGeneratedName": "exec-7e033ff7-54dc-48a5-879b-331a84834ab6.png",
+      "sourceSha256": "216d173b56d5221e6127c00509242bf5f45cd94668e7709f3fba652e9834deb0",
+      "comfyReferenceSha256": "df4945711021e0d449735d6712a9fb0b47e354f0fbe2f83ae8472eac49385c50",
+      "forms": [
+        {
+          "id": "1",
+          "name": "梁宋浪游",
+          "sheetXBounds": [
+            0,
+            444
+          ],
+          "faceAnchorOnSheet": [
+            219,
+            74
+          ],
+          "body": "poet-forms/gao-shi-1.webp",
+          "face": "poet-forms/gao-shi-1-face.webp"
+        },
+        {
+          "id": "2",
+          "name": "蓟门从军",
+          "sheetXBounds": [
+            444,
+            909
+          ],
+          "faceAnchorOnSheet": [
+            651,
+            69
+          ],
+          "body": "poet-forms/gao-shi-2.webp",
+          "face": "poet-forms/gao-shi-2-face.webp"
+        },
+        {
+          "id": "3",
+          "name": "渤海县侯",
+          "sheetXBounds": [
+            909,
+            1316
+          ],
+          "faceAnchorOnSheet": [
+            1100,
+            82
+          ],
+          "body": "poet-forms/gao-shi-3.webp",
+          "face": "poet-forms/gao-shi-3-face.webp"
+        },
+        {
+          "id": "spring",
+          "name": "春庭礼服",
+          "sheetXBounds": [
+            1316,
+            1774
+          ],
+          "faceAnchorOnSheet": [
+            1541,
+            77
+          ],
+          "body": "poet-forms/gao-shi-spring.webp",
+          "face": "poet-forms/gao-shi-spring-face.webp"
+        }
+      ]
+    }
+  ]
+}

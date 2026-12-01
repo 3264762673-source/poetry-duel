@@ -1,0 +1,1554 @@
+{
+  "baseline2PoemFast": {
+    "seed": 1361051649,
+    "matches": 1440,
+    "model": "2首随机构筑、6起/3回抽/7手上限、当前快英雄；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 2.86,
+      "timeoutRate": 0,
+      "firstWholeCumulativeR1toR8": [
+        0.4299,
+        0.8403,
+        0.8444,
+        0.8444,
+        0.8444,
+        0.8444,
+        0.8444,
+        0.8444
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0.3667,
+        0.5153,
+        0.516,
+        0.516,
+        0.516,
+        0.516,
+        0.516
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.3083,
+        "drawRate": 0.1833,
+        "timeoutRate": 0,
+        "avgRounds": 2.92,
+        "firstWholeRate": 0.8458,
+        "secondWholeRate": 0.475,
+        "avgWholeEvents": 1.32
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.3958,
+        "drawRate": 0.2625,
+        "timeoutRate": 0,
+        "avgRounds": 2.95,
+        "firstWholeRate": 0.8,
+        "secondWholeRate": 0.4583,
+        "avgWholeEvents": 1.26
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.4333,
+        "drawRate": 0.2583,
+        "timeoutRate": 0,
+        "avgRounds": 3.09,
+        "firstWholeRate": 0.8708,
+        "secondWholeRate": 0.5667,
+        "avgWholeEvents": 1.44
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.2167,
+        "drawRate": 0.275,
+        "timeoutRate": 0,
+        "avgRounds": 2.74,
+        "firstWholeRate": 0.8667,
+        "secondWholeRate": 0.5542,
+        "avgWholeEvents": 1.42
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3042,
+        "drawRate": 0.2958,
+        "timeoutRate": 0,
+        "avgRounds": 2.79,
+        "firstWholeRate": 0.8417,
+        "secondWholeRate": 0.5375,
+        "avgWholeEvents": 1.38
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.2667,
+        "drawRate": 0.2375,
+        "timeoutRate": 0,
+        "avgRounds": 2.7,
+        "firstWholeRate": 0.8417,
+        "secondWholeRate": 0.5042,
+        "avgWholeEvents": 1.35
+      }
+    ]
+  },
+  "baseline3PoemFast": {
+    "seed": 1361051650,
+    "matches": 1440,
+    "model": "3首随机构筑、6起/3回抽/7手上限、当前快英雄；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 4.51,
+      "timeoutRate": 0.0042,
+      "firstWholeCumulativeR1toR8": [
+        0.091,
+        0.3194,
+        0.4069,
+        0.4465,
+        0.4563,
+        0.4625,
+        0.4632,
+        0.4639
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0.05,
+        0.2285,
+        0.2597,
+        0.2667,
+        0.2708,
+        0.2743,
+        0.275
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.4125,
+        "drawRate": 0.1375,
+        "timeoutRate": 0.0042,
+        "avgRounds": 4.47,
+        "firstWholeRate": 0.4333,
+        "secondWholeRate": 0.3042,
+        "avgWholeEvents": 0.93
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4375,
+        "drawRate": 0.1167,
+        "timeoutRate": 0.0125,
+        "avgRounds": 4.78,
+        "firstWholeRate": 0.5542,
+        "secondWholeRate": 0.3125,
+        "avgWholeEvents": 1.06
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.45,
+        "drawRate": 0.1167,
+        "timeoutRate": 0.0042,
+        "avgRounds": 4.68,
+        "firstWholeRate": 0.4917,
+        "secondWholeRate": 0.2875,
+        "avgWholeEvents": 0.93
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.3542,
+        "drawRate": 0.1542,
+        "timeoutRate": 0,
+        "avgRounds": 4.25,
+        "firstWholeRate": 0.4583,
+        "secondWholeRate": 0.25,
+        "avgWholeEvents": 0.89
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3208,
+        "drawRate": 0.1292,
+        "timeoutRate": 0.0042,
+        "avgRounds": 4.5,
+        "firstWholeRate": 0.4333,
+        "secondWholeRate": 0.2958,
+        "avgWholeEvents": 0.9
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.3667,
+        "drawRate": 0.15,
+        "timeoutRate": 0,
+        "avgRounds": 4.37,
+        "firstWholeRate": 0.4125,
+        "secondWholeRate": 0.2167,
+        "avgWholeEvents": 0.72
+      }
+    ]
+  },
+  "baseline4PoemMid": {
+    "seed": 1361051652,
+    "matches": 1440,
+    "model": "4首随机构筑、5起/2回抽/7手上限、当前中英雄；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 6.25,
+      "timeoutRate": 0.0215,
+      "firstWholeCumulativeR1toR8": [
+        0.0146,
+        0.0722,
+        0.1583,
+        0.2222,
+        0.2743,
+        0.3049,
+        0.3146,
+        0.3201
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0.0056,
+        0.0278,
+        0.0542,
+        0.0708,
+        0.0861,
+        0.0938
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.5042,
+        "drawRate": 0.125,
+        "timeoutRate": 0.0083,
+        "avgRounds": 6.07,
+        "firstWholeRate": 0.3083,
+        "secondWholeRate": 0.0875,
+        "avgWholeEvents": 0.42
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4542,
+        "drawRate": 0.0833,
+        "timeoutRate": 0.0417,
+        "avgRounds": 6.69,
+        "firstWholeRate": 0.4042,
+        "secondWholeRate": 0.1667,
+        "avgWholeEvents": 0.64
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.4667,
+        "drawRate": 0.0875,
+        "timeoutRate": 0.0333,
+        "avgRounds": 6.63,
+        "firstWholeRate": 0.3917,
+        "secondWholeRate": 0.0958,
+        "avgWholeEvents": 0.55
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.425,
+        "drawRate": 0.1125,
+        "timeoutRate": 0,
+        "avgRounds": 5.41,
+        "firstWholeRate": 0.2458,
+        "secondWholeRate": 0.0708,
+        "avgWholeEvents": 0.34
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3542,
+        "drawRate": 0.1167,
+        "timeoutRate": 0.0292,
+        "avgRounds": 6.67,
+        "firstWholeRate": 0.3208,
+        "secondWholeRate": 0.1,
+        "avgWholeEvents": 0.45
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.5167,
+        "drawRate": 0.1167,
+        "timeoutRate": 0.0167,
+        "avgRounds": 6.02,
+        "firstWholeRate": 0.2792,
+        "secondWholeRate": 0.0708,
+        "avgWholeEvents": 0.38
+      }
+    ]
+  },
+  "rejected12PoemMid": {
+    "seed": 1367343104,
+    "matches": 1440,
+    "model": "3首随机构筑、4起/2回抽/8手上限、第一版（产品否决）的12张中形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 5.26,
+      "timeoutRate": 0.0118,
+      "firstWholeCumulativeR1toR8": [
+        0.0056,
+        0.1049,
+        0.4229,
+        0.5875,
+        0.6153,
+        0.6194,
+        0.6208,
+        0.6208
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0.0014,
+        0.0368,
+        0.1861,
+        0.2674,
+        0.2861,
+        0.2903,
+        0.2924
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.4333,
+        "drawRate": 0.1792,
+        "timeoutRate": 0,
+        "avgRounds": 5.05,
+        "firstWholeRate": 0.5625,
+        "secondWholeRate": 0.2417,
+        "avgWholeEvents": 0.93
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4917,
+        "drawRate": 0.1,
+        "timeoutRate": 0.0292,
+        "avgRounds": 5.61,
+        "firstWholeRate": 0.6792,
+        "secondWholeRate": 0.375,
+        "avgWholeEvents": 1.23
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.3792,
+        "drawRate": 0.1333,
+        "timeoutRate": 0.0208,
+        "avgRounds": 5.43,
+        "firstWholeRate": 0.5917,
+        "secondWholeRate": 0.2708,
+        "avgWholeEvents": 0.95
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.4,
+        "drawRate": 0.1208,
+        "timeoutRate": 0.0042,
+        "avgRounds": 4.83,
+        "firstWholeRate": 0.7042,
+        "secondWholeRate": 0.2917,
+        "avgWholeEvents": 1.14
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3875,
+        "drawRate": 0.0708,
+        "timeoutRate": 0.0125,
+        "avgRounds": 5.57,
+        "firstWholeRate": 0.5917,
+        "secondWholeRate": 0.2875,
+        "avgWholeEvents": 1
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.3625,
+        "drawRate": 0.1542,
+        "timeoutRate": 0.0042,
+        "avgRounds": 5.09,
+        "firstWholeRate": 0.5958,
+        "secondWholeRate": 0.2875,
+        "avgWholeEvents": 1.04
+      }
+    ]
+  },
+  "retainOriginal4Fast": {
+    "seed": 1367408641,
+    "matches": 1440,
+    "model": "4首随机构筑、6起/3回抽/7手上限、候选A：保留原快参数；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 5.65,
+      "timeoutRate": 0.009,
+      "firstWholeCumulativeR1toR8": [
+        0.0319,
+        0.1264,
+        0.1785,
+        0.2299,
+        0.2632,
+        0.2806,
+        0.2868,
+        0.2903
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0.0069,
+        0.0271,
+        0.0507,
+        0.066,
+        0.0806,
+        0.0826,
+        0.0861
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.5,
+        "drawRate": 0.1292,
+        "timeoutRate": 0.0083,
+        "avgRounds": 5.43,
+        "firstWholeRate": 0.3,
+        "secondWholeRate": 0.0958,
+        "avgWholeEvents": 0.45
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.425,
+        "drawRate": 0.1042,
+        "timeoutRate": 0.025,
+        "avgRounds": 6.19,
+        "firstWholeRate": 0.3208,
+        "secondWholeRate": 0.1167,
+        "avgWholeEvents": 0.53
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.425,
+        "drawRate": 0.125,
+        "timeoutRate": 0.0125,
+        "avgRounds": 6.11,
+        "firstWholeRate": 0.3667,
+        "secondWholeRate": 0.1083,
+        "avgWholeEvents": 0.5
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.3667,
+        "drawRate": 0.1583,
+        "timeoutRate": 0,
+        "avgRounds": 5.24,
+        "firstWholeRate": 0.2167,
+        "secondWholeRate": 0.0542,
+        "avgWholeEvents": 0.29
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.4042,
+        "drawRate": 0.1167,
+        "timeoutRate": 0.0042,
+        "avgRounds": 5.67,
+        "firstWholeRate": 0.2375,
+        "secondWholeRate": 0.0417,
+        "avgWholeEvents": 0.3
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.4917,
+        "drawRate": 0.1458,
+        "timeoutRate": 0.0042,
+        "avgRounds": 5.25,
+        "firstWholeRate": 0.3083,
+        "secondWholeRate": 0.1167,
+        "avgWholeEvents": 0.49
+      }
+    ]
+  },
+  "retainOriginal5Mid": {
+    "seed": 1367408642,
+    "matches": 1440,
+    "model": "5首随机构筑、5起/2回抽/7手上限、候选A：保留原中参数；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 7.81,
+      "timeoutRate": 0.0451,
+      "firstWholeCumulativeR1toR8": [
+        0.0063,
+        0.0382,
+        0.0903,
+        0.1271,
+        0.1674,
+        0.2125,
+        0.2354,
+        0.2549
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0.0007,
+        0.0014,
+        0.0118,
+        0.0174,
+        0.0278,
+        0.034,
+        0.0403
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.3917,
+        "drawRate": 0.1167,
+        "timeoutRate": 0.0292,
+        "avgRounds": 7.88,
+        "firstWholeRate": 0.2792,
+        "secondWholeRate": 0.0667,
+        "avgWholeEvents": 0.36
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4792,
+        "drawRate": 0.0917,
+        "timeoutRate": 0.0708,
+        "avgRounds": 8.58,
+        "firstWholeRate": 0.325,
+        "secondWholeRate": 0.0625,
+        "avgWholeEvents": 0.41
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.5292,
+        "drawRate": 0.0875,
+        "timeoutRate": 0.0583,
+        "avgRounds": 8.04,
+        "firstWholeRate": 0.3125,
+        "secondWholeRate": 0.0708,
+        "avgWholeEvents": 0.4
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.475,
+        "drawRate": 0.1042,
+        "timeoutRate": 0.0083,
+        "avgRounds": 6.67,
+        "firstWholeRate": 0.2208,
+        "secondWholeRate": 0.0292,
+        "avgWholeEvents": 0.27
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3542,
+        "drawRate": 0.0958,
+        "timeoutRate": 0.0792,
+        "avgRounds": 8.51,
+        "firstWholeRate": 0.2792,
+        "secondWholeRate": 0.0667,
+        "avgWholeEvents": 0.35
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.5125,
+        "drawRate": 0.1083,
+        "timeoutRate": 0.025,
+        "avgRounds": 7.18,
+        "firstWholeRate": 0.2167,
+        "secondWholeRate": 0.05,
+        "avgWholeEvents": 0.28
+      }
+    ]
+  },
+  "retainOriginal6Slow": {
+    "seed": 1367408643,
+    "matches": 1440,
+    "model": "6首随机构筑、4起/1回抽/9手上限、候选A：保留原慢参数；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 10.65,
+      "timeoutRate": 0.4688,
+      "firstWholeCumulativeR1toR8": [
+        0.0007,
+        0.0028,
+        0.0181,
+        0.0368,
+        0.0729,
+        0.1257,
+        0.1861,
+        0.2347
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0,
+        0.0007,
+        0.0042,
+        0.0076,
+        0.0153,
+        0.0264
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.1,
+        "drawRate": 0.0333,
+        "timeoutRate": 0.5708,
+        "avgRounds": 10.95,
+        "firstWholeRate": 0.3042,
+        "secondWholeRate": 0.0333,
+        "avgWholeEvents": 0.34
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.1292,
+        "drawRate": 0.0167,
+        "timeoutRate": 0.6333,
+        "avgRounds": 11.28,
+        "firstWholeRate": 0.3583,
+        "secondWholeRate": 0.075,
+        "avgWholeEvents": 0.46
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.15,
+        "drawRate": 0.0333,
+        "timeoutRate": 0.6417,
+        "avgRounds": 11.17,
+        "firstWholeRate": 0.2792,
+        "secondWholeRate": 0.0333,
+        "avgWholeEvents": 0.33
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.5375,
+        "drawRate": 0.0542,
+        "timeoutRate": 0.1542,
+        "avgRounds": 9.48,
+        "firstWholeRate": 0.6,
+        "secondWholeRate": 0.2125,
+        "avgWholeEvents": 0.88
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.1958,
+        "drawRate": 0.0333,
+        "timeoutRate": 0.525,
+        "avgRounds": 10.91,
+        "firstWholeRate": 0.3958,
+        "secondWholeRate": 0.1,
+        "avgWholeEvents": 0.53
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.4667,
+        "drawRate": 0.0458,
+        "timeoutRate": 0.2875,
+        "avgRounds": 10.11,
+        "firstWholeRate": 0.2708,
+        "secondWholeRate": 0.0375,
+        "avgWholeEvents": 0.31
+      }
+    ]
+  },
+  "proposal4Fast": {
+    "seed": 1367474177,
+    "matches": 1440,
+    "model": "4首随机构筑、5起/2回抽/7手上限、推荐B：快形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 6.33,
+      "timeoutRate": 0.0139,
+      "firstWholeCumulativeR1toR8": [
+        0.0132,
+        0.0903,
+        0.175,
+        0.2549,
+        0.3229,
+        0.3549,
+        0.3674,
+        0.3764
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0.0007,
+        0.0139,
+        0.0417,
+        0.0729,
+        0.091,
+        0.0979,
+        0.1028
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.5625,
+        "drawRate": 0.0917,
+        "timeoutRate": 0,
+        "avgRounds": 6.03,
+        "firstWholeRate": 0.3958,
+        "secondWholeRate": 0.1333,
+        "avgWholeEvents": 0.6
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.5417,
+        "drawRate": 0.1083,
+        "timeoutRate": 0.0208,
+        "avgRounds": 6.63,
+        "firstWholeRate": 0.3875,
+        "secondWholeRate": 0.1208,
+        "avgWholeEvents": 0.6
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.4458,
+        "drawRate": 0.1292,
+        "timeoutRate": 0.0208,
+        "avgRounds": 6.78,
+        "firstWholeRate": 0.4208,
+        "secondWholeRate": 0.1208,
+        "avgWholeEvents": 0.58
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.4333,
+        "drawRate": 0.1167,
+        "timeoutRate": 0.0042,
+        "avgRounds": 5.56,
+        "firstWholeRate": 0.2875,
+        "secondWholeRate": 0.0833,
+        "avgWholeEvents": 0.41
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.4083,
+        "drawRate": 0.0792,
+        "timeoutRate": 0.025,
+        "avgRounds": 6.9,
+        "firstWholeRate": 0.4083,
+        "secondWholeRate": 0.1167,
+        "avgWholeEvents": 0.59
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.4167,
+        "drawRate": 0.1167,
+        "timeoutRate": 0.0125,
+        "avgRounds": 6.1,
+        "firstWholeRate": 0.375,
+        "secondWholeRate": 0.1,
+        "avgWholeEvents": 0.51
+      }
+    ]
+  },
+  "analysis4FastDraw3": {
+    "seed": 1367474182,
+    "matches": 1440,
+    "model": "4首随机构筑、5起/3回抽/7手上限、分析用：快形态把唯一加点投回抽；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 5.83,
+      "timeoutRate": 0.0035,
+      "firstWholeCumulativeR1toR8": [
+        0.0139,
+        0.109,
+        0.1701,
+        0.2306,
+        0.2667,
+        0.2799,
+        0.2854,
+        0.2889
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0.0007,
+        0.0208,
+        0.0451,
+        0.0569,
+        0.0701,
+        0.0792,
+        0.0813
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.5208,
+        "drawRate": 0.1083,
+        "timeoutRate": 0,
+        "avgRounds": 5.67,
+        "firstWholeRate": 0.2792,
+        "secondWholeRate": 0.0708,
+        "avgWholeEvents": 0.38
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4708,
+        "drawRate": 0.0917,
+        "timeoutRate": 0.0083,
+        "avgRounds": 6.25,
+        "firstWholeRate": 0.3167,
+        "secondWholeRate": 0.1042,
+        "avgWholeEvents": 0.49
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.4083,
+        "drawRate": 0.15,
+        "timeoutRate": 0.0042,
+        "avgRounds": 6.1,
+        "firstWholeRate": 0.3208,
+        "secondWholeRate": 0.0792,
+        "avgWholeEvents": 0.45
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.3792,
+        "drawRate": 0.1125,
+        "timeoutRate": 0,
+        "avgRounds": 5.25,
+        "firstWholeRate": 0.2083,
+        "secondWholeRate": 0.0458,
+        "avgWholeEvents": 0.27
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.4542,
+        "drawRate": 0.1,
+        "timeoutRate": 0.0042,
+        "avgRounds": 6.13,
+        "firstWholeRate": 0.3708,
+        "secondWholeRate": 0.1333,
+        "avgWholeEvents": 0.58
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.3917,
+        "drawRate": 0.1458,
+        "timeoutRate": 0.0042,
+        "avgRounds": 5.6,
+        "firstWholeRate": 0.2417,
+        "secondWholeRate": 0.0625,
+        "avgWholeEvents": 0.36
+      }
+    ]
+  },
+  "proposal4Mid": {
+    "seed": 1367474183,
+    "matches": 1440,
+    "model": "4首随机构筑、4起/2回抽/8手上限、主方案：中形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 6.63,
+      "timeoutRate": 0.0264,
+      "firstWholeCumulativeR1toR8": [
+        0.0007,
+        0.0382,
+        0.166,
+        0.3403,
+        0.4438,
+        0.4854,
+        0.4938,
+        0.4965
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0.0014,
+        0.0403,
+        0.1111,
+        0.1639,
+        0.1854,
+        0.1944
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.5458,
+        "drawRate": 0.1,
+        "timeoutRate": 0.0083,
+        "avgRounds": 6.38,
+        "firstWholeRate": 0.4667,
+        "secondWholeRate": 0.1917,
+        "avgWholeEvents": 0.79
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4667,
+        "drawRate": 0.0708,
+        "timeoutRate": 0.0625,
+        "avgRounds": 7.43,
+        "firstWholeRate": 0.5542,
+        "secondWholeRate": 0.2917,
+        "avgWholeEvents": 1.05
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.425,
+        "drawRate": 0.1292,
+        "timeoutRate": 0.0333,
+        "avgRounds": 7.01,
+        "firstWholeRate": 0.4667,
+        "secondWholeRate": 0.1625,
+        "avgWholeEvents": 0.71
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.4333,
+        "drawRate": 0.1208,
+        "timeoutRate": 0,
+        "avgRounds": 5.8,
+        "firstWholeRate": 0.5083,
+        "secondWholeRate": 0.1458,
+        "avgWholeEvents": 0.72
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3375,
+        "drawRate": 0.125,
+        "timeoutRate": 0.0458,
+        "avgRounds": 6.9,
+        "firstWholeRate": 0.5125,
+        "secondWholeRate": 0.2333,
+        "avgWholeEvents": 0.89
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.4417,
+        "drawRate": 0.0917,
+        "timeoutRate": 0.0083,
+        "avgRounds": 6.25,
+        "firstWholeRate": 0.4917,
+        "secondWholeRate": 0.1792,
+        "avgWholeEvents": 0.8
+      }
+    ]
+  },
+  "analysis4SlowDraw1": {
+    "seed": 1367474184,
+    "matches": 1440,
+    "model": "4首随机构筑、4起/1回抽/9手上限、分析用：慢形态保留原回抽1；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 8.08,
+      "timeoutRate": 0.1132,
+      "firstWholeCumulativeR1toR8": [
+        0.0042,
+        0.0201,
+        0.0597,
+        0.1465,
+        0.2451,
+        0.3285,
+        0.3722,
+        0.4111
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0,
+        0.0049,
+        0.0208,
+        0.0458,
+        0.0688,
+        0.091
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.425,
+        "drawRate": 0.0875,
+        "timeoutRate": 0.0917,
+        "avgRounds": 8.14,
+        "firstWholeRate": 0.3833,
+        "secondWholeRate": 0.1125,
+        "avgWholeEvents": 0.52
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.425,
+        "drawRate": 0.0542,
+        "timeoutRate": 0.1417,
+        "avgRounds": 8.49,
+        "firstWholeRate": 0.4292,
+        "secondWholeRate": 0.1542,
+        "avgWholeEvents": 0.62
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.375,
+        "drawRate": 0.0583,
+        "timeoutRate": 0.175,
+        "avgRounds": 8.59,
+        "firstWholeRate": 0.3542,
+        "secondWholeRate": 0.0708,
+        "avgWholeEvents": 0.43
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.5083,
+        "drawRate": 0.0917,
+        "timeoutRate": 0.025,
+        "avgRounds": 6.94,
+        "firstWholeRate": 0.5667,
+        "secondWholeRate": 0.1958,
+        "avgWholeEvents": 0.86
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3708,
+        "drawRate": 0.075,
+        "timeoutRate": 0.1375,
+        "avgRounds": 8.58,
+        "firstWholeRate": 0.4833,
+        "secondWholeRate": 0.1417,
+        "avgWholeEvents": 0.69
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.4208,
+        "drawRate": 0.1292,
+        "timeoutRate": 0.1083,
+        "avgRounds": 7.74,
+        "firstWholeRate": 0.4042,
+        "secondWholeRate": 0.0708,
+        "avgWholeEvents": 0.5
+      }
+    ]
+  },
+  "proposal4Slow": {
+    "seed": 1367474185,
+    "matches": 1440,
+    "model": "4首随机构筑、4起/2回抽/9手上限、主方案：慢形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 6.63,
+      "timeoutRate": 0.0299,
+      "firstWholeCumulativeR1toR8": [
+        0.0014,
+        0.0486,
+        0.209,
+        0.409,
+        0.5299,
+        0.5681,
+        0.5819,
+        0.5868
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0.0056,
+        0.0604,
+        0.1701,
+        0.2389,
+        0.266,
+        0.2743
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.5042,
+        "drawRate": 0.0875,
+        "timeoutRate": 0.0083,
+        "avgRounds": 6.54,
+        "firstWholeRate": 0.5958,
+        "secondWholeRate": 0.2583,
+        "avgWholeEvents": 1.04
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4667,
+        "drawRate": 0.0625,
+        "timeoutRate": 0.0708,
+        "avgRounds": 7.13,
+        "firstWholeRate": 0.6,
+        "secondWholeRate": 0.2917,
+        "avgWholeEvents": 1.15
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.3917,
+        "drawRate": 0.0667,
+        "timeoutRate": 0.0375,
+        "avgRounds": 6.79,
+        "firstWholeRate": 0.5417,
+        "secondWholeRate": 0.2583,
+        "avgWholeEvents": 0.96
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.5,
+        "drawRate": 0.1292,
+        "timeoutRate": 0.0042,
+        "avgRounds": 5.84,
+        "firstWholeRate": 0.6292,
+        "secondWholeRate": 0.3083,
+        "avgWholeEvents": 1.17
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3875,
+        "drawRate": 0.075,
+        "timeoutRate": 0.0375,
+        "avgRounds": 7,
+        "firstWholeRate": 0.5667,
+        "secondWholeRate": 0.3167,
+        "avgWholeEvents": 1.13
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.4667,
+        "drawRate": 0.0917,
+        "timeoutRate": 0.0208,
+        "avgRounds": 6.46,
+        "firstWholeRate": 0.5958,
+        "secondWholeRate": 0.2542,
+        "avgWholeEvents": 1.04
+      }
+    ]
+  },
+  "proposal5Mid": {
+    "seed": 1367474178,
+    "matches": 1440,
+    "model": "5首随机构筑、5起/2回抽/8手上限、推荐B：中形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 7.94,
+      "timeoutRate": 0.059,
+      "firstWholeCumulativeR1toR8": [
+        0.0014,
+        0.0458,
+        0.1319,
+        0.241,
+        0.334,
+        0.3861,
+        0.4194,
+        0.4431
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0.0007,
+        0.0215,
+        0.0542,
+        0.0972,
+        0.1243,
+        0.1444
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.5458,
+        "drawRate": 0.0875,
+        "timeoutRate": 0.0125,
+        "avgRounds": 7.42,
+        "firstWholeRate": 0.45,
+        "secondWholeRate": 0.15,
+        "avgWholeEvents": 0.63
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.5375,
+        "drawRate": 0.0708,
+        "timeoutRate": 0.1042,
+        "avgRounds": 8.54,
+        "firstWholeRate": 0.5458,
+        "secondWholeRate": 0.2375,
+        "avgWholeEvents": 0.91
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.3833,
+        "drawRate": 0.0833,
+        "timeoutRate": 0.0917,
+        "avgRounds": 8.56,
+        "firstWholeRate": 0.4833,
+        "secondWholeRate": 0.1875,
+        "avgWholeEvents": 0.77
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.4458,
+        "drawRate": 0.1042,
+        "timeoutRate": 0.0125,
+        "avgRounds": 7.17,
+        "firstWholeRate": 0.4333,
+        "secondWholeRate": 0.1417,
+        "avgWholeEvents": 0.63
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3792,
+        "drawRate": 0.0708,
+        "timeoutRate": 0.0875,
+        "avgRounds": 8.43,
+        "firstWholeRate": 0.4333,
+        "secondWholeRate": 0.15,
+        "avgWholeEvents": 0.69
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.3917,
+        "drawRate": 0.1417,
+        "timeoutRate": 0.0458,
+        "avgRounds": 7.54,
+        "firstWholeRate": 0.425,
+        "secondWholeRate": 0.15,
+        "avgWholeEvents": 0.62
+      }
+    ]
+  },
+  "proposal6Slow": {
+    "seed": 1367474179,
+    "matches": 1440,
+    "model": "6首随机构筑、4起/2回抽/9手上限、推荐B：慢形态（回抽补偿）；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 9.66,
+      "timeoutRate": 0.1792,
+      "firstWholeCumulativeR1toR8": [
+        0.0007,
+        0.0118,
+        0.0521,
+        0.1278,
+        0.2215,
+        0.3174,
+        0.3993,
+        0.4465
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0,
+        0.0035,
+        0.0139,
+        0.0528,
+        0.0903,
+        0.1278
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.4333,
+        "drawRate": 0.0792,
+        "timeoutRate": 0.125,
+        "avgRounds": 9.53,
+        "firstWholeRate": 0.5167,
+        "secondWholeRate": 0.1833,
+        "avgWholeEvents": 0.76
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4208,
+        "drawRate": 0.0333,
+        "timeoutRate": 0.2708,
+        "avgRounds": 10.37,
+        "firstWholeRate": 0.55,
+        "secondWholeRate": 0.2208,
+        "avgWholeEvents": 0.86
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.3083,
+        "drawRate": 0.0458,
+        "timeoutRate": 0.275,
+        "avgRounds": 10.32,
+        "firstWholeRate": 0.5542,
+        "secondWholeRate": 0.2333,
+        "avgWholeEvents": 0.93
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.4667,
+        "drawRate": 0.0833,
+        "timeoutRate": 0.0625,
+        "avgRounds": 8.56,
+        "firstWholeRate": 0.4792,
+        "secondWholeRate": 0.1958,
+        "avgWholeEvents": 0.82
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.2875,
+        "drawRate": 0.0667,
+        "timeoutRate": 0.2333,
+        "avgRounds": 10.1,
+        "firstWholeRate": 0.4875,
+        "secondWholeRate": 0.2292,
+        "avgWholeEvents": 0.87
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.3917,
+        "drawRate": 0.0792,
+        "timeoutRate": 0.1083,
+        "avgRounds": 9.05,
+        "firstWholeRate": 0.475,
+        "secondWholeRate": 0.125,
+        "avgWholeEvents": 0.65
+      }
+    ]
+  },
+  "proposal6SlowPlusInit": {
+    "seed": 1367474180,
+    "matches": 1440,
+    "model": "6首随机构筑、5起/2回抽/9手上限、备选B+：慢形态起手补偿；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 9.42,
+      "timeoutRate": 0.1639,
+      "firstWholeCumulativeR1toR8": [
+        0.0021,
+        0.0271,
+        0.0819,
+        0.1868,
+        0.284,
+        0.3639,
+        0.434,
+        0.4764
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0.0035,
+        0.0076,
+        0.0319,
+        0.0625,
+        0.1097,
+        0.1368
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.4792,
+        "drawRate": 0.0542,
+        "timeoutRate": 0.1417,
+        "avgRounds": 9.3,
+        "firstWholeRate": 0.5083,
+        "secondWholeRate": 0.2,
+        "avgWholeEvents": 0.79
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.35,
+        "drawRate": 0.0542,
+        "timeoutRate": 0.2708,
+        "avgRounds": 10.06,
+        "firstWholeRate": 0.5292,
+        "secondWholeRate": 0.225,
+        "avgWholeEvents": 0.85
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.3333,
+        "drawRate": 0.025,
+        "timeoutRate": 0.2208,
+        "avgRounds": 9.98,
+        "firstWholeRate": 0.5625,
+        "secondWholeRate": 0.225,
+        "avgWholeEvents": 0.85
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.4542,
+        "drawRate": 0.0917,
+        "timeoutRate": 0.0458,
+        "avgRounds": 8.33,
+        "firstWholeRate": 0.4708,
+        "secondWholeRate": 0.1542,
+        "avgWholeEvents": 0.73
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3083,
+        "drawRate": 0.0667,
+        "timeoutRate": 0.2,
+        "avgRounds": 9.83,
+        "firstWholeRate": 0.575,
+        "secondWholeRate": 0.2208,
+        "avgWholeEvents": 0.91
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.3917,
+        "drawRate": 0.0917,
+        "timeoutRate": 0.1042,
+        "avgRounds": 9,
+        "firstWholeRate": 0.4542,
+        "secondWholeRate": 0.1833,
+        "avgWholeEvents": 0.72
+      }
+    ]
+  },
+  "analysis6SlowDraw3": {
+    "seed": 1367474181,
+    "matches": 1440,
+    "model": "6首随机构筑、4起/3回抽/9手上限、分析用：慢形态回抽3；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+    "overall": {
+      "avgRounds": 8.98,
+      "timeoutRate": 0.0965,
+      "firstWholeCumulativeR1toR8": [
+        0,
+        0.0215,
+        0.0993,
+        0.1979,
+        0.2924,
+        0.3528,
+        0.3938,
+        0.4278
+      ],
+      "secondWholeCumulativeR1toR8": [
+        0,
+        0,
+        0.0021,
+        0.0188,
+        0.0542,
+        0.0951,
+        0.125,
+        0.1444
+      ]
+    },
+    "poets": [
+      {
+        "poet": "李白",
+        "matches": 240,
+        "winRate": 0.5458,
+        "drawRate": 0.0542,
+        "timeoutRate": 0.0667,
+        "avgRounds": 8.76,
+        "firstWholeRate": 0.4875,
+        "secondWholeRate": 0.1917,
+        "avgWholeEvents": 0.78
+      },
+      {
+        "poet": "杜甫",
+        "matches": 240,
+        "winRate": 0.4708,
+        "drawRate": 0.0333,
+        "timeoutRate": 0.175,
+        "avgRounds": 9.65,
+        "firstWholeRate": 0.4625,
+        "secondWholeRate": 0.2,
+        "avgWholeEvents": 0.8
+      },
+      {
+        "poet": "王维",
+        "matches": 240,
+        "winRate": 0.3833,
+        "drawRate": 0.0417,
+        "timeoutRate": 0.1583,
+        "avgRounds": 9.4,
+        "firstWholeRate": 0.5375,
+        "secondWholeRate": 0.2542,
+        "avgWholeEvents": 0.91
+      },
+      {
+        "poet": "白居易",
+        "matches": 240,
+        "winRate": 0.3917,
+        "drawRate": 0.1,
+        "timeoutRate": 0.0208,
+        "avgRounds": 8.19,
+        "firstWholeRate": 0.35,
+        "secondWholeRate": 0.1208,
+        "avgWholeEvents": 0.53
+      },
+      {
+        "poet": "贾岛",
+        "matches": 240,
+        "winRate": 0.3667,
+        "drawRate": 0.0708,
+        "timeoutRate": 0.1125,
+        "avgRounds": 9.36,
+        "firstWholeRate": 0.5,
+        "secondWholeRate": 0.1958,
+        "avgWholeEvents": 0.87
+      },
+      {
+        "poet": "高适",
+        "matches": 240,
+        "winRate": 0.3542,
+        "drawRate": 0.1125,
+        "timeoutRate": 0.0458,
+        "avgRounds": 8.55,
+        "firstWholeRate": 0.4333,
+        "secondWholeRate": 0.1458,
+        "avgWholeEvents": 0.63
+      }
+    ]
+  }
+}

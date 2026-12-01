@@ -1,0 +1,2024 @@
+{
+  "schema": "poemfight-inkscroll-queue/v1",
+  "version": "5.17",
+  "sourceGameData": "../../web-5.16-gufeng/game-data.js",
+  "instructions": "把每首无字连续母卷放到 input 指定路径。生产稿须为原生 8320×2880；四个 2080×2880 重点区从左到右对应起承转合。",
+  "entries": [
+    {
+      "moduleId": "李白|静夜思",
+      "poet": "李白",
+      "title": "静夜思",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "床前明月光，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "疑是地上霜。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "举头望明月，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "低头思故乡。"
+        }
+      ],
+      "input": "poems/李白/静夜思/source.png"
+    },
+    {
+      "moduleId": "李白|望庐山瀑布",
+      "poet": "李白",
+      "title": "望庐山瀑布",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "日照香炉生紫烟，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "遥看瀑布挂前川。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "飞流直下三千尺，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "疑是银河落九天。"
+        }
+      ],
+      "input": "poems/李白/望庐山瀑布/source.png"
+    },
+    {
+      "moduleId": "李白|早发白帝城",
+      "poet": "李白",
+      "title": "早发白帝城",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "朝辞白帝彩云间，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "千里江陵一日还。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "两岸猿声啼不住，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "轻舟已过万重山。"
+        }
+      ],
+      "input": "poems/李白/早发白帝城/source.png"
+    },
+    {
+      "moduleId": "李白|赠汪伦",
+      "poet": "李白",
+      "title": "赠汪伦",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "李白乘舟将欲行，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "忽闻岸上踏歌声。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "桃花潭水深千尺，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "不及汪伦送我情。"
+        }
+      ],
+      "input": "poems/李白/赠汪伦/source.png"
+    },
+    {
+      "moduleId": "李白|黄鹤楼送孟浩然之广陵",
+      "poet": "李白",
+      "title": "黄鹤楼送孟浩然之广陵",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "故人西辞黄鹤楼，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "烟花三月下扬州。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "孤帆远影碧空尽，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "唯见长江天际流。"
+        }
+      ],
+      "input": "poems/李白/黄鹤楼送孟浩然之广陵/source.png"
+    },
+    {
+      "moduleId": "李白|望天门山",
+      "poet": "李白",
+      "title": "望天门山",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "天门中断楚江开，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "碧水东流至此回。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "两岸青山相对出，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "孤帆一片日边来。"
+        }
+      ],
+      "input": "poems/李白/望天门山/source.png"
+    },
+    {
+      "moduleId": "李白|独坐敬亭山",
+      "poet": "李白",
+      "title": "独坐敬亭山",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "众鸟高飞尽，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "孤云独去闲。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "相看两不厌，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "只有敬亭山。"
+        }
+      ],
+      "input": "poems/李白/独坐敬亭山/source.png"
+    },
+    {
+      "moduleId": "李白|客中行",
+      "poet": "李白",
+      "title": "客中行",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "兰陵美酒郁金香，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "玉碗盛来琥珀光。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "但使主人能醉客，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "不知何处是他乡。"
+        }
+      ],
+      "input": "poems/李白/客中行/source.png"
+    },
+    {
+      "moduleId": "李白|将进酒·节选",
+      "poet": "李白",
+      "title": "将进酒·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "君不见黄河之水天上来，奔流到海不复回。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "人生得意须尽欢，莫使金樽空对月。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "天生我材必有用，千金散尽还复来。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "呼儿将出换美酒，与尔同销万古愁。"
+        }
+      ],
+      "input": "poems/李白/将进酒·节选/source.png"
+    },
+    {
+      "moduleId": "李白|侠客行·节选",
+      "poet": "李白",
+      "title": "侠客行·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "赵客缦胡缨，吴钩霜雪明。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "银鞍照白马，飒沓如流星。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "十步杀一人，千里不留行。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "事了拂衣去，深藏身与名。"
+        }
+      ],
+      "input": "poems/李白/侠客行·节选/source.png"
+    },
+    {
+      "moduleId": "李白|行路难·节选",
+      "poet": "李白",
+      "title": "行路难·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "金樽清酒斗十千，玉盘珍羞直万钱。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "停杯投箸不能食，拔剑四顾心茫然。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "欲渡黄河冰塞川，将登太行雪满山。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "长风破浪会有时，直挂云帆济沧海。"
+        }
+      ],
+      "input": "poems/李白/行路难·节选/source.png"
+    },
+    {
+      "moduleId": "李白|月下独酌·节选",
+      "poet": "李白",
+      "title": "月下独酌·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "花间一壶酒，独酌无相亲。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "举杯邀明月，对影成三人。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "月既不解饮，影徒随我身。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "暂伴月将影，行乐须及春。"
+        }
+      ],
+      "input": "poems/李白/月下独酌·节选/source.png"
+    },
+    {
+      "moduleId": "杜甫|春望",
+      "poet": "杜甫",
+      "title": "春望",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "国破山河在，城春草木深。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "感时花溅泪，恨别鸟惊心。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "烽火连三月，家书抵万金。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "白头搔更短，浑欲不胜簪。"
+        }
+      ],
+      "input": "poems/杜甫/春望/source.png"
+    },
+    {
+      "moduleId": "杜甫|登高",
+      "poet": "杜甫",
+      "title": "登高",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "风急天高猿啸哀，渚清沙白鸟飞回。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "无边落木萧萧下，不尽长江滚滚来。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "万里悲秋常作客，百年多病独登台。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "艰难苦恨繁霜鬓，潦倒新停浊酒杯。"
+        }
+      ],
+      "input": "poems/杜甫/登高/source.png"
+    },
+    {
+      "moduleId": "杜甫|绝句",
+      "poet": "杜甫",
+      "title": "绝句",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "两个黄鹂鸣翠柳，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "一行白鹭上青天。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "窗含西岭千秋雪，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "门泊东吴万里船。"
+        }
+      ],
+      "input": "poems/杜甫/绝句/source.png"
+    },
+    {
+      "moduleId": "杜甫|望岳",
+      "poet": "杜甫",
+      "title": "望岳",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "岱宗夫如何？齐鲁青未了。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "造化钟神秀，阴阳割昏晓。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "荡胸生曾云，决眦入归鸟。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "会当凌绝顶，一览众山小。"
+        }
+      ],
+      "input": "poems/杜甫/望岳/source.png"
+    },
+    {
+      "moduleId": "杜甫|春夜喜雨",
+      "poet": "杜甫",
+      "title": "春夜喜雨",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "好雨知时节，当春乃发生。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "随风潜入夜，润物细无声。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "野径云俱黑，江船火独明。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "晓看红湿处，花重锦官城。"
+        }
+      ],
+      "input": "poems/杜甫/春夜喜雨/source.png"
+    },
+    {
+      "moduleId": "杜甫|闻官军收河南河北",
+      "poet": "杜甫",
+      "title": "闻官军收河南河北",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "剑外忽传收蓟北，初闻涕泪满衣裳。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "却看妻子愁何在，漫卷诗书喜欲狂。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "白日放歌须纵酒，青春作伴好还乡。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "即从巴峡穿巫峡，便下襄阳向洛阳。"
+        }
+      ],
+      "input": "poems/杜甫/闻官军收河南河北/source.png"
+    },
+    {
+      "moduleId": "杜甫|江南逢李龟年",
+      "poet": "杜甫",
+      "title": "江南逢李龟年",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "岐王宅里寻常见，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "崔九堂前几度闻。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "正是江南好风景，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "落花时节又逢君。"
+        }
+      ],
+      "input": "poems/杜甫/江南逢李龟年/source.png"
+    },
+    {
+      "moduleId": "杜甫|赠花卿",
+      "poet": "杜甫",
+      "title": "赠花卿",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "锦城丝管日纷纷，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "半入江风半入云。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "此曲只应天上有，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "人间能得几回闻。"
+        }
+      ],
+      "input": "poems/杜甫/赠花卿/source.png"
+    },
+    {
+      "moduleId": "杜甫|蜀相",
+      "poet": "杜甫",
+      "title": "蜀相",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "丞相祠堂何处寻？锦官城外柏森森。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "映阶碧草自春色，隔叶黄鹂空好音。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "三顾频烦天下计，两朝开济老臣心。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "出师未捷身先死，长使英雄泪满襟。"
+        }
+      ],
+      "input": "poems/杜甫/蜀相/source.png"
+    },
+    {
+      "moduleId": "杜甫|月夜忆舍弟",
+      "poet": "杜甫",
+      "title": "月夜忆舍弟",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "戍鼓断人行，边秋一雁声。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "露从今夜白，月是故乡明。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "有弟皆分散，无家问死生。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "寄书长不达，况乃未休兵。"
+        }
+      ],
+      "input": "poems/杜甫/月夜忆舍弟/source.png"
+    },
+    {
+      "moduleId": "杜甫|旅夜书怀",
+      "poet": "杜甫",
+      "title": "旅夜书怀",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "细草微风岸，危樯独夜舟。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "星垂平野阔，月涌大江流。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "名岂文章著，官应老病休。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "飘飘何所似，天地一沙鸥。"
+        }
+      ],
+      "input": "poems/杜甫/旅夜书怀/source.png"
+    },
+    {
+      "moduleId": "杜甫|茅屋为秋风所破歌·节选",
+      "poet": "杜甫",
+      "title": "茅屋为秋风所破歌·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "布衾多年冷似铁，娇儿恶卧踏里裂。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "床头屋漏无干处，雨脚如麻未断绝。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "自经丧乱少睡眠，长夜沾湿何由彻！"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "安得广厦千万间，大庇天下寒士俱欢颜！风雨不动安如山。"
+        }
+      ],
+      "input": "poems/杜甫/茅屋为秋风所破歌·节选/source.png"
+    },
+    {
+      "moduleId": "王维|鹿柴",
+      "poet": "王维",
+      "title": "鹿柴",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "空山不见人，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "但闻人语响。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "返景入深林，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "复照青苔上。"
+        }
+      ],
+      "input": "poems/王维/鹿柴/source.png"
+    },
+    {
+      "moduleId": "王维|竹里馆",
+      "poet": "王维",
+      "title": "竹里馆",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "独坐幽篁里，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "弹琴复长啸。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "深林人不知，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "明月来相照。"
+        }
+      ],
+      "input": "poems/王维/竹里馆/source.png"
+    },
+    {
+      "moduleId": "王维|相思",
+      "poet": "王维",
+      "title": "相思",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "红豆生南国，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "春来发几枝。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "愿君多采撷，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "此物最相思。"
+        }
+      ],
+      "input": "poems/王维/相思/source.png"
+    },
+    {
+      "moduleId": "王维|九月九日忆山东兄弟",
+      "poet": "王维",
+      "title": "九月九日忆山东兄弟",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "独在异乡为异客，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "每逢佳节倍思亲。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "遥知兄弟登高处，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "遍插茱萸少一人。"
+        }
+      ],
+      "input": "poems/王维/九月九日忆山东兄弟/source.png"
+    },
+    {
+      "moduleId": "王维|送元二使安西",
+      "poet": "王维",
+      "title": "送元二使安西",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "渭城朝雨浥轻尘，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "客舍青青柳色新。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "劝君更尽一杯酒，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "西出阳关无故人。"
+        }
+      ],
+      "input": "poems/王维/送元二使安西/source.png"
+    },
+    {
+      "moduleId": "王维|鸟鸣涧",
+      "poet": "王维",
+      "title": "鸟鸣涧",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "人闲桂花落，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "夜静春山空。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "月出惊山鸟，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "时鸣春涧中。"
+        }
+      ],
+      "input": "poems/王维/鸟鸣涧/source.png"
+    },
+    {
+      "moduleId": "王维|山居秋暝",
+      "poet": "王维",
+      "title": "山居秋暝",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "空山新雨后，天气晚来秋。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "明月松间照，清泉石上流。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "竹喧归浣女，莲动下渔舟。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "随意春芳歇，王孙自可留。"
+        }
+      ],
+      "input": "poems/王维/山居秋暝/source.png"
+    },
+    {
+      "moduleId": "王维|使至塞上",
+      "poet": "王维",
+      "title": "使至塞上",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "单车欲问边，属国过居延。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "征蓬出汉塞，归雁入胡天。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "大漠孤烟直，长河落日圆。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "萧关逢候骑，都护在燕然。"
+        }
+      ],
+      "input": "poems/王维/使至塞上/source.png"
+    },
+    {
+      "moduleId": "王维|杂诗·其二",
+      "poet": "王维",
+      "title": "杂诗·其二",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "君自故乡来，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "应知故乡事。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "来日绮窗前，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "寒梅著花未？"
+        }
+      ],
+      "input": "poems/王维/杂诗·其二/source.png"
+    },
+    {
+      "moduleId": "王维|山中送别",
+      "poet": "王维",
+      "title": "山中送别",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "山中相送罢，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "日暮掩柴扉。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "春草明年绿，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "王孙归不归？"
+        }
+      ],
+      "input": "poems/王维/山中送别/source.png"
+    },
+    {
+      "moduleId": "王维|终南别业",
+      "poet": "王维",
+      "title": "终南别业",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "中岁颇好道，晚家南山陲。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "兴来每独往，胜事空自知。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "行到水穷处，坐看云起时。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "偶然值林叟，谈笑无还期。"
+        }
+      ],
+      "input": "poems/王维/终南别业/source.png"
+    },
+    {
+      "moduleId": "王维|辛夷坞",
+      "poet": "王维",
+      "title": "辛夷坞",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "木末芙蓉花，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "山中发红萼。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "涧户寂无人，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "纷纷开且落。"
+        }
+      ],
+      "input": "poems/王维/辛夷坞/source.png"
+    },
+    {
+      "moduleId": "白居易|赋得古原草送别",
+      "poet": "白居易",
+      "title": "赋得古原草送别",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "离离原上草，一岁一枯荣。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "野火烧不尽，春风吹又生。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "远芳侵古道，晴翠接荒城。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "又送王孙去，萋萋满别情。"
+        }
+      ],
+      "input": "poems/白居易/赋得古原草送别/source.png"
+    },
+    {
+      "moduleId": "白居易|大林寺桃花",
+      "poet": "白居易",
+      "title": "大林寺桃花",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "人间四月芳菲尽，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "山寺桃花始盛开。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "长恨春归无觅处，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "不知转入此中来。"
+        }
+      ],
+      "input": "poems/白居易/大林寺桃花/source.png"
+    },
+    {
+      "moduleId": "白居易|暮江吟",
+      "poet": "白居易",
+      "title": "暮江吟",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "一道残阳铺水中，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "半江瑟瑟半江红。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "可怜九月初三夜，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "露似真珠月似弓。"
+        }
+      ],
+      "input": "poems/白居易/暮江吟/source.png"
+    },
+    {
+      "moduleId": "白居易|问刘十九",
+      "poet": "白居易",
+      "title": "问刘十九",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "绿蚁新醅酒，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "红泥小火炉。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "晚来天欲雪，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "能饮一杯无？"
+        }
+      ],
+      "input": "poems/白居易/问刘十九/source.png"
+    },
+    {
+      "moduleId": "白居易|夜雪",
+      "poet": "白居易",
+      "title": "夜雪",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "已讶衾枕冷，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "复见窗户明。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "夜深知雪重，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "时闻折竹声。"
+        }
+      ],
+      "input": "poems/白居易/夜雪/source.png"
+    },
+    {
+      "moduleId": "白居易|池上",
+      "poet": "白居易",
+      "title": "池上",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "小娃撑小艇，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "偷采白莲回。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "不解藏踪迹，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "浮萍一道开。"
+        }
+      ],
+      "input": "poems/白居易/池上/source.png"
+    },
+    {
+      "moduleId": "白居易|钱塘湖春行",
+      "poet": "白居易",
+      "title": "钱塘湖春行",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "孤山寺北贾亭西，水面初平云脚低。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "几处早莺争暖树，谁家新燕啄春泥。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "乱花渐欲迷人眼，浅草才能没马蹄。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "最爱湖东行不足，绿杨阴里白沙堤。"
+        }
+      ],
+      "input": "poems/白居易/钱塘湖春行/source.png"
+    },
+    {
+      "moduleId": "白居易|琵琶行·节选",
+      "poet": "白居易",
+      "title": "琵琶行·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "千呼万唤始出来，犹抱琵琶半遮面。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "大弦嘈嘈如急雨，小弦切切如私语。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "嘈嘈切切错杂弹，大珠小珠落玉盘。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "同是天涯沦落人，相逢何必曾相识。"
+        }
+      ],
+      "input": "poems/白居易/琵琶行·节选/source.png"
+    },
+    {
+      "moduleId": "白居易|长恨歌·节选",
+      "poet": "白居易",
+      "title": "长恨歌·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "回眸一笑百媚生，六宫粉黛无颜色。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "七月七日长生殿，夜半无人私语时。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "在天愿作比翼鸟，在地愿为连理枝。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "天长地久有时尽，此恨绵绵无绝期。"
+        }
+      ],
+      "input": "poems/白居易/长恨歌·节选/source.png"
+    },
+    {
+      "moduleId": "白居易|忆江南·其一",
+      "poet": "白居易",
+      "title": "忆江南·其一",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "江南好，风景旧曾谙。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "日出江花红胜火，"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "春来江水绿如蓝。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "能不忆江南？"
+        }
+      ],
+      "input": "poems/白居易/忆江南·其一/source.png"
+    },
+    {
+      "moduleId": "白居易|卖炭翁·节选",
+      "poet": "白居易",
+      "title": "卖炭翁·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "卖炭翁，伐薪烧炭南山中。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "卖炭得钱何所营？身上衣裳口中食。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "可怜身上衣正单，心忧炭贱愿天寒。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "夜来城外一尺雪，晓驾炭车辗冰辙。"
+        }
+      ],
+      "input": "poems/白居易/卖炭翁·节选/source.png"
+    },
+    {
+      "moduleId": "白居易|花非花",
+      "poet": "白居易",
+      "title": "花非花",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "花非花，雾非雾。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "夜半来，天明去。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "来如春梦几多时？"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "去似朝云无觅处。"
+        }
+      ],
+      "input": "poems/白居易/花非花/source.png"
+    },
+    {
+      "moduleId": "贾岛|寻隐者不遇",
+      "poet": "贾岛",
+      "title": "寻隐者不遇",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "松下问童子，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "言师采药去。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "只在此山中，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "云深不知处。"
+        }
+      ],
+      "input": "poems/贾岛/寻隐者不遇/source.png"
+    },
+    {
+      "moduleId": "贾岛|剑客",
+      "poet": "贾岛",
+      "title": "剑客",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "十年磨一剑，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "霜刃未曾试。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "今日把示君，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "谁有不平事？"
+        }
+      ],
+      "input": "poems/贾岛/剑客/source.png"
+    },
+    {
+      "moduleId": "贾岛|题诗后",
+      "poet": "贾岛",
+      "title": "题诗后",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "二句三年得，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "一吟双泪流。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "知音如不赏，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "归卧故山秋。"
+        }
+      ],
+      "input": "poems/贾岛/题诗后/source.png"
+    },
+    {
+      "moduleId": "贾岛|题李凝幽居",
+      "poet": "贾岛",
+      "title": "题李凝幽居",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "闲居少邻并，草径入荒园。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "鸟宿池边树，僧敲月下门。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "过桥分野色，移石动云根。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "暂去还来此，幽期不负言。"
+        }
+      ],
+      "input": "poems/贾岛/题李凝幽居/source.png"
+    },
+    {
+      "moduleId": "贾岛|忆江上吴处士",
+      "poet": "贾岛",
+      "title": "忆江上吴处士",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "闽国扬帆去，蟾蜍亏复圆。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "秋风生渭水，落叶满长安。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "此地聚会夕，当时雷雨寒。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "兰桡殊未返，消息海云端。"
+        }
+      ],
+      "input": "poems/贾岛/忆江上吴处士/source.png"
+    },
+    {
+      "moduleId": "贾岛|暮过山村",
+      "poet": "贾岛",
+      "title": "暮过山村",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "数里闻寒水，山家少四邻。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "怪禽啼旷野，落日恐行人。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "初月未终夕，边烽不过秦。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "萧条桑柘外，烟火渐相亲。"
+        }
+      ],
+      "input": "poems/贾岛/暮过山村/source.png"
+    },
+    {
+      "moduleId": "贾岛|宿山寺",
+      "poet": "贾岛",
+      "title": "宿山寺",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "众岫耸寒色，精庐向此分。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "流星透疏木，走月逆行云。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "绝顶人来少，高松鹤不群。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "一僧年八十，世事未曾闻。"
+        }
+      ],
+      "input": "poems/贾岛/宿山寺/source.png"
+    },
+    {
+      "moduleId": "贾岛|送无可上人",
+      "poet": "贾岛",
+      "title": "送无可上人",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "圭峰霁色新，送此草堂人。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "麈尾同离寺，蛩鸣暂别亲。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "独行潭底影，数息树边身。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "终有烟霞约，天台作近邻。"
+        }
+      ],
+      "input": "poems/贾岛/送无可上人/source.png"
+    },
+    {
+      "moduleId": "贾岛|病蝉",
+      "poet": "贾岛",
+      "title": "病蝉",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "病蝉飞不得，向我掌中行。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "折翼犹能薄，酸吟尚极清。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "露华凝在腹，尘点误侵睛。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "黄雀并鸢鸟，俱怀害尔情。"
+        }
+      ],
+      "input": "poems/贾岛/病蝉/source.png"
+    },
+    {
+      "moduleId": "贾岛|寄韩潮州愈",
+      "poet": "贾岛",
+      "title": "寄韩潮州愈",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "此心曾与木兰舟，直到天南潮水头。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "隔岭篇章来华岳，出关书信过泷流。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "峰悬驿路残云断，海浸城根老树秋。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "一夕瘴烟风卷尽，月明初上浪西楼。"
+        }
+      ],
+      "input": "poems/贾岛/寄韩潮州愈/source.png"
+    },
+    {
+      "moduleId": "贾岛|三月晦日赠刘评事",
+      "poet": "贾岛",
+      "title": "三月晦日赠刘评事",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "三月正当三十日，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "风光别我苦吟身。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "共君今夜不须睡，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "未到晓钟犹是春。"
+        }
+      ],
+      "input": "poems/贾岛/三月晦日赠刘评事/source.png"
+    },
+    {
+      "moduleId": "贾岛|雪晴晚望",
+      "poet": "贾岛",
+      "title": "雪晴晚望",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "倚杖望晴雪，溪云几万重。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "樵人归白屋，寒日下危峰。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "野火烧冈草，断烟生石松。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "却回山寺路，闻打暮天钟。"
+        }
+      ],
+      "input": "poems/贾岛/雪晴晚望/source.png"
+    },
+    {
+      "moduleId": "高适|别董大·其一",
+      "poet": "高适",
+      "title": "别董大·其一",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "千里黄云白日曛，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "北风吹雁雪纷纷。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "莫愁前路无知己，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "天下谁人不识君。"
+        }
+      ],
+      "input": "poems/高适/别董大·其一/source.png"
+    },
+    {
+      "moduleId": "高适|塞上听吹笛",
+      "poet": "高适",
+      "title": "塞上听吹笛",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "雪净胡天牧马还，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "月明羌笛戍楼间。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "借问梅花何处落，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "风吹一夜满关山。"
+        }
+      ],
+      "input": "poems/高适/塞上听吹笛/source.png"
+    },
+    {
+      "moduleId": "高适|除夜作",
+      "poet": "高适",
+      "title": "除夜作",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "旅馆寒灯独不眠，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "客心何事转凄然。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "故乡今夜思千里，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "霜鬓明朝又一年。"
+        }
+      ],
+      "input": "poems/高适/除夜作/source.png"
+    },
+    {
+      "moduleId": "高适|营州歌",
+      "poet": "高适",
+      "title": "营州歌",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "营州少年厌原野，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "狐裘蒙茸猎城下。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "虏酒千钟不醉人，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "胡儿十岁能骑马。"
+        }
+      ],
+      "input": "poems/高适/营州歌/source.png"
+    },
+    {
+      "moduleId": "高适|燕歌行·节选",
+      "poet": "高适",
+      "title": "燕歌行·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "汉家烟尘在东北，汉将辞家破残贼。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "战士军前半死生，美人帐下犹歌舞。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "相看白刃血纷纷，死节从来岂顾勋。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "君不见沙场征战苦，至今犹忆李将军。"
+        }
+      ],
+      "input": "poems/高适/燕歌行·节选/source.png"
+    },
+    {
+      "moduleId": "高适|送李少府贬峡中王少府贬长沙",
+      "poet": "高适",
+      "title": "送李少府贬峡中王少府贬长沙",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "嗟君此别意何如，驻马衔杯问谪居。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "巫峡啼猿数行泪，衡阳归雁几封书。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "青枫江上秋帆远，白帝城边古木疏。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "圣代即今多雨露，暂时分手莫踌躇。"
+        }
+      ],
+      "input": "poems/高适/送李少府贬峡中王少府贬长沙/source.png"
+    },
+    {
+      "moduleId": "高适|蓟中作·节选",
+      "poet": "高适",
+      "title": "蓟中作·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "策马自沙漠，长驱登塞垣。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "边城何萧条，白日黄云昏。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "一到征战处，每愁胡虏翻。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "惆怅孙吴事，归来独闭门。"
+        }
+      ],
+      "input": "poems/高适/蓟中作·节选/source.png"
+    },
+    {
+      "moduleId": "高适|塞下曲·节选",
+      "poet": "高适",
+      "title": "塞下曲·节选",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "万鼓雷殷地，千旗火生风。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "日轮驻霜戈，月魄悬雕弓。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "青海阵云匝，黑山兵气冲。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "万里不惜死，一朝得成功。"
+        }
+      ],
+      "input": "poems/高适/塞下曲·节选/source.png"
+    },
+    {
+      "moduleId": "高适|金城北楼",
+      "poet": "高适",
+      "title": "金城北楼",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "北楼西望满晴空，积水连山胜画中。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "湍上急流声若箭，城头残月势如弓。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "垂竿已羡磻溪老，体道犹思塞上翁。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "为问边庭更何事，至今羌笛怨无穷。"
+        }
+      ],
+      "input": "poems/高适/金城北楼/source.png"
+    },
+    {
+      "moduleId": "高适|醉后赠张九旭",
+      "poet": "高适",
+      "title": "醉后赠张九旭",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "世上谩相识，此翁殊不然。"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "兴来书自圣，醉后语尤颠。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "白发老闲事，青云在目前。"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "床头一壶酒，能更几回眠。"
+        }
+      ],
+      "input": "poems/高适/醉后赠张九旭/source.png"
+    },
+    {
+      "moduleId": "高适|咏史",
+      "poet": "高适",
+      "title": "咏史",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "尚有绨袍赠，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "应怜范叔寒。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "不知天下士，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "犹作布衣看。"
+        }
+      ],
+      "input": "poems/高适/咏史/source.png"
+    },
+    {
+      "moduleId": "高适|别董大·其二",
+      "poet": "高适",
+      "title": "别董大·其二",
+      "lines": [
+        {
+          "index": 1,
+          "role": "起",
+          "verse": "六翮飘飖私自怜，"
+        },
+        {
+          "index": 2,
+          "role": "承",
+          "verse": "一离京洛十余年。"
+        },
+        {
+          "index": 3,
+          "role": "转",
+          "verse": "丈夫贫贱应未足，"
+        },
+        {
+          "index": 4,
+          "role": "合",
+          "verse": "今日相逢无酒钱。"
+        }
+      ],
+      "input": "poems/高适/别董大·其二/source.png"
+    }
+  ]
+}

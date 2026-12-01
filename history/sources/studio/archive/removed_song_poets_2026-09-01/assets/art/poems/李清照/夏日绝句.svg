@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+<defs><linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eee7d4"/><stop offset="1" stop-color="#aeb8ae"/></linearGradient><filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="32"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .10 0"/></filter></defs>
+<rect width="720" height="960" fill="url(#paper)"/><rect width="720" height="960" fill="#75bcae" opacity=".11"/>
+<path d="M54 210Q252 120 666 225" fill="none" stroke="#ec675b" stroke-width="38" opacity="0.20"/><path d="M68 316Q405 232 654 335" fill="none" stroke="#e7b932" stroke-width="34" opacity="0.25"/><path d="M82 422Q342 344 642 445" fill="none" stroke="#bc8b55" stroke-width="30" opacity="0.30"/><path d="M96 528Q368 456 630 555" fill="none" stroke="#59b8db" stroke-width="26" opacity="0.35"/><circle cx="455" cy="264" r="86" fill="#f3e6c5" opacity=".58"/>
+<path d="M38 42Q350 22 680 44M42 42Q24 475 44 918M40 918Q360 944 680 918M680 42Q704 480 678 920" fill="none" stroke="#171916" stroke-width="7" opacity=".68"/>
+<rect x="62" y="676" width="596" height="184" fill="#091013" opacity=".80"/>
+<text x="96" y="746" fill="#f4ead3" font-size="46" font-family="serif">夏日绝句</text>
+<text x="98" y="796" fill="#75bcae" font-size="25" font-family="serif">李清照 · 军 · 剑 · 思</text>
+<text x="98" y="838" fill="#d9c8a5" font-size="21" font-family="serif">四句四色 · 一诗一景</text>
+<text x="620" y="118" fill="#171916" font-size="31" font-family="serif" writing-mode="tb">李清照</text>
+<rect width="720" height="960" filter="url(#grain)" opacity=".42"/>
+</svg>

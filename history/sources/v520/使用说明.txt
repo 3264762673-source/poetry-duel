@@ -1,0 +1,24 @@
+﻿诗战 5.20last · 墨卷古风完整包
+
+1. 先把 ZIP 完整解压到一个文件夹。
+2. 双击 index.html 可进入首页；双击“开始游戏.html”可直接进入游戏。
+3. 在浏览器中选择单机对战 → 选诗人及形态 → 分配1点 → 选4首诗 → 开始对战。
+4. 单机无需联网和安装。联机需联网，并且双方使用同一5.20last版本。
+5. 双击“卡图总览.html”可筛选、预览和保存全部卡面。
+
+文件位置：
+web-5.20last/                         可直接运行的游戏与源码
+cards-5.20last/poet-cards/print-32px-mm/ 18张诗人形态卡PNG，2080×2880
+cards-5.20last/poet-cards/web/           18张诗人卡WebP，650×900
+cards-5.20last/portraits/               6张原古风立绘
+cards-5.20last/card-fronts/print-32px-mm/288张诗句卡PNG，2080×2880
+cards-5.20last/card-fronts/bleed-3mm/    288张诗句卡3mm出血稿，2272×3072
+cards-5.20last/card-fronts/web/         288张诗句卡WebP，650×900
+cards-5.20last/reference-cards/         10张参考卡出血PNG
+cards-5.20last/reference-previews/      参考卡裁切PNG与WebP
+cards-5.20last/card-back.png            通用卡背出血PNG
+cards-5.20last/card-back-previews/      卡背裁切PNG与WebP
+cards-5.20last/clean-art/               72幅无UI长卷及288张无字切片
+
+PNG卡面按65×90毫米设计。原画沿用此前古风素材；诗句母卷由约2K草稿源放大，保留“DRAFT / 样张”标识。未重新绘制高分辨率原画。
+请保留各目录的相对位置。单机对战、图鉴和卡图总览可通过file://本地直接打开。

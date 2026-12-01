@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>千秋诗宴 · 长安大厅与交互案</title>
+<link rel="stylesheet" href="art/spring-ui/spring.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4eddf;color:#232332;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1250px;margin:auto;padding:28px clamp(16px,4vw,56px) 70px}a{color:#304a70}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a69475;padding:5px 0 16px;gap:10px}header small{font:15px KaiTi,serif;color:#524838}h1,h2,h3{font-family:KaiTi,STKaiti,SimSun,serif;line-height:1.25}h1{margin:23px 0 8px;font-size:clamp(30px,4vw,54px)}h2{font-size:29px;margin:34px 0 10px}section{scroll-margin-top:20px}nav, .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}nav a,button,.play{font:600 15px/1.3 "Microsoft YaHei",sans-serif;text-decoration:none;color:#f8e8cd;background:#29354c;border:1px solid #4a5061;border-radius:4px;padding:10px 15px;cursor:pointer}.tabs button{color:#25364b;background:#f8f3e9}.tabs [aria-pressed=true],button:hover,.play{color:#fff2d9;background:#835331;border-color:#6c452b}a:focus-visible,button:focus-visible{outline:3px solid #387bb9;outline-offset:2px}.lead{max-width:860px;margin:6px 0 20px}.figure{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(185px,.85fr);background:#151c2a;color:#f1e4cd;border:1px solid #b4a084;border-radius:5px;overflow:hidden}.figure>a{display:flex;align-items:center;background:#121724}.figure img{width:100%;height:auto;display:block}.figure aside{padding:clamp(12px,2.2vw,28px)}.figure h3{margin:4px 0 12px;font-size:26px;color:#f0c88e}.figure p{font-size:15px}.figure small{color:#cdb994}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #bcad95}th{background:#e2d8c3;color:#312831}tbody th{min-width:95px;background:none}.atlas{display:grid;grid-template-columns:minmax(240px,360px) 1fr;align-items:start;gap:24px}.atlasMap{position:relative;line-height:0;background:repeating-conic-gradient(#c7bbab 0 25%,#decec0 0 50%) 0/20px 20px}.atlasMap img{width:100%;height:auto}.atlasMap button{position:absolute;background:transparent;border:1px solid #ffffff45;border-radius:0;padding:0}.atlasMap button[aria-pressed=true]{outline:3px solid #27a89d;outline-offset:0}.atlas aside{min-width:0}.atlas dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px}.atlas dd{margin:0;overflow-wrap:anywhere;font:14px/1.7 Consolas,monospace}.atlas h3{margin:0;font-size:25px}.swatch{position:relative;background:#152838;display:grid;place-items:center;height:104px;border-radius:4px}.swatch #uvSprite{position:static;width:auto;max-width:95%;height:min(82px,20vw)}.assets{font-size:15px}.assets a{margin-right:12px}.mobile-note{color:#4b4b51}footer{border-top:1px solid #a59476;padding-top:18px;margin-top:36px;font-size:14px}
+@media(max-width:760px){.figure,.atlas{grid-template-columns:1fr}.figure aside{padding:12px 16px}.figure p{margin:6px 0}.atlasMap{max-width:300px}.twrap{overflow-x:auto}.twrap table{min-width:610px}nav a,.tabs button{font-size:14px;padding:8px 11px}.swatch{height:86px}}
+.poet-lineup{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:#8e7758;padding:2px;border-radius:4px;overflow:hidden}.poet-lineup a{display:grid;grid-template-rows:1fr auto;min-width:0;text-decoration:none;text-align:center;background:radial-gradient(ellipse at 50% 35%,#546368,#222e35 76%);color:#ffebc5;padding:9px 2px 12px}.poet-lineup img{width:100%;height:clamp(190px,23vw,330px);object-fit:contain;align-self:end}.poet-lineup strong{font:700 20px/1.5 KaiTi,serif}.poet-lineup a:hover{background:#465255}.icon-sheet{width:min(100%,900px);height:auto;display:block;margin:10px auto}@media(max-width:700px){.poet-lineup{grid-template-columns:repeat(3,1fr)}.poet-lineup img{height:190px}}
+.poet-lineup{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}.poet-lineup a{color:#303f3b;background:linear-gradient(135deg,#f7f0dd,#d1d6c8);padding:12px 3px}.poet-lineup a:hover{background:#fff3da}.poet-lineup img{height:clamp(290px,34vw,450px)}@media(max-width:700px){.poet-lineup{grid-template-columns:repeat(2,minmax(0,1fr))}.poet-lineup img{height:250px}}
+</style></head><body><main>
+<header><small>诗战 · 6.4 长安版</small><a class="play" href="./">进入可玩大厅</a></header>
+<h1>长安大厅 · 界面与交互案</h1><p class="lead">朱柱、灰瓦与高台宫阙构成大厅远景。左侧诗人可以单独移动和缩放，右侧三枚牌匾用于开局。底栏从左到右为墨池、诗人、书房、市集。</p>
+<nav aria-label="方案目录"><a href="#poets">诗人立绘</a><a href="#icons">功能图标</a><a href="#views">页面实机</a><a href="#actions">操作与状态</a><a href="#uv">UV 检查</a></nav>
+<section id="poets"><h2>诗人形态画册</h2><div class="tabs" id="artStyles" aria-label="选择诗人"></div><div class="poet-lineup" aria-live="polite"></div></section>
+<section id="icons"><h2>功能图标</h2><a href="art/icons-v2/icons-preview.png"><img class="icon-sheet" src="art/icons-v2/icons-preview.png" alt="三十二枚彩绘功能图标及小尺寸效果"></a><p class="assets"><a href="art/icons-v2/poetry-atlas.png">玩法与五行</a><a href="art/icons-v2/tools-atlas.png">操作与物品</a><a href="art/icons-v2/icons-uv.json">图标 UV 坐标</a></p></section>
+<section id="views"><h2>页面实机</h2><div class="tabs" id="viewTabs" aria-label="切换实机图"></div>
+<div class="figure"><a id="shotLink" target="_blank" rel="noopener"><img id="shot" alt=""></a><aside aria-live="polite"><small id="shotLayout"></small><h3 id="shotTitle"></h3><p id="shotText"></p></aside></div></section>
+<section id="actions"><h2>操作与状态</h2><div class="twrap"><table><thead><tr><th>入口</th><th>首次点击</th><th>确认与反馈</th><th>退出或再访</th></tr></thead><tbody>
+<tr><th>调整立绘</th><td>点诗人名牌旁的「调整立绘」，拖动画面移动人物。</td><td>也可用方向键微调，或用滑杆设置位置和 60% 至 155% 的大小。</td><td>保存后按诗人记忆。取消恢复先前构图，重置可预览默认位置。</td></tr>
+<tr><th>墨池与诗人</th><td>墨池直接打开当前卡组。诗人打开六位英雄的名录。</td><td>选诗、选形态和套用预设沿用当前的 6.4 构筑。</td><td>从顶部大厅导航返回。</td></tr>
+<tr><th>市集与钱囊</th><td>初次演示账户有 360 金币和 6 墨宝。墨宝用于稀有名笺。</td><td>点购买可查看花费及余款，确认后扣款并收入书房。已购买的名笺可直接使用。</td><td>取消购买保留余额。刷新后持有的名笺、余额与正在使用的样式均保留在本机。</td></tr>
+<tr><th>单人对战</th><td>读取已保存的合法构筑；首次空构筑使用李白默认诗组。</td><td>载入画卷按已处理的本地图片数更新百分比。牌面准备完毕且牌桌显示后自动入席。</td><td>载入时可返回大厅。已有进行中的对局时，同一位置改为「返回对局」。</td></tr>
+<tr><th>诗签对弈</th><td>从大厅选择单人试炼或友人对弈。</td><td>每轮抽牌后随机亮出三支签，双方轮流选一支。辑佚归卷可以自己选墓地中的诗句。</td><td>查看牌桌后可回到本轮择签。</td></tr>
+<tr><th>选将构筑</th><td>选好诗人与形态，点「下一步 · 配卡组」进入墨池。</td><td>用预设或手选整首诗。携诗数达到当前形态要求后可以开始对战。</td><td>从构筑页回到选将，或点导航回大厅。</td></tr>
+<tr><th>友人对战</th><td>进入房号页，显示本机构筑与连接状态。</td><td>创建或加入前沿用 6.4 的构筑检查；连接后沿用双方暗置、共同亮牌的规则。</td><td>房号页提供断开操作；大厅本身不发起连接。</td></tr>
+<tr><th>居所 · 诗人</th><td>点右侧头像，左侧换为对应立绘，显示其诗人绝艺。</td><td>点「设为大厅诗人」后才持久化。正在使用的角色有「在席」标记。</td><td>预览后直接返回可放弃本次预览。修改后大厅同时更新立绘、姓名与诗句。</td></tr>
+<tr><th>居所 · 服饰与卡背</th><td>切换「服饰」，用前后键或缩略卡浏览原装和春庭礼服。「卡背」页可选三款背面。</td><td>「确认穿戴」保存当前服饰，「确认装备」保存卡背。使用中的款式禁用重复确认，服饰图片未就绪时也禁用确认。</td><td>确认后，大厅展示已装备的服饰，牌桌展示已装备的卡背。装扮选择独立于对战构筑。</td></tr>
+<tr><th>书房</th><td>左栏按藏品分类，右侧可按作者过滤。上方可进入装扮、我的名笺、牌谱或诗篇图鉴。</td><td>服饰与卡背可预览和装备，诗卷可读原文、句效与整诗绝技。「我的名笺」可换大厅姓名牌。</td><td>关闭详情或按 Esc 回到原格，保留分类和作者。</td></tr>
+<tr><th>牌谱</th><td>按全部、单机、友人、收藏筛选已结算对局。</td><td>点星标收藏或取消，点「查看」读双方结果及公开回合日志。</td><td>刷新保留本机战绩。无记录时可看独立的「示例诗谱」。</td></tr>
+<tr><th>设置与教学</th><td>点顶部齿轮打开设置，点「教学」直接打开规则。</td><td>飘花开关即时生效。全屏沿用浏览器能力，载入画卷提供单独观赏入口。</td><td>Esc 收起弹层。系统开启减少动态时停止飘花。</td></tr>
+</tbody></table></div><p class="mobile-note">桌面右侧三枚牌匾顺序固定。手机竖屏将它们移到人物下方，四个底栏入口横向排列。可用 Tab 遍历按钮，Enter 或空格触发。</p></section>
+<section id="uv"><h2>UI 图集与 UV 检查</h2><p>点图集中的组件，查看网页实际使用的裁切区域。纹理为 1024×1024 RGBA，文字在运行时绘制。使用线性取样、边缘钳位，区域间至少保留 8 个透明像素。</p>
+<div class="atlas"><div class="atlasMap"><img src="art/spring-ui/spring-atlas.png" alt="透明图集，包含三块牌匾、挂签、计数条与底座"></div><aside><div class="swatch"><span id="uvSprite" class="spring-sprite" data-sprite="duel"></span></div><h3 id="uvTitle"></h3><dl><dt>组件名</dt><dd id="uvName"></dd><dt>像素区域</dt><dd id="uvRect"></dd><dt>左上原点 UV</dt><dd id="uvTL"></dd><dt>左下原点 UV</dt><dd id="uvBL"></dd></dl></aside></div>
+<p class="assets"><a href="art/spring-ui/spring-atlas.png">透明 PNG</a><a href="art/spring-ui/spring-uv.json">UV JSON</a><a href="art/spring-ui/spring.css">裁切 CSS</a><a href="#icons">新版功能与五行图标</a></p></section>
+<footer>桌面与手机截图来自本地 Edge。公网双机联机和真人偏好仍待验证。<a href="verification/spring/网页验证.json">查看本次自动操作记录</a></footer></main>
+<script>
+const views=[
+ ['诗签','诗签对弈','轮流择签','每轮三支诗签。确认后牌桌及战报显示实际抽牌与回收结果。'],
+ ['配卡组','藏诗阁-图标','1306 × 900','墨池提供换诗人、自动配卡和开始对战。顶部显示大厅、当前位置和更多，卡背可从大厅与书房更换。'],
+ ['大厅','大厅-1040','1040 × 893 · 标注视口','教学、设置和三个主按钮均可直接点。顶部可读金币与墨宝的余额，四个底栏入口保留文字标签。'],
+ ['宽屏','大厅-1440','1440 × 810','同一套唐宫背景在宽屏展示主殿与两侧朱廊。点诗人名字可换掉大厅接待角色。'],
+ ['调整立绘','调整立绘','直接操作','移动或缩放当前诗人，保存和取消前均可看到实际大厅的构图。'],
+ ['居所','residence','角色预览','左侧为立绘与能力，右侧为诗人名录。在席和正在预览的诗人可以不同。'],
+ ['装扮','costume','款式浏览','当前预览的款式居中，切换选择会同步更新左侧立绘。「使用中」和「确认穿戴」共用一个动作位置。'],
+ ['书房','warehouse','分类查找','共 108 件基础藏品，包括六位诗人、十二套服饰、十八张卡背与七十二幅诗卷。购买的名笺在「我的名笺」中管理。'],
+ ['市集','市集','长安西市 · 彩笺铺','金币可以买竹影笺或朝霞笺。金阙笺以墨宝计价，购买前可以核对余额。'],
+ ['牌谱','records','示例列表','示例帮助初次访问者了解条目结构。玩家自己的对局结算后进入本机记录，并可收藏。'],
+ ['收藏','../诗谱-收藏','收藏的对局','星标会把已结算的对局加入收藏。在收藏列表也能查看或移除该条记录。'],
+ ['载入','载入画卷','长安茶肆','暖色群像承载等待时间。实战显示真实资源进度；此图为设置中打开的画卷观赏态。'],
+ ['手机竖屏','大厅-390','390 × 844','人物位于上半屏，玩法入口下移。点诗人名牌仍然可进入居所。'],
+ ['手机横屏','大厅-844','844 × 390','保留左右构图，压缩顶部信息与底栏尺寸，把纵向空间留给三块主牌匾。']
+];
+const get=id=>document.getElementById(id);
+const lineup=document.querySelector('.poet-lineup');
+const poets=[['李白','li-bai'],['杜甫','du-fu'],['王维','wang-wei'],['白居易','bai-ju-yi'],['贾岛','jia-dao'],['高适','gao-shi']];
+const formNames={"李白": ["青莲剑侠", "翰林谪仙", "捉月狂客"], "杜甫": ["裘马少年", "困守长安", "草堂诗圣"], "王维": ["少年及第", "亦官亦隐", "辋川居士"], "白居易": ["长安居易", "江州司马", "醉吟先生"], "贾岛": ["云房无本", "推敲行者", "长江主簿"], "高适": ["梁宋浪游", "蓟门从军", "渤海县侯"]};
+for(const [name,slug] of poets){
+  const tab=document.createElement('button');tab.type='button';tab.textContent=name;get('artStyles').append(tab);
+  tab.onclick=()=>{
+    for(const other of get('artStyles').children)other.setAttribute('aria-pressed',String(other===tab));
+    lineup.replaceChildren(...[...formNames[name],'春庭礼服'].map((form,i)=>{
+      const link=document.createElement('a'),image=document.createElement('img'),caption=document.createElement('strong');
+      link.href=image.src='art/poet-forms/'+slug+'-'+(i===3?'spring':i+1)+'.webp';image.alt=name+' · '+form;caption.textContent=form;
+      link.append(image,caption);return link;
+    }));
+  };
+}
+const initialPoet=new URLSearchParams(location.search).get('poet')||'杜甫';
+(Array.from(get('artStyles').children).find(button=>button.textContent===initialPoet)||get('artStyles').firstElementChild).click();
+for(const [title,file,layout,note] of views){
+ const b=document.createElement('button');b.type='button';b.textContent=title;get('viewTabs').append(b);
+ b.onclick=()=>{for(const t of get('viewTabs').children)t.setAttribute('aria-pressed',String(t===b));get('shotTitle').textContent=title;get('shotLayout').textContent=layout;get('shotText').textContent=note;get('shot').alt=title+'实机画面';get('shot').src='verification/spring/'+file+'.png';get('shotLink').href=get('shot').src};
+}
+get('viewTabs').firstChild.click();
+const labels={duel:'单人对战牌匾',online:'选将构筑牌匾',practice:'友人对战牌匾','tag-coral':'教学挂签','tag-jade':'卡背挂签',counter:'诗人数与诗篇数',badge:'身份徽章底座',dock:'底栏功能底座'};
+fetch('art/spring-ui/spring-uv.json').then(r=>r.json()).then(data=>{
+ const map=document.querySelector('.atlasMap');
+ for(const [key,v] of Object.entries(data.sprites)){
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',labels[key]);const [x,y,w,h]=v.rect;
+  Object.assign(b.style,{left:x/data.size[0]*100+'%',top:y/data.size[1]*100+'%',width:w/data.size[0]*100+'%',height:h/data.size[1]*100+'%'});
+  b.onclick=()=>{map.querySelectorAll('button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));get('uvSprite').dataset.sprite=key;get('uvTitle').textContent=labels[key];get('uvName').textContent=key;get('uvRect').textContent=v.rect.join(', ');get('uvTL').textContent=v.uvTL.map(n=>n.toFixed(6)).join(', ');get('uvBL').textContent=v.uvBL.map(n=>n.toFixed(6)).join(', ')};
+  map.append(b);
+ }
+ map.querySelector('button').click();
+}).catch(()=>{get('uvTitle').textContent='请从本地网页入口查看坐标，或打开 UV JSON。'});
+</script></body></html>

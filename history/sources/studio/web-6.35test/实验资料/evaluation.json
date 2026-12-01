@@ -1,0 +1,568 @@
+{
+  "baseline": {
+    "games": 3060,
+    "fullPerGame": 1.380392156862745,
+    "withFull": 0.7205882352941176,
+    "resoPerGame": 0.15588235294117647,
+    "meanRound": 5.802287581699346,
+    "draws": 478,
+    "timeouts": 0,
+    "capBad": 0,
+    "conserveBad": 0,
+    "forms": [
+      {
+        "poet": "李白",
+        "hero": "青莲剑侠",
+        "id": "青莲剑侠",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 148,
+        "d": 51,
+        "score": 0.5783333333333334
+      },
+      {
+        "poet": "李白",
+        "hero": "翰林谪仙",
+        "id": "翰林谪仙",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 147,
+        "d": 49,
+        "score": 0.5716666666666667
+      },
+      {
+        "poet": "李白",
+        "hero": "捉月狂客",
+        "id": "捉月狂客",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 167,
+        "d": 47,
+        "score": 0.635
+      },
+      {
+        "poet": "杜甫",
+        "hero": "裘马少年",
+        "id": "裘马少年",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 147,
+        "d": 45,
+        "score": 0.565
+      },
+      {
+        "poet": "杜甫",
+        "hero": "困守长安",
+        "id": "困守长安",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 143,
+        "d": 43,
+        "score": 0.5483333333333333
+      },
+      {
+        "poet": "杜甫",
+        "hero": "草堂诗圣",
+        "id": "草堂诗圣",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 166,
+        "d": 36,
+        "score": 0.6133333333333333
+      },
+      {
+        "poet": "王维",
+        "hero": "少年及第",
+        "id": "少年及第",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 85,
+        "d": 38,
+        "score": 0.3466666666666667
+      },
+      {
+        "poet": "王维",
+        "hero": "亦官亦隐",
+        "id": "亦官亦隐",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 103,
+        "d": 55,
+        "score": 0.435
+      },
+      {
+        "poet": "王维",
+        "hero": "辋川居士",
+        "id": "辋川居士",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 145,
+        "d": 35,
+        "score": 0.5416666666666666
+      },
+      {
+        "poet": "白居易",
+        "hero": "长安居易",
+        "id": "长安居易",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 94,
+        "d": 57,
+        "score": 0.4083333333333333
+      },
+      {
+        "poet": "白居易",
+        "hero": "江州司马",
+        "id": "江州司马",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 112,
+        "d": 40,
+        "score": 0.44
+      },
+      {
+        "poet": "白居易",
+        "hero": "醉吟先生",
+        "id": "醉吟先生",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 143,
+        "d": 40,
+        "score": 0.5433333333333333
+      },
+      {
+        "poet": "贾岛",
+        "hero": "云房无本",
+        "id": "云房无本",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 100,
+        "d": 51,
+        "score": 0.41833333333333333
+      },
+      {
+        "poet": "贾岛",
+        "hero": "推敲行者",
+        "id": "推敲行者",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 116,
+        "d": 47,
+        "score": 0.465
+      },
+      {
+        "poet": "贾岛",
+        "hero": "长江主簿",
+        "id": "长江主簿",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 127,
+        "d": 56,
+        "score": 0.5166666666666667
+      },
+      {
+        "poet": "高适",
+        "hero": "梁宋浪游",
+        "id": "梁宋浪游",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 96,
+        "d": 62,
+        "score": 0.42333333333333334
+      },
+      {
+        "poet": "高适",
+        "hero": "蓟门从军",
+        "id": "蓟门从军",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 110,
+        "d": 50,
+        "score": 0.45
+      },
+      {
+        "poet": "高适",
+        "hero": "渤海县侯",
+        "id": "渤海县侯",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 127,
+        "d": 46,
+        "score": 0.5
+      }
+    ]
+  },
+  "test": {
+    "games": 3060,
+    "fullPerGame": 2.258169934640523,
+    "withFull": 0.846078431372549,
+    "resoPerGame": 0.42091503267973857,
+    "meanRound": 6.199673202614379,
+    "draws": 276,
+    "timeouts": 0,
+    "capBad": 0,
+    "conserveBad": 0,
+    "forms": [
+      {
+        "poet": "李白",
+        "hero": "青莲剑侠",
+        "id": "青莲剑侠",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 149,
+        "d": 38,
+        "score": 0.56
+      },
+      {
+        "poet": "李白",
+        "hero": "翰林谪仙",
+        "id": "翰林谪仙",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 140,
+        "d": 32,
+        "score": 0.52
+      },
+      {
+        "poet": "李白",
+        "hero": "捉月狂客",
+        "id": "捉月狂客",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 169,
+        "d": 21,
+        "score": 0.5983333333333334
+      },
+      {
+        "poet": "杜甫",
+        "hero": "裘马少年",
+        "id": "裘马少年",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 128,
+        "d": 37,
+        "score": 0.48833333333333334
+      },
+      {
+        "poet": "杜甫",
+        "hero": "困守长安",
+        "id": "困守长安",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 166,
+        "d": 12,
+        "score": 0.5733333333333334
+      },
+      {
+        "poet": "杜甫",
+        "hero": "草堂诗圣",
+        "id": "草堂诗圣",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 167,
+        "d": 19,
+        "score": 0.5883333333333334
+      },
+      {
+        "poet": "王维",
+        "hero": "少年及第",
+        "id": "少年及第",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 86,
+        "d": 34,
+        "score": 0.3433333333333333
+      },
+      {
+        "poet": "王维",
+        "hero": "亦官亦隐",
+        "id": "亦官亦隐",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 139,
+        "d": 22,
+        "score": 0.5
+      },
+      {
+        "poet": "王维",
+        "hero": "辋川居士",
+        "id": "辋川居士",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 181,
+        "d": 17,
+        "score": 0.6316666666666667
+      },
+      {
+        "poet": "白居易",
+        "hero": "长安居易",
+        "id": "长安居易",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 77,
+        "d": 38,
+        "score": 0.32
+      },
+      {
+        "poet": "白居易",
+        "hero": "江州司马",
+        "id": "江州司马",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 133,
+        "d": 30,
+        "score": 0.49333333333333335
+      },
+      {
+        "poet": "白居易",
+        "hero": "醉吟先生",
+        "id": "醉吟先生",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 171,
+        "d": 21,
+        "score": 0.605
+      },
+      {
+        "poet": "贾岛",
+        "hero": "云房无本",
+        "id": "云房无本",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 108,
+        "d": 26,
+        "score": 0.4033333333333333
+      },
+      {
+        "poet": "贾岛",
+        "hero": "推敲行者",
+        "id": "推敲行者",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 139,
+        "d": 14,
+        "score": 0.4866666666666667
+      },
+      {
+        "poet": "贾岛",
+        "hero": "长江主簿",
+        "id": "长江主簿",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 153,
+        "d": 22,
+        "score": 0.5466666666666666
+      },
+      {
+        "poet": "高适",
+        "hero": "梁宋浪游",
+        "id": "梁宋浪游",
+        "stats": {
+          "initHand": 5,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 7
+        },
+        "n": 300,
+        "w": 84,
+        "d": 42,
+        "score": 0.35
+      },
+      {
+        "poet": "高适",
+        "hero": "蓟门从军",
+        "id": "蓟门从军",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 8
+        },
+        "n": 300,
+        "w": 146,
+        "d": 23,
+        "score": 0.525
+      },
+      {
+        "poet": "高适",
+        "hero": "渤海县侯",
+        "id": "渤海县侯",
+        "stats": {
+          "initHand": 4,
+          "drawPerTurn": 2,
+          "maxPoems": 4,
+          "handCap": 9
+        },
+        "n": 300,
+        "w": 128,
+        "d": 24,
+        "score": 0.4666666666666667
+      }
+    ]
+  }
+}

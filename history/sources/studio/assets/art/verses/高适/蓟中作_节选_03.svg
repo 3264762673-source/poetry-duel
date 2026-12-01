@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f0a45a" stop-opacity=".38"/><stop offset="1" stop-color="#743849" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="60" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#743849" opacity=".12"/>
+<circle cx="99" cy="169" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,425 75,426 150,402 225,439 300,428 375,394 450,430 525,435 600,403 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,462 75,495 150,451 225,469 300,464 375,479 450,497 525,499 600,483 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,508 75,525 150,535 225,512 300,509 375,517 450,526 525,527 600,551 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,591 75,567 150,604 225,593 300,559 375,595 450,600 525,568 600,580 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<path d="M299.2,120 Q320,100.5 339.5,120 T382.4,116.88" fill="none" stroke="#17211f" stroke-width="4.16" opacity=".4"/><path d="M218,83.4 L223.22,153 L212.78,153 Z" fill="#ef7566" opacity=".85"/><path d="M202.05,137.05 L233.95,137.05" stroke="#ef7566" stroke-width="4.0600000000000005"/><path d="M218,79.2 L223.76,156 L212.24,156 Z" fill="#17211f" opacity=".85"/><path d="M200.4,138.4 L235.6,138.4" stroke="#17211f" stroke-width="4.48"/><circle cx="90" cy="97.25" r="9.8" fill="#ef7566"/><path d="M90,107.75 L73.2,151.5 L106.8,151.5 Z" fill="#ef7566" opacity=".72"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">蓟中作·节选</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">一到征战处，每愁胡虏翻。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">高适</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

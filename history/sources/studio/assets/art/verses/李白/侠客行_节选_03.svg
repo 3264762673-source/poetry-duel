@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="49" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="407" cy="189" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,421 75,449 150,405 225,447 300,437 375,435 450,411 525,392 600,390 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,492 75,506 150,484 225,505 300,500 375,467 450,455 525,446 600,477 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,555 75,530 150,551 225,530 300,527 375,543 450,505 525,500 600,548 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,614 75,570 150,612 225,602 300,600 375,576 450,557 525,555 600,579 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<circle cx="490" cy="124" r="26" fill="#17211f" opacity=".82"/><circle cx="499.1" cy="120.1" r="21.32" fill="#11182c"/><path d="M466.75,330.7 Q445,380 430.5,429.3 M481.25,330.7 Q494.3,380 511.7,429.3" fill="none" stroke="#f1d180" stroke-width="2.61" opacity=".46"/><circle cx="362" cy="359.2" r="8.96" fill="#17211f"/><path d="M362,368.8 L346.64,408.8 L377.36,408.8 Z" fill="#17211f" opacity=".72"/><path d="M90,71.0 L96.3,155 L83.7,155 Z" fill="#f1d180" opacity=".85"/><path d="M70.75,135.75 L109.25,135.75" stroke="#f1d180" stroke-width="4.9"/>
+<circle cx="527" cy="318" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="10" cy="365" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="93" cy="412" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="176" cy="459" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="259" cy="506" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="342" cy="553" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="425" cy="600" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="508" cy="647" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="591" cy="694" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="74" cy="741" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="157" cy="28" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="240" cy="75" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="323" cy="122" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="406" cy="169" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="489" cy="216" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="572" cy="263" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="55" cy="310" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="138" cy="357" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="221" cy="404" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="304" cy="451" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="387" cy="498" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="470" cy="545" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="553" cy="592" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="36" cy="639" r="3" fill="#7fb6ef" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">侠客行·节选</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">十步杀一人，千里不留行。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">李白</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,36 @@
+{
+	"version": "5.15",
+	"schemaVersion": "5.15-card-schema-1",
+  "poets": 6,
+  "heroes": 18,
+  "poems": 72,
+  "cards": 288,
+	"standard": {
+		"poemsPerDeck": 4,
+		"deckSize": 16,
+		"initialHand": 6,
+		"drawPerRound": 2,
+		"handCap": 8,
+		"mind": 18,
+		"armorCap": 6,
+		"roundLimit": 6,
+		"chapterWinCount": 2
+	},
+  "sceneVerses": 288,
+  "poetNames": [
+    "李白",
+    "杜甫",
+    "王维",
+    "白居易",
+    "贾岛",
+    "高适"
+  ],
+  "poemCounts": {
+    "李白": 12,
+    "杜甫": 12,
+    "王维": 12,
+    "白居易": 12,
+    "贾岛": 12,
+    "高适": 12
+  }
+}

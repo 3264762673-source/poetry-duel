@@ -1,0 +1,43 @@
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/32647/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const out=path.join(root,'verification');fs.mkdirSync(out,{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1440,height:1100}});
+const errors=[],badRequests=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)badRequests.push({url:r.url(),status:r.status()})});
+const result={};
+try{
+ await page.goto('http://127.0.0.1:8070/web-6.4-cardbacks/',{waitUntil:'networkidle'});
+ await page.waitForFunction(()=>!!window.PoemCardBacks&&!!window.PoemTable);
+ await page.locator('#cardBackOpen').click();
+ result.poets=await page.locator('[data-cb-poet]').count();result.options=await page.locator('[data-cb-family]').count();
+ const poems=['李白','杜甫','王维','白居易','贾岛','高适'];const allImages=[];
+ for(const poet of poems){await page.locator(`[data-cb-poet="${poet}"]`).click();for(const family of ['a','b','c']){await page.locator(`[data-cb-family="${family}"]`).click();await page.locator('#cb-large').evaluate(i=>i.decode());allImages.push(await page.locator('#cb-large').getAttribute('src'));}}
+ result.all18Images=new Set(allImages).size;
+ await page.locator('[data-cb-poet="李白"]').click();await page.locator('[data-cb-family="b"]').click();await page.locator('#cb-apply-all').click();result.applyAll=await page.evaluate(()=>Object.values(PoemCardBacks.choices).every(v=>v==='b'));
+ await page.locator('[data-cb-family="a"]').click();
+ await page.screenshot({path:path.join(out,'cardback-picker-desktop.png')});
+ await page.locator('#cb-magnify').click();await page.locator('#cardBackDetail img').evaluate(i=>i.decode());await page.locator('#cb-detail-rotate').click();result.detailRotates=await page.locator('#cardBackDetail img').evaluate(i=>i.style.transform==='rotate(180deg)');await page.keyboard.press('Escape');result.escapeDetail=await page.locator('#cardBackDetail').evaluate(d=>!d.open);await page.keyboard.press('Escape');
+ await page.reload({waitUntil:'networkidle'});result.persisted=await page.evaluate(()=>PoemCardBacks.familyFor('李白')==='a'&&PoemCardBacks.familyFor('高适')==='b');
+ await page.waitForFunction(()=>!!window.PoemTable);await page.evaluate(()=>PoemTableBridge.quickStart());
+ await page.waitForFunction(()=>document.body.classList.contains('table-battle')&&PoemTable.view().cardBacks.hiddenCards.length>0);
+ await page.waitForFunction(()=>PoemTable.view().cardBacks.hiddenCards.every(c=>c.loaded)&&PoemTable.view().cardBacks.piles.filter(p=>p.name.endsWith('deck')).every(p=>p.loaded));
+ await page.selectOption('#tableQuality','low');
+ result.before=await page.evaluate(()=>({view:PoemTable.view(),public:PoemTableBridge.getPublicState()}));
+ const engineBefore=await page.evaluate(()=>JSON.stringify({player:state.player,enemy:state.enemy,round:state.round,selected:state.selected}));
+ await page.evaluate(()=>{const s=PoemTableBridge.getPublicState();PoemCardBacks.select(s.player.poet,'c');PoemCardBacks.select(s.enemy.poet,'c')});
+ await page.waitForFunction(()=>PoemTable.view().cardBacks.hiddenCards.every(c=>c.loaded&&c.url.endsWith('-c.webp'))&&PoemTable.view().cardBacks.piles.filter(p=>p.name.endsWith('deck')).every(p=>p.loaded&&p.url.endsWith('-c.webp')));
+ result.cosmeticOnly=engineBefore===await page.evaluate(()=>JSON.stringify({player:state.player,enemy:state.enemy,round:state.round,selected:state.selected}));
+ result.after=await page.evaluate(()=>PoemTable.view());result.enemyPrivacy=await page.evaluate(()=>PoemTableBridge.getPublicState().enemy.hand.every(c=>c.hidden&&!c.verse&&!c.poem&&!c.id));
+ await page.waitForTimeout(700);await page.screenshot({path:path.join(out,'cardbacks-table-3d.png')});
+ await page.locator('#table2D').click();result.legacyVisible=await page.locator('#cardBackBattlePreview').isVisible();result.legacyImages=await page.locator('#cardBackBattlePreview img').evaluateAll(imgs=>imgs.every(i=>i.src.endsWith('-c.webp')));await page.screenshot({path:path.join(out,'cardbacks-table-2d.png')});
+ await page.locator('#cardBackOpen').click();await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(out,'cardback-picker-mobile.png')});result.mobileFits=await page.locator('#cardBackDialog').evaluate(d=>d.scrollWidth<=d.clientWidth&&d.getBoundingClientRect().width<=innerWidth);
+ await page.locator('#cb-magnify').click();await page.locator('#cardBackDetail img').evaluate(i=>i.decode());result.mobileDetail=await page.locator('#cardBackDetail').evaluate(d=>d.open&&d.getBoundingClientRect().width<=innerWidth);await page.keyboard.press('Escape');await page.keyboard.press('Escape');
+ result.errors=errors;result.badRequests=badRequests;
+ result.pass=result.poets===6&&result.options===3&&result.all18Images===18&&result.applyAll&&result.persisted&&result.detailRotates&&result.escapeDetail&&result.cosmeticOnly&&result.enemyPrivacy&&result.legacyVisible&&result.legacyImages&&result.mobileFits&&result.mobileDetail&&errors.length===0&&badRequests.length===0;
+}catch(e){result.failure=e.stack;await page.screenshot({path:path.join(out,'failure.png')});result.errors=errors;result.badRequests=badRequests;result.pass=false}
+fs.writeFileSync(path.join(out,'browser-check.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));await browser.close();if(!result.pass)process.exitCode=1;

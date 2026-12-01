@@ -1,0 +1,28 @@
+/* 5.20last: visual treatment only; game rules and card values are untouched. */
+html[data-art-theme="gufeng"]{
+  --night:#101b20;--ink:#eee3cc;--ink-dim:rgba(238,227,204,.72);
+  --gold:#bfa16b;--gold-hi:#e4c999;--gold-line:rgba(191,161,107,.44);
+  --verm:#ac4638;--jade:#83a99a;--paper:#eee1c5;
+  --panel:linear-gradient(165deg,rgba(29,45,48,.96),rgba(15,29,32,.94));
+}
+body.remaster512[data-art-theme="gufeng"]{background:radial-gradient(ellipse at 65% 0,#2b3c40,transparent 60%),#101b20}
+body.remaster512[data-art-theme="gufeng"]::before{background:repeating-linear-gradient(112deg,transparent 0 6px,rgba(226,209,165,.025) 7px,transparent 8px 13px);background-size:auto;mask-image:none;opacity:.5}
+#remasterBackdrop .gridPerspective,#remasterBackdrop .shaderSweep{display:none}
+#remasterBackdrop .shaderNoise{opacity:.06;animation:none}
+#bgArt{filter:saturate(.72) contrast(1.03) brightness(.7)}
+nav#nav{background:linear-gradient(180deg,rgba(19,33,37,.97),rgba(17,30,34,.96));border-bottom-color:#baa16b5e}
+nav#nav::before{background:linear-gradient(90deg,transparent,#ae5945 15%,#c7b183 50%,transparent)}
+html[data-poem-edition="balanced"] nav#nav::after{content:"留诗待成 · 6.35test · 效果实验";background:#142328;color:#c0b395;font:11px var(--serif);letter-spacing:.15em}
+html[data-poem-edition="balanced"] .editionTag{background:#bfa16b;color:#172529}
+html[data-poem-edition="balanced"] #page-home .homeWrap::before{content:"千秋";font-family:var(--kai);letter-spacing:.06em}
+html[data-poem-edition="balanced"] #page-home .homeWrap::after{content:"留诗待成 · 六·三五";font-family:var(--kai);font-size:13px;letter-spacing:.4em;color:#c0ad7f80}
+body[data-art-theme="gufeng"] .panel{background:var(--panel);border-color:#baa16b66}
+body[data-art-theme="gufeng"] .cardArt{filter:saturate(.9) contrast(1.03);background-size:100% 100%}
+body[data-art-theme="gufeng"] .cardFrame{box-shadow:inset 0 0 0 1px #201b13,inset 0 0 0 3px #75623b,inset 0 0 0 5px #bca16a4a,inset 0 0 24px #0005}
+body[data-art-theme="gufeng"] .cardGloss{background:linear-gradient(112deg,transparent 32%,rgba(238,220,168,.14) 47%,transparent 61%)}
+body[data-art-theme="gufeng"] .portrait,body[data-art-theme="gufeng"] .chArt,body[data-art-theme="gufeng"] .poetCard .poetArt{border-color:#bfa16b85;background-position:center 22%}
+body[data-art-theme="gufeng"] .poetCard .poetArt{filter:saturate(.88) contrast(1.04)}
+body[data-art-theme="gufeng"] .homeTitle{color:#eee1c5;text-shadow:0 4px 28px #0009,0 0 42px #baa16b20}
+body[data-art-theme="gufeng"] .homeEyebrow{color:#c2ad80;letter-spacing:.4em}
+body[data-art-theme="gufeng"] .homeSub{color:#c3baa3}
+@media(max-width:720px){html[data-poem-edition="balanced"] nav#nav::after{display:none}}

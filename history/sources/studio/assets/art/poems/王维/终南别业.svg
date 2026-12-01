@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ebda"/><stop offset=".55" stop-color="#dcd5c2"/><stop offset="1" stop-color="#bcc3b7"/></linearGradient>
+  <radialGradient id="wash"><stop stop-color="#f2d49b" stop-opacity=".46"/><stop offset="1" stop-color="#24445d" stop-opacity="0"/></radialGradient>
+  <filter id="paperGrain"><feTurbulence baseFrequency=".7" numOctaves="3" seed="50" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .11 0"/></filter>
+  <filter id="ink"><feGaussianBlur stdDeviation="1.8"/></filter>
+</defs>
+<rect width="720" height="960" fill="url(#paper)"/>
+<rect width="720" height="960" fill="#7e9da0" opacity=".13"/>
+<circle cx="229" cy="359" r="185" fill="url(#wash)"/>
+<circle cx="229" cy="359" r="66" fill="#f2d49b" opacity=".65"/>
+<polygon points="-20,590 0,326 110,234 220,294 330,298 440,298 550,330 660,266 770,262 740,960 -20,960" fill="#4c8d73" opacity="0.080" filter="url(#ink)"/><polygon points="-20,666 0,342 110,306 220,338 330,306 440,402 550,406 660,406 770,406 740,960 -20,960" fill="#4c8d73" opacity="0.145" filter="url(#ink)"/><polygon points="-20,742 0,386 110,478 220,418 330,446 440,482 550,450 660,482 770,418 740,960 -20,960" fill="#17201e" opacity="0.210" filter="url(#ink)"/><polygon points="-20,818 0,554 110,558 220,494 330,554 440,462 550,522 660,526 770,558 740,960 -20,960" fill="#17201e" opacity="0.275" filter="url(#ink)"/><polygon points="-20,894 0,602 110,602 220,634 330,570 440,566 550,566 660,630 770,538 740,960 -20,960" fill="#17201e" opacity="0.340" filter="url(#ink)"/>
+<path d="M190.2,560 L218.8,515.8 L237,537.9 L255.2,508 L283.8,560 Z" fill="#c69a62" opacity=".38"/><path d="M562.5,410.0 Q605,394.7 647.5,410.0 L635.6,417.48 H574.4Z" fill="#17211f" opacity="0.55"/><rect x="584.6" y="416.8" width="40.8" height="39.099999999999994" fill="#17211f" opacity=".38"/><path d="M237,379.0 L192.9,454.6 H281.1Z M237,408.4 L180.3,479.8 H293.7Z" fill="#17211f" opacity=".42"/><path d="M237,421.0 Q230.7,458.8 237,513.4" stroke="#17211f" stroke-width="7.56" fill="none"/><path d="M448.5,69.0 Q411,154 386.0,239.0 M473.5,69.0 Q496.0,154 526.0,239.0" fill="none" stroke="#ef7566" stroke-width="4.5" opacity=".46"/><circle cx="105" cy="261.1" r="7.280000000000001" fill="#17211f"/><path d="M105,268.9 L92.52,301.4 L117.48,301.4 Z" fill="#17211f" opacity=".72"/><path d="M139.8,310 Q167,284.5 192.5,310 T248.6,305.92" fill="none" stroke="#17211f" stroke-width="5.44" opacity=".4"/><path d="M301.4,352 L347.6,280.6 L377,316.3 L406.4,268 L452.6,352 Z" fill="#73bdf0" opacity=".38"/><path d="M52.0,150 Q97.0,122.5 137,150 T222.0,150" fill="none" stroke="#17211f" stroke-width="8.0" opacity=".8"/><circle cx="217" cy="133.1" r="7.280000000000001" fill="#17211f"/><path d="M217,140.9 L204.52,173.4 L229.48,173.4 Z" fill="#17211f" opacity=".72"/>
+
+<path d="M26 42 Q350 18 694 44 M42 28 Q18 480 44 925 M26 928 Q360 952 692 926 M692 36 Q710 480 690 932" fill="none" stroke="#17140f" stroke-width="7" opacity=".72"/>
+<path d="M48 62 H672 V900 H48 Z" fill="none" stroke="#4c8d73" stroke-width="2.5" opacity=".72"/>
+<rect x="64" y="678" width="592" height="190" rx="4" fill="#0a1113" opacity=".79"/>
+<path d="M84 698 H636" stroke="#c69a62" stroke-width="2" opacity=".75"/>
+<text x="102" y="750" fill="#f5ead1" font-size="45" font-family="serif">终南别业</text>
+<text x="104" y="794" fill="#c69a62" font-size="23" font-family="serif">王维 · 禅 · 水</text>
+<text x="104" y="835" fill="#d6c49d" font-size="21" font-family="serif">❖ 水穷云起</text>
+<text x="610" y="118" fill="#1c1710" font-size="31" font-family="serif" writing-mode="tb" opacity=".86">王维</text>
+<circle cx="621" cy="332" r="22" fill="#4c8d73" opacity=".72"/><text x="610" y="341" fill="#f2e6cc" font-size="18" font-family="serif">王</text>
+<rect width="720" height="960" filter="url(#paperGrain)" opacity=".35"/>
+</svg>

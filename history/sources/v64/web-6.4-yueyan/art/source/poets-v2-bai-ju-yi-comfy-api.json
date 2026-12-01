@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "masterpiece, highres, solo, one adult Chinese man, premium Japanese anime strategy card game character key visual, full length standing, whole head and each shoe visible, bare neutral light studio background, confident dark-to-color linework, restrained glowing sunlight, handsome expressive eyes, fine intricate Tang dynasty textile folds, sophisticated cel shading with shadow planes, isolated game sprite. Bai Juyi, a middle aged Chinese civil official and humanist poet, cheerful gentle expression, broad round face, soft full cheeks, creases under warm half-moon dark brown eyes, short mustache above the lip and neat tiny chin beard, thick brows, black folded Tang court headcloth with soft short side tabs. Robust rounded body. Three-quarter pose turning left, easy smile as he lifts a dainty pale green glazed porcelain teacup in his right fingertips and tucks his left hand into a long sleeve. Luxurious cinnabar and sun-warmed ochre round-collar robe with sophisticated lotus brocade on cuffs, orange-gold peony embroidery on broad sash, jade pendant, warm chestnut shoes. Welcoming big rounded silhouette."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "different people, two men, girl, woman, chibi, child, cropped feet, closeup, landscape, scenery, extra hands, deformed fingers, text, lettering, modern glasses, modern clothing, anime mascot, logo, watermark, frame, soldiers in background, weapons"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 704,
+      "height": 1088,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 642304,
+      "steps": 32,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "poets-v2-bai-ju-yi-anima"
+    }
+  }
+}

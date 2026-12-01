@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f0a45a" stop-opacity=".38"/><stop offset="1" stop-color="#743849" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="38" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#743849" opacity=".12"/>
+<circle cx="268" cy="209" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,434 75,427 150,442 225,420 300,449 375,397 450,406 525,408 600,432 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,467 75,463 150,503 225,492 300,474 375,448 450,453 525,486 600,466 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,511 75,541 150,561 225,555 300,514 375,533 450,536 525,520 600,510 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,592 75,607 150,585 225,614 300,562 375,571 450,573 525,597 600,592 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<circle cx="346" cy="376" r="26" fill="#17211f" opacity=".88"/><circle cx="346" cy="376" r="40.300000000000004" fill="none" stroke="#17211f" opacity=".25"/><path d="M309.8,405 L341.7,355.7 L362,380.35 L382.3,347 L414.2,405 Z" fill="#ef7566" opacity=".38"/><path d="M338.0,65.6 Q314,120 298.0,174.4 M354.0,65.6 Q368.4,120 387.6,174.4" fill="none" stroke="#17211f" stroke-width="2.88" opacity=".46"/><circle cx="362" cy="353.25" r="9.8" fill="#ef7566"/><path d="M362,363.75 L345.2,407.5 L378.8,407.5 Z" fill="#ef7566" opacity=".72"/>
+<circle cx="468" cy="313" r="1" fill="#f0a45a" opacity=".28"/><circle cx="551" cy="360" r="2" fill="#f0a45a" opacity=".28"/><circle cx="34" cy="407" r="3" fill="#f0a45a" opacity=".28"/><circle cx="117" cy="454" r="1" fill="#f0a45a" opacity=".28"/><circle cx="200" cy="501" r="2" fill="#f0a45a" opacity=".28"/><circle cx="283" cy="548" r="3" fill="#f0a45a" opacity=".28"/><circle cx="366" cy="595" r="1" fill="#f0a45a" opacity=".28"/><circle cx="449" cy="642" r="2" fill="#f0a45a" opacity=".28"/><circle cx="532" cy="689" r="3" fill="#f0a45a" opacity=".28"/><circle cx="15" cy="736" r="1" fill="#f0a45a" opacity=".28"/><circle cx="98" cy="23" r="2" fill="#f0a45a" opacity=".28"/><circle cx="181" cy="70" r="3" fill="#f0a45a" opacity=".28"/><circle cx="264" cy="117" r="1" fill="#f0a45a" opacity=".28"/><circle cx="347" cy="164" r="2" fill="#f0a45a" opacity=".28"/><circle cx="430" cy="211" r="3" fill="#f0a45a" opacity=".28"/><circle cx="513" cy="258" r="1" fill="#f0a45a" opacity=".28"/><circle cx="596" cy="305" r="2" fill="#f0a45a" opacity=".28"/><circle cx="79" cy="352" r="3" fill="#f0a45a" opacity=".28"/><circle cx="162" cy="399" r="1" fill="#f0a45a" opacity=".28"/><circle cx="245" cy="446" r="2" fill="#f0a45a" opacity=".28"/><circle cx="328" cy="493" r="3" fill="#f0a45a" opacity=".28"/><circle cx="411" cy="540" r="1" fill="#f0a45a" opacity=".28"/><circle cx="494" cy="587" r="2" fill="#f0a45a" opacity=".28"/><circle cx="577" cy="634" r="3" fill="#f0a45a" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">别董大·其一</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">天下谁人不识君。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">高适</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">04</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

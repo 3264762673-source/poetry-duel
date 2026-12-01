@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f0a45a" stop-opacity=".38"/><stop offset="1" stop-color="#743849" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="20" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#743849" opacity=".12"/>
+<circle cx="158" cy="110" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,444 75,404 150,415 225,441 300,404 375,431 450,443 525,396 600,430 600,760 0,760" fill="#49311e" opacity="0.18"/><polygon points="0,542 0,504 75,484 150,457 225,502 300,484 375,465 450,471 525,480 600,465 600,760 0,760" fill="#49311e" opacity="0.30"/><polygon points="0,584 0,529 75,551 150,538 225,528 300,519 375,542 450,513 525,517 600,542 600,760 0,760" fill="#49311e" opacity="0.42"/><polygon points="0,626 0,569 75,580 150,606 225,569 300,596 375,608 450,561 525,595 600,608 600,760 0,760" fill="#49311e" opacity="0.54"/>
+<path d="M59.199999999999996,406 L87.8,361.8 L106,383.9 L124.2,354 L152.8,406 Z" fill="#17211f" opacity=".38"/><path d="M437.75,380.0 Q474,366.95 510.25,380.0 L500.1,386.38 H447.9Z" fill="#c69a62" opacity="0.55"/><rect x="456.6" y="385.8" width="34.8" height="33.349999999999994" fill="#c69a62" opacity=".38"/><path d="M362,332.0 L328.4,389.6 H395.6Z M362,354.4 L318.8,408.8 H405.2Z" fill="#17211f" opacity=".42"/><path d="M362,364.0 Q357.2,392.8 362,434.4" stroke="#17211f" stroke-width="5.76" fill="none"/>
+<circle cx="398" cy="723" r="1" fill="#f0a45a" opacity=".28"/><circle cx="481" cy="10" r="2" fill="#f0a45a" opacity=".28"/><circle cx="564" cy="57" r="3" fill="#f0a45a" opacity=".28"/><circle cx="47" cy="104" r="1" fill="#f0a45a" opacity=".28"/><circle cx="130" cy="151" r="2" fill="#f0a45a" opacity=".28"/><circle cx="213" cy="198" r="3" fill="#f0a45a" opacity=".28"/><circle cx="296" cy="245" r="1" fill="#f0a45a" opacity=".28"/><circle cx="379" cy="292" r="2" fill="#f0a45a" opacity=".28"/><circle cx="462" cy="339" r="3" fill="#f0a45a" opacity=".28"/><circle cx="545" cy="386" r="1" fill="#f0a45a" opacity=".28"/><circle cx="28" cy="433" r="2" fill="#f0a45a" opacity=".28"/><circle cx="111" cy="480" r="3" fill="#f0a45a" opacity=".28"/><circle cx="194" cy="527" r="1" fill="#f0a45a" opacity=".28"/><circle cx="277" cy="574" r="2" fill="#f0a45a" opacity=".28"/><circle cx="360" cy="621" r="3" fill="#f0a45a" opacity=".28"/><circle cx="443" cy="668" r="1" fill="#f0a45a" opacity=".28"/><circle cx="526" cy="715" r="2" fill="#f0a45a" opacity=".28"/><circle cx="9" cy="2" r="3" fill="#f0a45a" opacity=".28"/><circle cx="92" cy="49" r="1" fill="#f0a45a" opacity=".28"/><circle cx="175" cy="96" r="2" fill="#f0a45a" opacity=".28"/><circle cx="258" cy="143" r="3" fill="#f0a45a" opacity=".28"/><circle cx="341" cy="190" r="1" fill="#f0a45a" opacity=".28"/><circle cx="424" cy="237" r="2" fill="#f0a45a" opacity=".28"/><circle cx="507" cy="284" r="3" fill="#f0a45a" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#c69a62" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">宿山寺</text>
+<text x="76" y="710" fill="#c69a62" font-size="17" font-family="serif">众岫耸寒色，精庐向此分。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">贾岛</text>
+<text x="78" y="94" fill="#c69a62" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

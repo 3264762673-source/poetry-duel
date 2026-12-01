@@ -1,0 +1,93 @@
+{
+  "version": "art-v2-anchors-2026-09-01",
+  "generatedRoot": "C:/Users/32647/.codex/generated_images/01a0568b-2216-7863-b1ec-777abe6cbddc",
+  "portraits": {
+    "李白": {
+      "source": "exec-59004aad-5fd1-47b1-b98b-ecfb61499e7f.png",
+      "runtime": "portraits/李白.webp",
+      "archival": "portraits/李白.png"
+    },
+    "杜甫": {
+      "source": "exec-d91123ea-54b0-4d3d-923f-fb145768bc1e.png",
+      "runtime": "portraits/杜甫.webp",
+      "archival": "portraits/杜甫.png"
+    },
+    "王维": {
+      "source": "exec-fd12906c-f5b2-4438-ac2d-75b05653b2bb.png",
+      "runtime": "portraits/王维.webp",
+      "archival": "portraits/王维.png"
+    },
+    "白居易": {
+      "source": "exec-fe056f0e-4dbc-49c5-bdde-3df5a4360f40.png",
+      "runtime": "portraits/白居易.webp",
+      "archival": "portraits/白居易.png"
+    },
+    "贾岛": {
+      "source": "exec-28d2a0aa-07ec-4a02-97f8-2b5f61b6094f.png",
+      "runtime": "portraits/贾岛.webp",
+      "archival": "portraits/贾岛.png"
+    },
+    "高适": {
+      "source": "exec-6656d502-afbd-44c7-b266-69ad9c7da1d7.png",
+      "runtime": "portraits/高适.webp",
+      "archival": "portraits/高适.png"
+    }
+  },
+  "poems": {
+    "李白|静夜思": {
+      "source": "poems/李白/静夜思/source.png",
+      "runtime": "poems/李白/静夜思/runtime.webp",
+      "preview": "poems/李白/静夜思/preview.webp",
+      "master": "poems/李白/静夜思/master_8320x2880.png",
+      "slices": [
+        "01.png",
+        "02.png",
+        "03.png",
+        "04.png"
+      ],
+      "note": "Source is a native ultra-wide generated panorama. Runtime and preview are deterministic derivatives; 2K card slices are built by tools/export_all_card_art.mjs.",
+      "generatedFile": "exec-05bc1760-4186-454e-9811-4bafe440c084.png",
+      "productionMode": "generated-anchor-panorama"
+    },
+    "杜甫|春望": {
+      "source": "poems/杜甫/春望/source.png",
+      "generatedFile": "exec-3d278418-ce95-48ff-a1f2-c9d79600c8da.png",
+      "runtime": "poems/杜甫/春望/runtime.webp",
+      "preview": "poems/杜甫/春望/preview.webp",
+      "productionMode": "generated-anchor-panorama",
+      "note": "Source is a native ultra-wide generated panorama. Runtime and preview are deterministic derivatives; 2K card slices are built by tools/export_all_card_art.mjs."
+    },
+    "王维|山居秋暝": {
+      "source": "poems/王维/山居秋暝/source.png",
+      "generatedFile": "exec-bf842524-c699-484e-9e17-7c810c1c9a1a.png",
+      "runtime": "poems/王维/山居秋暝/runtime.webp",
+      "preview": "poems/王维/山居秋暝/preview.webp",
+      "productionMode": "generated-anchor-panorama",
+      "note": "Source is a native ultra-wide generated panorama. Runtime and preview are deterministic derivatives; 2K card slices are built by tools/export_all_card_art.mjs."
+    },
+    "白居易|钱塘湖春行": {
+      "source": "poems/白居易/钱塘湖春行/source.png",
+      "generatedFile": "exec-6b9573fb-b0f9-44d7-b909-ef7b5d5be649.png",
+      "runtime": "poems/白居易/钱塘湖春行/runtime.webp",
+      "preview": "poems/白居易/钱塘湖春行/preview.webp",
+      "productionMode": "generated-anchor-panorama",
+      "note": "Source is a native ultra-wide generated panorama. Runtime and preview are deterministic derivatives; 2K card slices are built by tools/export_all_card_art.mjs."
+    },
+    "贾岛|题李凝幽居": {
+      "source": "poems/贾岛/题李凝幽居/source.png",
+      "generatedFile": "exec-96edc6f9-749c-4a2e-8374-de5415f1a67b.png",
+      "runtime": "poems/贾岛/题李凝幽居/runtime.webp",
+      "preview": "poems/贾岛/题李凝幽居/preview.webp",
+      "productionMode": "generated-anchor-panorama",
+      "note": "Source is a native ultra-wide generated panorama. Runtime and preview are deterministic derivatives; 2K card slices are built by tools/export_all_card_art.mjs."
+    },
+    "高适|别董大·其一": {
+      "source": "poems/高适/别董大·其一/source.png",
+      "generatedFile": "exec-629a98f3-2bdd-483e-bc08-b8071dbb3f7b.png",
+      "runtime": "poems/高适/别董大·其一/runtime.webp",
+      "preview": "poems/高适/别董大·其一/preview.webp",
+      "productionMode": "generated-anchor-panorama",
+      "note": "Source is a native ultra-wide generated panorama. Runtime and preview are deterministic derivatives; 2K card slices are built by tools/export_all_card_art.mjs."
+    }
+  }
+}

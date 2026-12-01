@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="13" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="341" cy="326" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,395 75,390 150,390 225,406 300,440 375,404 450,399 525,407 600,416 600,760 0,760" fill="#132e4c" opacity="0.18"/><polygon points="0,542 0,447 75,445 150,445 225,453 300,502 375,484 450,449 525,485 600,490 600,760 0,760" fill="#132e4c" opacity="0.30"/><polygon points="0,584 0,501 75,500 150,532 225,536 300,528 375,519 450,534 525,552 600,554 600,760 0,760" fill="#132e4c" opacity="0.42"/><polygon points="0,626 0,555 75,555 150,571 225,605 300,569 375,564 450,572 525,581 600,614 600,760 0,760" fill="#132e4c" opacity="0.54"/>
+<path d="M43.199999999999996,146 L71.8,101.8 L90,123.9 L108.2,94 L136.8,146 Z" fill="#17211f" opacity=".38"/><path d="M40.7,120 Q66.8,104.05 90,120 T139.3,120" fill="none" stroke="#73bdf0" stroke-width="4.64" opacity=".8"/><path d="M189.2,131.2 Q234,152 278.8,131.2 L266,152 L202,152Z" fill="#17211f" opacity=".72"/><path d="M234,131.2 V80.0 L262.8,122.56Z" fill="#17211f" opacity=".34"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#73bdf0" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">赠汪伦</text>
+<text x="76" y="710" fill="#73bdf0" font-size="17" font-family="serif">李白乘舟将欲行，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">李白</text>
+<text x="78" y="94" fill="#73bdf0" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

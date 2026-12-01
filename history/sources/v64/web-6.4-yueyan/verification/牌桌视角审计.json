@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "kind": "capture",
+  "scope": "declared_fields_only",
+  "coverage": {
+    "states": 2,
+    "events": 0,
+    "comparisons": 1,
+    "captured_pairs": 1
+  },
+  "issues": []
+}

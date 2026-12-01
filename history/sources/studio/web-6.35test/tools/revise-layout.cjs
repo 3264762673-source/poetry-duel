@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'..');
+let s=fs.readFileSync(path.join(root,'table3d.mjs'),'utf8');
+s=s.replace("import * as THREE from 'three';","import * as THREE from 'three';\nimport {mountTableUI,renderHandFan} from './table-ui.mjs';");
+s=s.replace("const colors=",'const handFan=mountTableUI();\nconst colors=');
+const start=s.indexOf('handLayout(hand.length).forEach'),end=s.indexOf('handLayout(s.enemy.handCount,true)',start);
+if(start>=0)s=s.slice(0,start)+"renderHandFan(handFan,s,bridge,inspect);"+s.slice(end);
+s=s.replace(/function updateCamera\(\)\{[^\n]*\}/,"function updateCamera(){const aspect=camera.aspect||1,scale=Math.max(1,1.75/aspect);targetCamera.set(0,21*scale,9*scale);camera.position.copy(targetCamera);camera.lookAt(lookTarget)}");
+s=s.replace(/if\(pointerDown&&event.buttons===1&&!pointerDown.hit\)\{[^\n]*?\}\}\);/,"});");
+s=s.replace(/canvas.addEventListener\('wheel',event=>\{[^\n]*\},\{passive:false\}\);/,"canvas.addEventListener('wheel',event=>event.preventDefault(),{passive:false});");
+s=s.replaceAll('滚轮缩放 · 拖动空白处调整视角','固定视角 · 右键查看卡牌');
+s=s.replace("const textureCache=new Map()","const pileCounts=new Map();\nconst textureCache=new Map()");
+s=s.replace("back=backTexture();",`back=backTexture();for(const [name,x,z]of[['player-deck',7.7,3.8],['player-grave',-7.7,3.8],['enemy-deck',-7.7,-3.8],['enemy-grave',7.7,-3.8]]){const el=label('0',x,z);el.className='table-world-label pile-count';el.dataset.pile=name;el.setAttribute('aria-label',name+' 数量');pileCounts.set(name,el);labels.at(-1).point.y=.9;}`);
+s=s.replace('item.group.userData.count=count','item.group.userData.count=count;pileCounts.get(side+\'-\'+kind).textContent=String(count)');
+s=s.replace("label('对方吟咏',0,-.47);label('我方吟咏',0,.55);","label('对方吟咏',0,-.32);label('我方吟咏',0,.32);");
+fs.writeFileSync(path.join(root,'table3d.mjs'),s);
+let html=fs.readFileSync(path.join(root,'index.html'),'utf8');html=html.replace('<link rel="stylesheet" href="table3d.css">','<link rel="stylesheet" href="table3d.css">\n<link rel="stylesheet" href="table-layout-v3.css">');fs.writeFileSync(path.join(root,'index.html'),html);

@@ -1,0 +1,166 @@
+/* Moon Banquet. Ink blue silk, pale jade, brushed gold and vermilion seals. */
+:root {
+  --y-ink:#0c1b23; --y-deep:#08151c; --y-silk:#142c34; --y-silk-mid:#1e3b43;
+  --y-paper:#f3e6c8; --y-gold:#d4b779; --y-jade:#a5ccbe; --y-muted:#b3c2bc;
+  --y-rule:#92a19a40; --y-serif:"KaiTi","STKaiti","Songti SC","SimSun",serif;
+  --y-reading:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+body.remaster512[data-art-theme=gufeng] {background:var(--y-deep);color:var(--y-paper)}
+body.remaster512::before,body.remaster512::after,#remasterBackdrop,.panelIndex,#cursorAura,.p512-ambient-canvas,.p512-ambient-fallback{display:none!important}
+body:not(.table-battle) #bgArt{opacity:.16;filter:grayscale(.6) saturate(.55) brightness(.7)}
+body[data-page=home] #bgArt{visibility:hidden}
+body:not(.table-battle) nav#nav,body.table-battle nav#nav{
+  height:64px;min-height:64px;display:flex;flex-wrap:nowrap;gap:2px;padding:0 clamp(16px,4.2vw,84px);
+  background:#0b1b23f5;border:0;border-bottom:1px solid #bca77a55;box-shadow:none;
+}
+body:not(.table-battle) nav#nav{position:sticky}
+nav#nav::before,html nav#nav::after{display:none}
+nav#nav .brand{
+  min-width:0;width:auto;align-self:center;gap:10px;flex-shrink:0;border:0;margin:0 clamp(18px,3vw,54px) 0 0;padding:0 1px;
+  background:transparent;color:var(--y-paper);box-shadow:none;clip-path:none;
+}
+nav#nav .brand::before,nav#nav .brand::after{display:none}
+.brandSeal{box-sizing:border-box;width:36px;height:36px;background:#973d30;border:2px solid #b77358;outline:1px solid #965540;outline-offset:2px;border-radius:4px 2px 5px 2px;color:#fae9c5;display:grid;place-items:center;font:700 27px/1 var(--y-serif);text-indent:2px;transform:rotate(-3deg)}
+nav#nav .brandCopy{display:flex;gap:4px;align-items:flex-start}
+nav#nav .brand .brandCopy b{color:#efdab0;font:700 23px/1 var(--y-serif);letter-spacing:.18em;text-shadow:none}
+nav#nav .brand .brandCopy small{display:block;color:#bea879;font:9px/1 Georgia,serif;letter-spacing:.13em}
+nav#nav .navBtn{align-self:stretch;flex:0 0 auto;padding:0 clamp(8px,1.05vw,20px);color:#c3cbc3;font:15px var(--y-serif);letter-spacing:.1em;text-shadow:none;border:0;border-radius:0;background:transparent;box-shadow:none;clip-path:none}
+nav#nav .navBtn:hover,nav#nav .navBtn.active{color:#f2d397;background:linear-gradient(0deg,#cab57612,transparent 75%);clip-path:none;box-shadow:none}
+nav#nav .navBtn.active::before{display:block;bottom:0;left:18%;right:18%;height:2px;transform:none;background:var(--y-gold)}
+nav#nav .navBtn::after{display:none}
+nav#nav #fullscreenToggle{font-family:Arial,sans-serif;font-size:20px;padding:0 8px}
+nav#nav #netBadge{font:12px var(--y-reading);letter-spacing:.03em;color:#b7d5c9;padding:0 4px;border:0;box-shadow:none;background:none}
+nav#nav #netBadge.off{display:none}
+.navVersion{align-self:center;color:#bdab84;white-space:nowrap;font:11px Georgia,serif;letter-spacing:.16em;margin:0 12px}
+#page-home{padding:0;max-width:none;background:var(--y-ink);isolation:isolate}
+.hallScene{position:relative;display:flex;align-items:center;isolation:isolate;min-height:410px;height:clamp(410px,calc(100svh - 304px),800px);overflow:hidden;border-bottom:1px solid #9b8e69}
+.hallPainting,.hallScene>canvas,.hallScene::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hallPainting{z-index:-3;background:#17343c url('art/hall.webp') center 44%/cover no-repeat}
+.hallScene::after{content:"";z-index:-2;background:linear-gradient(90deg,#08171ce6 0%,#0a1a1eab 23%,#0b171b45 43%,transparent 63%),linear-gradient(0deg,#0b1b24ab,transparent 19%,transparent 86%,#0b1b231a)}
+.hallScene>canvas{z-index:-1}
+.hallCopy{position:relative;margin:0 6.7vw 2vh;color:var(--y-paper)}
+.hallKicker{display:flex;align-items:center;gap:12px;color:#efd8a3;font:14px var(--y-serif);letter-spacing:.24em}
+.hallKicker i{display:block;width:35px;height:1px;background:#d8b472;position:relative}
+.hallKicker i::before{content:"";position:absolute;width:5px;height:5px;top:-2px;left:0;transform:rotate(45deg);background:#d8b472}
+.hallKicker span{color:#ab9876}
+.hallCopy h1{display:flex;align-items:center;margin:17px 0 18px;font:600 clamp(64px,7.25vw,132px)/1.12 var(--y-serif);letter-spacing:.045em;color:#ffedc9;text-shadow:0 5px 24px #07101363}
+.titleSeal{display:inline-block;margin:.55em 0 0 .35em;width:1.55em;padding:.22em 0 .1em;text-align:center;background:#973d30e0;border:1px solid #df9a74;color:#f9dab3;box-shadow:inset 0 0 0 2px #9e4438;transform:rotate(-3deg);font:500 clamp(13px,1.2vw,20px)/1.08 var(--y-serif);letter-spacing:0}
+.hallVerse{margin:0;color:#f1e6d2;font:clamp(18px,1.6vw,26px)/1.65 var(--y-serif);letter-spacing:.14em}
+.hallButtons{display:flex;gap:13px;margin-top:clamp(24px,4.5vh,54px)}
+.hallButtons button{height:48px;min-width:126px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;clip-path:none;border:1px solid #bbae8e93;border-radius:2px;color:#efe0ba;background:#0c222be0;box-shadow:inset 0 0 0 3px #172c3099;font:600 17px var(--y-serif);letter-spacing:.1em}
+.hallButtons #hallQuick{border-color:#f0d3a0;background:linear-gradient(110deg,#ecd49e,#c5a36b);color:#2b241c;box-shadow:inset 0 0 0 2px #ddbc7d,inset 0 0 0 3px #9172469c}
+.hallButtons .yy-icon{--glyph-size:25px;filter:brightness(.36) saturate(1.2)}
+.hallButtons button:hover{transform:translateY(-2px);filter:brightness(1.13)}
+.paintingLegend{position:absolute;right:4.2vw;bottom:21px;display:flex;align-items:center;gap:12px;color:#f4e3bd;text-shadow:0 2px 5px #000;font:23px var(--y-serif)}
+.paintingLegend small{font:14px var(--y-serif);letter-spacing:.13em;padding-left:12px;border-left:1px solid #cabb90}
+.poetShelf{padding:18px 4.2vw 0;background:linear-gradient(0deg,#0c1c25,#132831)}
+.shelfHeader,.shelfHeader>div,.hallFooter,.hallFooter>div{display:flex;align-items:center}
+.shelfHeader,.hallFooter{justify-content:space-between}
+.shelfHeader{margin:0 0 12px}.shelfHeader>div{gap:10px}
+.shelfHeader .yy-icon{--glyph-size:26px}
+.shelfHeader h2{margin:0;color:#efdcad;font:600 25px/1.2 var(--y-serif);letter-spacing:.09em}
+.shelfNote{padding-left:12px;border-left:1px solid #c6b5805c;font:13px var(--y-serif);color:var(--y-muted)}
+#page-home .textLink,.hallFooter button,.hallFooter a{height:auto;min-height:32px;width:auto;border:0;border-radius:0;clip-path:none;background:transparent;color:#d7c296;padding:3px 0;font:14px var(--y-serif);letter-spacing:.07em;text-decoration:none;box-shadow:none}
+.textLink span{font:22px/1 Georgia;margin-left:6px;vertical-align:-1px}
+#homePoets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#homePoets .seatCard{isolation:isolate;position:relative;width:100%;height:clamp(100px,14vh,180px);overflow:hidden;padding:0;clip-path:none;border-radius:2px;border:1px solid #8b92776b;box-shadow:none;background:#234047;text-align:left}
+.seatCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 11%;z-index:-2;transition:transform .35s ease;filter:saturate(.82)}
+#homePoets .seatCard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#091922ef,transparent 85%),linear-gradient(90deg,#10232c80,transparent 70%)}
+#homePoets .seatCard::after{content:"";position:absolute;left:4px;top:4px;width:12px;height:12px;border-top:1px solid #e1cb9e;border-left:1px solid #e1cb9e;opacity:.85}
+.seatLabel{position:absolute;left:12px;bottom:9px;display:flex;flex-direction:column;gap:4px;color:#f7e6c0;text-shadow:0 2px 4px #07161b}
+.seatLabel b{font:600 clamp(20px,1.6vw,27px)/1.15 var(--y-serif);letter-spacing:.1em}
+.seatLabel small{font:12px/1.35 var(--y-reading);letter-spacing:.13em;color:#d2d8c9}
+#homePoets .seatCard:hover{transform:translateY(-2px);border-color:#eed096}
+.seatCard:hover img{transform:scale(1.05)}
+.hallFooter{padding:8px 4.2vw 12px;border:0;color:#aeb6a9}
+.hallFooter>div{gap:15px}.hallFooter i{height:10px;width:1px;background:#8c9b9166}
+.hallFooter button,.hallFooter a{display:flex;align-items:center;color:#bdc5b9;font-size:13px}
+#page-home button:focus-visible,nav button:focus-visible,.page [role=button]:focus-visible{outline:2px solid #ffe1a2;outline-offset:2px}
+/* The same materials continue through roster, collection, workshop and rules. */
+body:not(.table-battle) .page:not(#page-home){max-width:1680px;padding:24px clamp(16px,3.4vw,72px) 38px}
+body[data-art-theme=gufeng] .page:not(#page-battle) .panel{border:1px solid var(--y-rule);border-radius:3px;box-shadow:0 12px 38px #020c1240,inset 0 1px #cebc8a23;background:linear-gradient(145deg,#19333bfa,#0d212afb 80%);padding:clamp(14px,1.6vw,30px)}
+.page:not(#page-battle) .panel::before,.page:not(#page-battle) .panel::after{display:none}
+.page:not(#page-battle) .panel h2{color:#eed9ae;font:600 24px/1.4 var(--y-serif);letter-spacing:.1em;margin-bottom:16px}
+.page:not(#page-battle) .panel h2::before{width:6px;height:6px;flex:0 0 6px;margin-right:3px;transform:rotate(45deg);background:#d3b580;box-shadow:none}
+.page:not(#page-home):not(#page-battle) button:not(.card):not(.archetype-card),#cardBackDialog button{border-radius:2px;clip-path:none;font-family:var(--y-reading);font-weight:500;letter-spacing:.03em}
+.page:not(#page-home):not(#page-battle) button:not(.secondary,.ghost,.danger,.ct,.archetype-card,.fp,.card):not(:disabled){border-color:#d4b878;background:linear-gradient(115deg,#ead2a0,#bfa06a);color:#25271f;box-shadow:inset 0 0 0 2px #b1936261}
+.page:not(#page-battle) button.secondary{color:#e9d6ab;background:#1b333c;box-shadow:none;border:1px solid #897f63}
+.page:not(#page-battle) .hint{color:#c1cdc9;font:14px/1.7 var(--y-reading)}
+.heroLayout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+#poetGrid .poetCard{height:clamp(185px,26vh,300px);background-position:center 22%;border-radius:2px;clip-path:none;border:1px solid #60736f;box-shadow:none}
+#poetGrid .poetCard.sel{border:2px solid var(--y-gold);box-shadow:0 0 0 2px #baa16e30}
+#poetGrid .poetCard::before{display:none}
+#poetGrid .pcSel{border-radius:1px;height:22px;width:22px}
+#poetGrid .pcName{font:600 25px var(--y-serif)}
+#heroForms .heroCard,#heroForms .pasCard,#heroAlloc,.codexHero,#deckStylePresets .archetype-card,.forgeNav .fp,.fPoem{border-radius:2px;clip-path:none;box-shadow:none;background:#122b34;border-color:#77887959}
+#heroForms .heroCard{flex-wrap:wrap;gap:8px 12px;min-width:0}
+#heroForms .heroCard .hcBase{width:100%;justify-content:flex-start}
+#heroForms .heroCard.sel,#deckStylePresets .archetype-card[aria-pressed=true]{background:linear-gradient(120deg,#344a43,#1a333a);border-color:#d5b67c;box-shadow:inset 3px 0 #dab979}
+#heroForms .pasCard{background:#0c2028;border-left:2px solid var(--y-jade)}
+#page-deck .poemPick{border-radius:2px;border-color:#738078;box-shadow:none;overflow:hidden}
+#page-deck .poemPick.picked{border-color:#dfc185;box-shadow:inset 0 -2px #dfc185}
+#page-deck .deckTop,#page-deck .deckFoot{flex-wrap:wrap}
+#page-deck .deckTop>div:last-child{flex-wrap:wrap}
+.codexTabs{border:1px solid var(--y-rule);background:#0b2028}
+#page-codex .codexTabs .ct,#page-forge .forgeNav .fp{border-radius:2px;clip-path:none;color:#e5d2ac}
+#page-codex .codexTabs .ct.on,#page-codex .codexTabs .ct.sel,#page-forge .forgeNav .fp.sel{background:#3d4e46;border-color:#d9ba7c}
+#page-online .onlineWrap{max-width:880px;margin:0 auto;padding-top:clamp(20px,8vh,110px)}
+#page-online .onlineWrap .panel{border-top:2px solid #bc9f67}
+#page-online input,#page-forge :is(input,textarea,select){border-radius:2px;background:#091e27;color:#ecdcb7}
+#page-online .onlineStatus{background:#0c232d;box-shadow:inset 2px 0 #97bcb1}
+#page-guide .guideWrap{max-width:1350px;margin:auto;align-items:stretch}
+#page-guide .guideCard h3{color:#f0d6a9;font:600 23px/1.3 var(--y-serif)}
+#page-guide .guideCard p,#page-guide td{color:#d1dad2;font:14px/1.85 var(--y-reading)}
+#cardBackDialog,#cardBackDetail{background:#102833;color:#eadbbf;border-color:#bca069;border-radius:4px}
+#cardBackDialog .cb-header{background:#142f39}
+#cardBackDialog .cb-poets button{background:#16323b;color:#d3dad0}
+#cardBackDialog .cb-poets button[aria-pressed=true]{background:#d1bd91;color:#12252e}
+#cardBackDialog .cb-preview{border-radius:2px;background:radial-gradient(ellipse at top,#304b50,#10252d)}
+#cardBackDialog .cb-option{border-radius:2px;background:#193439}
+#cardBackDialog .cb-option[aria-pressed=true]{background:#2d4745;border-color:#d5b37a}
+body.table-battle #page-battle{height:calc(100dvh - 64px)}
+@media(max-width:1000px){
+  nav#nav .brand{margin-right:10px}nav#nav .navBtn{padding:0 9px}nav#nav .navVersion{margin:0 6px}
+  .heroLayout{grid-template-columns:1fr}.shelfNote{font-size:12px}
+}
+@media(max-width:780px){
+  body:not(.table-battle) nav#nav,body.table-battle nav#nav{height:52px;min-height:52px;padding:0 12px;gap:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  nav#nav .brand{padding:0 4px;margin-right:9px}.brandSeal{width:26px;height:28px;font-size:21px}
+  nav#nav .brand .brandCopy{display:none}nav#nav .navBtn{padding:0 9px;min-height:40px;font-size:14px}
+  nav#nav .navVersion{display:none}body.table-battle #page-battle{height:calc(100dvh - 52px)}
+  .hallScene{height:54svh;min-height:350px}.hallCopy{margin-left:5vw}
+  .hallCopy h1{font-size:clamp(49px,9vw,72px)}
+  .hallButtons{gap:8px}.hallButtons button{min-width:105px;padding:0 15px;font-size:16px;height:44px}
+  .poetShelf{padding:16px 4vw 0}#homePoets{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #homePoets .seatCard{height:clamp(84px,13vh,120px)}
+  .seatLabel{left:8px;bottom:7px}.seatLabel small{font-size:11px}.seatLabel b{font-size:20px}
+  #page-online .onlineRow{grid-template-columns:1fr 1fr}#page-online .onlineRow input{grid-column:1/-1;min-width:0}
+  .forgeLayout{grid-template-columns:1fr}#page-guide .guideWrap{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  body:not(.table-battle) nav#nav,body.table-battle nav#nav{padding:0 9px}
+  nav#nav .navBtn{padding:0 8px;letter-spacing:0}
+  .hallScene{align-items:flex-end;min-height:370px;height:51svh;max-height:495px}
+  .hallPainting{background-position:68% 36%}
+  .hallScene::after{background:linear-gradient(0deg,#091923f5 0%,#0b1b24ba 23%,#0b182039 62%,transparent 90%)}
+  .hallCopy{margin:0 5vw 27px}.hallKicker{font-size:12px;gap:8px}.hallKicker i{width:24px}
+  .hallCopy h1{margin:9px 0 8px;font-size:clamp(49px,13vw,68px)}.hallVerse{font-size:16px}
+  .hallButtons{margin-top:17px}.hallButtons button{min-width:102px}
+  .paintingLegend{right:14px;bottom:auto;top:16px;writing-mode:vertical-rl;background:#0d232c9c;padding:8px 5px;gap:6px;font-size:16px}
+  .paintingLegend small{font-size:11px;border:0;padding:0}
+  .shelfHeader{margin-bottom:9px}.shelfHeader h2{font-size:21px}.shelfHeader>div{gap:6px}
+  .shelfNote{display:none}.shelfHeader .yy-icon{--glyph-size:22px}
+  .hallFooter>div{gap:8px}.hallFooter button,.hallFooter a{font-size:12px}
+  #page-hero #poetGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #poetGrid .poetCard{height:132px}.pcId{display:none}#poetGrid .pcName{bottom:6px;left:6px;font-size:19px}
+  #page-hero .heroNext{flex-wrap:wrap}#page-deck .deckTop>div:last-child{display:grid!important;grid-template-columns:1fr 1fr}
+  #page-deck .poemGrid{grid-template-columns:1fr}
+}
+@media(max-height:620px) and (min-width:781px){.hallScene{min-height:320px}.hallCopy h1{font-size:68px}.hallButtons{margin-top:15px}}
+@media(prefers-reduced-motion:reduce){.hallScene *,#homePoets *,#inkWipe,.page{animation:none!important;transition:none!important}}
+nav#nav .navBtn .yy-icon{display:none}
+@media(min-width:1260px){nav#nav .navBtn[data-page],nav#nav #cardBackOpen{display:flex;align-items:center;justify-content:center;gap:6px}nav#nav .navBtn .yy-icon{display:block;--glyph-size:22px;opacity:.78}nav#nav .navBtn.active .yy-icon{opacity:1}}
+.hallFooter .yy-icon{--glyph-size:19px;margin-right:6px;opacity:.87}
+.elementKey{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.elementKey span{display:inline-flex;align-items:center;gap:4px;color:#f5e1b2;font:16px var(--y-serif)}
+.elementKey .yy-icon{--glyph-size:28px}

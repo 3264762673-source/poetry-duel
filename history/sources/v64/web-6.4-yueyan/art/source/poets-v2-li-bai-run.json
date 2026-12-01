@@ -1,0 +1,48 @@
+{
+  "poet": "li-bai",
+  "prompt_id": "ca194514-2b62-49a4-920a-4e4abec15bad",
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "ca194514-2b62-49a4-920a-4e4abec15bad",
+          "timestamp": 1796115548509
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [],
+          "prompt_id": "ca194514-2b62-49a4-920a-4e4abec15bad",
+          "timestamp": 1796115548512
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "ca194514-2b62-49a4-920a-4e4abec15bad",
+          "timestamp": 1796115583149
+        }
+      ]
+    ]
+  },
+  "outputs": {
+    "9": {
+      "images": [
+        {
+          "filename": "poets-v2-li-bai-anima_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 704,
+            "height": 1088
+          }
+        }
+      ]
+    }
+  }
+}

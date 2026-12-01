@@ -1,0 +1,9 @@
+{
+  "schema": "poemfight-card-profile/v1",
+  "id": "original",
+  "versionName": "原典",
+  "versionCode": "5.18-O",
+  "cardPrefix": "P518O",
+  "description": "5.12 规则、卡文与数值原样迁移；仅使用 5.18 印刷 UI 和 5.17 连续长卷。",
+  "overrides": []
+}

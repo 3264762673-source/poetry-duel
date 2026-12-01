@@ -1,0 +1,16 @@
+{
+  "name": "poemfight-table-6.4test",
+  "version": "6.4.0-test.1",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "start": "node tools/serve.cjs"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

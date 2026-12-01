@@ -1,0 +1,16 @@
+:root { --accent: #e9b750; --accent-2: #cf5c55; }
+.stance-stage { width: min(720px, 94%); display: grid; grid-template-columns: 72px 1fr 72px; align-items: center; gap: 18px; }
+.stance-token { width: 64px; height: 64px; display: grid; place-items: center; border: 1px solid var(--line); background: #121924; font: 700 25px/1 "KaiTi",serif; transform: rotate(45deg); }
+.stance-token span { display: block; transform: rotate(-45deg); }
+.enemy-token { border-color: #cf6c68; color: #f5aaa6; }
+.player-token { border-color: var(--accent); color: #ffdfa0; }
+.distance-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: relative; }
+.distance-step { padding: 16px 8px; text-align: center; border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,.025); transition: .25s; }
+.distance-step.is-active { color: #121212; background: var(--accent); border-color: var(--accent); transform: translateY(-4px); font-weight: 900; }
+.center-readout { display: flex; gap: 8px; }
+.stance-badge { padding: 7px 13px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+.stance-badge b { color: var(--accent); }
+.last-play { min-height: 52px; min-width: min(460px, 90%); display: grid; place-items: center; padding: 10px 18px; border: 1px solid var(--line); background: rgba(0,0,0,.24); font-family: "KaiTi",serif; font-size: 19px; }
+.stance-choice.is-active { background: var(--accent); color: #101319; border-color: var(--accent); font-weight: 900; }
+.poem-card.out-of-range { opacity: .36; filter: grayscale(.8); }
+@media(max-width:650px){.stance-stage{grid-template-columns:45px 1fr 45px}.stance-token{width:44px;height:44px}.last-play{font-size:16px}}

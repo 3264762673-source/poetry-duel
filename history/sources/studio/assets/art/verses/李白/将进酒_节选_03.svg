@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="22" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="137" cy="98" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,407 75,416 150,401 225,423 300,426 375,442 450,444 525,444 600,452 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,485 75,490 150,450 225,461 300,463 375,471 450,472 525,504 600,508 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,552 75,522 150,502 225,508 300,541 375,545 450,545 525,561 600,531 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,581 75,566 150,588 225,591 300,607 375,609 450,609 525,617 600,570 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<circle cx="205.4" cy="114.9" r="2.08" fill="#17211f" opacity=".75"/><circle cx="219.7" cy="124.0" r="2.08" fill="#17211f" opacity=".75"/><circle cx="234.0" cy="124.0" r="2.08" fill="#17211f" opacity=".75"/><circle cx="248.3" cy="114.9" r="2.08" fill="#17211f" opacity=".75"/><circle cx="262.6" cy="124.0" r="2.08" fill="#17211f" opacity=".75"/><circle cx="218" cy="124" r="29" fill="#f1d180" opacity=".82"/><circle cx="228.15" cy="119.65" r="23.779999999999998" fill="#11182c"/><rect x="331.6" y="357.6" width="28.8" height="43.2" rx="2.56" fill="#17211f" opacity=".34" stroke="#17211f" stroke-width="2.56"/><circle cx="346" cy="380" r="5.76" fill="#ffe3a3" opacity=".9"/><circle cx="490" cy="357.25" r="9.8" fill="#f1d180"/><path d="M490,367.75 L473.2,411.5 L506.8,411.5 Z" fill="#f1d180" opacity=".72"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">将进酒·节选</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">天生我材必有用，千金散尽还复来。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">李白</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

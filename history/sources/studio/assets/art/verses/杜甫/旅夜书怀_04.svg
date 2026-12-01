@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="29" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="472" cy="306" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,406 75,392 150,422 225,442 300,452 375,413 450,424 525,426 600,418 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,453 75,446 150,461 225,503 300,476 375,456 450,462 525,495 600,491 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,504 75,500 150,540 225,561 300,547 375,505 450,508 525,557 600,555 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,557 75,587 150,607 225,617 300,578 375,589 450,591 525,583 600,582 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<path d="M59.199999999999996,124 Q80,104.5 99.5,124 T142.4,120.88" fill="none" stroke="#17211f" stroke-width="4.16" opacity=".4"/><path d="M440.7,376 Q466.8,360.05 490,376 T539.3,376" fill="none" stroke="#f1d180" stroke-width="4.64" opacity=".8"/><path d="M58,124 Q74.0,104.8 90,124 Q106.0,104.8 122,124" fill="none" stroke="#17211f" stroke-width="4.8"/>
+<circle cx="272" cy="568" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="355" cy="615" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="438" cy="662" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="521" cy="709" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="4" cy="756" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="87" cy="43" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="170" cy="90" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="253" cy="137" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="336" cy="184" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="419" cy="231" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="502" cy="278" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="585" cy="325" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="68" cy="372" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="151" cy="419" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="234" cy="466" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="317" cy="513" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="400" cy="560" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="483" cy="607" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="566" cy="654" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="49" cy="701" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="132" cy="748" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="215" cy="35" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="298" cy="82" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="381" cy="129" r="3" fill="#7fb6ef" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">旅夜书怀</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">飘飘何所似，天地一沙鸥。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">杜甫</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">04</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="39" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="298" cy="180" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,400 75,407 150,440 225,428 300,394 375,422 450,418 525,417 600,409 600,760 0,760" fill="#173e2a" opacity="0.18"/><polygon points="0,542 0,450 75,453 150,470 225,464 300,447 375,493 450,491 525,458 600,454 600,760 0,760" fill="#173e2a" opacity="0.30"/><polygon points="0,584 0,534 75,536 150,512 225,509 300,501 375,556 450,555 525,538 600,536 600,760 0,760" fill="#173e2a" opacity="0.42"/><polygon points="0,626 0,572 75,605 150,593 225,559 300,587 375,583 450,582 525,574 600,573 600,760 0,760" fill="#173e2a" opacity="0.54"/>
+<path d="M171.2,402 L199.8,357.8 L218,379.9 L236.2,350 L264.8,402 Z" fill="#17211f" opacity=".38"/><path d="M205,120 Q219.5,102.6 234,120 Q248.5,102.6 263,120" fill="none" stroke="#7ed39d" stroke-width="4.35"/><path d="M419.6,380 Q448.4,362.4 474,380 T528.4,380" fill="none" stroke="#17211f" stroke-width="5.12" opacity=".8"/><path d="M185.0,388.25 Q234,411 283.0,388.25 L269,411 L199,411Z" fill="#7ed39d" opacity=".72"/><path d="M234,388.25 V332.25 L265.5,378.8Z" fill="#7ed39d" opacity=".34"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#7ed39d" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">早发白帝城</text>
+<text x="76" y="710" fill="#7ed39d" font-size="17" font-family="serif">两岸猿声啼不住，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">李白</text>
+<text x="78" y="94" fill="#7ed39d" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

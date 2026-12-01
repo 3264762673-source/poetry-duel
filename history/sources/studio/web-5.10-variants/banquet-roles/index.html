@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>诗牌5.10实验二 · 长安夜宴</title><link rel="stylesheet" href="../shared/theme.css"><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header class="topbar"><a class="brand" href="../index.html"><span class="brand__seal">二</span><span><b>长安夜宴</b><small>公开身份 × 宴中事件</small></span></a><div class="topbar__actions"><a class="ui-button" href="../index.html">五式总览</a><button class="ui-button" id="rulesButton">规则</button><button class="ui-button" id="guideButton">引导</button><button class="ui-button" id="soundButton">音效：开</button><button class="ui-button ui-button--danger" id="restartButton">重开</button></div></header>
+  <main class="game-shell">
+    <section class="mode-banner"><div><p>PROTOTYPE 02 / BANQUET ROLES</p><h1>入席先明身份，举杯再应风云</h1></div><div class="mode-banner__rule">选择公开身份获得一条易记能力；每轮翻开宴中事件，同一手牌在不同席面会有不同价值。</div></section>
+    <section class="role-pick" id="rolePick"><span>选择公开身份</span><button data-role="host" class="role-button is-active"><b>主宴</b><small>文心+2；每三轮养心</small></button><button data-role="guard" class="role-button"><b>护席</b><small>首次守势额外+1</small></button><button data-role="guest" class="role-button"><b>狂客</b><small>首次锋芒额外+1</small></button></section>
+    <div class="battle-grid"><section class="arena">
+      <div class="combatant" id="enemyHud"></div>
+      <div class="board banquet-board"><div class="lantern lantern--left"></div><div class="event-card" id="eventCard"></div><div class="banquet-table"><span>诗宴中央</span><div id="lastPlay">击鼓开席，尚未起句</div></div><div class="lantern lantern--right"></div></div>
+      <div class="combatant combatant--player" id="playerHud"></div>
+      <div class="hand-zone"><div class="hand-zone__head"><h2>席间手牌</h2><span id="handHint">事件适用的牌会亮起金边</span></div><div class="hand" id="playerHand"></div></div>
+      <div class="action-bar"><span class="action-hint" id="actionHint">选择一张诗句响应本轮席面</span><button class="ui-button ui-button--primary" id="playButton" disabled>出句</button><button class="ui-button" id="passButton">弃一换一</button></div>
+    </section><aside class="sidebar"><section class="panel"><h2>本轮席规</h2><p id="eventRule"></p></section><section class="panel"><h2>宴中战报</h2><div class="battle-log" id="battleLog"></div></section></aside></div>
+  </main>
+  <div class="modal" id="rulesModal" hidden><article class="modal__card"><p>长安夜宴 · 规则</p><h2>身份公开，事件轮转</h2><ol><li>开局选择主宴、护席或狂客，身份全程公开。</li><li>每轮翻开一张宴中事件，持续到双方各行动一次。</li><li>每回合出一张诗句，按原4.7句效归为锋、守、采、养。</li><li>事件会强化特定五行、限制重复，或悬赏意境标签。</li><li>十轮内让对手文心归零；否则文心较高者胜。</li></ol><footer><button class="ui-button ui-button--primary" id="closeRules">入席</button></footer></article></div>
+  <div class="modal" id="guideModal" hidden><article class="modal__card"><p>60秒引导</p><h2>先看席规，再选诗句</h2><div class="guide-steps"><p>身份是你本局唯一的常驻能力，公开且无需猜测。</p><p>中央红帖是本轮事件，右侧会写清它改变了什么。</p><p>金边牌命中事件条件，通常能得到额外收益。</p><p>若手牌不理想，可弃一换一，但本回合不再出句。</p></div><footer><button class="ui-button ui-button--primary" id="closeGuide">懂了</button></footer></article></div>
+  <div class="modal" id="resultModal" hidden><article class="modal__card"><p>散席结算</p><h2 id="resultTitle"></h2><p id="resultText"></p><footer><button class="ui-button ui-button--primary" id="resultRestart">再开一席</button></footer></article></div><div class="toast" id="toast"></div>
+  <script src="../../web-5.9/game-data.js"></script><script src="../shared/core.js"></script><script src="game.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="39" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="168" cy="96" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,398 75,399 150,431 225,435 300,411 375,432 450,451 525,413 600,424 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,481 75,481 150,497 225,467 300,487 375,498 450,475 525,456 600,462 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,518 75,518 150,526 225,543 300,521 375,558 450,547 525,505 600,540 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,564 75,596 150,600 225,576 300,597 375,616 450,578 525,589 600,607 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<circle cx="61.4" cy="110.9" r="2.08" fill="#17211f" opacity=".75"/><circle cx="75.7" cy="120.0" r="2.08" fill="#17211f" opacity=".75"/><circle cx="90.0" cy="120.0" r="2.08" fill="#17211f" opacity=".75"/><circle cx="104.3" cy="110.9" r="2.08" fill="#17211f" opacity=".75"/><circle cx="118.6" cy="120.0" r="2.08" fill="#17211f" opacity=".75"/><circle cx="234" cy="124" r="29" fill="#f1d180" opacity=".82"/><circle cx="244.15" cy="119.65" r="23.779999999999998" fill="#11182c"/><path d="M432.4,380 Q458,356.0 482.0,380 T534.8,376.16" fill="none" stroke="#17211f" stroke-width="5.12" opacity=".4"/><path d="M362,358.5 Q356.75,390.0 362,435.5" stroke="#f1d180" stroke-width="6.3" fill="none"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">宿山寺</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">流星透疏木，走月逆行云。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">贾岛</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

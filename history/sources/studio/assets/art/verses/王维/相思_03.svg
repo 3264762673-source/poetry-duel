@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="23" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="458" cy="196" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,432 75,395 150,446 225,437 300,419 375,401 450,447 525,405 600,407 600,760 0,760" fill="#173e2a" opacity="0.18"/><polygon points="0,542 0,466 75,479 150,505 225,500 300,491 375,482 450,505 525,452 600,453 600,760 0,760" fill="#173e2a" opacity="0.30"/><polygon points="0,584 0,510 75,549 150,530 225,559 300,523 375,550 450,530 525,535 600,536 600,760 0,760" fill="#173e2a" opacity="0.42"/><polygon points="0,626 0,560 75,611 150,602 225,584 300,566 375,612 450,570 525,572 600,573 600,760 0,760" fill="#173e2a" opacity="0.54"/>
+<path d="M55.67999999999999,376 L66.6,363.0 L77.52,376 V392.9 H55.67999999999999Z" fill="#17211f" opacity="0.32"/><path d="M79.08,376 L90.0,363.0 L100.92,376 V392.9 H79.08Z" fill="#17211f" opacity="0.42000000000000004"/><path d="M102.48,376 L113.4,363.0 L124.32000000000001,376 V392.9 H102.48Z" fill="#17211f" opacity="0.52"/><circle cx="490.0" cy="362.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="506.5" cy="374.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="500.2" cy="394.1" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="479.8" cy="394.1" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="473.5" cy="374.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="490" cy="380" r="6.38" fill="#f8e4a8"/><circle cx="490" cy="103.2" r="8.96" fill="#17211f"/><path d="M490,112.8 L474.64,152.8 L505.36,152.8 Z" fill="#17211f" opacity=".72"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#7ed39d" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">相思</text>
+<text x="76" y="710" fill="#7ed39d" font-size="17" font-family="serif">愿君多采撷，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">王维</text>
+<text x="78" y="94" fill="#7ed39d" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

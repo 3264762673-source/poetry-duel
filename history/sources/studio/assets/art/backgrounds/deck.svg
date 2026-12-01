@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#271429"/><stop offset=".6" stop-color="#743849"/><stop offset="1" stop-color="#05070c"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="776" cy="220" r="210" fill="#f0a45a" opacity=".12"/>
+<path d="M43.0,240 Q95,191.25 143.75,240 T251.0,232.2" fill="none" stroke="#f0a45a" stroke-width="10.4" opacity=".4"/><path d="M279.5,400 Q338.0,364.25 390,400 T500.5,400" fill="none" stroke="#f0a45a" stroke-width="10.4" opacity=".8"/><path d="M538.75,560.0 Q620,530.75 701.25,560.0 L678.5,574.3 H561.5Z" fill="#f0a45a" opacity="0.55"/><rect x="581.0" y="573.0" width="78.0" height="74.75" fill="#f0a45a" opacity=".38"/><path d="M850,142.5 L781.75,259.5 H918.25Z M850,188.0 L762.25,298.5 H937.75Z" fill="#f0a45a" opacity=".42"/><path d="M850,207.5 Q840.25,266.0 850,350.5" stroke="#f0a45a" stroke-width="11.7" fill="none"/>
+<path d="M0 610 Q250 430 500 610 T1000 600 T1600 570 V900 H0Z" fill="#050912" opacity=".72"/>
+</svg>
