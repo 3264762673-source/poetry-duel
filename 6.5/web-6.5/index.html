@@ -213,7 +213,7 @@
       <div class="hint" style="margin-bottom:12px">一人创建房间，将房号发给另一人加入。</div>
       <div class="buildCardSum" id="myBuildSum" style="margin-bottom:12px"></div>
       <button type="button" id="qRoomDraft">现场配卡</button> <button type="button" id="roomEditDeck" class="secondary">配卡组</button>
-      <label class="boon-room-label">建房玩法 <select id="roomMode"><option value="classic">经典对弈</option><option value="boons">诗签对弈 · 轮流择签</option></select></label>
+      <label class="boon-room-label">建房玩法 <select id="roomMode"><option value="classic">经典对弈</option><option value="boons">诗签对弈 · 随机诗签</option></select></label>
       <div class="onlineRow">
         <input type="text" id="roomCode" placeholder="房号，例如 shiyan888" maxlength="24" />
         <button id="hostBtn">创建房间</button>
@@ -298,16 +298,9 @@
       <p class="hint" style="margin-top:8px">提示：对局中把鼠标悬停在任何<span class="kw" data-kw="pierce">虚线词条</span>、五行玉佩、可接彩珠或血条上，都会弹出解释框。</p>
     </div>
     <div class="panel guideCard">
-      <h3>五 · 诗人绝艺（4.5新增）</h3>
-      <p>每位诗人自带一条<b>专属被动</b>，全程生效，决定流派：</p>
-      <table class="kwTable">
-        <tr><td><span class="kw" data-kw="pas_李白">李白·酒剑豪情</span></td><td>打出<b>满4张</b>的连携时，追加攻击2。</td></tr>
-        <tr><td><span class="kw" data-kw="pas_杜甫">杜甫·沉郁顿挫</span></td><td>每次<b>护甲</b>效果额外+1。</td></tr>
-        <tr><td><span class="kw" data-kw="pas_王维">王维·辋川心印</span></td><td><b>整诗绝技</b>每项效果+1。</td></tr>
-        <tr><td><span class="kw" data-kw="pas_白居易">白居易·歌行流转</span></td><td>打出<b>跨诗连携</b>（含≥2首诗）时，抽1张。</td></tr>
-        <tr><td><span class="kw" data-kw="pas_贾岛">贾岛·苦吟推敲</span></td><td>每次<b>寻句</b>额外+1张。</td></tr>
-        <tr><td><span class="kw" data-kw="pas_高适">高适·边塞铁马</span></td><td>打出<b>含攻击/势的连携</b>后，追加破军1。</td></tr>
-      </table>
+      <h3>五 · 形态技能</h3>
+      <p>每个形态有一个技能。选将时可比较同一诗人的三种技能；开战后按当前形态的条件触发。双方亮牌后，战报会列出技能名与结算结果。</p>
+      <button type="button" data-page="hero">查看形态技能</button>
     </div>
     <div class="panel guideCard">
       <h3>六 · 英雄与构筑</h3>
@@ -349,13 +342,13 @@
 
   <dialog id="boonIntro" class="boon-dialog" aria-labelledby="boonTitle">
     <header><i class="yy-icon" data-glyph="journal" aria-hidden="true"></i><h2 id="boonTitle">诗签对弈</h2><button type="button" class="boon-close" aria-label="关闭模式介绍">×</button></header>
-    <p>每轮抽牌后开出三支诗签，双方轮流选一支，增益只给择签者。单人局由你先选，友人局由房主先选。</p>
+    <p>双方出牌结算后、下一轮补牌前，随机触发一支诗签。双方轮流获得，单人局由你先得，友人局由房主先得。双方都未出牌时跳过。</p>
     <p id="boonIntroStatus"></p><footer><button id="boonSolo" type="button">单人试炼</button><button id="boonFriend" type="button">与友人对弈</button></footer>
   </dialog>
   <dialog id="boonDraft" class="boon-dialog" aria-labelledby="boonDraftTitle">
-    <header><i class="yy-icon" data-glyph="journal" aria-hidden="true"></i><div><small id="boonRound"></small><h2 id="boonDraftTitle">本轮择签</h2></div></header>
-    <p id="boonHand"></p><div id="boonOffers"></div><div id="boonTargets" hidden></div>
-    <footer><button id="boonInspect" type="button">查看牌桌</button><button id="boonAccept" type="button" disabled>确认诗签</button></footer>
+    <header><i class="yy-icon" data-glyph="journal" aria-hidden="true"></i><div><small id="boonRound"></small><h2 id="boonDraftTitle">辑佚归卷</h2></div></header>
+    <p id="boonHand"></p><div id="boonTargets" hidden></div>
+    <footer><button id="boonInspect" type="button">查看牌桌</button><button id="boonAccept" type="button" disabled>确认归卷</button></footer>
   </dialog>
   <link rel="stylesheet" href="verse-boons.css"><script defer src="verse-boons-ui.js"></script>
   <script src="build-info.js"></script>

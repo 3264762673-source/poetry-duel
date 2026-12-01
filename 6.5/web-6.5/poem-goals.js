@@ -19,7 +19,7 @@
    for(let n=1;n<=4;n++){const pip=document.createElement('i');pip.textContent=String(n);pip.dataset.held=String(numbers.has(n));progress.append(pip);}
    const status=document.createElement('p');status.textContent=missing.length?'缺第'+missing.join('、')+'句'+(spent?' · '+spent+'句在墓地':''):'四句已齐，可选中整诗打出';
    const reward=document.createElement('p');let ops=p.full.ops;
-   reward.textContent='成篇：'+opsText(ops)+(s.player.poet==='王维'?'（被动每项再+1）':'');
+   reward.textContent='成篇：'+opsText(ops);
    const resonance=document.createElement('p');resonance.className='goal-resonance';resonance.textContent=res?(ready?'共鸣已点亮 · ':'先完成另一首'+res+'意境诗 → ')+opsText(p.full.resonanceOps):'保留核心句，用其他诗的工具句过渡';
    el.append(h,progress,status,reward,resonance);body.append(el);
   }

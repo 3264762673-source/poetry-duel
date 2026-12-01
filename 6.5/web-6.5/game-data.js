@@ -786,14 +786,8 @@ const FX_META = {
   shred:   {name:'裂甲', ico:'⛏', color:'#9fc8e8', desc:'击碎对方N点护甲（不伤牌库）'},
 };
 /* ===== 4.5 诗人绝艺（用户要求的诗人特色机制，引擎级被动） ===== */
-const POET_PASSIVE={
-  李白:  {name:'酒剑豪情', desc:'打出满4张的连携时，追加攻击2。'},
-  杜甫:  {name:'沉郁顿挫', desc:'你的每次护甲效果额外+1。'},
-  王维:  {name:'辋川心印', desc:'你的整诗绝技每项效果+1。'},
-  白居易:{name:'歌行流转', desc:'打出含≥2首不同诗的连携时，抽1张。'},
-  贾岛:  {name:'苦吟推敲', desc:'你的每次寻句额外+1张。'},
-  高适:  {name:'边塞铁马', desc:'打出含攻击或势的连携（≥2张）后，追加破军1。'},
-};
+// Legacy consumers read the skill of each poet's opening form.
+const POET_PASSIVE=Object.fromEntries(POOLS.map(p=>[p.poet,Poetry65.skills[p.heroes[0].id]]));
 const ALL_TAGS=['月','酒','剑','山','水','花','雪','风','雁','舟','思','禅','军','情','春','秋'];
 function effLabel(type,value){ const m=FX_META[type]||{name:type}; return m.name+value; }
 function opText(op){ const m=FX_META[op.type]||{name:op.type}; return m.name+op.value; }
@@ -879,7 +873,7 @@ function heroesFor(poet){ return (config[poet]&&config[poet].heroes)||[]; }
   root.POEM512_RULE_LOCK=rules;
   root.POEM47_DATA=Object.freeze({
     version:'4.7', counts:Object.freeze(counts), pools:POOLS, scenes:SCENES,
-    defaultConfig:DEFAULT_CONFIG, effectMeta:FX_META, poetPassive:POET_PASSIVE,
+    defaultConfig:DEFAULT_CONFIG, effectMeta:FX_META, poetPassive:POET_PASSIVE, formSkills:Poetry65.skills,
     stats:Object.freeze({defaults:DEF_STATS, allocation:STAT_META})
   });
 })(typeof window!=='undefined'?window:globalThis);

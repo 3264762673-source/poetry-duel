@@ -1,4 +1,4 @@
-/* Only the solo engine or room host advances a draft. The guest submits a choice. */
+/* The host rolls once after a live exchange. Only a choice of grave cards can pause the draw. */
 const VerseBoons = (() => {
   const pool = {
     reprise:{name:'旧句重吟',icon:'journal',desc:'最近打出的两张牌若仍在墓地，依次回手，再抽两张。'},
@@ -7,7 +7,7 @@ const VerseBoons = (() => {
     guard:{name:'砚石为屏',icon:'earth',desc:'获得三点护甲。'},
     provision:{name:'整笺蓄势',icon:'ink',desc:'抽一张，获得两点护甲。'}
   };
-  function enable(game){game.boon={match:uid(),round:0,owner:'host',options:[],last:null}}
+  function enable(game){game.boon={match:uid(),round:0,owner:null,pending:null,last:null}}
   function remember(game){
     for(const actor of [game.player,game.enemy]){
       actor.recentVerses=[...(actor.recentVerses||[]),...actor.played.map(card=>card.id)].slice(-2);
@@ -16,21 +16,6 @@ const VerseBoons = (() => {
   function repriseIds(actor){
     const available=new Set(actor.grave.map(c=>c.id));
     return [...new Set((actor.recentVerses||[]).slice().reverse())].filter(id=>available.has(id));
-  }
-  function score(actor,key){
-    const space=handCapOf(actor)-actor.hand.length;
-    const canDraw=n=>Math.min(space,actor.deck.length,n);
-    const canGuard=n=>Math.min(ARMOR_CAP-actor.armor,n);
-    switch(key){
-      case 'archive':return Math.min(3,actor.grave.length);
-      case 'reprise':{
-        const back=Math.min(space,repriseIds(actor).length);
-        return back*1.5+Math.min(space-back,actor.deck.length,2);
-      }
-      case 'inspiration':return canDraw(3)+Math.min(1,actor.grave.length);
-      case 'provision':return canDraw(1)+canGuard(2)*.8;
-      case 'guard':return canGuard(3)*.8;
-    }
   }
   function move(actor,ids,pile){
     for(const id of ids){
@@ -44,7 +29,7 @@ const VerseBoons = (() => {
   function settle(game,role,choice){
     const draft=game?.boon;
     if(!draft||game.over||draft.match!==choice.match||draft.round!==choice.round||
-       role!==draft.owner||!draft.options.includes(choice.key))return false;
+       role!==draft.owner||draft.pending!==choice.key||!Object.hasOwn(pool,choice.key))return false;
     const actor=role==='host'?game.player:game.enemy;
     const ids=choice.ids||[];
     if(choice.key==='archive'&&(!Array.isArray(ids)||ids.length!==Math.min(3,actor.grave.length)||
@@ -66,24 +51,29 @@ const VerseBoons = (() => {
       case 'guard':receipt='获得 '+armor(actor,3)+' 点护甲';break;
       case 'provision':receipt='抽 '+draw(actor,1)+' 张，获得 '+armor(actor,2)+' 点护甲';break;
     }
-    draft.options=[];
+    draft.pending=null;
     draft.last={round:game.round,owner:role,key:choice.key,receipt};
     const who=NET.on?(role==='host'?'房主':'访客'):(role==='host'?'我方':'对手');
-    log('第'+game.round+'轮 · '+who+'选「'+pool[choice.key].name+'」：'+receipt+'。');
+    log('第'+game.round+'轮 · '+who+'触发「'+pool[choice.key].name+'」：'+receipt+'。');
     return true;
   }
-  function begin(game){
+  function trigger(game){
     const draft=game.boon;
-    if(game.over||draft.round===game.round)return;
-    draft.round=game.round;draft.owner=game.round%2?'host':'guest';
+    if(game.over||draft.round===game.round)return Boolean(draft.pending);
+    draft.round=game.round;
+    draft.owner=draft.owner==='host'?'guest':'host';
+    const keys=Object.keys(pool);
+    const key=keys[Math.floor(Math.random()*keys.length)];
+    draft.pending=key;
     const actor=draft.owner==='host'?game.player:game.enemy;
-    const shuffled=shuffle(Object.keys(pool));
-    const useful=key=>score(actor,key)>0;
-    draft.options=[...shuffled.filter(useful),...shuffled.filter(key=>!useful(key))].slice(0,3);
-    if(!NET.on&&draft.owner==='guest'){
-      const key=draft.options.reduce((best,k)=>score(actor,k)>score(actor,best)?k:best);
-      settle(game,'guest',{match:draft.match,round:game.round,key,ids:actor.grave.slice(-3).map(c=>c.id)});
-    }
+    if(key==='archive'&&actor.grave.length>3&&(NET.on||draft.owner==='host'))return true;
+    settle(game,draft.owner,{match:draft.match,round:game.round,key,ids:actor.grave.slice(-3).map(c=>c.id)});
+    return false;
   }
-  return {pool,enable,remember,begin,settle};
+  function confirmArchive(game,role,choice){
+    if(choice.key!=='archive'||!settle(game,role,choice))return false;
+    nextRound();
+    return true;
+  }
+  return {pool,enable,remember,trigger,confirmArchive};
 })();

@@ -35,7 +35,7 @@
 #page-deck .deckTop button,#page-deck .deckFoot button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 #page-deck button>.yy-icon{--glyph-size:clamp(23px,2.25vw,32px)}
 #page-deck .verse-sign{--glyph-size:20px;margin-right:5px;vertical-align:-.27em}
-.tang-study-link .yy-icon,.sr-author-filter .yy-icon,#heroToDeck .yy-icon,#guideStart .yy-icon,.spring-popup button>.yy-icon{--glyph-size:23px;margin-right:5px}
+.sr-author-filter .yy-icon,#heroToDeck .yy-icon,#guideStart .yy-icon,.spring-popup button>.yy-icon{--glyph-size:23px;margin-right:5px}
 .sr-author-filter{display:inline-flex;align-items:center}
 .sr-return .yy-icon,.sr-cycle-step .yy-icon{--glyph-size:26px;vertical-align:middle}
 .pr-star .yy-icon{--glyph-size:26px}.pr-star[aria-pressed=false] .yy-icon{filter:saturate(.05);opacity:.62}
@@ -49,6 +49,8 @@
   #page-deck #deckPoetFace{width:37px;height:37px}
   #page-deck .deckTop button{gap:4px;font-size:13px;padding:7px 5px}
   #page-deck .deckTop button>.yy-icon{--glyph-size:22px}
-  .tang-study-link .yy-icon{--glyph-size:18px;margin-right:2px}
   #tableLogButton .yy-icon{display:none}
 }
+
+#page-hero #heroForms .hcFlavor{font-size:clamp(14px,1.65vw,17px);line-height:1.5}
+#heroForms .form-skill-name{display:inline-block;margin-right:.4em;color:#f5cf8c;font-weight:700}

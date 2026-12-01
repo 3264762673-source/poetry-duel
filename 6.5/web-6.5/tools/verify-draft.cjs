@@ -7,6 +7,28 @@ fs.mkdirSync(shots,{recursive:true});
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE,headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try{
+    const roster=await browser.newPage({viewport:{width:877,height:881},reducedMotion:'reduce'});
+    await roster.goto(base);await roster.locator('.spring-dock [data-page=hero]').click();
+    const poets=roster.locator('#poetGrid [data-poet]');
+    await poets.first().waitFor();assert.equal(await poets.count(),6);
+    const skillNames=new Set();
+    for(const poet of await poets.evaluateAll(els=>els.map(e=>e.dataset.poet))){
+      await roster.locator('#poetGrid [data-poet="'+poet+'"]').click();
+      const forms=roster.locator('#heroForms [data-hero]');
+      assert.equal(await forms.count(),3);
+      for(let i=0;i<3;i++){
+        await forms.nth(i).click();
+        const selected=roster.locator('#heroForms [aria-pressed=true]');
+        const form=await selected.getAttribute('data-hero');
+        const rule=await roster.evaluate(id=>Poetry65.skills[id].desc,form);
+        assert((await selected.innerText()).includes(rule));
+        skillNames.add(await selected.locator('.form-skill-name').textContent());
+      }
+    }
+    assert.equal(skillNames.size,18);
+    await roster.locator('#poetGrid [data-poet="杜甫"]').click();
+    await roster.locator('#heroForms').scrollIntoViewIfNeeded();
+    await roster.screenshot({path:path.join(shots,'诗人形态技能.png')});await roster.close();
     for(const [w,h] of [[1280,800],[390,844]]){
       const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'}),errors=[];
       p.on('pageerror',e=>errors.push(e.message));

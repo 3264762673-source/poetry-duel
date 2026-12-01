@@ -162,7 +162,7 @@
     if(plate.parentNode !== (outfits?cabinet:stage)) (outfits?cabinet:stage).append(plate);
     rails.hidden=!outfits;
     title.textContent=fashion?clothes[style]:outfits?families[family]:poet;
-    identity.textContent=outfits?poet+(fashion?" · 诗人服饰":" · 诗囊卡背"):config[poet].identity.split(/[。；]/)[0]+"　·　"+POET_PASSIVE[poet].name;
+    identity.textContent=outfits?poet+(fashion?" · 诗人服饰":" · 诗囊卡背"):config[poet].identity.split(/[。；]/)[0];
     const equipped=fashion?style===equippedStyle:outfits?backs.familyFor(poet)===family:host()===poet;
     action.disabled=equipped;
     action.textContent=equipped?(outfits?"使用中":"当前大厅诗人"):(outfits?"确认装备":"设为大厅诗人");
@@ -208,32 +208,21 @@
     paintResidence(tab==="服饰"?style:tab==="卡背"?family:poet);
   };
 
-  const categories=["全部","卡背","服饰","诗卷","诗人","已装备"];
-  let category="全部", author="全部诗人", detailItem=null, detailOrigin=null, lastItemKey=null;
+  const categories=["卡背","服饰","诗卷","诗人","预设"];
+  let category=categories[0], author="全部诗人", detailItem=null, detailOrigin=null, lastItemKey=null;
   const categoryRail=node("div","sr-categories");
   categoryRail.setAttribute("role","group");categoryRail.setAttribute("aria-label","藏品分类");
   const itemsPanel=node("div","sr-cabinet sr-inventory");
   const inventoryBar=node("header","sr-inventory-bar");
-  const total=node("span");
   const authorSelect=node("select");
   authorSelect.setAttribute("aria-label","按诗人筛选藏品");
   for(const key of ["全部诗人",...poets]) authorSelect.append(node("option","",key));
   authorSelect.onchange=()=>{author=authorSelect.value;paintWarehouse()};
   const filterLabel=node("label","sr-author-filter");
-  filterLabel.append(gameIcon("filter"),authorSelect);inventoryBar.append(total,filterLabel);
+  filterLabel.append(gameIcon("filter"),authorSelect);inventoryBar.append(filterLabel);
   const itemsGrid=node("div","sr-items");
   itemsPanel.append(inventoryBar,itemsGrid);
   warehouse.main.append(categoryRail,itemsPanel);
-  const studyLinks=node("div","tang-study-links");
-  for(const [label,open] of [
-    ["更换装扮",()=>{tab="服饰";Pages.show("residence")}],
-    ["我的名笺",()=>window.dispatchEvent(new Event("tang:stationery"))],
-    ["牌谱",()=>Pages.show("records")],
-    ["诗篇图鉴",()=>Pages.show("codex")]
-  ]){
-    const entry=button("tang-study-link",label);entry.prepend(gameIcon({"更换装扮":"costume","我的名笺":"back","牌谱":"journal","诗篇图鉴":"codex"}[label]));entry.onclick=open;studyLinks.append(entry);
-  }
-  warehouse.main.before(studyLinks);
   for(const value of categories) {
     const b=button("sr-category",value);
     b.onclick=()=>{category=value;paintWarehouse()};
@@ -258,8 +247,7 @@
   function paintWarehouse() {
     for(const b of categoryRail.children)b.setAttribute("aria-pressed",String(b.textContent===category));
     const visible=catalog().filter(i=>(author==="全部诗人"||i.poet===author)&&
-      (category==="全部"||(category==="已装备"?worn(i):i.type===category)));
-    total.textContent=category+"　"+visible.length+" 件";
+      (category==="预设"?worn(i):i.type===category));
     itemsGrid.replaceChildren();
     for(const [index,item] of visible.entries()) {
       const b=button("sr-inventory-item");
@@ -301,7 +289,7 @@
     dMeta.textContent=i.poet+"　/　"+i.type;
     dTitle.textContent=i.name;
     if(i.type==="诗卷") dText.textContent=i.poem.lines.map(l=>l.verse).join("\n")+"\n\n整诗绝技　"+(i.poem.full?.name||"成篇")+"\n"+opsText(i.poem.full?.ops||[]);
-    else if(i.type==="诗人")dText.textContent=POET_PASSIVE[i.poet].name+"\n"+POET_PASSIVE[i.poet].desc;
+    else if(i.type==="诗人")dText.textContent=heroesFor(i.poet).map(h=>{const s=Poetry65.skills[h.id];return s?h.name+" · "+s.name+"\n"+s.desc:h.name}).join("\n\n");
     else if(i.type==="服饰")dText.textContent=i.style==="original"?i.poet+"的初始装束。":"春庭诗宴 · "+i.poet+"的礼服。";
     else dText.textContent=({a:"金玉与刻纹收束于器物主形。",b:"空山、水色与留白相映。",c:"取唐锦与花窗纹样，细金线围合画心。"})[i.family];
     dAction.hidden=i.type==="诗卷";

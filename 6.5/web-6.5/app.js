@@ -116,9 +116,9 @@ function render(){
   $('#playerPortrait').style.backgroundImage=`url('${heroArt(state.player.poet,state.player.hero)}')`;
   $('#enemyName').textContent=(state.enemy.hero||state.enemy.poet);
   $('#playerName').textContent=(state.player.hero||state.player.poet);
-  const pasTag=p=>{ const s=POET_PASSIVE[p]; return s?` · <u class="kw pasB" data-kw="pas_${p}">✦${s.name}</u>`:''; };
-  $('#enemySub').innerHTML=`${state.enemy.poet} · 回抽${state.enemy.stats.drawPerTurn}${pasTag(state.enemy.poet)}`;
-  $('#playerSub').innerHTML=`${state.player.poet} · 回抽${state.player.stats.drawPerTurn}${pasTag(state.player.poet)}`;
+  const pasTag=p=>{ const s=Poetry65.skills[p]; return s?` · <u class="kw pasB" data-kw="pas_${p}">✦${s.name}</u>`:''; };
+  $('#enemySub').innerHTML=`${state.enemy.poet} · 回抽${state.enemy.stats.drawPerTurn}${pasTag(state.enemy.hero)}`;
+  $('#playerSub').innerHTML=`${state.player.poet} · 回抽${state.player.stats.drawPerTurn}${pasTag(state.player.hero)}`;
   const handView = window.__handSortOn
     ? [...state.player.hand].sort((a,b)=>(a.poet+a.poem).localeCompare(b.poet+b.poem)||a.lineNo-b.lineNo)
     : state.player.hand;   // 理牌只作用于显示层，不触碰引擎手牌顺序
@@ -134,11 +134,11 @@ function render(){
     (state.player.fullDone||[]).map(p=>`<span class="resDone">《${p.title}》${(p.tags||[]).join('·')}</span>`).join('') +
     ((state.enemy.fullDone||[]).length?`<span class="hint" style="width:100%">对方：${(state.enemy.fullDone||[]).map(p=>`《${p.title}》`).join(' ')}</span>`:'') ||
     '<span class="hint">完整打出一首诗后记录在此；同意境诗可触发共鸣。</span>';
-  const canAct = !state.over && !state.boon?.options.length && (NET.on ? !state.player.submitted && !NET.pending && !state.revealing : state.turn==='player');
+  const canAct = !state.over && !state.boon?.pending && (NET.on ? !state.player.submitted && !NET.pending && !state.revealing : state.turn==='player');
   $('#playBtn').disabled = !canAct;
   $('#endBtn').disabled = !canAct;
   const combo = analyzeSelection(); $('#comboInfo').textContent = combo.cards.length ? combo.message : '';
-  $('#message').textContent = state.over ? state.result : state.boon?.options.length ? '本轮择签中，确认增益后双方出牌。'
+  $('#message').textContent = state.over ? state.result : state.boon?.pending ? '正在选择归卷的诗句，确认后双方补牌。'
     : (NET.on ? (state.revealing ? '双方亮牌，结算中……'
         : ((state.player.submitted||NET.pending) ? '已提交，等待对方出牌……'
           : '联机出牌：选牌后「打出选中诗句」，或「不出牌」。双方都提交后同时结算。'))
@@ -236,12 +236,11 @@ function renderHeroPage(){
   $('#formPosterPoet').textContent=build.poet;
   $('#formPosterName').textContent=chosen.name;
   const stats=heroStats();
-  const PAS=POET_PASSIVE[build.poet];
-  $('#heroForms').innerHTML = (PAS?`<div class="pasCard" data-kw="pas_${build.poet}"><b>✦ ${PAS.name}</b><span>${PAS.desc}</span></div>`:'') + list.map(h=>`
+  $('#heroForms').innerHTML = list.map(h=>`
     <button type="button" class="heroCard ${h.id===build.heroId?'sel':''}" data-hero="${escAttr(h.id)}" aria-pressed="${h.id===build.heroId}">
       <img class="formFace" src="${heroArt(build.poet,h.id)}" alt="">
       <div class="hcName">${h.name}</div>
-      <div class="hcFlavor">${Poetry65.heroes[h.id]?.tip||h.flavor}</div>
+      <div class="hcFlavor"><b class="form-skill-name">${Poetry65.skills[h.id]?.name||''}</b> ${Poetry65.skills[h.id]?.desc||''}</div>
       <div class="hcBase"><span>手牌<b>${h.base.initHand}</b></span><span>回抽<b>${h.base.drawPerTurn}</b></span><span>携诗<b>${h.base.maxPoems}</b></span><span data-kw="handcap">手上限<b>${h.base.handCap||HAND_CAP_DEF}</b></span></div>
     </button>`).join('');
   $$('#heroForms .heroCard').forEach(el=>el.onclick=()=>{ build.heroId=el.dataset.hero; build.alloc={initHand:0,drawPerTurn:0,maxPoems:0}; saveBuild(); Sfx.pluck('木'); renderHeroPage(); });
@@ -358,12 +357,10 @@ function renderCodex(){
   $('#codexTabs').innerHTML=Object.keys(config).map(p=>`<div class="ct ${p===codexPoet?'sel':''}" data-poet="${p}">${p}</div>`).join('');
   $$('#codexTabs .ct').forEach(el=>el.onclick=()=>{ codexPoet=el.dataset.poet; renderCodex(); });
   const pc=config[codexPoet];
-  const heroLis=(pc.heroes||[]).map(h=>`<div class="chForm"><img class="codex-form-face" src="${heroArt(codexPoet,h.id)}" alt=""><b>${h.name}</b>｜${h.flavor}<br>手牌${h.base.initHand} · 回抽${h.base.drawPerTurn} · 携诗${h.base.maxPoems}</div>`).join('');
-  const cPAS=POET_PASSIVE[codexPoet];
+  const heroLis=(pc.heroes||[]).map(h=>`<div class="chForm"><img class="codex-form-face" src="${heroArt(codexPoet,h.id)}" alt=""><b>${h.name}</b> · ${Poetry65.skills[h.id]?.name||''}<br>${Poetry65.skills[h.id]?.desc||''}<br>手牌${h.base.initHand} · 回抽${h.base.drawPerTurn} · 携诗${h.base.maxPoems}</div>`).join('');
   $('#codexHero').innerHTML=`
     <div class="chArt" style="background-image:url('${heroArt(codexPoet)}')"></div>
     <div class="chInfo"><h3>${codexPoet}</h3>
-      ${cPAS?`<div class="chPas" data-kw="pas_${codexPoet}"><b>✦ ${cPAS.name}</b>｜${cPAS.desc}</div>`:''}
       <div class="ident">${escAttr(pc.identity||'')}</div><div class="chForms">${heroLis}</div></div>`;
   $('#codexGrid').innerHTML=pc.poems.map((pm,pi)=>{
     const c={poet:codexPoet, poem:pm.title, lineNo:1, maxLine:pm.lines.length, verse:pm.lines[0].verse,
@@ -789,6 +786,9 @@ function chainFX(obj,len){
 
 /* —— 4.0 字段悬停说明 —— */
 const KW_DB={
+  ...Object.fromEntries(Object.entries(Poetry65.skills).map(([form,s])=>[
+    'pas_'+form,{ico:'✦',c:'#eac17f',t:form+' · '+s.name,d:s.desc,x:''}
+  ])),
   attack:  {ico:'⚔', c:'#ffb3a4', t:'攻击 N', d:'对敌方造成 N 点伤害：先扣对方护甲，余下从其牌库顶弃入墓地；牌库空了改弃手牌。', x:'护甲挡掉的部分不掉命。'},
   defense: {ico:'⛨', c:'#a8cdff', t:'护甲 N', d:'为自己叠加 N 点护甲（上限12）。受攻击时护甲优先抵挡，不随回合消失。', x:'「破军」无视护甲，「裂甲」直接击碎。'},
   draw:    {ico:'✎', c:'#ffd873', t:'抽 N', d:'从自己牌库顶抽 N 张入手。', x:'牌库=命：抽牌是预支生命，换取手上的选择。'},
@@ -800,12 +800,6 @@ const KW_DB={
   chaincap:{ico:'✋', c:'#ffd873', t:'连携上限', d:'一次最多同时打出 4 张牌（整诗恰好4句）。', x:'超过4张无法出牌。'},
   light:   {ico:'⚡', c:'#c9f0dd', t:'携诗取舍', d:'本版至少携带4首，携诗上限由诗人形态固定。', x:'少带更易凑齐整诗，多带增加开局牌量与工具句；本版合法构筑不触发旧版轻装锐气。'},
   handcap: {ico:'✋', c:'#ffd873', t:'手牌上限', d:'手牌达到当前形态上限（7—9张）后，抽牌与寻句不再入手，牌留在牌库。', x:'别囤牌，抽了要用。'},
-  pas_李白:  {ico:'✦', c:'#ffb3a4', t:'诗人绝艺 · 酒剑豪情', d:'李白打出满4张的连携时，追加攻击2。', x:'凑满四张链就是赚。'},
-  pas_杜甫:  {ico:'✦', c:'#a8cdff', t:'诗人绝艺 · 沉郁顿挫', d:'杜甫的每次护甲效果额外+1。', x:'积甲如城，愈战愈厚。'},
-  pas_王维:  {ico:'✦', c:'#9fc0a8', t:'诗人绝艺 · 辋川心印', d:'王维的整诗绝技每项效果+1。', x:'整诗爆发是他的胜负手。'},
-  pas_白居易:{ico:'✦', c:'#ffd873', t:'诗人绝艺 · 歌行流转', d:'白居易打出含≥2首不同诗的连携时，抽1张。', x:'跨诗编链，越叙越长。'},
-  pas_贾岛:  {ico:'✦', c:'#c9a6ff', t:'诗人绝艺 · 苦吟推敲', d:'贾岛的每次寻句额外+1张。', x:'两句三年得，句句寻得回。'},
-  pas_高适:  {ico:'✦', c:'#ffb066', t:'诗人绝艺 · 边塞铁马', d:'高适打出含攻击或势的连携（≥2张）后，追加破军1。', x:'铁蹄踏库，无视护甲。'},
   full:    {ico:'❖', c:'#ffd873', t:'整诗绝技', d:'同一首诗的4句凑齐一次打出时触发：4句基础效果照常结算，再额外结算绝技。每首诗的绝技一局只触发一次。', x:'用「寻句」加速凑齐。'},
   reso:    {ico:'✦', c:'#9fe0b0', t:'意境共鸣', d:'整诗爆发时，若本局已完整打出过带相同意境标签的其他诗，则追加共鸣效果。', x:'构筑时同标签≥2首才可能触发。'},
   wuxing:  {ico:'◉', c:'#f4d089', t:'五行 · 自身色', d:'此牌的五行属性。上一张牌的「可接」包含此色，即可连在其后一起打出。', x:'金白 木青 水蓝 火赤 土黄。'},

@@ -10,7 +10,7 @@ function game() {
   const ctx = vm.createContext({
     console, structuredClone, assert, localStorage: {getItem: () => null},
     document: {querySelector: () => sink}, setTimeout: fn => fn(),
-    render: noop, Sfx: {draw: noop},
+    render: noop, Sfx: {draw: noop}, NET: {on:false},
   });
   ctx.window = ctx;
   for (const name of ['flashHit','slashFX','floatFX','shieldFX','shredFX','drawFX',
@@ -18,7 +18,7 @@ function game() {
     ctx[name] = noop;
   }
   for (const name of ['build-info','card-profile-635','forms-64','poetry-profile',
-    'phase-clock','game-data','deck-presets','engine']) {
+    'phase-clock','game-data','deck-presets','engine','verse-boons']) {
     const source = fs.readFileSync(path.join(__dirname, '..', name + '.js'), 'utf8');
     vm.runInContext(source, ctx, {filename: name + '.js'});
   }
@@ -110,4 +110,74 @@ test('a final recycling verse resolves before either seat is declared exhausted'
   assert.equal(state.over,false);
   assert.equal(state.round,4);
   assert.ok(p.deck.length+p.hand.length>0);
+}));
+
+test('each of the 18 forms resolves its own skill exactly once and only on its trigger', () => game()(() => {
+  // A dot separates cards from different poems. Positive and negative plays share one lab deck.
+  const examples={
+    青莲剑侠:['attack','defense'],翰林谪仙:['draw draw','draw.draw'],捉月狂客:['draw draw draw draw','draw draw draw'],
+    裘马少年:['defense','defense defense'],困守长安:['defense','attack'],草堂诗圣:['draw','draw draw'],
+    少年及第:['draw:1','draw:2'],亦官亦隐:['attack defense','attack draw'],辋川居士:['draw draw','draw.draw'],
+    长安居易:['draw.draw draw','draw.draw'],江州司马:['draw.draw','draw draw'],醉吟先生:['draw','defense'],
+    云房无本:['defense','defense defense'],推敲行者:['attack seek','attack draw'],长江主簿:['draw:4','draw:2'],
+    梁宋浪游:['draw attack','draw'],蓟门从军:['attack draw','attack'],渤海县侯:['defense','defense'],
+  };
+  assert.equal(new Set(Object.values(Poetry65.skills).map(s=>s.name)).size,18);
+  for(const [poet,cfg] of Object.entries(config))for(const form of cfg.heroes){
+    const skill=Poetry65.skills[form.id], scenarios=examples[form.id];
+    for(const [i,pattern] of scenarios.entries()){
+      const seat=()=>newPlayer(poet,poet,null,{...DEF_STATS,...form.base},form.id);
+      const p=seat(), e=seat();
+      state={player:p,enemy:e,round:1,netlog:[]};
+      p.armor=2;p.grave.push(...p.deck.splice(-3));
+      const template=p.deck[0];
+      const cards=pattern.split('.').flatMap((group,g)=>group.split(' ').map((token,index)=>{
+        const [type,line]=token.split(':');
+        return {...template,id:uid(),poem:'实验'+g,lineNo:line?Number(line):index+1,maxLine:4,
+          type,value:1,color:'木',accept:['木'],fullOps:[],resonanceTag:null};
+      }));
+      e.played=Array(i===0?3:2).fill(template);
+      if(skill.type==='seek'){
+        const anchor=cards.find(c=>c.type===skill.anchor)||cards[0];
+        p.deck.slice(0,3).forEach(c=>{c.poem=anchor.poem});
+      }
+      p.hand=cards.slice();
+      playCards(p,cards);
+      resolveCards(p,e,cards);
+      const receipts=state.netlog.filter(line=>line.includes('〖'+skill.name+'〗'));
+      assert.equal(receipts.length,i===0?1:0,form.id+' '+pattern);
+      if(i===0&&form.id==='裘马少年'){assert.equal(p.armor,2);assert.equal(e.grave.length,3)}
+      if(i===0&&form.id==='翰林谪仙'){assert.ok(p.hand.some(c=>c.id===cards[0].id));assert.ok(!p.grave.some(c=>c.id===cards[0].id))}
+      if(i===0&&form.id==='醉吟先生'){assert.equal(p.armor,1);assert.equal(p.hand.length,3)}
+    }
+  }
+}));
+
+test('a boon waits between settlement and normal draw, ignores passes and stale confirmations', () => game()(() => {
+  const seat=()=>newPlayer('席','李白',null,{...DEF_STATS},'青莲剑侠');
+  const p=seat(),e=seat();
+  state={player:p,enemy:e,round:1,netlog:[],turn:'enemy'};
+  VerseBoons.enable(state);
+  roundResolve();assert.equal(state.round,2);assert.equal(state.boon.round,0);
+  p.grave.push(...p.deck.splice(-4));
+  const reserve=p.hand.length;
+  const card=p.hand[0];card.type='defense';card.value=2;card.poem='实验';
+  playCards(p,[card]);
+  Math.random=()=>0.25;
+  roundResolve();
+  assert.equal(state.round,2);assert.equal(p.armor,2);assert.equal(p.hand.length,reserve-1);
+  assert.equal(state.boon.pending,'archive');assert.equal(state.boon.owner,'host');
+  const choice={key:'archive',round:2,match:state.boon.match,ids:p.grave.slice(0,3).map(c=>c.id)};
+  assert.equal(VerseBoons.confirmArchive(state,'guest',choice),false);
+  assert.equal(VerseBoons.confirmArchive(state,'host',{...choice,ids:[]}),false);
+  assert.equal(VerseBoons.confirmArchive(state,'host',choice),true);
+  assert.equal(state.round,3);assert.equal(p.hand.length,reserve-1+p.stats.drawPerTurn);
+  assert.equal(VerseBoons.confirmArchive(state,'host',choice),false);
+  Math.random=()=>0.65;
+  playCards(e,[e.hand[0]]);
+  roundResolve();assert.equal(state.boon.last.owner,'guest');assert.equal(state.boon.last.key,'guard');
+  assert.equal(state.boon.last.round,3);assert.equal(state.round,4);
+  const drawLog=state.netlog.findIndex(s=>s.includes('第4轮</b>'));
+  const boonLog=state.netlog.findIndex(s=>s.includes('砚石为屏'));
+  assert.ok(drawLog>=0&&boonLog>drawLog);
 }));

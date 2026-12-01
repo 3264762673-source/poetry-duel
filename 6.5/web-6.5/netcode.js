@@ -78,29 +78,17 @@ function maybeResolve(){
   }
 }
 function onlineResolve(){
-  if(!state||!NET.host) return;
-  if(state.boon) VerseBoons.remember(state);
-  resolveCards(state.player,state.enemy,state.player.played);
-  resolveCards(state.enemy,state.player,state.enemy.played);
-  state.player.played=[]; state.enemy.played=[];
-  state.player.submitted=false; state.enemy.submitted=false; state.revealing=false;
-  if(checkEnd()){ render(); return; }
-  state.round++;
-  const p=draw(state.player,state.player.stats.drawPerTurn), e=draw(state.enemy,state.enemy.stats.drawPerTurn);
-  log(`<b>第${state.round}轮</b>：我方抽${p}张，对方抽${e}张。`);
-  if(checkEnd()){ render(); return; }
-  if(state.boon) VerseBoons.begin(state);
-  state.turn='player'; render();
+  if(state?.revealing&&NET.host)roundResolve(true);
 }
 function applyGuestSubmit(ids){
-  if(!state||state.over||state.enemy.submitted||state.revealing||state.boon?.options.length) return;
+  if(!state||state.over||state.enemy.submitted||state.revealing||state.boon?.pending) return;
   const cards=state.enemy.hand.filter(c=>ids.includes(c.id));
   const ana=analyzeCards(cards);
   if(!ana.ok){ broadcastState(); return; }
   submitSide(state.enemy, ana.cards); render(); maybeResolve();
 }
 function applyGuestPass(){
-  if(!state||state.over||state.enemy.submitted||state.revealing||state.boon?.options.length) return;
+  if(!state||state.over||state.enemy.submitted||state.revealing||state.boon?.pending) return;
   submitPass(state.enemy); render(); maybeResolve();
 }
 function startOnlineGame(){
@@ -114,14 +102,14 @@ function startOnlineGame(){
   log(`<b>联机开始：</b>我方【${hb.heroId||hb.poet}】(起手${hb.stats.initHand}/回抽${hb.stats.drawPerTurn}) vs 对方【${gb.heroId||gb.poet}】(起手${gb.stats.initHand}/回抽${gb.stats.drawPerTurn})。`);
   draw(state.player,hb.stats.initHand); draw(state.enemy,gb.stats.initHand);
   log(`双方抽起始手牌：我方 ${hb.stats.initHand} 张、对方 ${gb.stats.initHand} 张。`);
-  if(NET.roomMode==='boons'){VerseBoons.enable(state);VerseBoons.begin(state)}
+  if(NET.roomMode==='boons')VerseBoons.enable(state);
   Pages.show('battle'); render();
 }
 function onNetData(m){
   try{
     if(NET.host){
-      if(m.type==='hello'){ const mismatch=poem518HandshakeMismatch(m.buildInfo); if(mismatch){ poem518RejectHandshake(mismatch); return; } if(NET.roomMode==='boons'&&m.boonVersion!==1){poem518RejectHandshake('访客需要支持诗签对弈的版本');return} NET.foeBuild=m.build; netStatus('<b>对方已加入（'+(m.build.heroId||m.build.poet)+'）！</b>开始对战。'); startOnlineGame(); }
-      else if(m.type==='boon-choice'){if(state?.boon){VerseBoons.settle(state,'guest',m);render()}}
+      if(m.type==='hello'){ const mismatch=poem518HandshakeMismatch(m.buildInfo); if(mismatch){ poem518RejectHandshake(mismatch); return; } if(NET.roomMode==='boons'&&m.boonVersion!==2){poem518RejectHandshake('访客需要支持诗签对弈的版本');return} NET.foeBuild=m.build; netStatus('<b>对方已加入（'+(m.build.heroId||m.build.poet)+'）！</b>开始对战。'); startOnlineGame(); }
+      else if(m.type==='boon-choice'){if(state?.boon&&!VerseBoons.confirmArchive(state,'guest',m))broadcastState()}
       else if(m.type==='submit'){ applyGuestSubmit(m.ids); }
       else if(m.type==='pass'){ applyGuestPass(); }
     }else{
@@ -138,7 +126,7 @@ function onNetData(m){
 function setupConn(c){
   c.on('open',()=>{ NET.on=true; badge();
     if(NET.host) netStatus('<b>对方已连接！</b>等待对方卡组…');
-    else { netStatus('<b>已连上房主！</b>发送我的卡组…'); NET.send({type:'hello',build:onlineMyBuild,buildInfo:POEM520_BUILD_INFO,boonVersion:1}); }
+    else { netStatus('<b>已连上房主！</b>发送我的卡组…'); NET.send({type:'hello',build:onlineMyBuild,buildInfo:POEM520_BUILD_INFO,boonVersion:2}); }
   });
   c.on('data',onNetData);
   c.on('close',()=>{ NET.on=false; badge(); netStatus('<span class="warn">连接已断开。</span>'); if(state&&!state.over){ state.over=true; log('<b>⚠ 对方断开连接，对战中止。</b>'); render(); } });

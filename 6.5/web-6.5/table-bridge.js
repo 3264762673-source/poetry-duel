@@ -7,8 +7,8 @@
   render=function(){const result=oldRender.apply(this,arguments);emit();return result};
   const oldShow=Pages.show.bind(Pages);
   Pages.show=function(id){oldShow(id);document.body.classList.toggle('table-battle',id==='battle');setTimeout(emit,220)};
-  function canAct(){return !!state&&!state.over&&!state.boon?.options.length&&(NET.on?!state.player.submitted&&!NET.pending&&!state.revealing:state.turn==='player')}
-  function getPublicState(){const s=root.PoemTableLayout?.publicSnapshot(state,NET.on);if(!s)return null;const a=analyzeSelection();return {...s,canAct:canAct(),selection:{ok:a.ok,complete:!!a.complete,message:a.message,ids:a.cards.map(c=>c.id)},handSort:!!root.__handSortOn,pending:!!NET.pending,log:[...(state.netlog||[])],passives:{player:POET_PASSIVE[state.player.poet],enemy:POET_PASSIVE[state.enemy.poet]}}}
+  function canAct(){return !!state&&!state.over&&!state.boon?.pending&&(NET.on?!state.player.submitted&&!NET.pending&&!state.revealing:state.turn==='player')}
+  function getPublicState(){const s=root.PoemTableLayout?.publicSnapshot(state,NET.on);if(!s)return null;const a=analyzeSelection();return {...s,canAct:canAct(),selection:{ok:a.ok,complete:!!a.complete,message:a.message,ids:a.cards.map(c=>c.id)},handSort:!!root.__handSortOn,pending:!!NET.pending,log:[...(state.netlog||[])],passives:{player:Poetry65.skills[state.player.hero],enemy:Poetry65.skills[state.enemy.hero]}}}
   function cardInfo(c){if(!c||c.hidden)return null;const entry=root.POEM517_INKSCROLL?.entryFor(c.poet,c.poem);const art=root.POEM517_INKSCROLL?.resolveCard(c.poet,c.poem,c.lineNo-1)||verseArt(c.poet,c.verse,c.color);const hi=entry?.cards?.print?.[c.lineNo-1]?.path;return {...c,art,largeArt:hi?new URL(hi,root.POEM517_INKSCROLL.baseUrl).href:art,scrollArt:artFor(c.poet,c.poem),effect:FX_META[c.type],fullText:opsText(c.fullOps),resonanceText:opsText(c.resonanceOps)}}
   function lookup(id,zone){const s=getPublicState();if(!s||!root.PoemTableLayout.isPublicCard(zone,s.network,s.bothSubmitted))return null;const [side,area]=zone.split('-');return cardInfo(s[side]?.[area==='hand'?'hand':area==='played'?'played':'grave']?.find(c=>c.id===id))}
   function prepareQuickBuild(){
@@ -27,7 +27,7 @@
     play(){if(canAct())playerPlay()},pass(){if(canAct())passTurn()},
     sort(){document.getElementById('handSort').click()},
     clear(){if(canAct()){state.selected=[];render()}},
-    reviewPoet(poet,form){return {name:poet,art:heroArt(poet,form),passive:POET_PASSIVE[poet]}},
+    reviewPoet(poet,form){return {name:poet,art:heroArt(poet,form),passive:Poetry65.skills[form||hallForm(poet)||heroesFor(poet)[0]?.id]}},
     fits(id){if(!state)return false;const c=state.player.hand.find(c=>c.id===id);return !!c&&analyzeCards([...selectedCards(),c]).ok},
     returnBuild(){Pages.show('hero')},
   });

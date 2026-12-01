@@ -1,5 +1,4 @@
 /* ===== 牌组构造（引擎级；accept 数据层含 extraAccept） ===== */
-POET_PASSIVE['王维'].desc+=' 前三轮每轮首次成功抽牌后额外抽1张，仍受手牌上限限制。';
 function makeDeck(poet, selectedTitles){
   const pc = config[poet] || DEFAULT_CONFIG[poet];
   let poems = pc.poems;
@@ -28,7 +27,7 @@ function newPlayer(name, poet, selectedTitles, stats, heroId){
 }
 function handCapOf(p){ return (p&&p.stats&&p.stats.handCap)||HAND_CAP_DEF; }
 function draw(p,n){ let c=0; const cap=handCapOf(p); while(n-- >0 && p.deck.length && p.hand.length<cap){ p.hand.push(p.deck.shift()); c++; }
-  if(c>0&&p.poet==='王维'&&state&&state.round<=3&&p.earlyDrawRound!==state.round){p.earlyDrawRound=state.round;if(p.deck.length&&p.hand.length<cap){p.hand.push(p.deck.shift());c++;}}
+
   return c;
 }
 function damage(target, amount){
@@ -104,12 +103,12 @@ function applyOp(actor, target, op, ctx){
       return `攻击${v}（挡${r.blocked}/削库${r.deckLost}/削手${r.handLost}）`;
     }
     case 'defense': {
-      const dv = v + (actor.poet==='杜甫'&&!ctx.phaseAccent?1:0);   // 沉郁顿挫
+      const dv = v;
       const before=actor.armor;
       actor.armor=Math.min(ARMOR_CAP, actor.armor+dv);
       const got=actor.armor-before;
       shieldFX(actor); floatFX(actor,'+'+got+' 护','def'+(ctx.big?' big':''));
-      return `护甲${got}`+(actor.poet==='杜甫'&&!ctx.phaseAccent&&got>0?'〔沉郁+1〕':'')+(got<dv?`（已达上限${ARMOR_CAP}）`:'');
+      return `护甲${got}`+(got<dv?`（已达上限${ARMOR_CAP}）`:'');
     }
     case 'shred': {
       const s=Math.min(target.armor, v); target.armor-=s;
@@ -132,9 +131,15 @@ function applyOp(actor, target, op, ctx){
       mendFX(actor,take); floatFX(actor,'+'+take+' 归卷','mend');
       return `归卷${take}（回牌库底）`;
     }
+    case 'reclaim': {
+      const index=actor.grave.findIndex(card=>card.id===ctx.card.id);
+      if(index<0||actor.hand.length>=handCapOf(actor))return '未能回手';
+      actor.hand.push(actor.grave.splice(index,1)[0]);
+      return '回手「'+ctx.card.verse+'」';
+    }
     case 'seek': {
       let got=0;
-      const sv = v + (actor.poet==='贾岛'?1:0);   // 苦吟推敲
+      const sv = v;
       const cap=handCapOf(actor);
       if(ctx.card){
         for(let i=0;i<sv && actor.hand.length<cap;i++){
@@ -143,7 +148,7 @@ function applyOp(actor, target, op, ctx){
         }
       }
       seekFX(actor); floatFX(actor,'+'+got+' 寻句','seek');
-      return `寻句${got}（检索《${ctx.card?ctx.card.poem:''}》）`+(actor.poet==='贾岛'?'〔苦吟+1〕':'');
+      return `寻句${got}（检索《${ctx.card?ctx.card.poem:''}》）`;
     }
     case 'chainatk': {
       const budget=roundBudget(actor),raw=(ctx.complete?(ctx.chainLen||1):Math.min(2,ctx.chainLen||1))*v;
@@ -158,8 +163,12 @@ function resolveCards(actor, target, cards){
   let ana = analyzeCards(cards); if(!ana.ok) return;
   const ctx={chainLen:ana.cards.length, keepPlayed:true,complete:ana.complete};
   log(`<b>${actor.name}</b>打出：${verseList(ana.cards)}（${ana.message}）`);
+  const skill=Poetry65.skills[actor.hero];
+  const active=skill&&skill.when(ana.cards,actor,target);
   for(const c of ana.cards){
-    const txt=applyOp(actor, target, {type:c.type, value:c.value}, {...ctx, card:c});
+    const converted=active&&skill.replace;
+    const txt=applyOp(actor,target,converted?skill:c,{...ctx,card:c});
+    if(converted){pasFX(actor,skill.name);log('　〖'+skill.name+'〗护甲句改为攻击句。')}
     log(`　${c.verse} → ${txt}`);
     const budget=roundBudget(actor);
     if(!budget.phasePoem && Poetry65Clock.match(c,state.round)){
@@ -172,21 +181,12 @@ function resolveCards(actor, target, cards){
       log('　应时 · '+phase+'期《'+c.poem+'》 → '+result);
     }
   }
-  /* —— 4.5 诗人绝艺（连携触发类） —— */
-  const PAS=POET_PASSIVE[actor.poet];
-  if(PAS){
-    if(actor.poet==='李白' && ana.cards.length>=CHAIN_CAP){
-      pasFX(actor, PAS.name);
-      log(`　〖${PAS.name}〗满${CHAIN_CAP}张连携 → ${applyOp(actor,target,{type:'attack',value:2},{...ctx})}`);
-    }
-    if(actor.poet==='高适' && ana.cards.length>=2 && ana.cards.some(c=>c.type==='attack'||c.type==='chainatk')){
-      pasFX(actor, PAS.name);
-      log(`　〖${PAS.name}〗攻击连携 → ${applyOp(actor,target,{type:'pierce',value:1},{...ctx})}`);
-    }
-    if(actor.poet==='白居易' && new Set(ana.cards.map(c=>c.poet+'|'+c.poem)).size>=2){
-      pasFX(actor, PAS.name);
-      log(`　〖${PAS.name}〗跨诗连携 → ${applyOp(actor,target,{type:'draw',value:1},{...ctx})}`);
-    }
+  if(active&&!skill.replace){
+    const card=skill.anchor?ana.cards.find(c=>c.type===skill.anchor):ana.cards[0];
+    if(skill.cost)actor.armor-=skill.cost;
+    pasFX(actor,skill.name);
+    const result=applyOp(actor,target,skill,{...ctx,card});
+    log('　〖'+skill.name+'〗'+(skill.cost?'消耗'+skill.cost+'甲，':'')+result);
   }
   if(ana.complete){
     const card0 = ana.cards[0];
@@ -201,11 +201,9 @@ function resolveCards(actor, target, cards){
     }
     poemCinematic(ana.cards, fullName, actor, resoHit ? card0.resonanceTag : null);
     const parts=[];
-    const wwBonus = actor.poet==='王维' ? 1 : 0;   // 辋川心印：绝技每项+1
-    if(wwBonus) pasFX(actor, '辋川心印');
-    for(const op of (card0.fullOps||[])) parts.push(applyOp(actor, target, wwBonus?{type:op.type,value:(Number(op.value)||0)+wwBonus}:op, {...ctx, card:card0, big:true}));
+    for(const op of (card0.fullOps||[])) parts.push(applyOp(actor,target,op,{...ctx,card:card0,big:true}));
     burstFX(target);
-    log(`<b>整诗爆发：《${card0.poem}》「${fullName}」</b>${wwBonus?'〔辋川心印·每项+1〕':''} → ${parts.join('，')||'—'}`);
+    log(`<b>整诗爆发：《${card0.poem}》「${fullName}」</b> → ${parts.join('，')||'—'}`);
     if(resoHit && card0.resonanceOps){
       resoFX(actor, '共鸣 · '+card0.resonanceTag);
       const rparts=[];
@@ -231,7 +229,7 @@ function checkEnd(){
   return false;
 }
 function toggleSelect(id){
-  if(state?.boon?.options.length) return;
+  if(state?.boon?.pending) return;
   if(!state||state.over) return;
   if(NET.on){ if(state.player.submitted||NET.pending||state.revealing)return; }
   else { if(state.turn!=='player')return; }
@@ -245,7 +243,7 @@ function toggleSelect(id){
   render();
 }
 function playerPlay(){
-  if(state?.boon?.options.length) return;
+  if(state?.boon?.pending) return;
   const ana = analyzeSelection();
   if(!ana.ok){ $('#message').textContent=ana.message; toast(ana.message); return; }
   if(NET.on){
@@ -282,6 +280,7 @@ function aiVal(c){
     case 'draw': return c.value*0.8;
     case 'mend': return c.value*1.35;
     case 'seek': return c.value*1.6;
+    case 'reclaim': return 2;
     case 'chainatk': return c.value*2.2;
     case 'shred': return c.value*0.45;
     default: return c.value;
@@ -348,10 +347,12 @@ function enemyChoose(){
     }
     /* 手满压力：奖励长链清手，腾出抽牌空间 */
     if(me.hand.length>=handCapOf(me)) score+=ch.length*1.2;
-    /* 4.5 诗人绝艺的粗略估值 */
-    if(me.poet==='李白' && ch.length>=CHAIN_CAP) score+=1.8;
-    if(me.poet==='白居易' && new Set(ch.map(c=>c.poet+'|'+c.poem)).size>=2) score+=1.1;
-    if(me.poet==='高适' && ch.length>=2 && ch.some(c=>c.type==='attack'||c.type==='chainatk')) score+=1.0;
+    // A concealed opposing submission cannot inform the AI's choice.
+    const skill=Poetry65.skills[me.hero];
+    if(skill&&skill.when(ch,me,{played:[]})){
+      score+=aiVal(skill)-(skill.replace?aiVal(ch[0]):0)-(skill.cost||0)*0.95;
+      atk+=aiAtk(skill,ch.length)-(skill.replace?aiAtk(ch[0],ch.length):0);
+    }
     if(lateGame) score+=atk*(0.6+Math.min(1.8,(state.round-9)*0.25));
     if(atk>=foeLife) score+=200;
     if(score>bestScore){ bestScore=score; best=ch; }
@@ -367,13 +368,17 @@ function enemyTurn(){
     setTimeout(()=>roundResolve(), 850);
   }, 1100);
 }
-function roundResolve(){
-  if(state.boon) VerseBoons.remember(state);
+function roundResolve(online=false){
+  if(!state||state.over)return;
+  const played=state.player.played.length+state.enemy.played.length;
+  if(state.boon&&played) VerseBoons.remember(state);
   resolveCards(state.player,state.enemy,state.player.played);
   resolveCards(state.enemy,state.player,state.enemy.played);
   state.player.played=[]; state.enemy.played=[];
+  if(online){state.player.submitted=false;state.enemy.submitted=false;state.revealing=false}
   if(checkEnd()){ render(); return; }
-  setTimeout(nextRound, 900);
+  if(state.boon&&played&&VerseBoons.trigger(state)){render();return}
+  if(online)nextRound();else setTimeout(nextRound, 900);
 }
 function nextRound(){
   state.round++;
@@ -381,11 +386,10 @@ function nextRound(){
   Sfx.draw();
   log(`<b>第${state.round}轮</b>：我方抽${p}张，对方抽${e}张。`);
   if(checkEnd()){ render(); return; }
-  if(state.boon) VerseBoons.begin(state);
   state.turn='player'; render();
 }
 function passTurn(){
-  if(state?.boon?.options.length) return;
+  if(state?.boon?.pending) return;
   if(NET.on){
     if(!state||state.over||state.player.submitted||NET.pending||state.revealing)return;
     if(NET.host){ submitPass(state.player); state.selected=[]; render(); maybeResolve(); }
@@ -436,7 +440,7 @@ function startSoloGame(mode,lineup){
   log('<b>开战：</b>'+own.heroId+'（'+own.titles.length+'首）对阵 '+eHero.id+'（'+eTitles.length+'首）。');
   draw(state.player, state.player.stats.initHand); draw(state.enemy, state.enemy.stats.initHand);
   log(`双方抽起始手牌：我方 ${state.player.stats.initHand} 张、对方 ${state.enemy.stats.initHand} 张。`);
-  if(mode==='boons'){VerseBoons.enable(state);VerseBoons.begin(state)}
+  if(mode==='boons')VerseBoons.enable(state);
   Pages.show('battle'); render();
 }
 /* 一键成军：意境重合 + 按英雄形态倾向选诗（快攻带锋、厚重带盾） */

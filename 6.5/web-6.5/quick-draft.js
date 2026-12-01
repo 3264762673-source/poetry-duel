@@ -43,16 +43,17 @@ const Quick65=(()=>{
     Pages.show('draft');
   }
   function paint(){
-    const {poet,form,room,foe,picks,packs}=run, hero=Poetry65.heroes[form];
+    const {poet,form,room,foe,picks,packs}=run;
     el('qFace').src=heroArt(poet,form);
     el('qPoet').value=poet;
     const formSelect=el('qForm');
     formSelect.replaceChildren(...formsFor(poet).map(h=>new Option(h.name,h.id)));
     formSelect.value=form;
     for(const select of [el('qPoet'),formSelect])select.disabled=picks.length>0;
-    el('qHeroTip').textContent=hero.tip;
+    const skill=Poetry65.skills[form];
+    el('qHeroTip').textContent=skill.name+' · '+skill.desc;
     el('qFoe').textContent=room?'友人房 · 备战':'对手　'+foe.poet+' · '+foe.heroId;
-    el('qFoeTip').textContent=room?'选好卡组后回到房间。':Poetry65.heroes[foe.heroId].tip;
+    el('qFoeTip').textContent=room?'选好卡组后回到房间。':Poetry65.skills[foe.heroId].name+' · '+Poetry65.skills[foe.heroId].desc;
     el('qCount').textContent=picks.length+' / 4';
     el('qUndo').disabled=!picks.length;
     el('qLaunch').disabled=picks.length!==4;
