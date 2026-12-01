@@ -1,0 +1,49 @@
+body:not(.table-battle) nav#nav, body.table-battle nav#nav {
+  overflow:visible;
+  align-items:center;
+  gap:clamp(8px,1.2vw,18px);
+}
+nav#nav #navHome, nav#nav #navResume, #navMore summary {
+  display:inline-flex; flex-direction:row; align-items:center; justify-content:center;
+  gap:6px; align-self:center; min-height:38px; padding:0 12px; margin:0;
+  color:#e7d4af; background:transparent; border:1px solid #9a8c694d;
+  border-radius:4px; box-shadow:none; font:600 16px/1 var(--y-serif);
+  letter-spacing:.05em; cursor:pointer; white-space:nowrap;
+}
+nav#nav #navHome>span {font:24px/1 Georgia,serif}
+nav#nav #navHome::before, nav#nav #navResume::before, #navMore summary::-webkit-details-marker {display:none}
+#navLocation {min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 clamp(18px,2vw,24px)/1.3 var(--y-serif); color:#eddec4}
+#navLocation:focus {outline:0}
+#nav #navResume[hidden] {display:none}
+#navMore {position:relative; flex:none}
+#navMore summary {list-style:none}
+#navMore summary::after {content:""; width:6px; height:6px; margin:-3px 0 0 4px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg)}
+#navMore[open] summary::after {transform:rotate(225deg);margin-top:3px}
+nav#nav #navHome:hover,#navMore[open] summary,#navMore summary:hover {background:#273b3e}
+.nav-more-panel {
+  position:absolute; z-index:5; inset:auto 0 auto auto; top:calc(100% + 5px);
+  width:174px; max-height:calc(100dvh - 68px); overflow-y:auto;
+  padding:5px; border:1px solid #9d8c67; border-radius:5px; background:#15292e;
+  box-shadow:0 8px 24px #0007;
+}
+#nav #navMore .nav-more-panel button {
+  display:flex; align-items:center; justify-content:space-between; width:100%;
+  min-height:44px; padding:0 12px; text-align:left; white-space:nowrap;
+  border:0; border-radius:3px; box-shadow:none; background:transparent;
+  color:#ede1ca; font:15px/1.3 var(--y-reading); letter-spacing:0; clip-path:none;
+}
+#nav #navMore .nav-more-panel button:hover,#nav #navMore .nav-more-panel button:focus-visible {background:#2a4247}
+.nav-preferences {border-top:1px solid #9585635c; margin-top:4px; padding-top:4px}
+#sfxBtn small {color:#c0d4c7}
+#nav :is(button,summary):focus-visible,.build-detail summary:focus-visible {outline:2px solid #efd097;outline-offset:1px}
+.build-detail {color:#c1cfc7; line-height:1.6; margin:10px 0 16px}
+.build-detail summary {cursor:pointer; width:fit-content; padding:6px 2px; font:500 15px/1.4 var(--y-reading)}
+.build-detail p {margin:4px 0;max-width:65ch}
+#roomEditDeck {margin-bottom:12px}
+@media(max-width:700px) {
+  nav#nav #navHome,nav#nav #navResume,#navMore summary {font-size:15px;padding:0 9px}
+  #nav #netBadge:not(.off) {max-width:14ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+}
+@media(max-width:470px) {
+  #nav:has(#boonSeat:not([hidden])) #navLocation,#nav:has(#navResume:not([hidden])) #netBadge {display:none}
+}

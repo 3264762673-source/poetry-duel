@@ -1,0 +1,4 @@
+# Historical manifest hashes identify the original bytes, including line endings.
+history/** -text
+*.cmd text eol=crlf
+history/**/*.cmd -text !eol

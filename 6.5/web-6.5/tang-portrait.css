@@ -1,0 +1,76 @@
+/* The full stage supplies percentage coordinates at every aspect ratio. */
+@media(max-width:780px) and (orientation:portrait){
+  #page-home .spring-stage .spring-host-painting img#springHostArt{mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)}
+}
+#page-home .spring-stage .spring-host-painting {
+  position:absolute;inset:0;width:auto;height:auto;overflow:hidden;pointer-events:none;z-index:-2;
+  --tang-center-x:27%;--tang-center-y:62%;--tang-height:103%;
+}
+#page-home .spring-stage .spring-host-painting #springHostArt {
+  display:block;position:absolute;right:auto;bottom:auto;
+  left:calc(var(--tang-center-x) + var(--tang-offset-x,0%));
+  top:calc(var(--tang-center-y) + var(--tang-offset-y,0%));
+  width:auto;max-width:none;height:var(--tang-height);max-height:none;
+  object-fit:contain;object-position:center;mask-image:none;user-select:none;
+  transform:translate(-50%,-50%) scale(var(--tang-image-scale,1));
+  transform-origin:center;filter:drop-shadow(2px 7px 7px #15212938);
+}
+#page-home .spring-host-painting #springHostArt[data-cut="hall"] {
+  --tang-center-x:37%;--tang-center-y:60%;--tang-height:92%;
+}
+#page-home .spring-host-painting #springHostArt:not([data-cut="traced"]) {clip-path:none}
+#page-home .spring-stage #tangAdjust {
+  position:absolute;left:4.4%;bottom:max(5px,calc(8% - 39px));z-index:3;
+  border:1px solid #c1a476;border-radius:3px;min-height:30px;padding:4px 12px;
+  background:linear-gradient(105deg,#3c3432f2,#262e32e8);color:#ffe9b3;
+  font:600 14px/1.4 "KaiTi","STKaiti","SimSun",serif;white-space:nowrap;
+}
+#page-home .spring-stage[data-portrait-editing="true"] :is(#springHostName,#tangAdjust) {opacity:.5}
+#tangPortraitEditor {
+  position:fixed;inset:0;box-sizing:border-box;margin:0;padding:0;border:none;
+  width:100vw;max-width:none;height:100dvh;max-height:none;
+  background:transparent;box-shadow:none;overflow:hidden;color:#fff0cd;
+  font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;
+}
+#tangPortraitEditor::backdrop {background:#19232a17;backdrop-filter:none}
+#tangDragSurface {position:absolute;inset:0;touch-action:none;cursor:grab;outline:none}
+#tangDragSurface[data-dragging] {cursor:grabbing}
+#tangDragSurface:focus-visible {box-shadow:inset 0 0 0 3px #f8dfa6bc}
+#tangPortraitPanel {
+  position:absolute;box-sizing:border-box;right:max(4vw,env(safe-area-inset-right));bottom:max(8vh,env(safe-area-inset-bottom));
+  width:min(350px,44vw);margin:0;padding:18px 20px;border:1px solid #b79a69;border-radius:4px;
+  background:linear-gradient(130deg,#302c30fa,#203038fa 80%);box-shadow:0 0 0 3px #29242788,inset 0 0 0 4px #bda16c25,0 12px 28px #16182570;
+}
+#tangPortraitPanel header {display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:0 0 7px;border-bottom:1px solid #a9946e6b}
+#tangPortraitPanel h2 {font:600 25px/1.4 "KaiTi","STKaiti","SimSun",serif;color:#f5dfac;margin:0}
+#tangEditorPoet {font:16px/1.4 "KaiTi","STKaiti","SimSun",serif;color:#ffebbf}
+#tangDragHint {margin:9px 0 12px;color:#d9d1bd;font:13px/1.6 sans-serif}
+#tangPortraitPanel label {display:grid;grid-template-columns:auto minmax(35px,1fr) 43px;align-items:center;gap:10px;min-height:38px;color:#f1e6cc;font-size:14px}
+#tangPortraitPanel input {min-width:0;width:100%;margin:0;padding:0;accent-color:#e0bd7e;cursor:pointer;touch-action:pan-y;background:transparent;border:none;box-shadow:none}
+#tangPortraitPanel output {font:15px/1.3 Georgia,serif;font-variant-numeric:tabular-nums;text-align:right;color:#ffe8ab}
+#tangPortraitPanel footer {margin-top:14px;display:flex;gap:8px;align-items:center}
+#tangPortraitPanel button {box-sizing:border-box;min-width:64px;min-height:36px;border:1px solid #9c8761;border-radius:3px;padding:5px 13px;background:#28383c;color:#f6e2b5;box-shadow:none;font:600 16px/1.35 "KaiTi","STKaiti","SimSun",serif}
+#tangPortraitPanel button::after,#tangPortraitPanel button::before {display:none!important}
+#tangPortraitPanel button:focus-visible,#tangPortraitPanel input:focus-visible {outline:2px solid #ffe7ac;outline-offset:2px}
+#tangPortraitPanel #tangReset {margin-right:auto}
+#tangPortraitPanel #tangSave {color:#392b26;border-color:#efd392;background:linear-gradient(105deg,#ecd5a5,#c9a76d)}
+#tangEditorStatus {margin:8px 0 0;color:#ffd5a3;font-size:13px}
+#tangEditorStatus:empty {display:none}
+@media(min-width:781px) and (max-aspect-ratio:13/10) {
+  #page-home .spring-host-painting #springHostArt[data-cut="hall"] {--tang-center-x:43%;--tang-height:85%;--tang-center-y:60%}
+}
+@media(max-width:780px) and (orientation:portrait) {
+  #page-home .spring-stage .spring-host-painting {--tang-center-x:43%;--tang-center-y:35%;--tang-height:59%}
+  #page-home .spring-host-painting #springHostArt[data-cut="hall"] {--tang-center-x:69%;--tang-center-y:36%;--tang-height:59%}
+  #page-home .spring-stage #tangAdjust {left:4%;top:calc(35% + 62px);bottom:auto;min-height:31px}
+  #tangPortraitPanel {width:calc(100% - 22px);max-width:420px;bottom:max(11px,env(safe-area-inset-bottom));right:50%;transform:translateX(50%);padding:13px 15px}
+  #tangPortraitPanel h2 {font-size:21px}
+  #tangPortraitPanel footer {margin-top:9px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  #page-home .spring-stage #tangAdjust {bottom:2px;left:4.4%;min-height:25px;padding:2px 8px;font-size:12px}
+  #tangPortraitPanel {right:2vw;bottom:3vh;max-height:94dvh;overflow:auto;width:min(320px,45vw);padding:11px 14px}
+  #tangPortraitPanel label {min-height:28px}
+  #tangPortraitPanel footer {margin-top:7px}
+  #tangDragHint {margin:4px 0}
+}

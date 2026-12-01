@@ -1,0 +1,37 @@
+/* The swatch and the equipped nameplate use the same ink, paper and artwork. */
+#page-home .spring-stage .spring-host-label[data-paper=bamboo],.tang-shelf-item[data-paper=bamboo]{background:linear-gradient(100deg,#102e2beb,#143a32ed 52%,#143a325c),url("../assets/art_v4/poems/王维/竹里馆/runtime.webp") 50% 51%/cover;border-color:#a4cd8a}
+#page-home .spring-stage .spring-host-label[data-paper=cloud],.tang-shelf-item[data-paper=cloud]{background:linear-gradient(100deg,#501e2af5,#782f38d9 58%,#61263839),url("../assets/art_v4/poems/李白/早发白帝城/runtime.webp") 55% 48%/cover;border-color:#f5ad82}
+#page-home .spring-stage .spring-host-label[data-paper=palace],.tang-shelf-item[data-paper=palace]{background:linear-gradient(100deg,#342b48f5,#3f354de0 55%,#362c493b),url("art/changan-court.webp") 55% 47%/cover;border-color:#ffe08b}
+.tang-study-links{align-self:flex-end;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 3px}
+#page-warehouse .tang-study-link,.tang-shop-button,.tang-shelf-item{border:1px solid #c59c65;border-radius:4px;box-shadow:none;clip-path:none;background:#263a44;color:#fff0ce;min-height:40px;padding:8px 17px;font:600 16px/1.2 var(--spring-serif)}
+.tang-shop{width:min(1040px,100%);margin:auto;max-height:calc(100% - 74px);overflow:auto;border:1px solid #9b7851;background:#24212bea;box-shadow:0 8px 35px #20151e88,inset 0 0 0 4px #8d73452b;padding:clamp(14px,2.7vw,40px);color:#f3e1ba}
+.tang-shop-head{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #9276558c;padding-bottom:14px;margin-bottom:15px}
+.tang-shop h2,.tang-shop h3{margin:0;color:#ffdfa7;font:700 clamp(25px,2.6vw,40px)/1.2 var(--spring-serif)}
+.tang-shop-head p{margin:6px 0 0;color:#decfb7;font:15px/1.5 var(--spring-sans)}
+.tang-purse{white-space:nowrap;font:17px/1.5 var(--spring-serif);color:#ffdb82}.tang-purse span{color:#bbdef1;margin-left:13px}
+.tang-goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,24px)}
+.tang-good{overflow:hidden;border:1px solid #ab8857;background:linear-gradient(150deg,#353539,#202831);border-radius:3px}
+.tang-good-art{position:relative;aspect-ratio:1.65;background-position:center 42%;background-size:cover;border-bottom:1px solid #997748}
+.tang-stamp{position:absolute;bottom:8px;right:9px;font:700 24px/1 var(--spring-serif);border:1px solid #fde3b8;color:#ffebce;background:#9a352eeb;padding:3px}
+.tang-good-detail{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;padding:clamp(10px,1.4vw,21px)}
+.tang-good-theme{grid-column:1/-1;margin:0;font:13px/1.4 var(--spring-serif);color:#dfcab3}
+.tang-good h3{font-size:clamp(20px,2vw,28px)}
+.tang-price{font:600 14px/1.4 var(--spring-sans);color:#f4d181}.tang-price[data-currency=ink]{color:#a5e1e5}
+#page-market.spring-room .tang-shop-button{grid-column:1/-1;min-height:44px;padding:8px 15px;border:1px solid #dcad6f!important;border-radius:4px;background:linear-gradient(#bf7649,#994f32)!important;color:#fff5df!important;box-shadow:none!important;font:700 17px/1.25 var(--spring-serif)!important}
+#page-market.spring-room .tang-shop-button:disabled{background:#41484b!important;color:#e0ded8!important}
+.tang-good .tang-shop-button:disabled,.tang-shelf-item:disabled{background-color:#40484b;color:#dddbd3;opacity:1}
+#tangShopStatus{min-height:1.5em;margin:10px 0 0;color:#f1d196}
+.tang-confirm-actions,.tang-shelf{display:flex;gap:9px;flex-wrap:wrap}
+.tang-shelf{display:grid;margin-top:15px}.tang-shelf-item{min-height:46px;text-align:left}
+#tangBuyCancel{color:#ffe6be;background:#323845}
+@media(max-width:700px) and (orientation:portrait){
+ .tang-shop{max-height:calc(100% - 55px)}.tang-shop-head{display:block}.tang-purse{margin-top:8px}
+ .tang-goods{grid-template-columns:1fr}.tang-good{display:grid;grid-template-columns:32% 1fr}.tang-good-art{aspect-ratio:auto;height:100%;min-height:105px}
+ .tang-good-detail{padding:10px;gap:5px}.tang-good .tang-shop-button{min-height:36px;padding:6px}
+ .tang-study-links{width:100%;justify-content:flex-end;gap:4px;margin:4px 0}
+ #page-warehouse .tang-study-link{padding:6px 9px;font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .tang-shop{max-height:calc(100% - 40px);padding:10px}.tang-good-art{aspect-ratio:3.7}.tang-shop-head{padding-bottom:6px;margin-bottom:6px}
+ .tang-good-detail{padding:7px}.tang-study-links{position:absolute;right:6%;top:8px}.tang-shop-head p{margin:0}
+}
