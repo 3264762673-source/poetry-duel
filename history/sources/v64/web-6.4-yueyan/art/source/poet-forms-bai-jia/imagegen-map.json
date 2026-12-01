@@ -1,0 +1,186 @@
+{
+  "generator": "Built-in image_gen with a local ComfyUI Anima identity reference per poet",
+  "full_body_sheet_dimensions": [
+    1536,
+    1024
+  ],
+  "layout": "Left to right, each figure separated along the natural alpha gutter. Body is trimmed with 8 transparent pixels of padding. Square face crops use untrimmed sheet coordinates.",
+  "sheets": [
+    {
+      "poet": "bai-ju-yi",
+      "source": "bai-ju-yi-imagegen.png",
+      "imagegen_id": "exec-c93b1485-f90a-44d2-ba54-d16ea5e3f176",
+      "local_anima_reference": "../poets-v2-bai-ju-yi-anima_00001_.png",
+      "forms": [
+        {
+          "slot_left_to_right": 1,
+          "title": "长安居易",
+          "design_brief": "A young optimistic upright humanist on his first journey to Chang'an, Tang poet Bai Juyi at 25. Clean-shaven, full warm cheeks, almond chestnut eyes looking honestly forward with fully open lids, soft level dark eyebrows, short strong nose, warm expression, tiny symmetrical sincere open smile. His young black hair tied under a slim rust-red silk headband with one windblown tail. Leaning forward in a purposeful left-foot stride, extending a round bundle of rolled poetry folios toward a prospective reader, other hand lifting flat a broad ochre leather manuscript case against his hip. Tang travel hanfu: short sleeveless pale copper-brown brocade waistcoat with curling-grass embroidery over a warm ivory round collar, deep coral underskirt, teal jade belt tying layered pale golden silk; practical black boots. Crisp triangular silhouette with moving sleeves, real two visible feet.",
+          "body": "../../poet-forms/bai-ju-yi-1.webp",
+          "body_pixels": [
+            406,
+            981
+          ],
+          "face": "../../poet-forms/bai-ju-yi-1-face.webp",
+          "face_pixels": [
+            384,
+            384
+          ],
+          "face_sheet_center_x_y_side": [
+            203,
+            125,
+            224
+          ]
+        },
+        {
+          "slot_left_to_right": 2,
+          "title": "江州司马",
+          "design_brief": "Bai Juyi in his forties in exile at Jiujiang, midlife humanist. Full cheeks, square-soft face, round attentive brown eyes with level relaxed eyebrows, modest straight dark moustache and sparse chin beard. Quiet sympathy for a river musician: head gently bowed toward the listener and eyes kindly downcast, upright yet leaning forward, neither eyebrow arched. He carefully holds a single Tang pear-shaped wooden four-string pipa vertically at his side in the crook of his bent elbow, rests his other open palm supporting its body. Pipa pegbox and four strings visible, no extra people. A dark sea-green / blue official round collar robe, fine river-wave and reed motifs in the hem, pale aquamarine inner folds, a washed flax cloak draped over one shoulder, black folded gauze Tang futou, modest russet belt, black cloth boots. Lyrical wide outer sleeve quietly trailing to one side, still grounded stance.",
+          "body": "../../poet-forms/bai-ju-yi-2.webp",
+          "body_pixels": [
+            384,
+            972
+          ],
+          "face": "../../poet-forms/bai-ju-yi-2-face.webp",
+          "face_pixels": [
+            384,
+            384
+          ],
+          "face_sheet_center_x_y_side": [
+            576,
+            125,
+            226
+          ]
+        },
+        {
+          "slot_left_to_right": 3,
+          "title": "醉吟先生",
+          "design_brief": "Bai Juyi in later life at Xiangshan, welcoming elderly late-sixties Chinese gentleman with distinctly broad cheeks, soft crow's feet, silver moustache with broad small white goatee and grey temples, a relaxed level brow, gentle eyes, content symmetric smile. Seated comfortably on a handsome small low Tang hardwood crescent stool entirely shown, body in three quarter turn enjoying an easy moment. Right arm extends a shapely tiny white-glazed wine cup toward a friend, other forearm rests along his leg holding a partly open bamboo slip poetry book. Both shod feet planted visibly outside the stool. Elegant pale ochre linen robe over clove-brown and soft apricot folds, blue-jade simple woven shoulder mantle, low dark cloth scholar cap and grey side curls, subtle bamboo brocade on the broad sleeve. The low seated profile is integral to silhouette.",
+          "body": "../../poet-forms/bai-ju-yi-3.webp",
+          "body_pixels": [
+            468,
+            786
+          ],
+          "face": "../../poet-forms/bai-ju-yi-3-face.webp",
+          "face_pixels": [
+            384,
+            384
+          ],
+          "face_sheet_center_x_y_side": [
+            956,
+            290,
+            226
+          ]
+        },
+        {
+          "slot_left_to_right": 4,
+          "title": "春庭礼服",
+          "design_brief": "Poet Bai Juyi in his mature early forties attending a spring tea banquet. Honest broad full cheeks, straight gentle level dark brows, soft honest brown eyes looking at his guest, neat straight black moustache with small goatee; balanced cordial smile and naturally upright unhurried stance. One hand presenting a low lacquer tea tray holding two jade-glazed tea bowls at abdomen height; other arm lifted chest-high palm open welcoming another guest. Rich pale ivory and soft apricot silk over a dark plum and warm vermilion peony brocade panel, slim celadon jades and sage cloth gilded belt, an ink-black Tang folded futou with two soft short tails. A trailing light coral ceremonial stole with gold embroidery and two shoes with upturned embroidered toes. Stately but accessible, front three quarters.",
+          "body": "../../poet-forms/bai-ju-yi-spring.webp",
+          "body_pixels": [
+            425,
+            970
+          ],
+          "face": "../../poet-forms/bai-ju-yi-spring-face.webp",
+          "face_pixels": [
+            384,
+            384
+          ],
+          "face_sheet_center_x_y_side": [
+            1298,
+            129,
+            232
+          ]
+        }
+      ]
+    },
+    {
+      "poet": "jia-dao",
+      "source": "jia-dao-imagegen.png",
+      "imagegen_id": "exec-dfb9f121-4c09-4ef4-af0c-89268c43277b",
+      "local_anima_reference": "../poets-v2-jia-dao-anima_00001_.png",
+      "forms": [
+        {
+          "slot_left_to_right": 1,
+          "title": "云房无本",
+          "design_brief": "Jia Dao as the young Buddhist monk Wuben, age 21, very slim porcelain-tan narrow long face with keen narrow-set eyes, angular cheekbones and a distinctly shaved head; modest and alert. Walks softly with knees slightly bent and cloth hem lifting, both feet in straw sandals with offwhite wraps. Holds a very distinct small dark bronze round begging alms bowl cupped in both palms near chest, one small wooden bead cord trailing along the fingers. Tang monastic robe of palest smoke white and faded light sage, wide asymmetric kasaya stole made from large humble rectangular ochre-brown patchwork, faded muted mauve edging, wrapped waist. Simple unadorned novice, slender silhouette with graceful stepping, thoughtful head turning to look to the right.",
+          "body": "../../poet-forms/jia-dao-1.webp",
+          "body_pixels": [
+            327,
+            976
+          ],
+          "face": "../../poet-forms/jia-dao-1-face.webp",
+          "face_pixels": [
+            384,
+            384
+          ],
+          "face_sheet_center_x_y_side": [
+            169,
+            129,
+            218
+          ]
+        },
+        {
+          "slot_left_to_right": 2,
+          "title": "推敲行者",
+          "design_brief": "Jia Dao in his late twenties as the obsessive itinerant Tang poet. Same narrow high cheekbones, long nose and searching dark eyes; lean wiry build, short dark buzzed hair with a few strands above temples, plain small grey travelling headcloth open at the forehead. Walks in an arresting frozen movement leaning left, ONE HAND raised at temple level with knuckles folded, poised to knock on a door which is not shown, other hand clutches a tiny folded stitched manuscript at his chest. A slim pale bamboo staff lashed diagonally to the outside of his smudged brown traveller's knapsack, brush case and a little tied straw rain cape. Layered smoky indigo and desaturated lavender Tang travel robe, dull copper-red bindings and cloth gaiters. Asymmetrical, kinetic sleeves, withdrawn raised knuckles clearly displayed, grounded walking boots.",
+          "body": "../../poet-forms/jia-dao-2.webp",
+          "body_pixels": [
+            431,
+            923
+          ],
+          "face": "../../poet-forms/jia-dao-2-face.webp",
+          "face_pixels": [
+            384,
+            384
+          ],
+          "face_sheet_center_x_y_side": [
+            449,
+            178,
+            224
+          ]
+        },
+        {
+          "slot_left_to_right": 3,
+          "title": "长江主簿",
+          "design_brief": "Jia Dao in his late forties as an austere county registrar at Changjiang. Lean long angular face, deep-set meticulous dark eyes, fine lines and prominent cheekbones, very short greying moustache and sparse dark chin beard, no monastic shaved head under his black county official folded futou, this poet is still very slender. Torso inclined over an open vermilion administrative register cradled balanced on the LEFT forearm; RIGHT hand lifts a fine long black calligraphy brush poised above the account ledger. Dignified nearly upright staggered stance with official upturned dark boots clearly visible beneath robes. Precisely folded dark aubergine and muted ink-blue Tang minor official round collar robe with restrained angular woven trim and a dark blue-grey long outer mantle; old bronze belt fixtures and a small bamboo slip case at the hip. Geometric vertical folds and crisp angular silhouette, attentive and focused expression.",
+          "body": "../../poet-forms/jia-dao-3.webp",
+          "body_pixels": [
+            398,
+            995
+          ],
+          "face": "../../poet-forms/jia-dao-3-face.webp",
+          "face_pixels": [
+            384,
+            384
+          ],
+          "face_sheet_center_x_y_side": [
+            967,
+            122,
+            220
+          ]
+        },
+        {
+          "slot_left_to_right": 4,
+          "title": "春庭礼服",
+          "design_brief": "Tang poet Jia Dao wearing the special festival vestment while still identifiably ascetic and very slim. Young adult, long fine cheekbones, closely buzzed black cropped head, straight narrow dark eyebrows, quiet composed focused eyes. Gracefully bending to smell one small newly unfurled willow sprig held in his raised right hand; a tall slender segmented bamboo walking staff upright in his left hand, a strand of carved wooden beads wound on the staff. Pale antique jade green spring silk mantle with embroidered willow leaves at one shoulder, light lilac inner folds, cocoa taupe monastic stole, dark plum soft obi wrap, fine dull gold thread visible where the cloth turns. Gentle curving light-green upper sleeve and vertical staff, airy spring elegance. Pale cloth travelling gaiters and sandals, fully visible feet.",
+          "body": "../../poet-forms/jia-dao-spring.webp",
+          "body_pixels": [
+            375,
+            970
+          ],
+          "face": "../../poet-forms/jia-dao-spring-face.webp",
+          "face_pixels": [
+            384,
+            384
+          ],
+          "face_sheet_center_x_y_side": [
+            1318,
+            132,
+            224
+          ]
+        }
+      ]
+    }
+  ]
+}

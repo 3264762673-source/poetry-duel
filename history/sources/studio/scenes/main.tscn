@@ -1,0 +1,167 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource path="res://scripts/main.gd" type="Script" id="1"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.035, 0.055, 1)
+mouse_filter = 2
+
+[node name="BackdropArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.42)
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackdropGlow" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.055, 0.11, 0.55)
+mouse_filter = 2
+
+[node name="TopBarFrame" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = -8.0
+offset_bottom = 78.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="RootVBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 11.0
+offset_right = -16.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Navigation" type="HBoxContainer" parent="RootVBox"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Brand" type="Label" parent="RootVBox/Navigation"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.956, 0.815, 0.537, 1)
+theme_override_font_sizes/font_size = 26
+text = "诗战 5.15 · 千秋诗宴"
+vertical_alignment = 1
+
+[node name="NetBadge" type="Label" parent="RootVBox/Navigation"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.88, 0.69, 1)
+text = "未联机"
+vertical_alignment = 1
+
+[node name="ScreenHost" type="Control" parent="RootVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Toast" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -58.0
+offset_right = 330.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Toast"]
+layout_mode = 2
+text = "提示"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="TutorialDim" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.005, 0.008, 0.015, 0.68)
+mouse_filter = 0
+
+[node name="TutorialOverlay" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -145.0
+offset_right = 430.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="TutorialOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="TutorialOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956, 0.815, 0.537, 1)
+theme_override_font_sizes/font_size = 22
+text = "引导"
+
+[node name="Body" type="Label" parent="TutorialOverlay/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.93, 0.88, 0.76, 1)
+theme_override_font_sizes/font_size = 16
+text = "提示内容"
+autowrap_mode = 2
+
+[node name="Counter" type="Label" parent="TutorialOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.78, 0.9, 1)
+text = "1 / 3"
+
+[node name="Actions" type="HBoxContainer" parent="TutorialOverlay/VBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8

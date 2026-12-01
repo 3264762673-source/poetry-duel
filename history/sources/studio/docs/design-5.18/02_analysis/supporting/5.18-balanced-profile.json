@@ -1,0 +1,1352 @@
+{
+  "schema": "godotpoemfight.balance-profile/v1",
+  "version": "5.18",
+  "edition": "5.18-balanced",
+  "sourceHashes": {
+    "gameDataSha256": "1a4649d9abd32fc7797ff85c7fdcbeacc12d909df8efa64b29fcb3d8bdeef043",
+    "engineSha256": "4521c0ec64589e2fa9efefdd75b8039da183c87f3d0430f360e4f3117badc367",
+    "appSha256": "ad78eb7e73671b7fc58ca0b7516ffd978f38cf801320ae61303b4fa0a45d7a55",
+    "readmeSha256": "8db50d26417ce5a3748e4cd0dabc23239a5153de0c48985c4f9ffff5421e8d38"
+  },
+  "source": {
+    "diffFile": "纯数值可验证diff.json",
+    "diffSha256": "4a4d2a5bd7e6a1e1f5ba0d14010aff796519b0fd429e3280aae59c403cfc9652"
+  },
+  "shapeHash": "782ca402323230bf00dc6350b2d507ab0cf9cf0435e0edada1d0447b122b487c",
+  "systemChanges": [
+    {
+      "target": "engine.js:MIN_POEMS",
+      "file": "engine.js",
+      "path": "MIN_POEMS",
+      "old": 2,
+      "next": 4,
+      "sourceNeedle": "const MIN_POEMS = 2",
+      "expectedOccurrences": 1
+    },
+    {
+      "target": "engine.js:高适被动追加破军 value",
+      "file": "engine.js",
+      "path": "高适被动追加破军 value",
+      "old": 2,
+      "next": 1,
+      "sourceNeedle": "{type:'pierce',value:2}",
+      "expectedOccurrences": 1
+    },
+    {
+      "target": "game-data.js:ARMOR_CAP",
+      "file": "game-data.js",
+      "path": "ARMOR_CAP",
+      "old": 15,
+      "next": 12,
+      "sourceNeedle": "const ARMOR_CAP = 15",
+      "expectedOccurrences": 1
+    },
+    {
+      "target": "game-data.js:HERO_POINTS",
+      "file": "game-data.js",
+      "path": "HERO_POINTS",
+      "old": 3,
+      "next": 1,
+      "sourceNeedle": "const HERO_POINTS = 3",
+      "expectedOccurrences": 1
+    },
+    {
+      "target": "game-data.js:POEM47_RULES.rules.minPoems",
+      "file": "game-data.js",
+      "path": "POEM47_RULES.rules.minPoems",
+      "old": 2,
+      "next": 4,
+      "sourceNeedle": "minPoems:2, maxPoems:4, lightArmorPerMissingPoem:4",
+      "expectedOccurrences": 1
+    },
+    {
+      "target": "game-data.js:STAT_META.drawPerTurn.max",
+      "file": "game-data.js",
+      "path": "STAT_META.drawPerTurn.max",
+      "old": 4,
+      "next": 2,
+      "sourceNeedle": "min:1, max:4",
+      "expectedOccurrences": 1
+    },
+    {
+      "target": "game-data.js:STAT_META.initHand.max",
+      "file": "game-data.js",
+      "path": "STAT_META.initHand.max",
+      "old": 7,
+      "next": 5,
+      "sourceNeedle": "min:3, max:7",
+      "expectedOccurrences": 1
+    },
+    {
+      "target": "game-data.js:STAT_META.maxPoems.min",
+      "file": "game-data.js",
+      "path": "STAT_META.maxPoems.min",
+      "old": 2,
+      "next": 4,
+      "sourceNeedle": "min:2, max:4",
+      "expectedOccurrences": 1
+    }
+  ],
+  "heroChanges": [
+    {
+      "target": "POOLS[0].heroes[0].base.drawPerTurn",
+      "poet": "李白",
+      "heroId": "青莲剑侠",
+      "heroName": "青莲剑侠",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[0].heroes[0].base.initHand",
+      "poet": "李白",
+      "heroId": "青莲剑侠",
+      "heroName": "青莲剑侠",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[0].heroes[0].base.maxPoems",
+      "poet": "李白",
+      "heroId": "青莲剑侠",
+      "heroName": "青莲剑侠",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].heroes[1].base.handCap",
+      "poet": "李白",
+      "heroId": "翰林谪仙",
+      "heroName": "翰林谪仙",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "target": "POOLS[0].heroes[1].base.initHand",
+      "poet": "李白",
+      "heroId": "翰林谪仙",
+      "heroName": "翰林谪仙",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].heroes[2].base.drawPerTurn",
+      "poet": "李白",
+      "heroId": "捉月狂客",
+      "heroName": "捉月狂客",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "target": "POOLS[1].heroes[0].base.drawPerTurn",
+      "poet": "杜甫",
+      "heroId": "裘马少年",
+      "heroName": "裘马少年",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[1].heroes[0].base.initHand",
+      "poet": "杜甫",
+      "heroId": "裘马少年",
+      "heroName": "裘马少年",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[1].heroes[0].base.maxPoems",
+      "poet": "杜甫",
+      "heroId": "裘马少年",
+      "heroName": "裘马少年",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[1].heroes[1].base.handCap",
+      "poet": "杜甫",
+      "heroId": "困守长安",
+      "heroName": "困守长安",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "target": "POOLS[1].heroes[1].base.initHand",
+      "poet": "杜甫",
+      "heroId": "困守长安",
+      "heroName": "困守长安",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[1].heroes[2].base.drawPerTurn",
+      "poet": "杜甫",
+      "heroId": "草堂诗圣",
+      "heroName": "草堂诗圣",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].heroes[0].base.drawPerTurn",
+      "poet": "王维",
+      "heroId": "少年及第",
+      "heroName": "少年及第",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].heroes[0].base.initHand",
+      "poet": "王维",
+      "heroId": "少年及第",
+      "heroName": "少年及第",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[2].heroes[0].base.maxPoems",
+      "poet": "王维",
+      "heroId": "少年及第",
+      "heroName": "少年及第",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].heroes[1].base.handCap",
+      "poet": "王维",
+      "heroId": "亦官亦隐",
+      "heroName": "亦官亦隐",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "target": "POOLS[2].heroes[1].base.initHand",
+      "poet": "王维",
+      "heroId": "亦官亦隐",
+      "heroName": "亦官亦隐",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].heroes[2].base.drawPerTurn",
+      "poet": "王维",
+      "heroId": "辋川居士",
+      "heroName": "辋川居士",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "target": "POOLS[3].heroes[0].base.drawPerTurn",
+      "poet": "白居易",
+      "heroId": "长安居易",
+      "heroName": "长安居易",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[3].heroes[0].base.initHand",
+      "poet": "白居易",
+      "heroId": "长安居易",
+      "heroName": "长安居易",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].heroes[0].base.maxPoems",
+      "poet": "白居易",
+      "heroId": "长安居易",
+      "heroName": "长安居易",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[3].heroes[1].base.handCap",
+      "poet": "白居易",
+      "heroId": "江州司马",
+      "heroName": "江州司马",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "target": "POOLS[3].heroes[1].base.initHand",
+      "poet": "白居易",
+      "heroId": "江州司马",
+      "heroName": "江州司马",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[3].heroes[2].base.drawPerTurn",
+      "poet": "白居易",
+      "heroId": "醉吟先生",
+      "heroName": "醉吟先生",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].heroes[0].base.drawPerTurn",
+      "poet": "贾岛",
+      "heroId": "云房无本",
+      "heroName": "云房无本",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].heroes[0].base.initHand",
+      "poet": "贾岛",
+      "heroId": "云房无本",
+      "heroName": "云房无本",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].heroes[0].base.maxPoems",
+      "poet": "贾岛",
+      "heroId": "云房无本",
+      "heroName": "云房无本",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[4].heroes[1].base.handCap",
+      "poet": "贾岛",
+      "heroId": "推敲行者",
+      "heroName": "推敲行者",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "target": "POOLS[4].heroes[1].base.initHand",
+      "poet": "贾岛",
+      "heroId": "推敲行者",
+      "heroName": "推敲行者",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[4].heroes[2].base.drawPerTurn",
+      "poet": "贾岛",
+      "heroId": "长江主簿",
+      "heroName": "长江主簿",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "target": "POOLS[5].heroes[0].base.drawPerTurn",
+      "poet": "高适",
+      "heroId": "梁宋浪游",
+      "heroName": "梁宋浪游",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[5].heroes[0].base.initHand",
+      "poet": "高适",
+      "heroId": "梁宋浪游",
+      "heroName": "梁宋浪游",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[5].heroes[0].base.maxPoems",
+      "poet": "高适",
+      "heroId": "梁宋浪游",
+      "heroName": "梁宋浪游",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[5].heroes[1].base.handCap",
+      "poet": "高适",
+      "heroId": "蓟门从军",
+      "heroName": "蓟门从军",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "target": "POOLS[5].heroes[1].base.initHand",
+      "poet": "高适",
+      "heroId": "蓟门从军",
+      "heroName": "蓟门从军",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[5].heroes[2].base.drawPerTurn",
+      "poet": "高适",
+      "heroId": "渤海县侯",
+      "heroName": "渤海县侯",
+      "old": 1,
+      "next": 2
+    }
+  ],
+  "poolNumericChanges": [
+    {
+      "target": "POOLS[0].poems[0].full.ops[1].value",
+      "poet": "李白",
+      "poem": "静夜思",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[0].poems[11].full.ops[0].value",
+      "poet": "李白",
+      "poem": "月下独酌·节选",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].poems[11].full.ops[2].value",
+      "poet": "李白",
+      "poem": "月下独酌·节选",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].poems[1].full.ops[0].value",
+      "poet": "李白",
+      "poem": "望庐山瀑布",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].poems[2].full.ops[1].value",
+      "poet": "李白",
+      "poem": "早发白帝城",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].poems[3].full.ops[0].value",
+      "poet": "李白",
+      "poem": "赠汪伦",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "target": "POOLS[0].poems[3].full.ops[1].value",
+      "poet": "李白",
+      "poem": "赠汪伦",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[0].poems[5].full.ops[0].value",
+      "poet": "李白",
+      "poem": "望天门山",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].poems[5].full.ops[1].value",
+      "poet": "李白",
+      "poem": "望天门山",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[0].poems[6].full.ops[0].value",
+      "poet": "李白",
+      "poem": "独坐敬亭山",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[0].poems[6].full.ops[1].value",
+      "poet": "李白",
+      "poem": "独坐敬亭山",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[0].poems[7].cards[2].value",
+      "poet": "李白",
+      "poem": "客中行",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "target": "POOLS[0].poems[7].full.ops[0].value",
+      "poet": "李白",
+      "poem": "客中行",
+      "old": 3,
+      "next": 5
+    },
+    {
+      "target": "POOLS[0].poems[7].full.ops[1].value",
+      "poet": "李白",
+      "poem": "客中行",
+      "old": 2,
+      "next": 3
+    },
+    {
+      "target": "POOLS[0].poems[8].cards[0].value",
+      "poet": "李白",
+      "poem": "将进酒·节选",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "target": "POOLS[0].poems[8].full.ops[0].value",
+      "poet": "李白",
+      "poem": "将进酒·节选",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].poems[8].full.ops[1].value",
+      "poet": "李白",
+      "poem": "将进酒·节选",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[0].poems[8].full.resonanceOps[0].value",
+      "poet": "李白",
+      "poem": "将进酒·节选",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[1].poems[0].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "春望",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[1].poems[0].full.ops[1].value",
+      "poet": "杜甫",
+      "poem": "春望",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[1].poems[0].full.resonanceOps[0].value",
+      "poet": "杜甫",
+      "poem": "春望",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[1].poems[11].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "茅屋为秋风所破歌·节选",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "target": "POOLS[1].poems[11].full.ops[1].value",
+      "poet": "杜甫",
+      "poem": "茅屋为秋风所破歌·节选",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[1].poems[11].full.resonanceOps[0].value",
+      "poet": "杜甫",
+      "poem": "茅屋为秋风所破歌·节选",
+      "old": 6,
+      "next": 3
+    },
+    {
+      "target": "POOLS[1].poems[1].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "登高",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[1].poems[1].full.ops[1].value",
+      "poet": "杜甫",
+      "poem": "登高",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[1].poems[2].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "绝句",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[1].poems[2].full.ops[2].value",
+      "poet": "杜甫",
+      "poem": "绝句",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[1].poems[3].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "望岳",
+      "old": 8,
+      "next": 6
+    },
+    {
+      "target": "POOLS[1].poems[4].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "春夜喜雨",
+      "old": 4,
+      "next": 5
+    },
+    {
+      "target": "POOLS[1].poems[5].full.ops[1].value",
+      "poet": "杜甫",
+      "poem": "闻官军收河南河北",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[1].poems[6].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "江南逢李龟年",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[1].poems[6].full.ops[2].value",
+      "poet": "杜甫",
+      "poem": "江南逢李龟年",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[1].poems[7].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "赠花卿",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[1].poems[7].full.ops[1].value",
+      "poet": "杜甫",
+      "poem": "赠花卿",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[1].poems[8].full.ops[1].value",
+      "poet": "杜甫",
+      "poem": "蜀相",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[1].poems[8].full.resonanceOps[0].value",
+      "poet": "杜甫",
+      "poem": "蜀相",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[1].poems[9].full.ops[0].value",
+      "poet": "杜甫",
+      "poem": "月夜忆舍弟",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[1].poems[9].full.resonanceOps[0].value",
+      "poet": "杜甫",
+      "poem": "月夜忆舍弟",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].poems[0].cards[1].value",
+      "poet": "王维",
+      "poem": "鹿柴",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].poems[0].cards[2].value",
+      "poet": "王维",
+      "poem": "鹿柴",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].poems[0].full.ops[0].value",
+      "poet": "王维",
+      "poem": "鹿柴",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[2].poems[0].full.ops[1].value",
+      "poet": "王维",
+      "poem": "鹿柴",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].poems[0].full.ops[2].value",
+      "poet": "王维",
+      "poem": "鹿柴",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].poems[10].full.ops[0].value",
+      "poet": "王维",
+      "poem": "终南别业",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "target": "POOLS[2].poems[11].full.ops[0].value",
+      "poet": "王维",
+      "poem": "辛夷坞",
+      "old": 6,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].poems[11].full.ops[1].value",
+      "poet": "王维",
+      "poem": "辛夷坞",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "target": "POOLS[2].poems[1].cards[1].value",
+      "poet": "王维",
+      "poem": "竹里馆",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].poems[1].full.ops[0].value",
+      "poet": "王维",
+      "poem": "竹里馆",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].poems[1].full.ops[1].value",
+      "poet": "王维",
+      "poem": "竹里馆",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[2].poems[1].full.ops[2].value",
+      "poet": "王维",
+      "poem": "竹里馆",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].poems[2].full.ops[0].value",
+      "poet": "王维",
+      "poem": "相思",
+      "old": 7,
+      "next": 6
+    },
+    {
+      "target": "POOLS[2].poems[3].full.ops[0].value",
+      "poet": "王维",
+      "poem": "九月九日忆山东兄弟",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[2].poems[3].full.ops[1].value",
+      "poet": "王维",
+      "poem": "九月九日忆山东兄弟",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].poems[3].full.ops[2].value",
+      "poet": "王维",
+      "poem": "九月九日忆山东兄弟",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[2].poems[4].full.ops[1].value",
+      "poet": "王维",
+      "poem": "送元二使安西",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].poems[4].full.resonanceOps[0].value",
+      "poet": "王维",
+      "poem": "送元二使安西",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[2].poems[4].full.resonanceOps[1].value",
+      "poet": "王维",
+      "poem": "送元二使安西",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[2].poems[5].full.ops[0].value",
+      "poet": "王维",
+      "poem": "鸟鸣涧",
+      "old": 5,
+      "next": 6
+    },
+    {
+      "target": "POOLS[2].poems[6].cards[2].value",
+      "poet": "王维",
+      "poem": "山居秋暝",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[2].poems[6].full.ops[0].value",
+      "poet": "王维",
+      "poem": "山居秋暝",
+      "old": 6,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].poems[6].full.ops[1].value",
+      "poet": "王维",
+      "poem": "山居秋暝",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[2].poems[6].full.ops[2].value",
+      "poet": "王维",
+      "poem": "山居秋暝",
+      "old": 6,
+      "next": 3
+    },
+    {
+      "target": "POOLS[2].poems[7].cards[2].value",
+      "poet": "王维",
+      "poem": "使至塞上",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[2].poems[7].full.ops[1].value",
+      "poet": "王维",
+      "poem": "使至塞上",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[2].poems[8].full.ops[0].value",
+      "poet": "王维",
+      "poem": "杂诗·其二",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[2].poems[8].full.ops[1].value",
+      "poet": "王维",
+      "poem": "杂诗·其二",
+      "old": 5,
+      "next": 3
+    },
+    {
+      "target": "POOLS[2].poems[9].cards[0].value",
+      "poet": "王维",
+      "poem": "山中送别",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[2].poems[9].cards[1].value",
+      "poet": "王维",
+      "poem": "山中送别",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[2].poems[9].full.ops[0].value",
+      "poet": "王维",
+      "poem": "山中送别",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "target": "POOLS[2].poems[9].full.ops[1].value",
+      "poet": "王维",
+      "poem": "山中送别",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[3].poems[0].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "赋得古原草送别",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[0].full.ops[2].value",
+      "poet": "白居易",
+      "poem": "赋得古原草送别",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[10].cards[3].value",
+      "poet": "白居易",
+      "poem": "卖炭翁·节选",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[3].poems[10].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "卖炭翁·节选",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[3].poems[11].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "花非花",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[3].poems[1].full.ops[1].value",
+      "poet": "白居易",
+      "poem": "大林寺桃花",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[1].full.ops[2].value",
+      "poet": "白居易",
+      "poem": "大林寺桃花",
+      "old": 3,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[2].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "暮江吟",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[3].poems[4].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "夜雪",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[4].full.ops[1].value",
+      "poet": "白居易",
+      "poem": "夜雪",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[5].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "池上",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[3].poems[6].full.ops[1].value",
+      "poet": "白居易",
+      "poem": "钱塘湖春行",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[6].full.ops[2].value",
+      "poet": "白居易",
+      "poem": "钱塘湖春行",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[3].poems[7].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "琵琶行·节选",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[3].poems[8].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "长恨歌·节选",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[3].poems[8].full.ops[1].value",
+      "poet": "白居易",
+      "poem": "长恨歌·节选",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[8].full.resonanceOps[0].value",
+      "poet": "白居易",
+      "poem": "长恨歌·节选",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[3].poems[9].full.ops[0].value",
+      "poet": "白居易",
+      "poem": "忆江南·其一",
+      "old": 4,
+      "next": 5
+    },
+    {
+      "target": "POOLS[3].poems[9].full.ops[1].value",
+      "poet": "白居易",
+      "poem": "忆江南·其一",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[4].poems[0].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "寻隐者不遇",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[0].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "寻隐者不遇",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].poems[10].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "三月晦日赠刘评事",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[10].full.ops[2].value",
+      "poet": "贾岛",
+      "poem": "三月晦日赠刘评事",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[4].poems[11].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "雪晴晚望",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[11].full.resonanceOps[0].value",
+      "poet": "贾岛",
+      "poem": "雪晴晚望",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].poems[1].cards[3].value",
+      "poet": "贾岛",
+      "poem": "剑客",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[4].poems[1].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "剑客",
+      "old": 9,
+      "next": 7
+    },
+    {
+      "target": "POOLS[4].poems[1].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "剑客",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].poems[1].full.resonanceOps[0].value",
+      "poet": "贾岛",
+      "poem": "剑客",
+      "old": 4,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].poems[2].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "题诗后",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].poems[2].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "题诗后",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[2].full.ops[2].value",
+      "poet": "贾岛",
+      "poem": "题诗后",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[4].poems[3].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "题李凝幽居",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].poems[3].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "题李凝幽居",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[4].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "忆江上吴处士",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[4].poems[4].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "忆江上吴处士",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].poems[4].full.resonanceOps[0].value",
+      "poet": "贾岛",
+      "poem": "忆江上吴处士",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[4].poems[5].cards[1].value",
+      "poet": "贾岛",
+      "poem": "暮过山村",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[4].poems[5].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "暮过山村",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[5].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "暮过山村",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[5].full.ops[2].value",
+      "poet": "贾岛",
+      "poem": "暮过山村",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "target": "POOLS[4].poems[6].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "宿山寺",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[7].full.ops[2].value",
+      "poet": "贾岛",
+      "poem": "送无可上人",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[8].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "病蝉",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[8].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "病蝉",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[8].full.ops[2].value",
+      "poet": "贾岛",
+      "poem": "病蝉",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[4].poems[9].full.ops[0].value",
+      "poet": "贾岛",
+      "poem": "寄韩潮州愈",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[9].full.ops[1].value",
+      "poet": "贾岛",
+      "poem": "寄韩潮州愈",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[4].poems[9].full.resonanceOps[0].value",
+      "poet": "贾岛",
+      "poem": "寄韩潮州愈",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[5].poems[0].full.ops[1].value",
+      "poet": "高适",
+      "poem": "别董大·其一",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[5].poems[10].full.ops[0].value",
+      "poet": "高适",
+      "poem": "咏史",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[5].poems[10].full.ops[1].value",
+      "poet": "高适",
+      "poem": "咏史",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[5].poems[11].full.resonanceOps[0].value",
+      "poet": "高适",
+      "poem": "别董大·其二",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "target": "POOLS[5].poems[1].full.ops[1].value",
+      "poet": "高适",
+      "poem": "塞上听吹笛",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[5].poems[1].full.resonanceOps[0].value",
+      "poet": "高适",
+      "poem": "塞上听吹笛",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[5].poems[2].full.ops[0].value",
+      "poet": "高适",
+      "poem": "除夜作",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "target": "POOLS[5].poems[2].full.ops[1].value",
+      "poet": "高适",
+      "poem": "除夜作",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[5].poems[3].full.ops[0].value",
+      "poet": "高适",
+      "poem": "营州歌",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "target": "POOLS[5].poems[4].full.resonanceOps[0].value",
+      "poet": "高适",
+      "poem": "燕歌行·节选",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[5].poems[5].full.ops[1].value",
+      "poet": "高适",
+      "poem": "送李少府贬峡中王少府贬长沙",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[5].poems[5].full.ops[2].value",
+      "poet": "高适",
+      "poem": "送李少府贬峡中王少府贬长沙",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "target": "POOLS[5].poems[6].full.ops[0].value",
+      "poet": "高适",
+      "poem": "蓟中作·节选",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[5].poems[7].full.ops[0].value",
+      "poet": "高适",
+      "poem": "塞下曲·节选",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[5].poems[7].full.resonanceOps[0].value",
+      "poet": "高适",
+      "poem": "塞下曲·节选",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "target": "POOLS[5].poems[8].full.ops[1].value",
+      "poet": "高适",
+      "poem": "金城北楼",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "target": "POOLS[5].poems[8].full.ops[2].value",
+      "poet": "高适",
+      "poem": "金城北楼",
+      "old": 5,
+      "next": 4
+    }
+  ],
+  "selfCheck": {
+    "canonicalization": "递归按 Unicode 代码点排序对象键；数组保持文件顺序；UTF-8 SHA-256；hash 范围不含 selfCheck。",
+    "counts": {
+      "systemChanges": 8,
+      "heroChanges": 36,
+      "poolNumericChanges": 137,
+      "totalChanges": 181
+    },
+    "uniqueTargets": true,
+    "payloadSha256": "bb39bb575f8fdc9e0ee0a5422eaa90633be539fc1f2da5dc8a48181dba6faa52"
+  }
+}

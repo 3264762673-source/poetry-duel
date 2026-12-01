@@ -1,0 +1,18 @@
+{
+  "version": "6.0.1",
+  "baseline": "web-5.18-balanced",
+  "profilePayloadSha256": "bb39bb575f8fdc9e0ee0a5422eaa90633be539fc1f2da5dc8a48181dba6faa52",
+  "sourceHashes": {
+    "game-data.js": "c00ffae7ef16051334419ef5ceda78368a6906c60fe9ac645806a8ebe90687e3",
+    "engine.js": "daa7ba1d4c321e6bbda335b93e0d4ea587c8459e200bf5a5dcc01a2de75760b8",
+    "app.js": "ad78eb7e73671b7fc58ca0b7516ffd978f38cf801320ae61303b4fa0a45d7a55",
+    "netcode.js": "dc8ed591b0d07ba0c038c1d23dfeefa3decae750495cae9d34aa6e12cb77263b",
+    "index.html": "5666a466c5d1b97dceb82094c1eb3c2f8c8c9530d0e690ad0fb984f5908e56b9"
+  },
+  "changes": [
+    "仅版本与存储/联机隔离",
+    "六位诗人古风立绘 URL 桥",
+    "高适/护甲/英雄与卡组说明文本修正",
+    "本地固定 PeerJS 1.5.4"
+  ]
+}

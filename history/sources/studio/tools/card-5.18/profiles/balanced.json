@@ -1,0 +1,1296 @@
+{
+  "schema": "poemfight-card-profile/v1",
+  "id": "balanced",
+  "versionName": "衡制",
+  "versionCode": "5.18-B",
+  "cardPrefix": "P518B",
+  "description": "严格应用已批准 5.18-balanced 的181项纯数值覆盖；诗文、颜色、类型、接色与操作顺序冻结为5.12。",
+  "approvedLock": {
+    "sourcePath": "docs/design-5.18/02_analysis/supporting/5.18-balanced-profile.json",
+    "sourceFileSha256": "c4982ada393a619dd0124d2da9eebe6c40d85c096ddf9114d50884e82b07e5ad",
+    "payloadSha256": "bb39bb575f8fdc9e0ee0a5422eaa90633be539fc1f2da5dc8a48181dba6faa52",
+    "shapeHash": "782ca402323230bf00dc6350b2d507ab0cf9cf0435e0edada1d0447b122b487c",
+    "sourceHashes": {
+      "gameDataSha256": "1a4649d9abd32fc7797ff85c7fdcbeacc12d909df8efa64b29fcb3d8bdeef043",
+      "engineSha256": "4521c0ec64589e2fa9efefdd75b8039da183c87f3d0430f360e4f3117badc367",
+      "appSha256": "ad78eb7e73671b7fc58ca0b7516ffd978f38cf801320ae61303b4fa0a45d7a55",
+      "readmeSha256": "8db50d26417ce5a3748e4cd0dabc23239a5153de0c48985c4f9ffff5421e8d38"
+    },
+    "counts": {
+      "systemChanges": 8,
+      "heroChanges": 36,
+      "poolNumericChanges": 137,
+      "totalChanges": 181
+    },
+    "overridePayloadSha256": "c70485f384107dfa02653b17600eb0185014947a83044dad0d276641eae47224"
+  },
+  "overrides": [
+    {
+      "target": "engine.js:MIN_POEMS",
+      "group": "systemChanges",
+      "path": "/rules/minPoems",
+      "old": 2,
+      "value": 4
+    },
+    {
+      "target": "engine.js:高适被动追加破军 value",
+      "group": "systemChanges",
+      "path": "/rules/passives/高适/pierceValue",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "game-data.js:ARMOR_CAP",
+      "group": "systemChanges",
+      "path": "/rules/armorCap",
+      "old": 15,
+      "value": 12
+    },
+    {
+      "target": "game-data.js:HERO_POINTS",
+      "group": "systemChanges",
+      "path": "/rules/heroPoints",
+      "old": 3,
+      "value": 1
+    },
+    {
+      "target": "game-data.js:POEM47_RULES.rules.minPoems",
+      "group": "systemChanges",
+      "path": "/rules/minPoems",
+      "old": 2,
+      "value": 4
+    },
+    {
+      "target": "game-data.js:STAT_META.drawPerTurn.max",
+      "group": "systemChanges",
+      "path": "/rules/statMeta/drawPerTurn/max",
+      "old": 4,
+      "value": 2
+    },
+    {
+      "target": "game-data.js:STAT_META.initHand.max",
+      "group": "systemChanges",
+      "path": "/rules/statMeta/initHand/max",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "game-data.js:STAT_META.maxPoems.min",
+      "group": "systemChanges",
+      "path": "/rules/statMeta/maxPoems/min",
+      "old": 2,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].heroes[0].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/0/heroes/0/base/drawPerTurn",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[0].heroes[0].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/0/heroes/0/base/initHand",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[0].heroes[0].base.maxPoems",
+      "group": "heroChanges",
+      "path": "/pools/0/heroes/0/base/maxPoems",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].heroes[1].base.handCap",
+      "group": "heroChanges",
+      "path": "/pools/0/heroes/1/base/handCap",
+      "old": 7,
+      "value": 8
+    },
+    {
+      "target": "POOLS[0].heroes[1].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/0/heroes/1/base/initHand",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].heroes[2].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/0/heroes/2/base/drawPerTurn",
+      "old": 1,
+      "value": 2
+    },
+    {
+      "target": "POOLS[1].heroes[0].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/1/heroes/0/base/drawPerTurn",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[1].heroes[0].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/1/heroes/0/base/initHand",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[1].heroes[0].base.maxPoems",
+      "group": "heroChanges",
+      "path": "/pools/1/heroes/0/base/maxPoems",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[1].heroes[1].base.handCap",
+      "group": "heroChanges",
+      "path": "/pools/1/heroes/1/base/handCap",
+      "old": 7,
+      "value": 8
+    },
+    {
+      "target": "POOLS[1].heroes[1].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/1/heroes/1/base/initHand",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[1].heroes[2].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/1/heroes/2/base/drawPerTurn",
+      "old": 1,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].heroes[0].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/2/heroes/0/base/drawPerTurn",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].heroes[0].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/2/heroes/0/base/initHand",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[2].heroes[0].base.maxPoems",
+      "group": "heroChanges",
+      "path": "/pools/2/heroes/0/base/maxPoems",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].heroes[1].base.handCap",
+      "group": "heroChanges",
+      "path": "/pools/2/heroes/1/base/handCap",
+      "old": 7,
+      "value": 8
+    },
+    {
+      "target": "POOLS[2].heroes[1].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/2/heroes/1/base/initHand",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].heroes[2].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/2/heroes/2/base/drawPerTurn",
+      "old": 1,
+      "value": 2
+    },
+    {
+      "target": "POOLS[3].heroes[0].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/3/heroes/0/base/drawPerTurn",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[3].heroes[0].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/3/heroes/0/base/initHand",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].heroes[0].base.maxPoems",
+      "group": "heroChanges",
+      "path": "/pools/3/heroes/0/base/maxPoems",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[3].heroes[1].base.handCap",
+      "group": "heroChanges",
+      "path": "/pools/3/heroes/1/base/handCap",
+      "old": 7,
+      "value": 8
+    },
+    {
+      "target": "POOLS[3].heroes[1].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/3/heroes/1/base/initHand",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[3].heroes[2].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/3/heroes/2/base/drawPerTurn",
+      "old": 1,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].heroes[0].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/4/heroes/0/base/drawPerTurn",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].heroes[0].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/4/heroes/0/base/initHand",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].heroes[0].base.maxPoems",
+      "group": "heroChanges",
+      "path": "/pools/4/heroes/0/base/maxPoems",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[4].heroes[1].base.handCap",
+      "group": "heroChanges",
+      "path": "/pools/4/heroes/1/base/handCap",
+      "old": 7,
+      "value": 8
+    },
+    {
+      "target": "POOLS[4].heroes[1].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/4/heroes/1/base/initHand",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[4].heroes[2].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/4/heroes/2/base/drawPerTurn",
+      "old": 1,
+      "value": 2
+    },
+    {
+      "target": "POOLS[5].heroes[0].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/5/heroes/0/base/drawPerTurn",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[5].heroes[0].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/5/heroes/0/base/initHand",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[5].heroes[0].base.maxPoems",
+      "group": "heroChanges",
+      "path": "/pools/5/heroes/0/base/maxPoems",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[5].heroes[1].base.handCap",
+      "group": "heroChanges",
+      "path": "/pools/5/heroes/1/base/handCap",
+      "old": 7,
+      "value": 8
+    },
+    {
+      "target": "POOLS[5].heroes[1].base.initHand",
+      "group": "heroChanges",
+      "path": "/pools/5/heroes/1/base/initHand",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[5].heroes[2].base.drawPerTurn",
+      "group": "heroChanges",
+      "path": "/pools/5/heroes/2/base/drawPerTurn",
+      "old": 1,
+      "value": 2
+    },
+    {
+      "target": "POOLS[0].poems[0].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/0/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[0].poems[11].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/11/full/ops/0/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].poems[11].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/11/full/ops/2/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].poems[1].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/1/full/ops/0/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].poems[2].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/2/full/ops/1/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].poems[3].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/3/full/ops/0/value",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "POOLS[0].poems[3].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/3/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[0].poems[5].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/5/full/ops/0/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].poems[5].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/5/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[0].poems[6].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/6/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[0].poems[6].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/6/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[0].poems[7].cards[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/7/cards/2/value",
+      "old": 1,
+      "value": 2
+    },
+    {
+      "target": "POOLS[0].poems[7].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/7/full/ops/0/value",
+      "old": 3,
+      "value": 5
+    },
+    {
+      "target": "POOLS[0].poems[7].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/7/full/ops/1/value",
+      "old": 2,
+      "value": 3
+    },
+    {
+      "target": "POOLS[0].poems[8].cards[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/8/cards/0/value",
+      "old": 1,
+      "value": 2
+    },
+    {
+      "target": "POOLS[0].poems[8].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/8/full/ops/0/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].poems[8].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/8/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[0].poems[8].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/0/poems/8/full/resonanceOps/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[1].poems[0].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/0/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[1].poems[0].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/0/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[1].poems[0].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/0/full/resonanceOps/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[1].poems[11].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/11/full/ops/0/value",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "POOLS[1].poems[11].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/11/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[1].poems[11].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/11/full/resonanceOps/0/value",
+      "old": 6,
+      "value": 3
+    },
+    {
+      "target": "POOLS[1].poems[1].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/1/full/ops/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[1].poems[1].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/1/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[1].poems[2].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/2/full/ops/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[1].poems[2].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/2/full/ops/2/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[1].poems[3].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/3/full/ops/0/value",
+      "old": 8,
+      "value": 6
+    },
+    {
+      "target": "POOLS[1].poems[4].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/4/full/ops/0/value",
+      "old": 4,
+      "value": 5
+    },
+    {
+      "target": "POOLS[1].poems[5].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/5/full/ops/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[1].poems[6].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/6/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[1].poems[6].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/6/full/ops/2/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[1].poems[7].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/7/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[1].poems[7].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/7/full/ops/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[1].poems[8].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/8/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[1].poems[8].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/8/full/resonanceOps/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[1].poems[9].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/9/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[1].poems[9].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/1/poems/9/full/resonanceOps/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].poems[0].cards[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/0/cards/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].poems[0].cards[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/0/cards/2/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].poems[0].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/0/full/ops/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[2].poems[0].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/0/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].poems[0].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/0/full/ops/2/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].poems[10].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/10/full/ops/0/value",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "POOLS[2].poems[11].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/11/full/ops/0/value",
+      "old": 6,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].poems[11].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/11/full/ops/1/value",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "POOLS[2].poems[1].cards[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/1/cards/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].poems[1].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/1/full/ops/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].poems[1].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/1/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[2].poems[1].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/1/full/ops/2/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].poems[2].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/2/full/ops/0/value",
+      "old": 7,
+      "value": 6
+    },
+    {
+      "target": "POOLS[2].poems[3].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/3/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[2].poems[3].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/3/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].poems[3].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/3/full/ops/2/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[2].poems[4].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/4/full/ops/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].poems[4].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/4/full/resonanceOps/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[2].poems[4].full.resonanceOps[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/4/full/resonanceOps/1/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[2].poems[5].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/5/full/ops/0/value",
+      "old": 5,
+      "value": 6
+    },
+    {
+      "target": "POOLS[2].poems[6].cards[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/6/cards/2/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[2].poems[6].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/6/full/ops/0/value",
+      "old": 6,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].poems[6].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/6/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[2].poems[6].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/6/full/ops/2/value",
+      "old": 6,
+      "value": 3
+    },
+    {
+      "target": "POOLS[2].poems[7].cards[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/7/cards/2/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[2].poems[7].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/7/full/ops/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[2].poems[8].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/8/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[2].poems[8].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/8/full/ops/1/value",
+      "old": 5,
+      "value": 3
+    },
+    {
+      "target": "POOLS[2].poems[9].cards[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/9/cards/0/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[2].poems[9].cards[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/9/cards/1/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[2].poems[9].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/9/full/ops/0/value",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "POOLS[2].poems[9].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/2/poems/9/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[3].poems[0].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/0/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[0].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/0/full/ops/2/value",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[10].cards[3].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/10/cards/3/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[3].poems[10].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/10/full/ops/0/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[3].poems[11].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/11/full/ops/0/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[3].poems[1].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/1/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[1].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/1/full/ops/2/value",
+      "old": 3,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[2].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/2/full/ops/0/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[3].poems[4].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/4/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[4].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/4/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[5].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/5/full/ops/0/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[3].poems[6].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/6/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[6].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/6/full/ops/2/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[3].poems[7].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/7/full/ops/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[3].poems[8].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/8/full/ops/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[3].poems[8].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/8/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[8].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/8/full/resonanceOps/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[3].poems[9].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/9/full/ops/0/value",
+      "old": 4,
+      "value": 5
+    },
+    {
+      "target": "POOLS[3].poems[9].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/3/poems/9/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[4].poems[0].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/0/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[0].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/0/full/ops/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].poems[10].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/10/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[10].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/10/full/ops/2/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[4].poems[11].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/11/full/ops/0/value",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[11].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/11/full/resonanceOps/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].poems[1].cards[3].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/1/cards/3/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[4].poems[1].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/1/full/ops/0/value",
+      "old": 9,
+      "value": 7
+    },
+    {
+      "target": "POOLS[4].poems[1].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/1/full/ops/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].poems[1].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/1/full/resonanceOps/0/value",
+      "old": 4,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].poems[2].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/2/full/ops/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].poems[2].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/2/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[2].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/2/full/ops/2/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[4].poems[3].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/3/full/ops/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].poems[3].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/3/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[4].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/4/full/ops/0/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[4].poems[4].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/4/full/ops/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].poems[4].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/4/full/resonanceOps/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[4].poems[5].cards[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/5/cards/1/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[4].poems[5].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/5/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[5].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/5/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[5].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/5/full/ops/2/value",
+      "old": 4,
+      "value": 3
+    },
+    {
+      "target": "POOLS[4].poems[6].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/6/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[7].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/7/full/ops/2/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[8].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/8/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[8].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/8/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[8].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/8/full/ops/2/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[4].poems[9].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/9/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[9].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/9/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[4].poems[9].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/4/poems/9/full/resonanceOps/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[5].poems[0].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/0/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[5].poems[10].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/10/full/ops/0/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[5].poems[10].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/10/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[5].poems[11].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/11/full/resonanceOps/0/value",
+      "old": 2,
+      "value": 1
+    },
+    {
+      "target": "POOLS[5].poems[1].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/1/full/ops/1/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[5].poems[1].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/1/full/resonanceOps/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[5].poems[2].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/2/full/ops/0/value",
+      "old": 7,
+      "value": 5
+    },
+    {
+      "target": "POOLS[5].poems[2].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/2/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[5].poems[3].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/3/full/ops/0/value",
+      "old": 3,
+      "value": 4
+    },
+    {
+      "target": "POOLS[5].poems[4].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/4/full/resonanceOps/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[5].poems[5].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/5/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[5].poems[5].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/5/full/ops/2/value",
+      "old": 5,
+      "value": 4
+    },
+    {
+      "target": "POOLS[5].poems[6].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/6/full/ops/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[5].poems[7].full.ops[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/7/full/ops/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[5].poems[7].full.resonanceOps[0].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/7/full/resonanceOps/0/value",
+      "old": 3,
+      "value": 2
+    },
+    {
+      "target": "POOLS[5].poems[8].full.ops[1].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/8/full/ops/1/value",
+      "old": 6,
+      "value": 5
+    },
+    {
+      "target": "POOLS[5].poems[8].full.ops[2].value",
+      "group": "poolNumericChanges",
+      "path": "/pools/5/poems/8/full/ops/2/value",
+      "old": 5,
+      "value": 4
+    }
+  ]
+}

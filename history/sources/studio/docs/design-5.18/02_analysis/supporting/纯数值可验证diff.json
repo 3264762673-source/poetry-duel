@@ -1,0 +1,1297 @@
+{
+  "source": {
+    "gameDataSha256": "1a4649d9abd32fc7797ff85c7fdcbeacc12d909df8efa64b29fcb3d8bdeef043",
+    "engineSha256": "4521c0ec64589e2fa9efefdd75b8039da183c87f3d0430f360e4f3117badc367",
+    "appSha256": "ad78eb7e73671b7fc58ca0b7516ffd978f38cf801320ae61303b4fa0a45d7a55",
+    "readmeSha256": "8db50d26417ce5a3748e4cd0dabc23239a5153de0c48985c4f9ffff5421e8d38",
+    "tests": [
+      "data-parity.test.mjs",
+      "guidance.test.mjs",
+      "rules-parity.test.mjs",
+      "run-all.mjs",
+      "source-parity.test.mjs",
+      "test-helpers.mjs"
+    ]
+  },
+  "whitelist": {
+    "sourcePoolNumbers": "/^(?:\\[\\d+\\]\\.heroes\\[\\d+\\]\\.base\\.(?:initHand|drawPerTurn|maxPoems|handCap)|\\[\\d+\\]\\.poems\\[\\d+\\]\\.(?:cards\\[\\d+\\]\\.value|full\\.ops\\[\\d+\\]\\.value|full\\.resonanceOps\\[\\d+\\]\\.value))$/",
+    "sourceConstants": [
+      {
+        "file": "game-data.js",
+        "path": "ARMOR_CAP"
+      },
+      {
+        "file": "engine.js",
+        "path": "MIN_POEMS"
+      },
+      {
+        "file": "game-data.js",
+        "path": "POEM47_RULES.rules.minPoems"
+      },
+      {
+        "file": "game-data.js",
+        "path": "HERO_POINTS"
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.initHand.max"
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.drawPerTurn.max"
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.maxPoems.min"
+      },
+      {
+        "file": "engine.js",
+        "path": "高适被动追加破军 value"
+      }
+    ]
+  },
+  "systemNumberChanges": [
+    {
+      "file": "game-data.js",
+      "path": "ARMOR_CAP",
+      "old": 15,
+      "next": 12,
+      "reason": "压缩一次整诗叠满15甲后的无交互拖局；仍保留约两张护甲4的缓冲。"
+    },
+    {
+      "file": "engine.js",
+      "path": "MIN_POEMS",
+      "old": 2,
+      "next": 4,
+      "reason": "产品构筑下限为16张；消除2/3首高密度成诗套利。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "POEM47_RULES.rules.minPoems",
+      "old": 2,
+      "next": 4,
+      "reason": "只读规则出口与实际MIN_POEMS一致，避免外部验收工具读到旧下限。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "HERO_POINTS",
+      "old": 3,
+      "next": 1,
+      "reason": "禁止起手、回抽、手上限三项同时叠高压缩R1–R2。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "STAT_META.initHand.max",
+      "old": 7,
+      "next": 5,
+      "reason": "4首快形态加点后最多5起手，避免16张牌库在R2过早完成整诗。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "STAT_META.drawPerTurn.max",
+      "old": 4,
+      "next": 2,
+      "reason": "标准模式不再存在3/4回抽。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "STAT_META.maxPoems.min",
+      "old": 2,
+      "next": 4,
+      "reason": "元数据下限与16张产品构筑一致；不改变选诗流程。"
+    },
+    {
+      "file": "engine.js",
+      "path": "高适被动追加破军 value",
+      "old": 2,
+      "next": 1,
+      "reason": "保留触发条件和机制，仅将每次普通攻击链的无视护甲收益减半。"
+    }
+  ],
+  "heroNumberChanges": [
+    {
+      "poet": "李白",
+      "hero": "青莲剑侠",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "李白",
+      "hero": "翰林谪仙",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "李白",
+      "hero": "青莲剑侠",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "李白",
+      "hero": "捉月狂客",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "李白",
+      "hero": "青莲剑侠",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "李白",
+      "hero": "翰林谪仙",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "杜甫",
+      "hero": "裘马少年",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "杜甫",
+      "hero": "困守长安",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "杜甫",
+      "hero": "裘马少年",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "杜甫",
+      "hero": "草堂诗圣",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "杜甫",
+      "hero": "裘马少年",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "杜甫",
+      "hero": "困守长安",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "王维",
+      "hero": "少年及第",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "王维",
+      "hero": "亦官亦隐",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "王维",
+      "hero": "少年及第",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "王维",
+      "hero": "辋川居士",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "王维",
+      "hero": "少年及第",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "王维",
+      "hero": "亦官亦隐",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "白居易",
+      "hero": "长安居易",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "白居易",
+      "hero": "江州司马",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "白居易",
+      "hero": "长安居易",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "白居易",
+      "hero": "醉吟先生",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "白居易",
+      "hero": "长安居易",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "白居易",
+      "hero": "江州司马",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "贾岛",
+      "hero": "云房无本",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "贾岛",
+      "hero": "推敲行者",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "贾岛",
+      "hero": "云房无本",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "贾岛",
+      "hero": "长江主簿",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "贾岛",
+      "hero": "云房无本",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "贾岛",
+      "hero": "推敲行者",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "高适",
+      "hero": "梁宋浪游",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "高适",
+      "hero": "蓟门从军",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "高适",
+      "hero": "梁宋浪游",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "高适",
+      "hero": "渤海县侯",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "高适",
+      "hero": "梁宋浪游",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "高适",
+      "hero": "蓟门从军",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    }
+  ],
+  "poolNumberChanges": [
+    {
+      "path": "[0].heroes[0].base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[0].heroes[0].base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[0].heroes[0].base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[0].heroes[1].base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "path": "[0].heroes[1].base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[0].heroes[2].base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "path": "[0].poems[0].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[0].poems[1].full.ops[0].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[0].poems[2].full.ops[1].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[0].poems[3].full.ops[0].value",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "path": "[0].poems[3].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[0].poems[5].full.ops[0].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[0].poems[5].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[0].poems[6].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[0].poems[6].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[0].poems[7].cards[2].value",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "path": "[0].poems[7].full.ops[0].value",
+      "old": 3,
+      "next": 5
+    },
+    {
+      "path": "[0].poems[7].full.ops[1].value",
+      "old": 2,
+      "next": 3
+    },
+    {
+      "path": "[0].poems[8].cards[0].value",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "path": "[0].poems[8].full.ops[0].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[0].poems[8].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[0].poems[8].full.resonanceOps[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[0].poems[11].full.ops[0].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[0].poems[11].full.ops[2].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[1].heroes[0].base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[1].heroes[0].base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[1].heroes[0].base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[1].heroes[1].base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "path": "[1].heroes[1].base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[1].heroes[2].base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "path": "[1].poems[0].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[1].poems[0].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[1].poems[0].full.resonanceOps[0].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[1].poems[1].full.ops[0].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[1].poems[1].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[1].poems[2].full.ops[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[1].poems[2].full.ops[2].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[1].poems[3].full.ops[0].value",
+      "old": 8,
+      "next": 6
+    },
+    {
+      "path": "[1].poems[4].full.ops[0].value",
+      "old": 4,
+      "next": 5
+    },
+    {
+      "path": "[1].poems[5].full.ops[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[1].poems[6].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[1].poems[6].full.ops[2].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[1].poems[7].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[1].poems[7].full.ops[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[1].poems[8].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[1].poems[8].full.resonanceOps[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[1].poems[9].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[1].poems[9].full.resonanceOps[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[1].poems[11].full.ops[0].value",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "path": "[1].poems[11].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[1].poems[11].full.resonanceOps[0].value",
+      "old": 6,
+      "next": 3
+    },
+    {
+      "path": "[2].heroes[0].base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[2].heroes[0].base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[2].heroes[0].base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[2].heroes[1].base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "path": "[2].heroes[1].base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[2].heroes[2].base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "path": "[2].poems[0].cards[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[2].poems[0].cards[2].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[2].poems[0].full.ops[0].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[2].poems[0].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[2].poems[0].full.ops[2].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[2].poems[1].cards[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[2].poems[1].full.ops[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[2].poems[1].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[2].poems[1].full.ops[2].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[2].poems[2].full.ops[0].value",
+      "old": 7,
+      "next": 6
+    },
+    {
+      "path": "[2].poems[3].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[2].poems[3].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[2].poems[3].full.ops[2].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[2].poems[4].full.ops[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[2].poems[4].full.resonanceOps[0].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[2].poems[4].full.resonanceOps[1].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[2].poems[5].full.ops[0].value",
+      "old": 5,
+      "next": 6
+    },
+    {
+      "path": "[2].poems[6].cards[2].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[2].poems[6].full.ops[0].value",
+      "old": 6,
+      "next": 4
+    },
+    {
+      "path": "[2].poems[6].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[2].poems[6].full.ops[2].value",
+      "old": 6,
+      "next": 3
+    },
+    {
+      "path": "[2].poems[7].cards[2].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[2].poems[7].full.ops[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[2].poems[8].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[2].poems[8].full.ops[1].value",
+      "old": 5,
+      "next": 3
+    },
+    {
+      "path": "[2].poems[9].cards[0].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[2].poems[9].cards[1].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[2].poems[9].full.ops[0].value",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "path": "[2].poems[9].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[2].poems[10].full.ops[0].value",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "path": "[2].poems[11].full.ops[0].value",
+      "old": 6,
+      "next": 4
+    },
+    {
+      "path": "[2].poems[11].full.ops[1].value",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "path": "[3].heroes[0].base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[3].heroes[0].base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[3].heroes[0].base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[3].heroes[1].base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "path": "[3].heroes[1].base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[3].heroes[2].base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "path": "[3].poems[0].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[0].full.ops[2].value",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[1].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[1].full.ops[2].value",
+      "old": 3,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[2].full.ops[0].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[3].poems[4].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[4].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[5].full.ops[0].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[3].poems[6].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[6].full.ops[2].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[3].poems[7].full.ops[0].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[3].poems[8].full.ops[0].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[3].poems[8].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[8].full.resonanceOps[0].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[3].poems[9].full.ops[0].value",
+      "old": 4,
+      "next": 5
+    },
+    {
+      "path": "[3].poems[9].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[3].poems[10].cards[3].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[3].poems[10].full.ops[0].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[3].poems[11].full.ops[0].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[4].heroes[0].base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[4].heroes[0].base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].heroes[0].base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[4].heroes[1].base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "path": "[4].heroes[1].base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[4].heroes[2].base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[0].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[0].full.ops[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[1].cards[3].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[4].poems[1].full.ops[0].value",
+      "old": 9,
+      "next": 7
+    },
+    {
+      "path": "[4].poems[1].full.ops[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[1].full.resonanceOps[0].value",
+      "old": 4,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[2].full.ops[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[2].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[2].full.ops[2].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[4].poems[3].full.ops[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[3].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[4].full.ops[0].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[4].poems[4].full.ops[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[4].full.resonanceOps[0].value",
+      "old": 2,
+      "next": 1
+    },
+    {
+      "path": "[4].poems[5].cards[1].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[5].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[5].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[5].full.ops[2].value",
+      "old": 4,
+      "next": 3
+    },
+    {
+      "path": "[4].poems[6].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[7].full.ops[2].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[8].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[8].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[8].full.ops[2].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[4].poems[9].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[9].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[9].full.resonanceOps[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[4].poems[10].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[10].full.ops[2].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[4].poems[11].full.ops[0].value",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "path": "[4].poems[11].full.resonanceOps[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[5].heroes[0].base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[5].heroes[0].base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[5].heroes[0].base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[5].heroes[1].base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "path": "[5].heroes[1].base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[5].heroes[2].base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "path": "[5].poems[0].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[5].poems[1].full.ops[1].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[5].poems[1].full.resonanceOps[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[5].poems[2].full.ops[0].value",
+      "old": 7,
+      "next": 5
+    },
+    {
+      "path": "[5].poems[2].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[5].poems[3].full.ops[0].value",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "path": "[5].poems[4].full.resonanceOps[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[5].poems[5].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[5].poems[5].full.ops[2].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[5].poems[6].full.ops[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[5].poems[7].full.ops[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[5].poems[7].full.resonanceOps[0].value",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "path": "[5].poems[8].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[5].poems[8].full.ops[2].value",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "path": "[5].poems[10].full.ops[0].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[5].poems[10].full.ops[1].value",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "path": "[5].poems[11].full.resonanceOps[0].value",
+      "old": 2,
+      "next": 1
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "structuralChanges": 0,
+    "illegalNumberChanges": 0,
+    "sourceConstantChecks": [
+      {
+        "file": "game-data.js",
+        "path": "ARMOR_CAP",
+        "baselineNeedle": "const ARMOR_CAP = 15",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "engine.js",
+        "path": "MIN_POEMS",
+        "baselineNeedle": "const MIN_POEMS = 2",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "POEM47_RULES.rules.minPoems",
+        "baselineNeedle": "minPoems:2, maxPoems:4, lightArmorPerMissingPoem:4",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "HERO_POINTS",
+        "baselineNeedle": "const HERO_POINTS = 3",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.initHand.max",
+        "baselineNeedle": "min:3, max:7",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.drawPerTurn.max",
+        "baselineNeedle": "min:1, max:4",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.maxPoems.min",
+        "baselineNeedle": "min:2, max:4",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "engine.js",
+        "path": "高适被动追加破军 value",
+        "baselineNeedle": "{type:'pierce',value:2}",
+        "occurrences": 1,
+        "found": true
+      }
+    ],
+    "baselineShapeSha256": "782ca402323230bf00dc6350b2d507ab0cf9cf0435e0edada1d0447b122b487c",
+    "proposalShapeSha256": "782ca402323230bf00dc6350b2d507ab0cf9cf0435e0edada1d0447b122b487c"
+  }
+}

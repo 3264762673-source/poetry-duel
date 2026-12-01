@@ -1,0 +1,113 @@
+[
+  {
+    "poet": "bai-ju-yi",
+    "sourceSheet": "poets-v2-bai-jia-gao-spring-image2.png",
+    "imageReference": "poets-v2-bai-jia-gao-image2.png",
+    "comfyBasePromptId": "56fd00d6-7767-45ca-9211-26ad0ca320f1",
+    "comfyBaseSeed": 642304,
+    "cellBounds": [
+      0,
+      0,
+      514,
+      1024
+    ],
+    "bodyBoundsInCell": [
+      45,
+      3,
+      482,
+      1016
+    ],
+    "bodySize": [
+      453,
+      1029
+    ],
+    "paddingPx": 8,
+    "faceBoundsInSheet": [
+      154,
+      -8,
+      404,
+      242
+    ],
+    "faceSize": [
+      384,
+      384
+    ],
+    "transparentFraction": 0.3438,
+    "bodyBytes": 207506,
+    "faceBytes": 47474
+  },
+  {
+    "poet": "jia-dao",
+    "sourceSheet": "poets-v2-bai-jia-gao-spring-image2.png",
+    "imageReference": "poets-v2-bai-jia-gao-image2.png",
+    "comfyBasePromptId": "38896491-2aae-44bd-b4e7-cb0e3e572d32",
+    "comfyBaseSeed": 642305,
+    "cellBounds": [
+      514,
+      0,
+      985,
+      1024
+    ],
+    "bodyBoundsInCell": [
+      31,
+      27,
+      443,
+      1011
+    ],
+    "bodySize": [
+      428,
+      1000
+    ],
+    "paddingPx": 8,
+    "faceBoundsInSheet": [
+      645,
+      -2,
+      889,
+      242
+    ],
+    "faceSize": [
+      384,
+      384
+    ],
+    "transparentFraction": 0.3571,
+    "bodyBytes": 186288,
+    "faceBytes": 42784
+  },
+  {
+    "poet": "gao-shi",
+    "sourceSheet": "poets-v2-bai-jia-gao-spring-image2.png",
+    "imageReference": "poets-v2-bai-jia-gao-image2.png",
+    "comfyBasePromptId": "b46a7822-94a1-4953-bb6b-921992586db8",
+    "comfyBaseSeed": 642306,
+    "cellBounds": [
+      985,
+      0,
+      1536,
+      1024
+    ],
+    "bodyBoundsInCell": [
+      30,
+      13,
+      524,
+      1018
+    ],
+    "bodySize": [
+      510,
+      1021
+    ],
+    "paddingPx": 8,
+    "faceBoundsInSheet": [
+      1151,
+      -5,
+      1401,
+      245
+    ],
+    "faceSize": [
+      384,
+      384
+    ],
+    "transparentFraction": 0.3502,
+    "bodyBytes": 223934,
+    "faceBytes": 54012
+  }
+]

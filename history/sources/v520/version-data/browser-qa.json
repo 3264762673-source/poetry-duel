@@ -1,0 +1,26 @@
+{
+  "version": "5.20last",
+  "date": "2026-09-05",
+  "method": "Codex browser UI via localhost HTTP",
+  "passed": true,
+  "checks": [
+    "Game homepage displays all six original gufeng portraits.",
+    "Hero selection displays three forms and one free allocation point.",
+    "Auto deck building selects exactly four poems and sixteen cards.",
+    "Single-player battle starts with illustrated hand cards and portraits.",
+    "A valid two-card water-to-wood chain resolves attack 2 and draw 1.",
+    "AI takes its turn; game advances to round 2 and draws two cards per side.",
+    "No browser warning or error logs during the tested game flow.",
+    "Deck artwork URL resolves to the matching art_v4 continuous scroll.",
+    "Delivery homepage layout visually inspected.",
+    "Staged gallery displays 288 verse cards, 18 poet cards and 11 reference/back entries.",
+    "Filtering Gao Shi returns his three forms; searching Jing Ye Si returns four verse cards.",
+    "Card-back PNG download points to the actual card-back.png file."
+  ],
+  "fileProtocolBrowserTest": {
+    "status": "not_run",
+    "reason": "Browser tool security policy blocks file:// navigation; no workaround attempted.",
+    "alternative": "Local script/stylesheet closure and all file:// image paths verified in the static/VM rule checks. Extracted delivery will be checked through localhost HTTP."
+  },
+  "onlineMatch": "not_tested_with_remote_opponent"
+}

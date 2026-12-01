@@ -1,0 +1,54 @@
+/* Portraits use the full-body cutout on stage and a dedicated crop in small slots. */
+#page-hero .form-poster{isolation:isolate;position:relative;display:grid;place-items:center;margin:0 0 10px;height:clamp(355px,52vh,620px);overflow:hidden;border:1px solid #ceb78388;background:#dbd2ba}
+.form-poster::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#f7edd9cc 0%,#f4efdf95 52%,#dee3ce77),url("art/changan-court.webp") center 52%/cover;filter:saturate(.4)}
+#formPosterArt{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;filter:drop-shadow(1px 4px 3px #32362e40)}
+.form-poster figcaption{position:absolute;top:18px;left:14px;display:flex;align-items:flex-start;gap:7px;color:#263a38;font-family:var(--y-serif);writing-mode:vertical-rl}
+#formPosterPoet{background:#953f2f;color:#fff1d7;padding:6px 3px;font-size:14px;letter-spacing:.18em}
+#formPosterName{font-size:clamp(22px,2.4vw,36px);line-height:1.25;letter-spacing:.12em;text-shadow:0 0 6px #fff2d3}
+#page-hero #pinHallForm{position:absolute;right:12px;bottom:12px;background:#21393b;color:#fff0c9;border:1px solid #d6b97e;padding:8px 14px;min-height:40px}
+#page-hero #poetGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#page-hero #poetGrid .poetCard{height:auto;aspect-ratio:4/5;padding:0;min-width:0;background-position:center 32%}
+#page-hero #poetGrid .pcId,#page-hero #poetGrid .pcSel{display:none}
+#page-hero #poetGrid .roster-face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#475752}
+#page-hero #poetGrid .pcName{inset:auto 0 0;padding:6px 1px;text-align:center;font-size:clamp(14px,1.4vw,21px);color:#fff0d3;background:linear-gradient(transparent,#14272bec)}
+#page-hero #heroForms .heroCard{display:grid;grid-template-columns:clamp(60px,6vw,92px) minmax(0,1fr);gap:3px 14px;align-items:center;text-align:left;white-space:normal;padding:8px;cursor:pointer}
+.heroCard .formFace{display:block;grid-column:1;grid-row:1/4;width:100%;aspect-ratio:1;object-fit:cover;background:#405654;border:1px solid #a99166}
+#page-hero #heroForms button.heroCard{background:linear-gradient(100deg,#243b3d,#182f34)!important;border:1px solid #63716a!important;box-shadow:none!important}
+#page-hero #heroForms button.heroCard.sel{background:linear-gradient(100deg,#344848,#203b3f)!important;border:2px solid #e6bf7d!important;box-shadow:inset 3px 0 #e6bf7d!important;padding:7px}
+#page-hero #heroForms button.heroCard:hover{border-color:#efcf9b!important}
+#page-hero #heroForms .hcFlavor{color:#d1d9d0}#page-hero #heroForms .hcBase{color:#d7ccb5}
+#page-hero #pinHallForm{background:#1e3737!important;color:#fff1cc!important}
+#page-hero #heroForms .hcName,#page-hero #heroForms .hcFlavor,#page-hero #heroForms .hcBase{grid-column:2;margin:0}
+.codex-form-face{width:42px;height:42px;float:left;margin:1px 9px 1px 0;background:#314740;border:1px solid #95876e}
+@media(max-width:650px){#page-hero .form-poster{height:clamp(270px,45vh,380px)}#page-hero #poetGrid .pcName{font-size:14px}}
+#page-home .spring-host-painting #springHostArt[data-cut="illustrated"]{
+  --tang-center-x:26%;--tang-center-y:74%;--tang-height:130%;
+}
+.spring-room .sr-full-portrait[data-cut="illustrated"]{
+  clip-path:none;left:49%;bottom:-2%;height:103%;width:110%;object-fit:contain;object-position:center bottom;
+}
+#poetGrid .poetCard{background-size:cover;background-position:center 26%;background-color:#32414a}
+#page-home .spring-stats .yy-icon{--glyph-size:clamp(24px,2.5vw,36px)}
+#page-home #springSettings>.yy-icon{--glyph-size:clamp(22px,2.1vw,32px)}
+#page-deck .poet-deck-heading{display:flex;align-items:center;gap:10px}
+#deckPoetFace{width:48px;height:48px;object-fit:cover;border:1px solid #d8b780;border-radius:50%;background:#23363d}
+#page-deck .deckTop button,#page-deck .deckFoot button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#page-deck button>.yy-icon{--glyph-size:clamp(23px,2.25vw,32px)}
+#page-deck .verse-sign{--glyph-size:20px;margin-right:5px;vertical-align:-.27em}
+.tang-study-link .yy-icon,.sr-author-filter .yy-icon,#heroToDeck .yy-icon,#guideStart .yy-icon,.spring-popup button>.yy-icon{--glyph-size:23px;margin-right:5px}
+.sr-author-filter{display:inline-flex;align-items:center}
+.sr-return .yy-icon,.sr-cycle-step .yy-icon{--glyph-size:26px;vertical-align:middle}
+.pr-star .yy-icon{--glyph-size:26px}.pr-star[aria-pressed=false] .yy-icon{filter:saturate(.05);opacity:.62}
+#tableLogButton .yy-icon{--glyph-size:17px;margin-right:3px}
+@media(max-width:780px) and (orientation:portrait){
+  #page-home .spring-host-painting #springHostArt[data-cut="illustrated"]{--tang-center-x:47%;--tang-center-y:50%;--tang-height:82%}
+  .spring-room .sr-full-portrait[data-cut="illustrated"]{height:141%;bottom:-42%;left:37%}
+  #page-home .spring-stats .yy-icon{--glyph-size:22px}
+}
+@media(max-width:700px){
+  #page-deck #deckPoetFace{width:37px;height:37px}
+  #page-deck .deckTop button{gap:4px;font-size:13px;padding:7px 5px}
+  #page-deck .deckTop button>.yy-icon{--glyph-size:22px}
+  .tang-study-link .yy-icon{--glyph-size:18px;margin-right:2px}
+  #tableLogButton .yy-icon{display:none}
+}

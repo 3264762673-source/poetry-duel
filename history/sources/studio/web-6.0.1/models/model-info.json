@@ -1,0 +1,64 @@
+{
+  "version": "6.0.1",
+  "blenderVersion": "4.2.0",
+  "objects": 1251,
+  "tableBoundsThreeJS": {
+    "x": [
+      -10,
+      10
+    ],
+    "y": [
+      -2.47,
+      1.815
+    ],
+    "z": [
+      -7.5,
+      7.5
+    ]
+  },
+  "tabletopHeight": 0,
+  "cardSize": [
+    1.95,
+    2.7
+  ],
+  "slotX": [
+    -4.35,
+    -1.45,
+    1.45,
+    4.35
+  ],
+  "slotZ": [
+    -1.9,
+    1.9
+  ],
+  "handZ": [
+    -5.8,
+    5.8
+  ],
+  "pileXZ": [
+    [
+      -7.7,
+      -3.8
+    ],
+    [
+      7.7,
+      -3.8
+    ],
+    [
+      -7.7,
+      3.8
+    ],
+    [
+      7.7,
+      3.8
+    ]
+  ],
+  "model": "poetry-table.glb",
+  "source": "scholars-desk-6.0.1.blend",
+  "proceduralSource": "build_scholars_desk.py",
+  "materials": "Portable PBR, no external texture references",
+  "previewOnlyCollection": "PREVIEW_STUDIO_NOT_EXPORTED",
+  "revision": "书案交互版",
+  "playerHand": "2D screen-space fan",
+  "camera": "fixed"
+}

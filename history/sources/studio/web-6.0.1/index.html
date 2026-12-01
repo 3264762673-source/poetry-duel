@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN" data-poem-edition="balanced" data-art-theme="gufeng">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b11" />
+  <meta name="description" content="诗战 6.0.1 衡制版：采用 5.12 规则与结算顺序，仅编译已批准的 181 项纯数值 profile、长卷卡图与版本隔离。" />
+  <title>诗战 6.0.1 · 曲水诗宴 · 3D 牌桌</title>
+  <script src="vendor/peerjs-1.5.4.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="vfx.css" />
+  <link rel="stylesheet" href="edition.css" />
+  <link rel="stylesheet" href="gufeng.css" />
+<link rel="stylesheet" href="table3d.css">
+<link rel="stylesheet" href="table-layout-v3.css">
+</head>
+<body class="remaster512" data-art-theme="gufeng">
+
+<div id="remasterBackdrop" aria-hidden="true"><div class="shaderNoise"></div><div class="shaderSweep"></div><div class="gridPerspective"></div><div class="cornerMark cmA">诗</div><div class="cornerMark cmB">战</div></div><div id="bgArt"></div>
+<canvas id="fxCanvas"></canvas>
+<div id="screenFlash"></div>
+<div id="inkWipe"></div>
+
+<nav id="nav">
+  <div class="brand" data-page="home" aria-label="返回首页"><div class="seal">宴</div><span class="brandCopy"><b>诗战 · 千秋诗宴</b><small>6.0.1 / 5.12 RULES / BALANCED VALUES</small></span></div><span class="editionTag">6.0.1</span>
+  <button class="navBtn" data-page="home">首页</button>
+  <button class="navBtn" data-page="hero">选将</button>
+  <button class="navBtn" data-page="deck">藏诗阁</button>
+  <button class="navBtn" data-page="battle">对战</button>
+  <button class="navBtn" data-page="online">联机</button>
+  <button class="navBtn" data-page="codex">图鉴</button>
+  <button class="navBtn" data-page="forge">工坊</button>
+  <button class="navBtn" data-page="guide">教学</button>
+  <div class="spacer"></div>
+  <button class="navBtn" id="fullscreenToggle" type="button" title="全屏 / 退出全屏" aria-label="切换全屏">⛶</button>
+  <span id="netBadge" class="off">未联机</span>
+</nav>
+
+<!-- ============ 首页 ============ -->
+<section class="page" id="page-home">
+  <div class="homeWrap">
+    <div class="homeEyebrow">POETIC TACTICAL CARD DUEL</div><div class="homeTitle" data-text="千秋诗宴">千秋诗宴</div>
+    <div class="homeSub">6.0.1 · 古风典藏　｜　5.12 规则 · 平衡数值</div>
+    <div class="homePoets" id="homePoets"></div>
+    <div class="homeBtns">
+      <button class="big" id="homeSolo">单机对战</button>
+      <button class="big secondary" id="homeOnline">联机对战</button>
+      <button class="secondary" id="homeGuide">上手教学</button>
+      <button class="secondary" id="homeCodex">诗人图鉴</button>
+    </div>
+    <div class="homeFoot">六位诗人 · 各怀绝艺 · 七十二首名篇 · 句句成画 · 连携至四 · 整诗爆发 · 意境共鸣</div>
+  </div>
+</section>
+
+<!-- ============ 选将 ============ -->
+<section class="page" id="page-hero">
+  <div class="heroLayout">
+    <div class="panel">
+      <h2>第一步 · 择一位诗人</h2>
+      <div class="poetGrid" id="poetGrid"></div>
+    </div>
+    <div class="panel">
+      <h2>第二步 · 选英雄形态并加点</h2>
+      <div class="heroForms" id="heroForms"></div>
+      <div class="heroAlloc" id="heroAlloc"></div>
+      <div class="heroNext">
+        <button class="secondary" data-page="home">返回</button>
+        <button id="heroToDeck">下一步 · 藏诗阁选诗 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 藏诗阁 ============ -->
+<section class="page" id="page-deck">
+  <div class="panel">
+    <div class="deckTop">
+      <h2 style="margin:0">藏诗阁 · <span id="deckPoetName">李白</span>的诗集</h2>
+      <div class="deckMeta" id="deckCount"></div>
+      <div style="display:flex;gap:9px">
+        <button class="secondary" data-page="hero">← 换英雄</button>
+        <button id="deckAuto" class="secondary">一键成军</button>
+        <button id="deckBattle">确认构筑 · 开始对战 →</button>
+      </div>
+    </div>
+    <div class="hint" style="margin-bottom:8px">整首携带（每首4句）。<b>牌库即生命</b>。本版固定携带四首诗，共16张牌。凑齐一首诗的4句一次打出＝触发<b>整诗绝技</b>；若诗带<b>共鸣</b>，本局已打完过同意境的其他诗时还会追加共鸣效果。</div>
+    <div class="synergyBar" id="synergyBar"></div>
+    <div class="poemGrid" id="deckPoemGrid"></div>
+    <div class="deckFoot">
+      <div class="deckMeta" id="deckCount2"></div>
+      <div style="display:flex;gap:9px">
+        <button id="deckBattle2">确认构筑 · 开始对战 →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 对战 ============ -->
+<section class="page" id="page-battle">
+  
+  <div id="tableExperience">
+    <header class="table-top"><div><span class="table-seal">宴</span><b>曲水诗宴</b><span class="table-edition">6.0.1</span></div><div class="table-view-tools"><button id="tableView">正俯视角</button><button id="tableResetView">复位</button><label>画质 <select id="tableQuality"><option value="high">精致</option><option value="low">流畅</option></select></label><button id="table2D">二维视图</button><button id="tableHelp" aria-label="操作说明">？</button></div></header>
+    <div id="tableStage"><canvas id="tableCanvas" aria-label="三维诗宴牌桌。左键选择手牌，右键查看详情。"></canvas>
+      <aside class="table-hud enemy"><img id="enemyHudPortrait" alt=""><div><span class="hud-side">对方 · <span id="enemyHudPoet">待入席</span></span><h2 id="enemyHudName">千秋诗宴</h2><div class="hud-vital"><b id="enemyHudLife">16</b><span>文心</span><i>护甲 <strong id="enemyHudArmor">0</strong></i></div><div class="health-track"><i id="enemyHudHealth"></i></div><p>诗囊 <b id="enemyHudDeck">16</b>　手牌 <b id="enemyHudHand">0</b>　墓地 <b id="enemyHudGrave">0</b></p><small id="enemyHudPassive"></small></div></aside><aside class="table-hud player"><img id="playerHudPortrait" alt=""><div><span class="hud-side">我方 · <span id="playerHudPoet">待入席</span></span><h2 id="playerHudName">千秋诗宴</h2><div class="hud-vital"><b id="playerHudLife">16</b><span>文心</span><i>护甲 <strong id="playerHudArmor">0</strong></i></div><div class="health-track"><i id="playerHudHealth"></i></div><p>诗囊 <b id="playerHudDeck">16</b>　手牌 <b id="playerHudHand">0</b>　墓地 <b id="playerHudGrave">0</b></p><small id="playerHudPassive"></small></div></aside>
+      <div class="table-round"><span>第 <b id="tableRound">01</b> 回合</span><strong id="tableTurn">待君入席</strong></div>
+      <div id="tableWelcome"><span>千秋诗宴 · 立体对局</span><h1>以诗会友，落句成章</h1><p>四首诗，十六句。以五行连携吟成绝技。</p><button id="tableQuickStart">入席对弈</button><small>沿用已保存的构筑；首次入席使用李白诗组。</small></div>
+      <div class="table-caption"><span id="tableStatus" role="status">正在加载牌桌…</span><span id="tableHover">右键详阅 · 滚轮缩放 · 空白处拖动视角</span></div>
+    </div>
+    <footer class="table-controls"><div class="table-selection"><span>连携 <b id="tableSelected">0 / 4</b></span><p id="tableCombo">点击手牌选入连携，右键查看卡牌</p></div><div class="table-actions"><button id="tableSort">理牌</button><button id="tableInspectSelected">详阅 <kbd>I</kbd></button><button id="tableLogButton">战报</button><button id="tableClear" disabled>清空</button><button id="tablePass" disabled>不出牌</button><button id="tablePlay" class="table-primary" disabled>落句 · 出牌</button></div></footer>
+    <aside id="tableInspector" hidden aria-label="卡牌详情"><header><span>诗句详阅</span><button id="inspectClose" aria-label="关闭卡牌详情">×</button></header><h2 id="inspectTitle"></h2><p id="inspectMeta"></p><button id="inspectCard" aria-label="打开卡面大图"></button><h3 id="inspectVerse"></h3><div class="inspect-buttons"><button id="inspectLarge">卡面大图 ↗</button><button id="inspectArt">查看原画</button></div><p id="inspectTags"></p><div id="inspectDetails"></div></aside>
+    <aside id="tableJournal" hidden><header><h2>诗宴战报</h2><button id="journalClose" aria-label="关闭战报">×</button></header><h3>已成之诗</h3><div id="tablePoems"></div><h3>对局记录</h3><div id="tableLog"></div></aside>
+    <aside id="tableHelpPanel" hidden><h2>席间须知</h2><p>左键点击手牌选择，最多四句；再次点击取消。系统依五行自动排链。</p><p>右键点击公开卡牌，查看句效、整诗绝技和意境共鸣。点击详情卡面可放大；触屏长按详阅。</p><p>点击墓地查看已公开卡牌。对方手牌与诗囊只显示卡背。</p><p>滚轮缩放牌桌，拖动空白处调整视角；「复位」恢复镜头。Esc 关闭详情。</p><p>文心 = 诗囊 + 手牌。上下各四席为本轮吟咏区，出牌沿用现有结算规则。</p></aside>
+  </div>
+<div class="battleGrid" id="legacyBattle">
+    <div class="arena" id="arena">
+      <div class="sideStrip" id="enemyStrip">
+        <div class="portrait" id="enemyPortrait"></div>
+        <div class="who"><div class="nm" id="enemyName">对方</div><div class="sub" id="enemySub"></div></div>
+        <div class="stats" id="enemyStats"></div>
+      </div>
+      <div class="zones">
+        <div id="roundBadge"></div>
+        <div class="playzone"><h2>对方出牌 <span id="enemyAction" class="hint"></span></h2><div class="played" id="enemyPlayed"></div></div>
+        <div class="playzone"><h2>我方出牌 <span id="comboInfo" class="hint"></span></h2><div class="played" id="playerPlayed"></div></div>
+      </div>
+      <div class="sideStrip">
+        <div class="portrait" id="playerPortrait"></div>
+        <div class="who"><div class="nm" id="playerName">我方</div><div class="sub" id="playerSub"></div></div>
+        <div class="stats" id="playerStats"></div>
+      </div>
+      <div class="handWrap">
+        <div class="handBar">
+          <h2>我的手牌 <span class="hint">点击选牌 · <b class="guideFrontText">青光=接前</b> · <b class="guideBackText">金光=接后</b> · <b class="guideBothText">翠光=两端</b> · 系统自动排链</span></h2>
+          <div class="hbtns">
+            <button id="handSort" class="secondary" type="button" title="按诗分组排序手牌" style="width:auto;padding:0 12px;font-size:13px">理牌</button>
+            <button id="handLeft" class="secondary" type="button">‹</button>
+            <button id="handRight" class="secondary" type="button">›</button>
+          </div>
+        </div>
+        <div id="chainGuide" class="chainGuide is-idle" role="status" aria-live="polite" aria-atomic="true">
+          <div class="chainGuideLead"><span>自动排链</span><b id="chainGuideTitle">选择任意诗句作为起点</b></div>
+          <div class="chainGuideFlow" id="chainGuideFlow" aria-hidden="true"></div>
+          <div class="chainGuideLegend" aria-hidden="true"><i class="front">◀ 接前</i><i class="back">接后 ▶</i><i class="both">◀ 两端 ▶</i><i class="invalid">× 不可接</i></div>
+          <span id="chainGuideDetail" class="srOnly">尚未选择诗句。</span>
+        </div>
+        <div class="handScroller"><div class="hand" id="hand"></div></div>
+      </div>
+      <div class="actionRow">
+        <div class="msg" id="message">从「选将」开始你的诗宴。</div>
+        <div class="btns"><button id="playBtn" disabled>打出选中诗句</button> <button id="endBtn" class="secondary" disabled>不出牌</button> <button id="quitBtn" class="ghost">离开对局</button></div>
+      </div>
+    </div>
+    <aside class="battleSide">
+      <div class="panel"><h2>已成之诗（共鸣）</h2><div class="resList" id="resList"></div></div>
+      <div class="panel"><h2>战报</h2><div class="log" id="log"></div></div>
+      <div class="panel"><h2>墓地（近14张）</h2><div class="miniList" id="graveList"></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 联机 ============ -->
+<section class="page" id="page-online">
+  <div class="onlineWrap">
+    <div class="panel">
+      <h2>联机对战 · 房号连接</h2>
+      <div class="hint" style="margin-bottom:12px">双方都先在「选将 → 藏诗阁」备好卡组，一方<b>创建房间</b>把房号告诉对方，另一方<b>加入房间</b>即可跨互联网对战（需能访问外网；基于 PeerJS/WebRTC，房主权威、双方暗置出牌同时亮牌）。</div>
+      <div class="buildCardSum" id="myBuildSum" style="margin-bottom:12px"></div>
+      <div class="onlineRow">
+        <input type="text" id="roomCode" placeholder="房号，例如 shiyan888" maxlength="24" />
+        <button id="hostBtn">创建房间</button>
+        <button id="joinBtn" class="secondary">加入房间</button>
+        <button id="netDiscBtn" class="ghost">断开</button>
+      </div>
+      <div class="onlineStatus" style="margin-top:12px">状态：<span id="netStatus">未连接</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 图鉴 ============ -->
+<section class="page" id="page-codex">
+  <div class="panel">
+    <h2>诗人图鉴</h2>
+    <div class="codexTabs" id="codexTabs"></div>
+    <div class="codexHero" id="codexHero"></div>
+    <div class="codexGrid" id="codexGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 工坊 ============ -->
+<section class="page" id="page-forge">
+  <div class="panel">
+    <h2>卡牌工坊 · 高度自定义</h2>
+    <div class="hint" style="margin-bottom:12px">每一句诗、每一个数值、五行颜色、额外可接色、意境标签、整诗绝技与共鸣，全部<b>字段化可编辑</b>。改动保存在本机浏览器，可导出/导入 JSON 与好友共享自制卡池（联机时以房主卡池为准）。</div>
+    <div class="forgeLayout">
+      <div>
+        <div class="forgeNav" id="forgeNav"></div>
+        <div class="forgeTools">
+          <button id="forgeApply">应用保存</button>
+          <button id="forgeAddPoem" class="secondary">＋新诗</button>
+          <button id="forgeExport" class="secondary">导出</button>
+          <button id="forgeImport" class="secondary">导入</button>
+          <button id="forgeReset" class="danger">恢复默认</button>
+        </div>
+      </div>
+      <div class="forgeBody" id="forgeBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 教学 ============ -->
+<section class="page" id="page-guide">
+  <div class="guideWrap">
+    <div class="panel guideCard">
+      <h3>一 · 牌库即生命</h3>
+      <p>你的<b>牌库就是生命值</b>。受到攻击先扣<b>护甲</b>，再从牌库顶弃牌；牌库空了改弃手牌。<b>牌库与手牌都归零＝败北</b>。所以多带诗更耐打，抽牌则是把生命换成手上的选择。</p>
+      <p><b>手牌上限由形态与加点决定（7—9张）</b>——手满后抽牌与寻句不再入手（牌留在牌库），别囤牌。<b>护甲上限12点</b>，叠不出无敌城墙。</p>
+      <div class="demo"><div class="tutMini">牌库＝命</div><span class="tutArrow">⚔</span><div class="tutMini">护甲先挡</div><span class="tutArrow">→</span><div class="tutMini">库空弃手</div></div>
+    </div>
+    <div class="panel guideCard">
+      <h3>二 · 五行连携</h3>
+      <p>每张牌左上是<b>自身色</b>玉佩，右下「接」后的彩珠是<b>可接色</b>。上一张的可接色包含下一张的自身色，即可连成一串一起打出——<b>可以跨诗连</b>！选牌不用管顺序，系统自动找链；<b style="color:#9fe0b0">绿光呼吸高亮</b>＝当前可接，接不上的牌会自动压暗。</p>
+      <p><b>连携上限4张</b>：一次最多打出4张（一首诗恰好4句）。链要精，不要贪。</p>
+      <p><b class="kw" data-kw="light">轻装锐气</b>：携诗少于4首时，每少一首<b>开局+4护甲</b>——带得少，冲得快。</p>
+      <div class="demo">
+        <div class="tutMini">日照香炉<i style="background:#cf3e32">火</i><u style="background:#8a6135">土</u></div>
+        <span class="tutArrow">➤</span>
+        <div class="tutMini">遥看瀑布<i style="background:#8a6135">土</i><u style="background:#d9a314">金</u></div>
+        <span class="tutArrow">➤</span>
+        <div class="tutMini">飞流直下<i style="background:#d9a314">金</i><u style="background:#2f7fbd">水</u></div>
+      </div>
+    </div>
+    <div class="panel guideCard">
+      <h3>三 · 整诗爆发与共鸣</h3>
+      <p>把<b>同一首诗的四句</b>凑齐一次打出，触发它的<b>专属绝技</b>（四句的基础效果照常结算，绝技是额外的）。<b>每首诗的绝技一局只触发一次</b>——一诗一惊艳，重复打出只有四句基础效果。</p>
+      <p>许多诗还带<b>共鸣</b>：若本局你已经完整打出过<b>同意境标签</b>的其他诗（如都带「月」），绝技会追加一段共鸣效果。构筑时留意右上角的意境标签，把同意境的诗编成一套。</p>
+    </div>
+    <div class="panel guideCard">
+      <h3>四 · 八种句效</h3>
+      <table class="kwTable">
+        <tr><td><span class="kw" data-kw="attack">攻击N</span></td><td>对敌方造成N点伤害（先破护甲，再削牌库/手牌）。</td></tr>
+        <tr><td><span class="kw" data-kw="defense">护甲N</span></td><td>为自己叠N点护甲。</td></tr>
+        <tr><td><span class="kw" data-kw="draw">抽N</span></td><td>从牌库抽N张（也在消耗生命，换取选择）。</td></tr>
+        <tr><td><span class="kw" data-kw="pierce">破军N</span></td><td><b>无视护甲</b>，直接削对方牌库N张。克制乌龟流。</td></tr>
+        <tr><td><span class="kw" data-kw="mend">归卷N</span></td><td>从墓地取N张放回牌库底——等于<b>回血</b>。</td></tr>
+        <tr><td><span class="kw" data-kw="seek">寻句N</span></td><td>从牌库检索<b>本诗的</b>N张其他诗句入手——凑整诗神器。</td></tr>
+        <tr><td><span class="kw" data-kw="chainatk">势N</span></td><td>造成伤害＝<b>本次连携张数</b>×N。链越长越痛。</td></tr>
+        <tr><td><span class="kw" data-kw="shred">裂甲N</span></td><td>击碎对方N点<b>护甲</b>（只碎甲，不伤牌库）。专拆乌龟壳。</td></tr>
+      </table>
+      <p class="hint" style="margin-top:8px">提示：对局中把鼠标悬停在任何<span class="kw" data-kw="pierce">虚线词条</span>、五行玉佩、可接彩珠或血条上，都会弹出解释框。</p>
+    </div>
+    <div class="panel guideCard">
+      <h3>五 · 诗人绝艺（4.5新增）</h3>
+      <p>每位诗人自带一条<b>专属被动</b>，全程生效，决定流派：</p>
+      <table class="kwTable">
+        <tr><td><span class="kw" data-kw="pas_李白">李白·酒剑豪情</span></td><td>打出<b>满4张</b>的连携时，追加攻击2。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_杜甫">杜甫·沉郁顿挫</span></td><td>每次<b>护甲</b>效果额外+1。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_王维">王维·辋川心印</span></td><td><b>整诗绝技</b>每项效果+1。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_白居易">白居易·歌行流转</span></td><td>打出<b>跨诗连携</b>（含≥2首诗）时，抽1张。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_贾岛">贾岛·苦吟推敲</span></td><td>每次<b>寻句</b>额外+1张。</td></tr>
+        <tr><td><span class="kw" data-kw="pas_高适">高适·边塞铁马</span></td><td>打出<b>含攻击/势的连携</b>后，追加破军1。</td></tr>
+      </table>
+    </div>
+    <div class="panel guideCard">
+      <h3>六 · 英雄与构筑</h3>
+      <p>每位诗人有<b>青年 / 中年 / 晚年三个人生形态</b>：基础起手分别为5 / 4 / 4张，手牌上限为7 / 8 / 9张；每回合均抽2张。本版固定携带<b>四首诗，共16张</b>，并有<b>1点</b>可在尚未达到上限的属性上自由分配。</p>
+      <p>六位诗人套路各异：<b>李白</b>豪放爆发 · <b>杜甫</b>沉郁守御 · <b>王维</b>禅心绝技 · <b>白居易</b>跨诗叙事 · <b>贾岛</b>苦吟凑句 · <b>高适</b>边塞破军。去图鉴逐一品读，去工坊亲手改卡！</p>
+      <div style="display:flex;justify-content:center;margin-top:12px"><button id="guideStart" class="big">这就开战 →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 结束浮层 -->
+<div id="endOverlay" class="overlay endOverlay">
+  <div class="endBox">
+    <div id="endSeal" class="endSeal">勝</div>
+    <div id="endTitle" class="endTitle">胜 利</div>
+    <div id="endSub" class="endSub"></div>
+    <div class="endBtns">
+      <button id="endRestart">再来一局</button>
+      <button id="endClose" class="secondary">查看战场</button>
+    </div>
+  </div>
+</div>
+
+<!-- 整诗爆发过场 -->
+<div id="cineOverlay">
+  <div class="cineArt" id="cineArt"></div>
+  <div class="cineTitle" id="cineTitle"></div>
+  <div class="cineVerses" id="cineVerses"></div>
+  <div class="cineSkill" id="cineSkill"></div>
+  <div class="cineReso" id="cineReso" style="display:none"></div>
+  <div class="cineActor" id="cineActor"></div>
+</div>
+
+<!-- 图鉴卡牌放大 -->
+<div id="zoomOverlay" class="overlay">
+  <div class="cardZoomBox" id="zoomBox"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div><div id="centerPrompt" role="status" aria-live="assertive"><span class="promptKicker">TACTICAL NOTICE</span><b id="centerPromptText"></b></div><div id="cursorAura" aria-hidden="true"></div>
+
+  <script src="build-info.js"></script>
+  <script src="game-data.js"></script>
+  <script src="../assets/art_v4/manifest.js"></script>
+  <script src="../web-5.17-shared/inkscroll-runtime-5.17.js"></script>
+  <script src="../web-5.18-shared/inkscroll-512-verse-adapter.js"></script>
+  <script src="engine.js"></script>
+  <script src="netcode.js"></script>
+  <script src="app.js"></script>
+  <script src="guidance.js"></script>
+  <script src="vfx.js"></script>
+  <script src="table-bridge.js"></script>
+  <script defer src="table3d.bundle.js"></script>
+<dialog id="largeDialog" class="table-dialog"><header><h2 id="largeTitle">卡牌大图</h2><button id="largeClose" aria-label="关闭大图">×</button></header><div id="largeImageArea"></div><footer><span id="largeStatus" role="status"></span><div><button id="largeZoomOut" aria-label="缩小">−</button><button id="largeZoomReset"><span id="imageZoomValue">100%</span></button><button id="largeZoomIn" aria-label="放大">＋</button></div></footer></dialog><dialog id="graveDialog" class="table-dialog"><header><h2 id="graveDialogTitle">墓地</h2><button id="graveClose" aria-label="关闭墓地">×</button></header><div id="graveCards"></div></dialog>
+</body>
+</html>
+

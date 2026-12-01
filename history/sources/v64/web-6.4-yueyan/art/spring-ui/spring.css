@@ -1,0 +1,14 @@
+/* Size the inline axis on a parent or set width on the sprite itself. */
+.spring-sprite[data-sprite] {
+  display: inline-block; width: var(--spring-width, 100%); height: auto; flex: none;
+  box-sizing: border-box; background-image: url("spring-atlas.png"); background-repeat: no-repeat;
+}
+
+.spring-sprite[data-sprite="duel"] { aspect-ratio:870/200; background-size:117.70114943% 512.00000000%; background-position:7.79220779% 0.97087379%; }
+.spring-sprite[data-sprite="online"] { aspect-ratio:870/200; background-size:117.70114943% 512.00000000%; background-position:7.79220779% 26.21359223%; }
+.spring-sprite[data-sprite="practice"] { aspect-ratio:870/200; background-size:117.70114943% 512.00000000%; background-position:7.79220779% 51.45631068%; }
+.spring-sprite[data-sprite="tag-coral"] { aspect-ratio:96/144; background-size:1066.66666667% 711.11111111%; background-position:1.29310345% 72.38636364%; }
+.spring-sprite[data-sprite="tag-jade"] { aspect-ratio:96/144; background-size:1066.66666667% 711.11111111%; background-position:12.93103448% 72.38636364%; }
+.spring-sprite[data-sprite="counter"] { aspect-ratio:360/100; background-size:284.44444444% 1024.00000000%; background-position:34.33734940% 68.93939394%; }
+.spring-sprite[data-sprite="badge"] { aspect-ratio:140/140; background-size:731.42857143% 731.42857143%; background-position:67.76018100% 72.05882353%; }
+.spring-sprite[data-sprite="dock"] { aspect-ratio:168/120; background-size:609.52380952% 853.33333333%; background-position:87.73364486% 70.46460177%; }

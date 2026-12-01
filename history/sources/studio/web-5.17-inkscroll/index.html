@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="诗战 5.17 连续长卷资产验收画廊">
+  <title>诗战 5.17 · 连续长卷资产验收</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <p class="kicker">POEM FIGHT · ART QA 5.17</p>
+    <h1>四句成卷 · 静态资产验收</h1>
+    <p>每首诗一张 260:90 连续母卷；四张 65:90 卡按起、承、转、合精确四等分。</p>
+    <div id="summary" class="summary" role="status">读取清单…</div>
+  </header>
+  <main id="gallery" aria-live="polite"></main>
+  <template id="emptyTemplate">
+    <section class="empty">
+      <h2>5.17 管线已经就绪，尚未接入正式母卷</h2>
+      <p>先在项目根目录运行 <code>node tools/art-5.17/inkscroll-pipeline.mjs queue</code> 生成 72 首制作队列；接入后刷新本页即可同时验收整卷与四张切片。</p>
+    </section>
+  </template>
+  <script src="../assets/art_v4/manifest.js?v=5.17"></script>
+  <script src="../web-5.17-shared/inkscroll-runtime-5.17.js?v=5.17"></script>
+  <script src="gallery.js?v=5.17"></script>
+</body>
+</html>

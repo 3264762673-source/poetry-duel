@@ -1,0 +1,192 @@
+/* A shared interior; the inventory and the portrait cabinet sit on different planes. */
+body:has(.spring-room.show) #nav {display:none!important}
+body:has(.spring-room.show) {background:#171522}
+body .spring-room.page {
+  --sr-ink:#201c29;--sr-paper:#f7e7c6;--sr-gold:#d7b47b;--sr-rim:#9d7f54;
+  --sr-serif:"STKaiti","KaiTi","FangSong","SimSun",serif;
+  --sr-room:url("../assets/art_v4/poems/白居易/问刘十九/runtime.webp");
+  position:relative;isolation:isolate;overflow:hidden;width:100%;height:100dvh;max-width:none!important;
+  box-sizing:border-box;margin:0!important;padding:clamp(12px,2.4vh,28px) clamp(12px,6.2vw,135px) clamp(12px,4vh,45px)!important;
+  color:var(--sr-paper);background-color:#302a35;
+}
+body .spring-room.page::before {
+  content:"";position:absolute;z-index:-3;inset:-14% -4%;opacity:1;pointer-events:none;
+  background:linear-gradient(0deg,#1f1529b0,transparent 35%,#251b2b45),
+    linear-gradient(90deg,#241c2eca,#42322e59 32%,#34231b55 58%,#151722b0),
+    var(--sr-room) center 52% / cover no-repeat;
+}
+body .spring-room.page::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#141321e8,transparent 6%,transparent 94%,#171622de),
+    radial-gradient(ellipse at 51% 42%,transparent 48%,#2118236e);
+}
+.spring-room.page.show {display:flex!important;flex-direction:column}
+.sr-head {display:flex;align-items:center;gap:clamp(16px,2vw,34px);height:clamp(42px,7vh,75px);position:relative;z-index:3;width:fit-content;padding-right:clamp(32px,8vw,150px)}
+.sr-head::before,.sr-head::after {content:"";position:absolute;pointer-events:none;left:26px;right:0;height:1px;background:linear-gradient(90deg,#b59467,#bba16b70,transparent)}
+.sr-head::before {top:10%}.sr-head::after {bottom:10%}
+.sr-head h1 {font:700 clamp(22px,2.3vw,37px)/1.1 var(--sr-serif);color:#ffe6b9;letter-spacing:.13em;margin:0;text-shadow:0 2px 3px #080713}
+.spring-room button,.sr-detail button {box-sizing:border-box;width:auto;min-width:0;max-width:none;min-height:0;letter-spacing:normal;text-shadow:none;font:inherit;line-height:1.35;cursor:pointer;transform:none;background:none;box-shadow:none;color:inherit;border:0;border-radius:0;padding:0}
+.spring-room button::before,.spring-room button::after,.sr-detail button::before,.sr-detail button::after {content:none}
+.spring-room button:hover,.spring-room button:active,.sr-detail button:hover {transform:none!important}
+.spring-room button:focus-visible,.spring-room select:focus-visible,.sr-detail button:focus-visible {outline:3px solid #ffe8ab!important;outline-offset:3px}
+.spring-room .sr-return {
+  width:clamp(37px,4.2vw,58px);height:clamp(37px,4.2vw,58px);border:2px solid #ba9766!important;border-radius:50% 15% 50% 15%!important;
+  color:#ffe0a2!important;font:700 clamp(23px,2.4vw,34px)/1 Georgia!important;background:linear-gradient(120deg,#343344,#151724)!important;box-shadow:0 0 0 2px #3a2e29!important;
+}
+.sr-main {position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(12px,2vw,40px)}
+.sr-portrait-stage {position:relative;min-width:0;isolation:isolate}
+.sr-floor-shadow {position:absolute;bottom:0;left:7%;width:80%;height:7%;background:radial-gradient(ellipse,#100c16ab,transparent 70%)}
+.sr-full-portrait {
+  position:absolute;bottom:-16vh;left:48%;transform:translateX(-50%);display:block;width:auto;max-width:none!important;height:122%;
+  object-fit:contain;filter:saturate(1.02) contrast(1.04);pointer-events:none;
+}
+/* Full-figure portrait crops, each traced against the original 13:18 art. */
+.sr-full-portrait[data-poet="李白"] {clip-path:polygon(47% 10%,51% 8.2%,54% 10%,58% 12%,59% 16%,57% 21%,61% 24%,67% 25%,74% 34%,83% 39%,98% 44%,100% 48%,100% 58%,94% 58%,85% 52%,84% 59%,80% 62%,77% 58%,76% 64%,89% 68%,92% 72%,82% 72%,88% 80%,84% 86%,78% 90%,70% 87%,66% 90%,61% 92%,60% 99%,46% 100%,45% 99%,50% 96%,51% 91%,45% 91%,46% 88%,34% 90%,30% 88%,32% 80%,18% 86%,14% 89%,20% 78%,12% 79%,0 81%,0 70%,12% 65%,22% 62%,27% 57%,23% 55%,20% 47%,16% 45%,15% 42%,13% 39%,14% 33%,16% 32%,20% 34%,22% 39%,30% 39%,35% 37%,39% 27%,31% 29%,22% 31%,25% 27%,34% 25%,41% 24%,46% 19%,45% 17%,46% 12%)}
+.sr-full-portrait[data-poet="杜甫"] {clip-path:polygon(40% 10%,44% 8%,49% 8%,50% 10%,53% 12%,54% 17%,53% 20%,56% 22%,64% 24%,69% 30%,75% 41%,80% 49%,89% 53%,100% 62%,100% 73%,89% 68%,88% 73%,83% 68%,84% 79%,81% 79%,75% 70%,76% 83%,73% 88%,67% 90%,62% 87%,60% 94%,62% 99%,55% 99%,53% 95%,52% 90%,45% 91%,44% 95%,43% 99%,36% 100%,37% 97%,39% 93%,39% 89%,31% 90%,32% 81%,29% 62%,25% 56%,24% 47%,22% 48%,20% 47%,20% 45%,18% 45%,18% 43%,21% 43%,17% 20%,19% 20%,22% 44%,27% 43%,32% 34%,36% 27%,42% 22%,36% 25%,41% 19%,40% 16%)}
+.sr-full-portrait[data-poet="王维"] {clip-path:polygon(47% 13%,50% 12%,53% 13%,54% 15%,51% 16%,55% 17%,56% 22%,54% 26%,59% 28%,65% 31%,70% 40%,74% 51%,81% 65%,84% 70%,84% 75%,80% 77%,74% 76%,78% 80%,70% 80%,67% 75%,65% 79%,69% 87%,68% 95%,59% 96%,58% 99%,51% 99%,50% 95%,43% 96%,41% 98%,30% 98%,30% 96%,36% 94%,36% 91%,30% 91%,32% 73%,30% 71%,28% 73%,26% 70%,28% 61%,29% 51%,28% 48%,24% 40%,26% 39%,32% 46%,34% 38%,38% 32%,43% 29%,46% 27%,46% 24%,44% 21%,44% 18%,47% 16%)}
+.sr-full-portrait[data-poet="白居易"] {clip-path:polygon(46% 8%,50% 7%,54% 8%,56% 11%,59% 13%,60% 17%,59% 20%,64% 22%,70% 24%,75% 29%,77% 36%,74% 39%,78% 43%,80% 56%,80% 67%,77% 72%,79% 76%,87% 86%,90% 90%,85% 92%,78% 91%,80% 97%,74% 100%,69% 100%,65% 90%,63% 92%,59% 95%,59% 100%,51% 100%,48% 98%,46% 100%,41% 100%,40% 96%,31% 96%,28% 94%,23% 96%,20% 91%,19% 96%,14% 94%,10% 87%,14% 82%,23% 76%,27% 68%,24% 62%,21% 56%,21% 45%,15% 43%,13% 40%,10% 40%,10% 38%,19% 38%,24% 39%,31% 37%,35% 31%,39% 25%,45% 22%,47% 20%,46% 16%,44% 13%)}
+.sr-full-portrait[data-poet="贾岛"] {clip-path:polygon(50% 11%,54% 10%,58% 11%,61% 14%,61% 18%,59% 21%,61% 23%,65% 26%,68% 31%,69% 29%,69% 26%,71% 23%,72% 26%,73% 30%,76% 35%,77% 40%,82% 45%,83% 47%,80% 48%,73% 47%,71% 51%,72% 60%,74% 67%,73% 70%,75% 85%,76% 88%,68% 90%,65% 89%,64% 94%,61% 95%,60% 99%,54% 100%,49% 99%,48% 95%,44% 93%,45% 98%,40% 100%,39% 97%,39% 93%,33% 94%,29% 91%,26% 91%,26% 87%,20% 90%,12% 90%,8% 88%,17% 89%,21% 85%,18% 84%,11% 86%,1% 84%,0 80%,6% 77%,14% 72%,21% 67%,26% 60%,32% 47%,35% 38%,37% 31%,42% 26%,47% 23%,49% 21%,48% 17%,48% 13%)}
+.sr-full-portrait[data-poet="高适"] {clip-path:polygon(49% 2%,53% 1%,56% 4%,62% 6%,64% 9%,63% 12%,68% 13%,72% 15%,76% 20%,80% 27%,83% 33%,84% 37%,81% 40%,79% 43%,80% 52%,81% 55%,78% 56%,79% 60%,76% 61%,75% 57%,73% 57%,74% 63%,76% 70%,75% 73%,72% 74%,73% 79%,74% 85%,79% 89%,75% 90%,69% 90%,67% 88%,66% 84%,66% 78%,62% 78%,59% 80%,49% 81%,46% 82%,45% 85%,39% 88%,30% 88%,31% 86%,37% 83%,38% 78%,35% 79%,30% 78%,26% 79%,20% 81%,25% 76%,27% 72%,22% 73%,14% 77%,18% 70%,21% 66%,16% 67%,10% 65%,5% 68%,3% 69%,5% 63%,0 65%,0 36%,8% 36%,18% 34%,26% 30%,35% 27%,40% 23%,34% 23%,25% 22%,15% 22%,12% 21%,26% 21%,34% 18%,43% 18%,47% 15%,39% 15%,45% 12%,49% 10%,49% 7%)}
+.sr-nameplate {position:absolute;bottom:2.5vh;left:0;min-width:46%;max-width:100%;padding:12px 18px 12px 17px;color:#fff0d3;
+  background:linear-gradient(90deg,#2a1627de,#2a1727e8 73%,#2a172700);border-left:3px solid #cc9f69}
+.sr-nameplate h2 {width:fit-content;max-width:100%;font:700 clamp(26px,3vw,48px)/1 var(--sr-serif);letter-spacing:.10em;margin:0;color:#ffe4be;text-shadow:1px 2px #451b1b}
+.sr-nameplate h2::after {content:"";display:block;height:3px;width:100%;margin-top:5px;background:linear-gradient(90deg,#cc6b50,#892e30,transparent)}
+.sr-nameplate p {font:14px/1.5 var(--sr-serif);margin:5px 0;color:#f2debf}
+.sr-nameplate .sr-status:empty,.sr-status:empty {display:none}
+.spring-room .sr-gold,.sr-detail .sr-gold {font:600 15px/1.2 var(--sr-serif)!important;padding:9px 19px;border:1px solid #cba36a!important;border-radius:3px!important;color:#34241f!important;background:linear-gradient(#f2d6a1,#caa36c)!important;box-shadow:inset 0 0 0 2px #8f623c4d!important}
+.spring-room .sr-gold:disabled,.sr-detail .sr-gold:disabled {opacity:1;background:#42372f!important;color:#f5dab0!important;border-color:#957650!important;cursor:default}
+.sr-collection {position:relative;align-self:stretch;min-width:0;display:flex;flex-direction:column;margin-top:clamp(0px,1vh,14px);padding-bottom:clamp(0px,1.5vh,22px)}
+.sr-tabs {display:flex;justify-content:flex-end;gap:4px;padding-right:8px}
+.spring-room .sr-tab {width:34%;height:clamp(34px,5vh,54px);color:#f1d39e!important;font:600 clamp(16px,1.7vw,27px) var(--sr-serif)!important;
+  border:1px solid #a17b4f!important;border-radius:13px 2px 0 0!important;background:linear-gradient(#473426,#2d262d)!important;box-shadow:inset 0 0 0 3px #8f704d32!important}
+.spring-room .sr-tab[aria-pressed=true] {color:#493020!important;border-color:#d1a76e!important;background:linear-gradient(110deg,#cda470,#efd7aa,#cfa574)!important}
+.sr-cabinet {position:relative;box-sizing:border-box;min-width:0;min-height:0;flex:1;padding:clamp(12px,1.8vw,26px);border:1px solid #cfac76;border-radius:2px;
+  background:linear-gradient(115deg,#241e29e8,#231c2adb 70%,#29212bdb);box-shadow:0 0 0 2px #2b211ee6,inset 0 0 0 4px #292027,inset 0 0 0 5px #997c527a,0 5px 20px #160d1a70}
+.sr-cabinet::before,.sr-cabinet::after {content:"";position:absolute;width:12px;height:12px;border:2px solid #b39364;pointer-events:none}
+.sr-cabinet::before {left:7px;top:7px;border-width:2px 0 0 2px}
+.sr-cabinet::after {right:7px;bottom:7px;border-width:0 2px 2px 0}
+.sr-roster-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(7px,1.2vw,20px);align-content:start}
+.spring-room .sr-roster-item,.spring-room .sr-inventory-item {
+  position:relative;aspect-ratio:1/1;display:block;overflow:visible;border:1px solid #a68a61!important;box-shadow:inset 0 0 0 2px #54412e,0 4px 7px #120f19b8!important;
+  background:radial-gradient(at 50% 30%,#49434f,#211b28)!important;border-radius:2px!important;isolation:isolate;
+}
+.sr-roster-item img,.sr-inventory-item img {position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;object-position:center 8%;pointer-events:none}
+.sr-item-name {position:absolute;inset:auto 2px 2px;padding:11% 4px 4px;background:linear-gradient(0deg,#151323e8,transparent);
+  text-align:center;font:600 clamp(12px,1.25vw,18px)/1.2 var(--sr-serif);color:#fff0ce;text-shadow:0 1px 3px #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sr-roster-item .sr-mark,.sr-inventory-item .sr-mark {position:absolute;right:3px;top:3px;font:11px/1.2 sans-serif;color:#fff0c0;background:#6c4037ef;border:1px solid #c69e67;padding:2px 3px}
+.spring-room .sr-roster-item[aria-pressed=true] {border-color:#e9cc86!important;outline:2px solid #e9c780;outline-offset:2px;box-shadow:0 0 10px #d7a7454a!important}
+.spring-room .sr-roster-item:hover,.spring-room .sr-inventory-item:hover {border-color:#fce5a1;filter:brightness(1.07)}
+.sr-roster-foot {position:absolute;bottom:13px;right:19px;color:#d0b993;font:13px/1.4 var(--sr-serif)}
+#page-warehouse .sr-main {grid-template-columns:clamp(96px,13vw,198px) minmax(0,1fr);gap:clamp(5px,1vw,24px);padding-top:9px}
+.sr-categories {display:flex;flex-direction:column;align-items:stretch;gap:clamp(5px,1vh,14px);padding-top:15px}
+.spring-room .sr-category {
+  position:relative;min-height:clamp(40px,7.1vh,76px);color:#c0b899!important;letter-spacing:.13em!important;font:600 clamp(16px,2.2vw,31px) var(--sr-serif)!important;
+  border:1px solid #94754c!important;border-radius:10px 1px 10px 1px!important;background:linear-gradient(115deg,#254053,#243443 55%,#131c2a)!important;
+  box-shadow:inset 0 0 0 3px #1c2832,inset 0 0 0 4px #aa91635a!important;
+}
+.spring-room .sr-category[aria-pressed=true] {color:#f4cf83!important;border-color:#e3bd77!important;background:linear-gradient(115deg,#385d74,#29455b 55%,#172535)!important}
+.spring-room .sr-category[aria-pressed=true]::after {content:"";position:absolute;right:-5px;top:calc(50% - 4px);width:8px;height:8px;transform:rotate(45deg);background:#e4bf78}
+.sr-inventory {margin-bottom:1.5vh;display:flex;flex-direction:column;min-height:0;overflow:hidden;container-type:inline-size}
+.sr-inventory-bar {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px;color:#e0caa6;font:14px var(--sr-serif)}
+.sr-inventory-bar select {width:auto;min-width:100px;border:1px solid #8d714c;background:#302935;color:#f3dfb6;padding:6px;border-radius:2px;font:14px var(--sr-serif)}
+.sr-items {--columns:6;--cell-gap:clamp(8px,1.1vw,18px);display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-auto-rows:calc((100cqi - (var(--columns) - 1) * var(--cell-gap) - 14px)/var(--columns));align-content:start;gap:var(--cell-gap);padding:3px 6px 6px 2px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a48a61 #302532}
+.spring-room .sr-inventory-item {width:100%;height:100%}
+.sr-item-owner {position:absolute;left:2px;top:2px;color:#f5e4be;background:#302129d6;padding:2px 3px;font:11px/1.2 sans-serif}
+.sr-inventory-item[data-type="卡背"] img {object-fit:contain;object-position:center}
+.spring-room[data-mode=outfit] .sr-cabinet {display:flex;flex-direction:column;align-items:stretch;justify-content:center;background:linear-gradient(100deg,#28212ab3,#201b2ac9)}
+.spring-room[data-mode=outfit] .sr-roster-grid {position:relative;width:100%;height:clamp(115px,45vh,430px);display:block;margin:0}
+.spring-room[data-mode=outfit] .sr-roster-item {
+  position:absolute;inset:0 auto auto 50%;height:100%;width:auto;aspect-ratio:13/18;
+  transform:translateX(-50%) scale(.76)!important;transform-origin:50% 60%;transition:transform .18s,filter .18s;max-height:none;
+}
+.spring-room[data-mode=outfit] .sr-roster-item[data-offset="-1"] {transform:translateX(-104%) scale(.64)!important;z-index:0;filter:brightness(.72)}
+.spring-room[data-mode=outfit] .sr-roster-item[data-offset="1"] {transform:translateX(4%) scale(.64)!important;z-index:0;filter:brightness(.72)}
+.spring-room[data-mode=outfit] .sr-roster-item[data-offset="0"] {transform:translateX(-50%) scale(.87)!important;z-index:1}
+.spring-room[data-mode=outfit] .sr-item-name,.spring-room[data-mode=outfit] .sr-roster-foot {display:none}
+.spring-room[data-mode=outfit] .sr-mark {top:auto;bottom:5%;right:0;transform:rotate(-9deg);padding:4px 7px;border-color:#c1bd7b;background:#394e32;color:#edebad}
+.sr-cycle {display:flex;align-items:center;justify-content:space-between;margin-top:-24vh;position:relative;width:100%;height:35px;pointer-events:none;z-index:2}
+.sr-cycle[hidden] {display:none!important}
+.spring-room .sr-cycle-step {pointer-events:auto;color:#fff0c1!important;text-shadow:0 2px 4px #080711;font:700 35px/1 Georgia!important;width:35px;height:35px;border:1px solid #b29465!important;background:#382a33e3!important;border-radius:50%!important}
+.spring-room[data-mode=outfit] .sr-nameplate {position:relative;left:auto;right:auto;bottom:auto;margin-top:clamp(24px,21vh,185px);background:none;max-width:none;padding:8px 0 0 10px}
+.spring-room[data-mode=outfit] .sr-nameplate h2 {font-size:clamp(20px,2.2vw,34px)}
+.spring-room[data-mode=outfit] .sr-nameplate .sr-gold {min-width:128px;min-height:40px;margin-top:8px}
+.spring-room .sr-inventory-item[data-selected=true] {outline:2px solid #f6cd7d;outline-offset:1px}
+.sr-detail {position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(750px,92vw);max-height:90dvh;padding:clamp(17px,2vw,30px);border:2px solid #bb9667;color:#f3dfbf;
+  background:linear-gradient(125deg,#342b37,#201e2a 68%);box-shadow:inset 0 0 0 3px #352e30,inset 0 0 0 4px #8c7456,0 15px 55px #08050a;overflow:auto;font-family:"STKaiti","KaiTi","FangSong","SimSun",serif}
+.sr-detail[open] {display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1fr);align-items:center;gap:clamp(12px,2.5vw,36px)}
+.sr-detail::backdrop {background:#100c17c4;backdrop-filter:blur(4px)}
+.sr-detail>img {width:100%;max-height:60dvh;object-fit:contain}
+.sr-detail[data-type=诗卷][open] {display:flex;align-items:stretch;flex-direction:column}
+.sr-detail[data-type=诗卷]>img {max-height:24dvh;object-fit:cover}
+.sr-detail .sr-dialog-close {position:absolute;right:8px;top:8px;z-index:2;background:#302735!important;color:#efd8a6!important;border:1px solid #ae8c63!important;width:35px;height:35px;font:26px/1 Arial!important}
+.sr-detail-info small {color:#cdad78}
+.sr-detail-info h2 {font:600 clamp(24px,3vw,39px)/1.2 "STKaiti","KaiTi",serif;color:#f6dfac;margin:7px 0 12px}
+.sr-detail-info p {white-space:pre-line;font:16px/1.7 "STSong","SimSun",serif;margin:8px 0 16px}
+.sr-detail [hidden] {display:none!important}
+@media(max-width:720px) {
+  body .spring-room.page {padding:9px 11px 12px!important}
+  .sr-main {gap:7px}
+  .sr-tabs {padding-right:3px}
+  .spring-room .sr-tab {width:46%}
+  .sr-cabinet {padding:10px}
+  .sr-head h1 {font-size:22px}.sr-detail-info p {font-size:14px}
+  .sr-items {--columns:4;--cell-gap:7px}
+  .sr-inventory-item .sr-mark,.sr-item-owner {font-size:9px}
+}
+@media(max-width:580px) and (orientation:portrait) {
+  #page-residence .sr-main {display:grid;grid-template-columns:1fr;grid-template-rows:minmax(185px,.94fr) minmax(185px,1fr)}
+  .sr-portrait-stage {overflow:hidden}
+  .sr-full-portrait {height:165%;bottom:-60%;left:44%}
+  .sr-nameplate {left:auto;right:0;bottom:10px;min-width:0;max-width:51%;padding:8px}
+  .sr-nameplate h2 {font-size:26px}
+  .sr-nameplate p {font-size:12px}
+  .sr-collection {margin:0;padding:0}
+  .sr-roster-grid {max-width:360px;margin:auto;gap:7px}
+  .sr-roster-item {max-height:calc((100dvh - 143px)/4.6);overflow:hidden!important}
+  .sr-cabinet {padding:11px;overflow:auto}
+  .sr-roster-foot {position:static;text-align:right;margin-top:5px;font-size:12px}
+  .sr-tabs {justify-content:flex-start;gap:0}
+  .spring-room .sr-tab {width:90px;height:32px}
+  .spring-room[data-mode=outfit] .sr-roster-grid {height:min(20vh,175px);max-width:none}
+  .spring-room[data-mode=outfit] .sr-nameplate {margin-top:7vh;padding:3px 7px}
+  .spring-room[data-mode=outfit] .sr-nameplate h2 {font-size:21px}
+  .spring-room[data-mode=outfit] .sr-nameplate .sr-gold {min-height:32px;margin-top:0}
+  .sr-cycle {margin-top:-11vh}
+  #page-warehouse .sr-main {grid-template-columns:66px minmax(0,1fr);gap:5px}
+  .sr-categories {padding-top:7px;gap:6px}
+  .spring-room .sr-category {font-size:15px;min-height:45px}
+  .sr-inventory-bar {font-size:12px;margin:0 0 9px}.sr-inventory-bar select {min-width:75px;padding:4px}
+  .sr-items {--columns:3;--cell-gap:6px}
+  .sr-items .sr-item-name {font-size:11px}
+  .sr-detail[open] {grid-template-columns:minmax(0,1fr);justify-items:center}
+  .sr-detail>img {max-height:34dvh}
+  .sr-detail-info {width:100%}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  body .spring-room.page {padding:5px 5vw 10px!important}
+  .sr-head {height:37px}
+  .sr-collection {margin-top:-28px}
+  .sr-roster-grid {gap:6px}
+  .sr-roster-item {max-height:27vh}
+  .spring-room .sr-tab {height:30px}
+  .sr-categories {gap:4px;padding-top:4px}
+  .spring-room .sr-category {min-height:32px;font-size:16px}
+  .sr-portrait-stage .sr-nameplate {bottom:2px;padding:3px 10px}
+  .sr-nameplate h2 {font-size:23px}.sr-nameplate p {font-size:11px}
+  .spring-room .sr-gold {font-size:12px;padding:6px 12px}
+}
+.spring-room .sr-full-portrait[data-cut="hall"],
+.spring-room .sr-full-portrait[data-cut="spring"] {clip-path:none}
+.spring-room .sr-full-portrait[data-cut="hall"] {
+  left:51%;bottom:-2%;height:94%;width:149%;object-fit:cover;object-position:37% bottom;
+}
+.spring-room .sr-full-portrait[data-cut="spring"] {
+  height:106%;bottom:-3%;width:114%;object-fit:contain;object-position:50% 100%;
+}
+.spring-room[data-collection="服饰"] .sr-roster-item img {object-fit:cover;object-position:40% 10%}
+.sr-inventory-item[data-type="服饰"] img {object-position:40% 7%}
+.sr-detail[data-type="服饰"]>img {object-fit:contain}
+@media(max-width:580px) and (orientation:portrait) {
+  .spring-room .sr-full-portrait[data-cut="hall"] {width:116%;height:106%;left:50%;bottom:-5%}
+  .spring-room .sr-full-portrait[data-cut="spring"] {height:155%;bottom:-53%;width:100%;left:43%}
+}

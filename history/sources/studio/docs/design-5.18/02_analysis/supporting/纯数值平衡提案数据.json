@@ -1,0 +1,7819 @@
+{
+  "source": {
+    "gameDataSha256": "1a4649d9abd32fc7797ff85c7fdcbeacc12d909df8efa64b29fcb3d8bdeef043",
+    "engineSha256": "4521c0ec64589e2fa9efefdd75b8039da183c87f3d0430f360e4f3117badc367",
+    "appSha256": "ad78eb7e73671b7fc58ca0b7516ffd978f38cf801320ae61303b4fa0a45d7a55",
+    "readmeSha256": "8db50d26417ce5a3748e4cd0dabc23239a5153de0c48985c4f9ffff5421e8d38",
+    "tests": [
+      "data-parity.test.mjs",
+      "guidance.test.mjs",
+      "rules-parity.test.mjs",
+      "run-all.mjs",
+      "source-parity.test.mjs",
+      "test-helpers.mjs"
+    ]
+  },
+  "constraints": {
+    "allowed": "仅修改已有数值；不增删字段、机制、操作、标签、颜色、诗句或结算顺序。",
+    "unchangedMechanismLocks": [
+      "CHAIN_CAP=4",
+      "八类卡牌type不变",
+      "整诗4句同回合判定不变",
+      "seek/mend/draw结算顺序不变",
+      "共鸣前置完成判定不变",
+      "每诗绝技每局一次不变",
+      "六诗人被动触发条件不变"
+    ]
+  },
+  "systemNumberChanges": [
+    {
+      "file": "game-data.js",
+      "path": "ARMOR_CAP",
+      "old": 15,
+      "next": 12,
+      "reason": "压缩一次整诗叠满15甲后的无交互拖局；仍保留约两张护甲4的缓冲。"
+    },
+    {
+      "file": "engine.js",
+      "path": "MIN_POEMS",
+      "old": 2,
+      "next": 4,
+      "reason": "产品构筑下限为16张；消除2/3首高密度成诗套利。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "POEM47_RULES.rules.minPoems",
+      "old": 2,
+      "next": 4,
+      "reason": "只读规则出口与实际MIN_POEMS一致，避免外部验收工具读到旧下限。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "HERO_POINTS",
+      "old": 3,
+      "next": 1,
+      "reason": "禁止起手、回抽、手上限三项同时叠高压缩R1–R2。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "STAT_META.initHand.max",
+      "old": 7,
+      "next": 5,
+      "reason": "4首快形态加点后最多5起手，避免16张牌库在R2过早完成整诗。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "STAT_META.drawPerTurn.max",
+      "old": 4,
+      "next": 2,
+      "reason": "标准模式不再存在3/4回抽。"
+    },
+    {
+      "file": "game-data.js",
+      "path": "STAT_META.maxPoems.min",
+      "old": 2,
+      "next": 4,
+      "reason": "元数据下限与16张产品构筑一致；不改变选诗流程。"
+    },
+    {
+      "file": "engine.js",
+      "path": "高适被动追加破军 value",
+      "old": 2,
+      "next": 1,
+      "reason": "保留触发条件和机制，仅将每次普通攻击链的无视护甲收益减半。"
+    }
+  ],
+  "heroNumberChanges": [
+    {
+      "poet": "李白",
+      "hero": "青莲剑侠",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "李白",
+      "hero": "翰林谪仙",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "李白",
+      "hero": "青莲剑侠",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "李白",
+      "hero": "捉月狂客",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "李白",
+      "hero": "青莲剑侠",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "李白",
+      "hero": "翰林谪仙",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "杜甫",
+      "hero": "裘马少年",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "杜甫",
+      "hero": "困守长安",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "杜甫",
+      "hero": "裘马少年",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "杜甫",
+      "hero": "草堂诗圣",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "杜甫",
+      "hero": "裘马少年",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "杜甫",
+      "hero": "困守长安",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "王维",
+      "hero": "少年及第",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "王维",
+      "hero": "亦官亦隐",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "王维",
+      "hero": "少年及第",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "王维",
+      "hero": "辋川居士",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "王维",
+      "hero": "少年及第",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "王维",
+      "hero": "亦官亦隐",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "白居易",
+      "hero": "长安居易",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "白居易",
+      "hero": "江州司马",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "白居易",
+      "hero": "长安居易",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "白居易",
+      "hero": "醉吟先生",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "白居易",
+      "hero": "长安居易",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "白居易",
+      "hero": "江州司马",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "贾岛",
+      "hero": "云房无本",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "贾岛",
+      "hero": "推敲行者",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "贾岛",
+      "hero": "云房无本",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "贾岛",
+      "hero": "长江主簿",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "贾岛",
+      "hero": "云房无本",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "贾岛",
+      "hero": "推敲行者",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    },
+    {
+      "poet": "高适",
+      "hero": "梁宋浪游",
+      "path": "base.initHand",
+      "old": 6,
+      "next": 5
+    },
+    {
+      "poet": "高适",
+      "hero": "蓟门从军",
+      "path": "base.initHand",
+      "old": 5,
+      "next": 4
+    },
+    {
+      "poet": "高适",
+      "hero": "梁宋浪游",
+      "path": "base.drawPerTurn",
+      "old": 3,
+      "next": 2
+    },
+    {
+      "poet": "高适",
+      "hero": "渤海县侯",
+      "path": "base.drawPerTurn",
+      "old": 1,
+      "next": 2
+    },
+    {
+      "poet": "高适",
+      "hero": "梁宋浪游",
+      "path": "base.maxPoems",
+      "old": 3,
+      "next": 4
+    },
+    {
+      "poet": "高适",
+      "hero": "蓟门从军",
+      "path": "base.handCap",
+      "old": 7,
+      "next": 8
+    }
+  ],
+  "diffVerification": {
+    "passed": true,
+    "baselineShapeSha256": "782ca402323230bf00dc6350b2d507ab0cf9cf0435e0edada1d0447b122b487c",
+    "proposalShapeSha256": "782ca402323230bf00dc6350b2d507ab0cf9cf0435e0edada1d0447b122b487c",
+    "structuralChanges": 0,
+    "illegalNumberChanges": 0,
+    "poolNumberChanges": [
+      {
+        "path": "[0].heroes[0].base.drawPerTurn",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[0].heroes[0].base.initHand",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[0].heroes[0].base.maxPoems",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[0].heroes[1].base.handCap",
+        "old": 7,
+        "next": 8
+      },
+      {
+        "path": "[0].heroes[1].base.initHand",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[0].heroes[2].base.drawPerTurn",
+        "old": 1,
+        "next": 2
+      },
+      {
+        "path": "[0].poems[0].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[0].poems[1].full.ops[0].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[0].poems[2].full.ops[1].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[0].poems[3].full.ops[0].value",
+        "old": 7,
+        "next": 5
+      },
+      {
+        "path": "[0].poems[3].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[0].poems[5].full.ops[0].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[0].poems[5].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[0].poems[6].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[0].poems[6].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[0].poems[7].cards[2].value",
+        "old": 1,
+        "next": 2
+      },
+      {
+        "path": "[0].poems[7].full.ops[0].value",
+        "old": 3,
+        "next": 5
+      },
+      {
+        "path": "[0].poems[7].full.ops[1].value",
+        "old": 2,
+        "next": 3
+      },
+      {
+        "path": "[0].poems[8].cards[0].value",
+        "old": 1,
+        "next": 2
+      },
+      {
+        "path": "[0].poems[8].full.ops[0].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[0].poems[8].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[0].poems[8].full.resonanceOps[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[0].poems[11].full.ops[0].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[0].poems[11].full.ops[2].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[1].heroes[0].base.drawPerTurn",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[1].heroes[0].base.initHand",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[1].heroes[0].base.maxPoems",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[1].heroes[1].base.handCap",
+        "old": 7,
+        "next": 8
+      },
+      {
+        "path": "[1].heroes[1].base.initHand",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[1].heroes[2].base.drawPerTurn",
+        "old": 1,
+        "next": 2
+      },
+      {
+        "path": "[1].poems[0].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[1].poems[0].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[1].poems[0].full.resonanceOps[0].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[1].poems[1].full.ops[0].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[1].poems[1].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[1].poems[2].full.ops[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[1].poems[2].full.ops[2].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[1].poems[3].full.ops[0].value",
+        "old": 8,
+        "next": 6
+      },
+      {
+        "path": "[1].poems[4].full.ops[0].value",
+        "old": 4,
+        "next": 5
+      },
+      {
+        "path": "[1].poems[5].full.ops[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[1].poems[6].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[1].poems[6].full.ops[2].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[1].poems[7].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[1].poems[7].full.ops[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[1].poems[8].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[1].poems[8].full.resonanceOps[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[1].poems[9].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[1].poems[9].full.resonanceOps[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[1].poems[11].full.ops[0].value",
+        "old": 7,
+        "next": 5
+      },
+      {
+        "path": "[1].poems[11].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[1].poems[11].full.resonanceOps[0].value",
+        "old": 6,
+        "next": 3
+      },
+      {
+        "path": "[2].heroes[0].base.drawPerTurn",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[2].heroes[0].base.initHand",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[2].heroes[0].base.maxPoems",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[2].heroes[1].base.handCap",
+        "old": 7,
+        "next": 8
+      },
+      {
+        "path": "[2].heroes[1].base.initHand",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[2].heroes[2].base.drawPerTurn",
+        "old": 1,
+        "next": 2
+      },
+      {
+        "path": "[2].poems[0].cards[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[2].poems[0].cards[2].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[2].poems[0].full.ops[0].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[2].poems[0].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[2].poems[0].full.ops[2].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[2].poems[1].cards[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[2].poems[1].full.ops[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[2].poems[1].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[2].poems[1].full.ops[2].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[2].poems[2].full.ops[0].value",
+        "old": 7,
+        "next": 6
+      },
+      {
+        "path": "[2].poems[3].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[2].poems[3].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[2].poems[3].full.ops[2].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[2].poems[4].full.ops[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[2].poems[4].full.resonanceOps[0].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[2].poems[4].full.resonanceOps[1].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[2].poems[5].full.ops[0].value",
+        "old": 5,
+        "next": 6
+      },
+      {
+        "path": "[2].poems[6].cards[2].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[2].poems[6].full.ops[0].value",
+        "old": 6,
+        "next": 4
+      },
+      {
+        "path": "[2].poems[6].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[2].poems[6].full.ops[2].value",
+        "old": 6,
+        "next": 3
+      },
+      {
+        "path": "[2].poems[7].cards[2].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[2].poems[7].full.ops[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[2].poems[8].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[2].poems[8].full.ops[1].value",
+        "old": 5,
+        "next": 3
+      },
+      {
+        "path": "[2].poems[9].cards[0].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[2].poems[9].cards[1].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[2].poems[9].full.ops[0].value",
+        "old": 7,
+        "next": 5
+      },
+      {
+        "path": "[2].poems[9].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[2].poems[10].full.ops[0].value",
+        "old": 7,
+        "next": 5
+      },
+      {
+        "path": "[2].poems[11].full.ops[0].value",
+        "old": 6,
+        "next": 4
+      },
+      {
+        "path": "[2].poems[11].full.ops[1].value",
+        "old": 7,
+        "next": 5
+      },
+      {
+        "path": "[3].heroes[0].base.drawPerTurn",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[3].heroes[0].base.initHand",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[3].heroes[0].base.maxPoems",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[3].heroes[1].base.handCap",
+        "old": 7,
+        "next": 8
+      },
+      {
+        "path": "[3].heroes[1].base.initHand",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[3].heroes[2].base.drawPerTurn",
+        "old": 1,
+        "next": 2
+      },
+      {
+        "path": "[3].poems[0].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[0].full.ops[2].value",
+        "old": 7,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[1].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[1].full.ops[2].value",
+        "old": 3,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[2].full.ops[0].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[3].poems[4].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[4].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[5].full.ops[0].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[3].poems[6].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[6].full.ops[2].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[3].poems[7].full.ops[0].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[3].poems[8].full.ops[0].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[3].poems[8].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[8].full.resonanceOps[0].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[3].poems[9].full.ops[0].value",
+        "old": 4,
+        "next": 5
+      },
+      {
+        "path": "[3].poems[9].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[3].poems[10].cards[3].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[3].poems[10].full.ops[0].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[3].poems[11].full.ops[0].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[4].heroes[0].base.drawPerTurn",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[4].heroes[0].base.initHand",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].heroes[0].base.maxPoems",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[4].heroes[1].base.handCap",
+        "old": 7,
+        "next": 8
+      },
+      {
+        "path": "[4].heroes[1].base.initHand",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[4].heroes[2].base.drawPerTurn",
+        "old": 1,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[0].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[0].full.ops[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[1].cards[3].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[4].poems[1].full.ops[0].value",
+        "old": 9,
+        "next": 7
+      },
+      {
+        "path": "[4].poems[1].full.ops[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[1].full.resonanceOps[0].value",
+        "old": 4,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[2].full.ops[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[2].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[2].full.ops[2].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[4].poems[3].full.ops[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[3].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[4].full.ops[0].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[4].poems[4].full.ops[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[4].full.resonanceOps[0].value",
+        "old": 2,
+        "next": 1
+      },
+      {
+        "path": "[4].poems[5].cards[1].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[5].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[5].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[5].full.ops[2].value",
+        "old": 4,
+        "next": 3
+      },
+      {
+        "path": "[4].poems[6].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[7].full.ops[2].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[8].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[8].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[8].full.ops[2].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[4].poems[9].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[9].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[9].full.resonanceOps[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[4].poems[10].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[10].full.ops[2].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[4].poems[11].full.ops[0].value",
+        "old": 7,
+        "next": 5
+      },
+      {
+        "path": "[4].poems[11].full.resonanceOps[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[5].heroes[0].base.drawPerTurn",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[5].heroes[0].base.initHand",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[5].heroes[0].base.maxPoems",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[5].heroes[1].base.handCap",
+        "old": 7,
+        "next": 8
+      },
+      {
+        "path": "[5].heroes[1].base.initHand",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[5].heroes[2].base.drawPerTurn",
+        "old": 1,
+        "next": 2
+      },
+      {
+        "path": "[5].poems[0].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[5].poems[1].full.ops[1].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[5].poems[1].full.resonanceOps[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[5].poems[2].full.ops[0].value",
+        "old": 7,
+        "next": 5
+      },
+      {
+        "path": "[5].poems[2].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[5].poems[3].full.ops[0].value",
+        "old": 3,
+        "next": 4
+      },
+      {
+        "path": "[5].poems[4].full.resonanceOps[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[5].poems[5].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[5].poems[5].full.ops[2].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[5].poems[6].full.ops[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[5].poems[7].full.ops[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[5].poems[7].full.resonanceOps[0].value",
+        "old": 3,
+        "next": 2
+      },
+      {
+        "path": "[5].poems[8].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[5].poems[8].full.ops[2].value",
+        "old": 5,
+        "next": 4
+      },
+      {
+        "path": "[5].poems[10].full.ops[0].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[5].poems[10].full.ops[1].value",
+        "old": 6,
+        "next": 5
+      },
+      {
+        "path": "[5].poems[11].full.resonanceOps[0].value",
+        "old": 2,
+        "next": 1
+      }
+    ],
+    "allowedPoolNumberPath": "/^(?:\\[\\d+\\]\\.heroes\\[\\d+\\]\\.base\\.(?:initHand|drawPerTurn|maxPoems|handCap)|\\[\\d+\\]\\.poems\\[\\d+\\]\\.(?:cards\\[\\d+\\]\\.value|full\\.ops\\[\\d+\\]\\.value|full\\.resonanceOps\\[\\d+\\]\\.value))$/",
+    "sourceConstantChecks": [
+      {
+        "file": "game-data.js",
+        "path": "ARMOR_CAP",
+        "baselineNeedle": "const ARMOR_CAP = 15",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "engine.js",
+        "path": "MIN_POEMS",
+        "baselineNeedle": "const MIN_POEMS = 2",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "POEM47_RULES.rules.minPoems",
+        "baselineNeedle": "minPoems:2, maxPoems:4, lightArmorPerMissingPoem:4",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "HERO_POINTS",
+        "baselineNeedle": "const HERO_POINTS = 3",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.initHand.max",
+        "baselineNeedle": "min:3, max:7",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.drawPerTurn.max",
+        "baselineNeedle": "min:1, max:4",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "game-data.js",
+        "path": "STAT_META.maxPoems.min",
+        "baselineNeedle": "min:2, max:4",
+        "occurrences": 1,
+        "found": true
+      },
+      {
+        "file": "engine.js",
+        "path": "高适被动追加破军 value",
+        "baselineNeedle": "{type:'pierce',value:2}",
+        "occurrences": 1,
+        "found": true
+      }
+    ]
+  },
+  "oldByPoet": [
+    {
+      "poet": "李白",
+      "avgEventAP": 15.39,
+      "avgEventAPWithRes": 16.96,
+      "avgDirect": 7.08,
+      "maxEventAP": 18.4,
+      "minEventAP": 11.45,
+      "avgFullShare": 0.5391
+    },
+    {
+      "poet": "杜甫",
+      "avgEventAP": 16.38,
+      "avgEventAPWithRes": 17.91,
+      "avgDirect": 5.5,
+      "maxEventAP": 21.3,
+      "minEventAP": 12.85,
+      "avgFullShare": 0.5445
+    },
+    {
+      "poet": "王维",
+      "avgEventAP": 19.76,
+      "avgEventAPWithRes": 21.26,
+      "avgDirect": 8.42,
+      "maxEventAP": 25.1,
+      "minEventAP": 14.05,
+      "avgFullShare": 0.6079
+    },
+    {
+      "poet": "白居易",
+      "avgEventAP": 16.6,
+      "avgEventAPWithRes": 17.52,
+      "avgDirect": 7.75,
+      "maxEventAP": 21.45,
+      "minEventAP": 12.4,
+      "avgFullShare": 0.5281
+    },
+    {
+      "poet": "贾岛",
+      "avgEventAP": 17.67,
+      "avgEventAPWithRes": 18.92,
+      "avgDirect": 6.17,
+      "maxEventAP": 21.95,
+      "minEventAP": 14.95,
+      "avgFullShare": 0.5657
+    },
+    {
+      "poet": "高适",
+      "avgEventAP": 16.7,
+      "avgEventAPWithRes": 18.08,
+      "avgDirect": 7.08,
+      "maxEventAP": 20.05,
+      "minEventAP": 12.75,
+      "avgFullShare": 0.5386
+    }
+  ],
+  "newByPoet": [
+    {
+      "poet": "李白",
+      "avgEventAP": 15.69,
+      "avgEventAPWithRes": 17.18,
+      "avgDirect": 7.83,
+      "maxEventAP": 17,
+      "minEventAP": 13.25,
+      "avgFullShare": 0.5392
+    },
+    {
+      "poet": "杜甫",
+      "avgEventAP": 15.42,
+      "avgEventAPWithRes": 16.58,
+      "avgDirect": 5.25,
+      "maxEventAP": 16.7,
+      "minEventAP": 12.85,
+      "avgFullShare": 0.5171
+    },
+    {
+      "poet": "王维",
+      "avgEventAP": 17.28,
+      "avgEventAPWithRes": 18.59,
+      "avgDirect": 7.17,
+      "maxEventAP": 19.55,
+      "minEventAP": 15.05,
+      "avgFullShare": 0.5831
+    },
+    {
+      "poet": "白居易",
+      "avgEventAP": 15.08,
+      "avgEventAPWithRes": 15.91,
+      "avgDirect": 6.83,
+      "maxEventAP": 18.4,
+      "minEventAP": 12.4,
+      "avgFullShare": 0.4873
+    },
+    {
+      "poet": "贾岛",
+      "avgEventAP": 16.1,
+      "avgEventAPWithRes": 16.97,
+      "avgDirect": 5.58,
+      "maxEventAP": 18.45,
+      "minEventAP": 14.5,
+      "avgFullShare": 0.5345
+    },
+    {
+      "poet": "高适",
+      "avgEventAP": 15.14,
+      "avgEventAPWithRes": 16.19,
+      "avgDirect": 6.33,
+      "maxEventAP": 18.1,
+      "minEventAP": 12.75,
+      "avgFullShare": 0.4925
+    }
+  ],
+  "visibility": {
+    "current2PoemFast": [
+      {
+        "round": 1,
+        "visible": 6,
+        "probability": 0.4286
+      },
+      {
+        "round": 2,
+        "visible": 8,
+        "probability": 1
+      },
+      {
+        "round": 3,
+        "visible": 8,
+        "probability": 1
+      },
+      {
+        "round": 4,
+        "visible": 8,
+        "probability": 1
+      },
+      {
+        "round": 5,
+        "visible": 8,
+        "probability": 1
+      },
+      {
+        "round": 6,
+        "visible": 8,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 8,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 8,
+        "probability": 1
+      }
+    ],
+    "current3PoemFast": [
+      {
+        "round": 1,
+        "visible": 6,
+        "probability": 0.0909
+      },
+      {
+        "round": 2,
+        "visible": 9,
+        "probability": 0.7091
+      },
+      {
+        "round": 3,
+        "visible": 12,
+        "probability": 1
+      },
+      {
+        "round": 4,
+        "visible": 12,
+        "probability": 1
+      },
+      {
+        "round": 5,
+        "visible": 12,
+        "probability": 1
+      },
+      {
+        "round": 6,
+        "visible": 12,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 12,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 12,
+        "probability": 1
+      }
+    ],
+    "current4PoemMid": [
+      {
+        "round": 1,
+        "visible": 5,
+        "probability": 0.011
+      },
+      {
+        "round": 2,
+        "visible": 7,
+        "probability": 0.0769
+      },
+      {
+        "round": 3,
+        "visible": 9,
+        "probability": 0.2727
+      },
+      {
+        "round": 4,
+        "visible": 11,
+        "probability": 0.6484
+      },
+      {
+        "round": 5,
+        "visible": 13,
+        "probability": 1
+      },
+      {
+        "round": 6,
+        "visible": 15,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 16,
+        "probability": 1
+      }
+    ],
+    "rejected12PoemMid": [
+      {
+        "round": 1,
+        "visible": 4,
+        "probability": 0.0061
+      },
+      {
+        "round": 2,
+        "visible": 6,
+        "probability": 0.0909
+      },
+      {
+        "round": 3,
+        "visible": 8,
+        "probability": 0.4182
+      },
+      {
+        "round": 4,
+        "visible": 10,
+        "probability": 1
+      },
+      {
+        "round": 5,
+        "visible": 12,
+        "probability": 1
+      },
+      {
+        "round": 6,
+        "visible": 12,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 12,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 12,
+        "probability": 1
+      }
+    ],
+    "retainOriginal4Fast": [
+      {
+        "round": 1,
+        "visible": 6,
+        "probability": 0.033
+      },
+      {
+        "round": 2,
+        "visible": 9,
+        "probability": 0.2727
+      },
+      {
+        "round": 3,
+        "visible": 12,
+        "probability": 0.8593
+      },
+      {
+        "round": 4,
+        "visible": 15,
+        "probability": 1
+      },
+      {
+        "round": 5,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 6,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 16,
+        "probability": 1
+      }
+    ],
+    "retainOriginal5Mid": [
+      {
+        "round": 1,
+        "visible": 5,
+        "probability": 0.0052
+      },
+      {
+        "round": 2,
+        "visible": 7,
+        "probability": 0.0361
+      },
+      {
+        "round": 3,
+        "visible": 9,
+        "probability": 0.1293
+      },
+      {
+        "round": 4,
+        "visible": 11,
+        "probability": 0.3275
+      },
+      {
+        "round": 5,
+        "visible": 13,
+        "probability": 0.6367
+      },
+      {
+        "round": 6,
+        "visible": 15,
+        "probability": 0.934
+      },
+      {
+        "round": 7,
+        "visible": 17,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 19,
+        "probability": 1
+      }
+    ],
+    "retainOriginal6Slow": [
+      {
+        "round": 1,
+        "visible": 4,
+        "probability": 0.0006
+      },
+      {
+        "round": 2,
+        "visible": 5,
+        "probability": 0.0028
+      },
+      {
+        "round": 3,
+        "visible": 6,
+        "probability": 0.0085
+      },
+      {
+        "round": 4,
+        "visible": 7,
+        "probability": 0.0198
+      },
+      {
+        "round": 5,
+        "visible": 8,
+        "probability": 0.0395
+      },
+      {
+        "round": 6,
+        "visible": 9,
+        "probability": 0.071
+      },
+      {
+        "round": 7,
+        "visible": 10,
+        "probability": 0.1177
+      },
+      {
+        "round": 8,
+        "visible": 11,
+        "probability": 0.183
+      }
+    ],
+    "proposal4Fast": [
+      {
+        "round": 1,
+        "visible": 5,
+        "probability": 0.011
+      },
+      {
+        "round": 2,
+        "visible": 7,
+        "probability": 0.0769
+      },
+      {
+        "round": 3,
+        "visible": 9,
+        "probability": 0.2727
+      },
+      {
+        "round": 4,
+        "visible": 11,
+        "probability": 0.6484
+      },
+      {
+        "round": 5,
+        "visible": 13,
+        "probability": 1
+      },
+      {
+        "round": 6,
+        "visible": 15,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 16,
+        "probability": 1
+      }
+    ],
+    "analysis4FastDraw3": [
+      {
+        "round": 1,
+        "visible": 5,
+        "probability": 0.011
+      },
+      {
+        "round": 2,
+        "visible": 8,
+        "probability": 0.1534
+      },
+      {
+        "round": 3,
+        "visible": 11,
+        "probability": 0.6484
+      },
+      {
+        "round": 4,
+        "visible": 14,
+        "probability": 1
+      },
+      {
+        "round": 5,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 6,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 16,
+        "probability": 1
+      }
+    ],
+    "proposal4Mid": [
+      {
+        "round": 1,
+        "visible": 4,
+        "probability": 0.0022
+      },
+      {
+        "round": 2,
+        "visible": 6,
+        "probability": 0.033
+      },
+      {
+        "round": 3,
+        "visible": 8,
+        "probability": 0.1534
+      },
+      {
+        "round": 4,
+        "visible": 10,
+        "probability": 0.4406
+      },
+      {
+        "round": 5,
+        "visible": 12,
+        "probability": 0.8593
+      },
+      {
+        "round": 6,
+        "visible": 14,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 16,
+        "probability": 1
+      }
+    ],
+    "analysis4SlowDraw1": [
+      {
+        "round": 1,
+        "visible": 4,
+        "probability": 0.0022
+      },
+      {
+        "round": 2,
+        "visible": 5,
+        "probability": 0.011
+      },
+      {
+        "round": 3,
+        "visible": 6,
+        "probability": 0.033
+      },
+      {
+        "round": 4,
+        "visible": 7,
+        "probability": 0.0769
+      },
+      {
+        "round": 5,
+        "visible": 8,
+        "probability": 0.1534
+      },
+      {
+        "round": 6,
+        "visible": 9,
+        "probability": 0.2727
+      },
+      {
+        "round": 7,
+        "visible": 10,
+        "probability": 0.4406
+      },
+      {
+        "round": 8,
+        "visible": 11,
+        "probability": 0.6484
+      }
+    ],
+    "proposal4Slow": [
+      {
+        "round": 1,
+        "visible": 4,
+        "probability": 0.0022
+      },
+      {
+        "round": 2,
+        "visible": 6,
+        "probability": 0.033
+      },
+      {
+        "round": 3,
+        "visible": 8,
+        "probability": 0.1534
+      },
+      {
+        "round": 4,
+        "visible": 10,
+        "probability": 0.4406
+      },
+      {
+        "round": 5,
+        "visible": 12,
+        "probability": 0.8593
+      },
+      {
+        "round": 6,
+        "visible": 14,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 16,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 16,
+        "probability": 1
+      }
+    ],
+    "proposal5Mid": [
+      {
+        "round": 1,
+        "visible": 5,
+        "probability": 0.0052
+      },
+      {
+        "round": 2,
+        "visible": 7,
+        "probability": 0.0361
+      },
+      {
+        "round": 3,
+        "visible": 9,
+        "probability": 0.1293
+      },
+      {
+        "round": 4,
+        "visible": 11,
+        "probability": 0.3275
+      },
+      {
+        "round": 5,
+        "visible": 13,
+        "probability": 0.6367
+      },
+      {
+        "round": 6,
+        "visible": 15,
+        "probability": 0.934
+      },
+      {
+        "round": 7,
+        "visible": 17,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 19,
+        "probability": 1
+      }
+    ],
+    "proposal6Slow": [
+      {
+        "round": 1,
+        "visible": 4,
+        "probability": 0.0006
+      },
+      {
+        "round": 2,
+        "visible": 6,
+        "probability": 0.0085
+      },
+      {
+        "round": 3,
+        "visible": 8,
+        "probability": 0.0395
+      },
+      {
+        "round": 4,
+        "visible": 10,
+        "probability": 0.1177
+      },
+      {
+        "round": 5,
+        "visible": 12,
+        "probability": 0.2694
+      },
+      {
+        "round": 6,
+        "visible": 14,
+        "probability": 0.5046
+      },
+      {
+        "round": 7,
+        "visible": 16,
+        "probability": 0.7786
+      },
+      {
+        "round": 8,
+        "visible": 18,
+        "probability": 0.9696
+      }
+    ],
+    "proposal6SlowPlusInit": [
+      {
+        "round": 1,
+        "visible": 5,
+        "probability": 0.0028
+      },
+      {
+        "round": 2,
+        "visible": 7,
+        "probability": 0.0198
+      },
+      {
+        "round": 3,
+        "visible": 9,
+        "probability": 0.071
+      },
+      {
+        "round": 4,
+        "visible": 11,
+        "probability": 0.183
+      },
+      {
+        "round": 5,
+        "visible": 13,
+        "probability": 0.3776
+      },
+      {
+        "round": 6,
+        "visible": 15,
+        "probability": 0.6429
+      },
+      {
+        "round": 7,
+        "visible": 17,
+        "probability": 0.8935
+      },
+      {
+        "round": 8,
+        "visible": 19,
+        "probability": 1
+      }
+    ],
+    "analysis6SlowDraw3": [
+      {
+        "round": 1,
+        "visible": 4,
+        "probability": 0.0006
+      },
+      {
+        "round": 2,
+        "visible": 7,
+        "probability": 0.0198
+      },
+      {
+        "round": 3,
+        "visible": 10,
+        "probability": 0.1177
+      },
+      {
+        "round": 4,
+        "visible": 13,
+        "probability": 0.3776
+      },
+      {
+        "round": 5,
+        "visible": 16,
+        "probability": 0.7786
+      },
+      {
+        "round": 6,
+        "visible": 19,
+        "probability": 1
+      },
+      {
+        "round": 7,
+        "visible": 22,
+        "probability": 1
+      },
+      {
+        "round": 8,
+        "visible": 24,
+        "probability": 1
+      }
+    ]
+  },
+  "oldSummary": [
+    {
+      "poet": "李白",
+      "poem": "静夜思",
+      "cardTypes": "抽牌1、护甲4、寻句2、归卷3",
+      "fullTypes": "抽牌2、归卷6、护甲5",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 17.65,
+      "eventAPWithRes": 19.55,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6006
+    },
+    {
+      "poet": "李白",
+      "poem": "望庐山瀑布",
+      "cardTypes": "抽牌1、护甲4、攻击1、攻击2",
+      "fullTypes": "攻击3、破军2",
+      "resonanceTypes": "攻击3",
+      "eventAP": 13.9,
+      "eventAPWithRes": 16.9,
+      "rawAttack": 8,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 11,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.5396
+    },
+    {
+      "poet": "李白",
+      "poem": "早发白帝城",
+      "cardTypes": "抽牌1、攻击2、破军2、护甲4",
+      "fullTypes": "抽牌2、攻击3",
+      "resonanceTypes": "抽牌2、攻击2",
+      "eventAP": 14.1,
+      "eventAPWithRes": 17.3,
+      "rawAttack": 7,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.4397
+    },
+    {
+      "poet": "李白",
+      "poem": "赠汪伦",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "归卷7、护甲6、抽牌1",
+      "resonanceTypes": "—",
+      "eventAP": 18.4,
+      "eventAPWithRes": 18.4,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6168
+    },
+    {
+      "poet": "李白",
+      "poem": "黄鹤楼送孟浩然之广陵",
+      "cardTypes": "护甲4、抽牌2、破军2、归卷3",
+      "fullTypes": "破军3、抽牌2",
+      "resonanceTypes": "—",
+      "eventAP": 15.4,
+      "eventAPWithRes": 15.4,
+      "rawAttack": 2,
+      "rawPierce": 5,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.4513
+    },
+    {
+      "poet": "李白",
+      "poem": "望天门山",
+      "cardTypes": "攻击2、护甲4、抽牌1、攻击2",
+      "fullTypes": "攻击3、护甲6",
+      "resonanceTypes": "—",
+      "eventAP": 16.6,
+      "eventAPWithRes": 16.6,
+      "rawAttack": 9,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5542
+    },
+    {
+      "poet": "李白",
+      "poem": "独坐敬亭山",
+      "cardTypes": "破军1、抽牌1、寻句2、护甲4",
+      "fullTypes": "护甲6、归卷6",
+      "resonanceTypes": "—",
+      "eventAP": 16.45,
+      "eventAPWithRes": 16.45,
+      "rawAttack": 2,
+      "rawPierce": 1,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 1,
+      "fullShare": 0.614
+    },
+    {
+      "poet": "李白",
+      "poem": "客中行",
+      "cardTypes": "抽牌1、寻句2、攻击1、归卷3",
+      "fullTypes": "攻击3、抽牌2",
+      "resonanceTypes": "—",
+      "eventAP": 11.45,
+      "eventAPWithRes": 11.45,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5415
+    },
+    {
+      "poet": "李白",
+      "poem": "将进酒·节选",
+      "cardTypes": "攻击1、抽牌1、归卷3、攻击2",
+      "fullTypes": "攻击3、归卷5、抽牌1",
+      "resonanceTypes": "攻击3",
+      "eventAP": 14.4,
+      "eventAPWithRes": 17.4,
+      "rawAttack": 8,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 11,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6146
+    },
+    {
+      "poet": "李白",
+      "poem": "侠客行·节选",
+      "cardTypes": "势1、裂甲1、攻击1、破军1",
+      "fullTypes": "攻击2、破军2",
+      "resonanceTypes": "攻击2、破军1",
+      "eventAP": 13.25,
+      "eventAPWithRes": 16.5,
+      "rawAttack": 9,
+      "rawPierce": 3,
+      "rawShred": 1,
+      "rawAttackWithRes": 11,
+      "rawPierceWithRes": 4,
+      "fullShare": 0.4906
+    },
+    {
+      "poet": "李白",
+      "poem": "行路难·节选",
+      "cardTypes": "抽牌1、攻击2、护甲4、势1",
+      "fullTypes": "攻击4、抽牌2",
+      "resonanceTypes": "攻击2、抽牌1",
+      "eventAP": 16.6,
+      "eventAPWithRes": 19.2,
+      "rawAttack": 12,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 14,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4337
+    },
+    {
+      "poet": "李白",
+      "poem": "月下独酌·节选",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "攻击3、抽牌2、归卷5",
+      "resonanceTypes": "抽牌2、归卷1",
+      "eventAP": 16.5,
+      "eventAPWithRes": 18.35,
+      "rawAttack": 5,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5727
+    },
+    {
+      "poet": "杜甫",
+      "poem": "春望",
+      "cardTypes": "护甲4、归卷3、攻击2、归卷3",
+      "fullTypes": "护甲6、归卷5",
+      "resonanceTypes": "归卷2、护甲2",
+      "eventAP": 17.55,
+      "eventAPWithRes": 20.25,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5043
+    },
+    {
+      "poet": "杜甫",
+      "poem": "登高",
+      "cardTypes": "抽牌1、势1、护甲4、归卷3",
+      "fullTypes": "势2、归卷5",
+      "resonanceTypes": "—",
+      "eventAP": 21.3,
+      "eventAPWithRes": 21.3,
+      "rawAttack": 12,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 12,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.561
+    },
+    {
+      "poet": "杜甫",
+      "poem": "绝句",
+      "cardTypes": "抽牌1、抽牌1、护甲4、寻句2",
+      "fullTypes": "抽牌3、护甲5、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 15.4,
+      "eventAPWithRes": 15.4,
+      "rawAttack": 3,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6299
+    },
+    {
+      "poet": "杜甫",
+      "poem": "望岳",
+      "cardTypes": "护甲4、抽牌1、寻句2、护甲4",
+      "fullTypes": "护甲8、破军2",
+      "resonanceTypes": "—",
+      "eventAP": 18.1,
+      "eventAPWithRes": 18.1,
+      "rawAttack": 0,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.5635
+    },
+    {
+      "poet": "杜甫",
+      "poem": "春夜喜雨",
+      "cardTypes": "抽牌1、破军2、抽牌1、归卷3",
+      "fullTypes": "破军4、归卷5",
+      "resonanceTypes": "—",
+      "eventAP": 13.9,
+      "eventAPWithRes": 13.9,
+      "rawAttack": 0,
+      "rawPierce": 6,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 6,
+      "fullShare": 0.5935
+    },
+    {
+      "poet": "杜甫",
+      "poem": "闻官军收河南河北",
+      "cardTypes": "抽牌1、抽牌2、攻击2、势1",
+      "fullTypes": "攻击6、抽牌3",
+      "resonanceTypes": "攻击2、抽牌1",
+      "eventAP": 15.6,
+      "eventAPWithRes": 18.2,
+      "rawAttack": 12,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 14,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5
+    },
+    {
+      "poet": "杜甫",
+      "poem": "江南逢李龟年",
+      "cardTypes": "寻句2、寻句2、抽牌1、归卷3",
+      "fullTypes": "归卷6、抽牌2、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 14.05,
+      "eventAPWithRes": 14.05,
+      "rawAttack": 3,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5765
+    },
+    {
+      "poet": "杜甫",
+      "poem": "赠花卿",
+      "cardTypes": "抽牌1、破军2、攻击3、归卷3",
+      "fullTypes": "攻击6、破军3",
+      "resonanceTypes": "—",
+      "eventAP": 17.8,
+      "eventAPWithRes": 17.8,
+      "rawAttack": 9,
+      "rawPierce": 5,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.5478
+    },
+    {
+      "poet": "杜甫",
+      "poem": "蜀相",
+      "cardTypes": "寻句2、抽牌1、护甲4、攻击3",
+      "fullTypes": "攻击4、归卷6",
+      "resonanceTypes": "攻击3、归卷1",
+      "eventAP": 16.7,
+      "eventAPWithRes": 20.35,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 10,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.515
+    },
+    {
+      "poet": "杜甫",
+      "poem": "月夜忆舍弟",
+      "cardTypes": "破军1、归卷3、寻句2、归卷3",
+      "fullTypes": "归卷6、护甲5",
+      "resonanceTypes": "归卷3、抽牌1",
+      "eventAP": 14.95,
+      "eventAPWithRes": 17.5,
+      "rawAttack": 0,
+      "rawPierce": 1,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 1,
+      "fullShare": 0.5418
+    },
+    {
+      "poet": "杜甫",
+      "poem": "旅夜书怀",
+      "cardTypes": "抽牌1、势1、归卷3、抽牌1",
+      "fullTypes": "抽牌3、归卷6",
+      "resonanceTypes": "抽牌2、护甲2",
+      "eventAP": 12.85,
+      "eventAPWithRes": 15.45,
+      "rawAttack": 4,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4436
+    },
+    {
+      "poet": "杜甫",
+      "poem": "茅屋为秋风所破歌·节选",
+      "cardTypes": "护甲4、归卷3、抽牌1、护甲4",
+      "fullTypes": "护甲7、归卷5",
+      "resonanceTypes": "护甲6",
+      "eventAP": 18.4,
+      "eventAPWithRes": 22.6,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5571
+    },
+    {
+      "poet": "王维",
+      "poem": "鹿柴",
+      "cardTypes": "寻句2、归卷3、攻击3、护甲4",
+      "fullTypes": "抽牌2、攻击5、护甲5",
+      "resonanceTypes": "归卷2、抽牌2",
+      "eventAP": 21.45,
+      "eventAPWithRes": 23.95,
+      "rawAttack": 9,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5594
+    },
+    {
+      "poet": "王维",
+      "poem": "竹里馆",
+      "cardTypes": "护甲4、攻击3、寻句2、抽牌1",
+      "fullTypes": "抽牌3、护甲6、攻击5",
+      "resonanceTypes": "抽牌2、归卷1",
+      "eventAP": 21.4,
+      "eventAPWithRes": 23.25,
+      "rawAttack": 9,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6215
+    },
+    {
+      "poet": "王维",
+      "poem": "相思",
+      "cardTypes": "归卷3、抽牌1、寻句2、归卷3",
+      "fullTypes": "归卷7、攻击5",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 17.4,
+      "eventAPWithRes": 19.3,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6437
+    },
+    {
+      "poet": "王维",
+      "poem": "九月九日忆山东兄弟",
+      "cardTypes": "护甲4、抽牌1、寻句2、归卷3",
+      "fullTypes": "归卷6、护甲5、攻击4",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 20.8,
+      "eventAPWithRes": 22.7,
+      "rawAttack": 5,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6611
+    },
+    {
+      "poet": "王维",
+      "poem": "送元二使安西",
+      "cardTypes": "护甲4、抽牌1、攻击2、破军1",
+      "fullTypes": "攻击4、破军3",
+      "resonanceTypes": "攻击2、破军2",
+      "eventAP": 16.65,
+      "eventAPWithRes": 21.15,
+      "rawAttack": 7,
+      "rawPierce": 5,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 7,
+      "fullShare": 0.6006
+    },
+    {
+      "poet": "王维",
+      "poem": "鸟鸣涧",
+      "cardTypes": "归卷3、寻句2、攻击2、抽牌1",
+      "fullTypes": "攻击5、抽牌2",
+      "resonanceTypes": "攻击2、抽牌1",
+      "eventAP": 14.05,
+      "eventAPWithRes": 16.65,
+      "rawAttack": 8,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 10,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5552
+    },
+    {
+      "poet": "王维",
+      "poem": "山居秋暝",
+      "cardTypes": "护甲4、护甲4、攻击2、寻句2",
+      "fullTypes": "护甲6、归卷5、攻击6",
+      "resonanceTypes": "护甲3、抽牌1",
+      "eventAP": 25.1,
+      "eventAPWithRes": 27.8,
+      "rawAttack": 9,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6295
+    },
+    {
+      "poet": "王维",
+      "poem": "使至塞上",
+      "cardTypes": "抽牌1、破军1、破军4、破军2",
+      "fullTypes": "攻击3、破军3",
+      "resonanceTypes": "—",
+      "eventAP": 18.35,
+      "eventAPWithRes": 18.35,
+      "rawAttack": 4,
+      "rawPierce": 11,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 11,
+      "fullShare": 0.4905
+    },
+    {
+      "poet": "王维",
+      "poem": "杂诗·其二",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "护甲6、攻击5、归卷4",
+      "resonanceTypes": "—",
+      "eventAP": 21.2,
+      "eventAPWithRes": 21.2,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6675
+    },
+    {
+      "poet": "王维",
+      "poem": "山中送别",
+      "cardTypes": "护甲4、护甲4、归卷3、攻击2",
+      "fullTypes": "归卷7、护甲5、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 22.95,
+      "eventAPWithRes": 22.95,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5839
+    },
+    {
+      "poet": "王维",
+      "poem": "终南别业",
+      "cardTypes": "寻句2、抽牌1、归卷3、攻击2",
+      "fullTypes": "归卷7、抽牌2、攻击4",
+      "resonanceTypes": "—",
+      "eventAP": 18.25,
+      "eventAPWithRes": 18.25,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6575
+    },
+    {
+      "poet": "王维",
+      "poem": "辛夷坞",
+      "cardTypes": "抽牌1、攻击2、护甲4、归卷3",
+      "fullTypes": "攻击6、归卷7",
+      "resonanceTypes": "—",
+      "eventAP": 19.55,
+      "eventAPWithRes": 19.55,
+      "rawAttack": 9,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.624
+    },
+    {
+      "poet": "白居易",
+      "poem": "赋得古原草送别",
+      "cardTypes": "抽牌1、归卷3、护甲4、攻击2",
+      "fullTypes": "归卷6、抽牌2、护甲7",
+      "resonanceTypes": "归卷2",
+      "eventAP": 17.35,
+      "eventAPWithRes": 18.65,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5764
+    },
+    {
+      "poet": "白居易",
+      "poem": "大林寺桃花",
+      "cardTypes": "攻击2、抽牌2、寻句2、抽牌1",
+      "fullTypes": "抽牌2、归卷6、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 13.6,
+      "eventAPWithRes": 13.6,
+      "rawAttack": 5,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5956
+    },
+    {
+      "poet": "白居易",
+      "poem": "暮江吟",
+      "cardTypes": "攻击2、护甲4、抽牌1、破军4",
+      "fullTypes": "破军5、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 19.65,
+      "eventAPWithRes": 19.65,
+      "rawAttack": 5,
+      "rawPierce": 9,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 9,
+      "fullShare": 0.4707
+    },
+    {
+      "poet": "白居易",
+      "poem": "问刘十九",
+      "cardTypes": "抽牌1、护甲4、抽牌1、寻句2",
+      "fullTypes": "抽牌3、护甲7",
+      "resonanceTypes": "抽牌2",
+      "eventAP": 12.4,
+      "eventAPWithRes": 13.6,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5403
+    },
+    {
+      "poet": "白居易",
+      "poem": "夜雪",
+      "cardTypes": "护甲2、抽牌1、护甲4、攻击2",
+      "fullTypes": "攻击6、护甲6",
+      "resonanceTypes": "归卷2",
+      "eventAP": 17,
+      "eventAPWithRes": 18.3,
+      "rawAttack": 8,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 8,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6
+    },
+    {
+      "poet": "白居易",
+      "poem": "池上",
+      "cardTypes": "抽牌1、归卷3、破军3、抽牌1",
+      "fullTypes": "破军4、抽牌2、归卷4",
+      "resonanceTypes": "—",
+      "eventAP": 15.7,
+      "eventAPWithRes": 15.7,
+      "rawAttack": 0,
+      "rawPierce": 7,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 7,
+      "fullShare": 0.5605
+    },
+    {
+      "poet": "白居易",
+      "poem": "钱塘湖春行",
+      "cardTypes": "护甲4、抽牌2、寻句2、归卷3",
+      "fullTypes": "抽牌2、护甲6、归卷5",
+      "resonanceTypes": "抽牌2",
+      "eventAP": 16.3,
+      "eventAPWithRes": 17.5,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5307
+    },
+    {
+      "poet": "白居易",
+      "poem": "琵琶行·节选",
+      "cardTypes": "寻句2、势1、势1、抽牌1",
+      "fullTypes": "势2、抽牌2",
+      "resonanceTypes": "势1",
+      "eventAP": 19.5,
+      "eventAPWithRes": 23.5,
+      "rawAttack": 16,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 20,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4718
+    },
+    {
+      "poet": "白居易",
+      "poem": "长恨歌·节选",
+      "cardTypes": "攻击3、抽牌1、归卷3、势1",
+      "fullTypes": "势2、归卷6",
+      "resonanceTypes": "攻击2",
+      "eventAP": 21.45,
+      "eventAPWithRes": 23.45,
+      "rawAttack": 15,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 17,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5548
+    },
+    {
+      "poet": "白居易",
+      "poem": "忆江南·其一",
+      "cardTypes": "抽牌1、攻击2、归卷3、寻句2",
+      "fullTypes": "攻击4、归卷5、抽牌1",
+      "resonanceTypes": "—",
+      "eventAP": 14.1,
+      "eventAPWithRes": 14.1,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5567
+    },
+    {
+      "poet": "白居易",
+      "poem": "卖炭翁·节选",
+      "cardTypes": "裂甲2、抽牌1、护甲4、破军4",
+      "fullTypes": "破军4、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 17.4,
+      "eventAPWithRes": 17.4,
+      "rawAttack": 3,
+      "rawPierce": 8,
+      "rawShred": 2,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 8,
+      "fullShare": 0.4598
+    },
+    {
+      "poet": "白居易",
+      "poem": "花非花",
+      "cardTypes": "寻句2、破军3、抽牌1、破军2",
+      "fullTypes": "破军4、抽牌2",
+      "resonanceTypes": "—",
+      "eventAP": 14.75,
+      "eventAPWithRes": 14.75,
+      "rawAttack": 0,
+      "rawPierce": 9,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 9,
+      "fullShare": 0.4203
+    },
+    {
+      "poet": "贾岛",
+      "poem": "寻隐者不遇",
+      "cardTypes": "寻句2、抽牌1、护甲4、寻句2",
+      "fullTypes": "护甲6、抽牌3、攻击3",
+      "resonanceTypes": "抽牌2",
+      "eventAP": 15.8,
+      "eventAPWithRes": 17,
+      "rawAttack": 3,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5696
+    },
+    {
+      "poet": "贾岛",
+      "poem": "剑客",
+      "cardTypes": "寻句2、破军2、裂甲2、攻击4",
+      "fullTypes": "攻击9、破军3",
+      "resonanceTypes": "攻击4",
+      "eventAP": 21.95,
+      "eventAPWithRes": 25.95,
+      "rawAttack": 13,
+      "rawPierce": 5,
+      "rawShred": 2,
+      "rawAttackWithRes": 17,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.5809
+    },
+    {
+      "poet": "贾岛",
+      "poem": "题诗后",
+      "cardTypes": "寻句2、抽牌1、归卷3、护甲4",
+      "fullTypes": "抽牌3、归卷6、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 15.75,
+      "eventAPWithRes": 15.75,
+      "rawAttack": 3,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5524
+    },
+    {
+      "poet": "贾岛",
+      "poem": "题李凝幽居",
+      "cardTypes": "护甲4、寻句2、抽牌1、归卷3",
+      "fullTypes": "抽牌3、护甲6、破军3",
+      "resonanceTypes": "抽牌2",
+      "eventAP": 16.8,
+      "eventAPWithRes": 18,
+      "rawAttack": 0,
+      "rawPierce": 3,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 3,
+      "fullShare": 0.5804
+    },
+    {
+      "poet": "贾岛",
+      "poem": "忆江上吴处士",
+      "cardTypes": "抽牌1、攻击3、护甲4、寻句2",
+      "fullTypes": "攻击5、破军3、抽牌1",
+      "resonanceTypes": "破军2",
+      "eventAP": 17.45,
+      "eventAPWithRes": 19.95,
+      "rawAttack": 8,
+      "rawPierce": 3,
+      "rawShred": 0,
+      "rawAttackWithRes": 8,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.5358
+    },
+    {
+      "poet": "贾岛",
+      "poem": "暮过山村",
+      "cardTypes": "寻句2、攻击3、护甲4、归卷3",
+      "fullTypes": "归卷6、护甲6、攻击4",
+      "resonanceTypes": "—",
+      "eventAP": 21.55,
+      "eventAPWithRes": 21.55,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5615
+    },
+    {
+      "poet": "贾岛",
+      "poem": "宿山寺",
+      "cardTypes": "护甲4、破军2、抽牌1、寻句2",
+      "fullTypes": "破军3、护甲6",
+      "resonanceTypes": "护甲3",
+      "eventAP": 15.55,
+      "eventAPWithRes": 17.65,
+      "rawAttack": 0,
+      "rawPierce": 5,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.5113
+    },
+    {
+      "poet": "贾岛",
+      "poem": "送无可上人",
+      "cardTypes": "护甲4、抽牌1、寻句2、归卷3",
+      "fullTypes": "攻击3、护甲5、归卷6",
+      "resonanceTypes": "—",
+      "eventAP": 17.45,
+      "eventAPWithRes": 17.45,
+      "rawAttack": 3,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.596
+    },
+    {
+      "poet": "贾岛",
+      "poem": "病蝉",
+      "cardTypes": "抽牌1、攻击2、归卷3、护甲4",
+      "fullTypes": "攻击6、护甲6、归卷5",
+      "resonanceTypes": "—",
+      "eventAP": 20.8,
+      "eventAPWithRes": 20.8,
+      "rawAttack": 8,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 8,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6466
+    },
+    {
+      "poet": "贾岛",
+      "poem": "寄韩潮州愈",
+      "cardTypes": "归卷3、攻击2、护甲4、归卷3",
+      "fullTypes": "归卷6、护甲6、抽牌1",
+      "resonanceTypes": "归卷3",
+      "eventAP": 17.4,
+      "eventAPWithRes": 19.35,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5
+    },
+    {
+      "poet": "贾岛",
+      "poem": "三月晦日赠刘评事",
+      "cardTypes": "抽牌1、寻句2、攻击2、归卷3",
+      "fullTypes": "抽牌3、归卷6、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 14.95,
+      "eventAPWithRes": 14.95,
+      "rawAttack": 5,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5819
+    },
+    {
+      "poet": "贾岛",
+      "poem": "雪晴晚望",
+      "cardTypes": "寻句2、护甲4、攻击2、抽牌1",
+      "fullTypes": "护甲7、攻击4、抽牌1",
+      "resonanceTypes": "护甲3",
+      "eventAP": 16.6,
+      "eventAPWithRes": 18.7,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5723
+    },
+    {
+      "poet": "高适",
+      "poem": "别董大·其一",
+      "cardTypes": "护甲4、攻击2、寻句2、抽牌2",
+      "fullTypes": "攻击4、护甲5",
+      "resonanceTypes": "抽牌1、攻击2",
+      "eventAP": 17.7,
+      "eventAPWithRes": 20.3,
+      "rawAttack": 6,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 8,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.565
+    },
+    {
+      "poet": "高适",
+      "poem": "塞上听吹笛",
+      "cardTypes": "护甲4、抽牌1、寻句2、势1",
+      "fullTypes": "攻击3、护甲5、归卷3",
+      "resonanceTypes": "护甲3、抽牌1",
+      "eventAP": 20.05,
+      "eventAPWithRes": 22.75,
+      "rawAttack": 7,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.5461
+    },
+    {
+      "poet": "高适",
+      "poem": "除夜作",
+      "cardTypes": "护甲4、寻句2、归卷3、护甲4",
+      "fullTypes": "归卷7、护甲6",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 18,
+      "eventAPWithRes": 19.9,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4861
+    },
+    {
+      "poet": "高适",
+      "poem": "营州歌",
+      "cardTypes": "裂甲1、寻句2、抽牌2、攻击2",
+      "fullTypes": "攻击3、破军3",
+      "resonanceTypes": "—",
+      "eventAP": 14.65,
+      "eventAPWithRes": 14.65,
+      "rawAttack": 5,
+      "rawPierce": 5,
+      "rawShred": 1,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.6314
+    },
+    {
+      "poet": "高适",
+      "poem": "燕歌行·节选",
+      "cardTypes": "攻击1、破军2、攻击2、寻句2",
+      "fullTypes": "破军3、攻击3",
+      "resonanceTypes": "破军3",
+      "eventAP": 16.45,
+      "eventAPWithRes": 20.2,
+      "rawAttack": 6,
+      "rawPierce": 7,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 10,
+      "fullShare": 0.5623
+    },
+    {
+      "poet": "高适",
+      "poem": "送李少府贬峡中王少府贬长沙",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "抽牌2、归卷6、护甲5",
+      "resonanceTypes": "—",
+      "eventAP": 15.65,
+      "eventAPWithRes": 15.65,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5495
+    },
+    {
+      "poet": "高适",
+      "poem": "蓟中作·节选",
+      "cardTypes": "攻击2、护甲4、破军2、寻句2",
+      "fullTypes": "破军3、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 18.25,
+      "eventAPWithRes": 18.25,
+      "rawAttack": 5,
+      "rawPierce": 7,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 7,
+      "fullShare": 0.5068
+    },
+    {
+      "poet": "高适",
+      "poem": "塞下曲·节选",
+      "cardTypes": "攻击1、攻击2、寻句2、势1",
+      "fullTypes": "攻击3、破军2",
+      "resonanceTypes": "攻击3",
+      "eventAP": 16.7,
+      "eventAPWithRes": 19.7,
+      "rawAttack": 10,
+      "rawPierce": 4,
+      "rawShred": 0,
+      "rawAttackWithRes": 13,
+      "rawPierceWithRes": 4,
+      "fullShare": 0.479
+    },
+    {
+      "poet": "高适",
+      "poem": "金城北楼",
+      "cardTypes": "抽牌1、攻击2、归卷3、寻句2",
+      "fullTypes": "攻击3、归卷6、护甲5",
+      "resonanceTypes": "—",
+      "eventAP": 19.15,
+      "eventAPWithRes": 19.15,
+      "rawAttack": 5,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.6736
+    },
+    {
+      "poet": "高适",
+      "poem": "醉后赠张九旭",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "抽牌3、归卷6",
+      "resonanceTypes": "—",
+      "eventAP": 12.75,
+      "eventAPWithRes": 12.75,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4471
+    },
+    {
+      "poet": "高适",
+      "poem": "咏史",
+      "cardTypes": "护甲4、归卷3、抽牌1、护甲4",
+      "fullTypes": "护甲6、归卷6、抽牌1",
+      "resonanceTypes": "—",
+      "eventAP": 16.85,
+      "eventAPWithRes": 16.85,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5163
+    },
+    {
+      "poet": "高适",
+      "poem": "别董大·其二",
+      "cardTypes": "攻击2、破军2、攻击2、抽牌1",
+      "fullTypes": "攻击4、抽牌1",
+      "resonanceTypes": "攻击2、抽牌1",
+      "eventAP": 14.2,
+      "eventAPWithRes": 16.8,
+      "rawAttack": 8,
+      "rawPierce": 4,
+      "rawShred": 0,
+      "rawAttackWithRes": 10,
+      "rawPierceWithRes": 4,
+      "fullShare": 0.5
+    }
+  ],
+  "newSummary": [
+    {
+      "poet": "李白",
+      "poem": "静夜思",
+      "cardTypes": "抽牌1、护甲4、寻句2、归卷3",
+      "fullTypes": "抽牌2、归卷5、护甲5",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 17,
+      "eventAPWithRes": 18.9,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5853
+    },
+    {
+      "poet": "李白",
+      "poem": "望庐山瀑布",
+      "cardTypes": "抽牌1、护甲4、攻击1、攻击2",
+      "fullTypes": "攻击4、破军2",
+      "resonanceTypes": "攻击3",
+      "eventAP": 14.9,
+      "eventAPWithRes": 17.9,
+      "rawAttack": 9,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 12,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.5705
+    },
+    {
+      "poet": "李白",
+      "poem": "早发白帝城",
+      "cardTypes": "抽牌1、攻击2、破军2、护甲4",
+      "fullTypes": "抽牌2、攻击4",
+      "resonanceTypes": "抽牌2、攻击2",
+      "eventAP": 15.1,
+      "eventAPWithRes": 18.3,
+      "rawAttack": 8,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 10,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.4768
+    },
+    {
+      "poet": "李白",
+      "poem": "赠汪伦",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "归卷5、护甲5、抽牌1",
+      "resonanceTypes": "—",
+      "eventAP": 16.4,
+      "eventAPWithRes": 16.4,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5701
+    },
+    {
+      "poet": "李白",
+      "poem": "黄鹤楼送孟浩然之广陵",
+      "cardTypes": "护甲4、抽牌2、破军2、归卷3",
+      "fullTypes": "破军3、抽牌2",
+      "resonanceTypes": "—",
+      "eventAP": 15.4,
+      "eventAPWithRes": 15.4,
+      "rawAttack": 2,
+      "rawPierce": 5,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.4513
+    },
+    {
+      "poet": "李白",
+      "poem": "望天门山",
+      "cardTypes": "攻击2、护甲4、抽牌1、攻击2",
+      "fullTypes": "攻击4、护甲5",
+      "resonanceTypes": "—",
+      "eventAP": 16.9,
+      "eventAPWithRes": 16.9,
+      "rawAttack": 10,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 10,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5621
+    },
+    {
+      "poet": "李白",
+      "poem": "独坐敬亭山",
+      "cardTypes": "破军1、抽牌1、寻句2、护甲4",
+      "fullTypes": "护甲5、归卷5",
+      "resonanceTypes": "—",
+      "eventAP": 15.1,
+      "eventAPWithRes": 15.1,
+      "rawAttack": 2,
+      "rawPierce": 1,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 1,
+      "fullShare": 0.5795
+    },
+    {
+      "poet": "李白",
+      "poem": "客中行",
+      "cardTypes": "抽牌1、寻句2、攻击2、归卷3",
+      "fullTypes": "攻击5、抽牌3",
+      "resonanceTypes": "—",
+      "eventAP": 15.05,
+      "eventAPWithRes": 15.05,
+      "rawAttack": 9,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5847
+    },
+    {
+      "poet": "李白",
+      "poem": "将进酒·节选",
+      "cardTypes": "攻击2、抽牌1、归卷3、攻击2",
+      "fullTypes": "攻击4、归卷4、抽牌1",
+      "resonanceTypes": "攻击2",
+      "eventAP": 15.75,
+      "eventAPWithRes": 17.75,
+      "rawAttack": 10,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 12,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5841
+    },
+    {
+      "poet": "李白",
+      "poem": "侠客行·节选",
+      "cardTypes": "势1、裂甲1、攻击1、破军1",
+      "fullTypes": "攻击2、破军2",
+      "resonanceTypes": "攻击2、破军1",
+      "eventAP": 13.25,
+      "eventAPWithRes": 16.5,
+      "rawAttack": 9,
+      "rawPierce": 3,
+      "rawShred": 1,
+      "rawAttackWithRes": 11,
+      "rawPierceWithRes": 4,
+      "fullShare": 0.4906
+    },
+    {
+      "poet": "李白",
+      "poem": "行路难·节选",
+      "cardTypes": "抽牌1、攻击2、护甲4、势1",
+      "fullTypes": "攻击4、抽牌2",
+      "resonanceTypes": "攻击2、抽牌1",
+      "eventAP": 16.6,
+      "eventAPWithRes": 19.2,
+      "rawAttack": 12,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 14,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4337
+    },
+    {
+      "poet": "李白",
+      "poem": "月下独酌·节选",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "攻击4、抽牌2、归卷4",
+      "resonanceTypes": "抽牌2、归卷1",
+      "eventAP": 16.85,
+      "eventAPWithRes": 18.7,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5816
+    },
+    {
+      "poet": "杜甫",
+      "poem": "春望",
+      "cardTypes": "护甲4、归卷3、攻击2、归卷3",
+      "fullTypes": "护甲5、归卷4",
+      "resonanceTypes": "归卷1、护甲2",
+      "eventAP": 16.2,
+      "eventAPWithRes": 18.25,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.463
+    },
+    {
+      "poet": "杜甫",
+      "poem": "登高",
+      "cardTypes": "抽牌1、势1、护甲4、归卷3",
+      "fullTypes": "势1、归卷4",
+      "resonanceTypes": "—",
+      "eventAP": 16.65,
+      "eventAPWithRes": 16.65,
+      "rawAttack": 8,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 8,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4384
+    },
+    {
+      "poet": "杜甫",
+      "poem": "绝句",
+      "cardTypes": "抽牌1、抽牌1、护甲4、寻句2",
+      "fullTypes": "抽牌2、护甲5、攻击4",
+      "resonanceTypes": "—",
+      "eventAP": 15.8,
+      "eventAPWithRes": 15.8,
+      "rawAttack": 4,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6392
+    },
+    {
+      "poet": "杜甫",
+      "poem": "望岳",
+      "cardTypes": "护甲4、抽牌1、寻句2、护甲4",
+      "fullTypes": "护甲6、破军2",
+      "resonanceTypes": "—",
+      "eventAP": 16.7,
+      "eventAPWithRes": 16.7,
+      "rawAttack": 0,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 2,
+      "fullShare": 0.5269
+    },
+    {
+      "poet": "杜甫",
+      "poem": "春夜喜雨",
+      "cardTypes": "抽牌1、破军2、抽牌1、归卷3",
+      "fullTypes": "破军5、归卷5",
+      "resonanceTypes": "—",
+      "eventAP": 15.15,
+      "eventAPWithRes": 15.15,
+      "rawAttack": 0,
+      "rawPierce": 7,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 7,
+      "fullShare": 0.6271
+    },
+    {
+      "poet": "杜甫",
+      "poem": "闻官军收河南河北",
+      "cardTypes": "抽牌1、抽牌2、攻击2、势1",
+      "fullTypes": "攻击6、抽牌2",
+      "resonanceTypes": "攻击2、抽牌1",
+      "eventAP": 15,
+      "eventAPWithRes": 17.6,
+      "rawAttack": 12,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 14,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.48
+    },
+    {
+      "poet": "杜甫",
+      "poem": "江南逢李龟年",
+      "cardTypes": "寻句2、寻句2、抽牌1、归卷3",
+      "fullTypes": "归卷5、抽牌2、攻击4",
+      "resonanceTypes": "—",
+      "eventAP": 14.4,
+      "eventAPWithRes": 14.4,
+      "rawAttack": 4,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5868
+    },
+    {
+      "poet": "杜甫",
+      "poem": "赠花卿",
+      "cardTypes": "抽牌1、破军2、攻击3、归卷3",
+      "fullTypes": "攻击5、破军2",
+      "resonanceTypes": "—",
+      "eventAP": 15.55,
+      "eventAPWithRes": 15.55,
+      "rawAttack": 8,
+      "rawPierce": 4,
+      "rawShred": 0,
+      "rawAttackWithRes": 8,
+      "rawPierceWithRes": 4,
+      "fullShare": 0.4823
+    },
+    {
+      "poet": "杜甫",
+      "poem": "蜀相",
+      "cardTypes": "寻句2、抽牌1、护甲4、攻击3",
+      "fullTypes": "攻击4、归卷5",
+      "resonanceTypes": "攻击2、归卷1",
+      "eventAP": 16.05,
+      "eventAPWithRes": 18.7,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4953
+    },
+    {
+      "poet": "杜甫",
+      "poem": "月夜忆舍弟",
+      "cardTypes": "破军1、归卷3、寻句2、归卷3",
+      "fullTypes": "归卷5、护甲5",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 14.3,
+      "eventAPWithRes": 16.2,
+      "rawAttack": 0,
+      "rawPierce": 1,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 1,
+      "fullShare": 0.521
+    },
+    {
+      "poet": "杜甫",
+      "poem": "旅夜书怀",
+      "cardTypes": "抽牌1、势1、归卷3、抽牌1",
+      "fullTypes": "抽牌3、归卷6",
+      "resonanceTypes": "抽牌2、护甲2",
+      "eventAP": 12.85,
+      "eventAPWithRes": 15.45,
+      "rawAttack": 4,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4436
+    },
+    {
+      "poet": "杜甫",
+      "poem": "茅屋为秋风所破歌·节选",
+      "cardTypes": "护甲4、归卷3、抽牌1、护甲4",
+      "fullTypes": "护甲5、归卷4",
+      "resonanceTypes": "护甲3",
+      "eventAP": 16.35,
+      "eventAPWithRes": 18.45,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5015
+    },
+    {
+      "poet": "王维",
+      "poem": "鹿柴",
+      "cardTypes": "寻句2、归卷2、攻击2、护甲4",
+      "fullTypes": "抽牌1、攻击4、护甲4",
+      "resonanceTypes": "归卷2、抽牌2",
+      "eventAP": 17.5,
+      "eventAPWithRes": 20,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5543
+    },
+    {
+      "poet": "王维",
+      "poem": "竹里馆",
+      "cardTypes": "护甲4、攻击2、寻句2、抽牌1",
+      "fullTypes": "抽牌2、护甲5、攻击4",
+      "resonanceTypes": "抽牌2、归卷1",
+      "eventAP": 18.1,
+      "eventAPWithRes": 19.95,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6077
+    },
+    {
+      "poet": "王维",
+      "poem": "相思",
+      "cardTypes": "归卷3、抽牌1、寻句2、归卷3",
+      "fullTypes": "归卷6、攻击5",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 16.75,
+      "eventAPWithRes": 18.65,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6299
+    },
+    {
+      "poet": "王维",
+      "poem": "九月九日忆山东兄弟",
+      "cardTypes": "护甲4、抽牌1、寻句2、归卷3",
+      "fullTypes": "归卷5、护甲4、攻击3",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 18.45,
+      "eventAPWithRes": 20.35,
+      "rawAttack": 4,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6179
+    },
+    {
+      "poet": "王维",
+      "poem": "送元二使安西",
+      "cardTypes": "护甲4、抽牌1、攻击2、破军1",
+      "fullTypes": "攻击4、破军2",
+      "resonanceTypes": "攻击1、破军1",
+      "eventAP": 15.4,
+      "eventAPWithRes": 17.65,
+      "rawAttack": 7,
+      "rawPierce": 4,
+      "rawShred": 0,
+      "rawAttackWithRes": 8,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.5682
+    },
+    {
+      "poet": "王维",
+      "poem": "鸟鸣涧",
+      "cardTypes": "归卷3、寻句2、攻击2、抽牌1",
+      "fullTypes": "攻击6、抽牌2",
+      "resonanceTypes": "攻击2、抽牌1",
+      "eventAP": 15.05,
+      "eventAPWithRes": 17.65,
+      "rawAttack": 9,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 11,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5847
+    },
+    {
+      "poet": "王维",
+      "poem": "山居秋暝",
+      "cardTypes": "护甲4、护甲4、攻击1、寻句2",
+      "fullTypes": "护甲4、归卷4、攻击3",
+      "resonanceTypes": "护甲3、抽牌1",
+      "eventAP": 19.05,
+      "eventAPWithRes": 21.75,
+      "rawAttack": 5,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5643
+    },
+    {
+      "poet": "王维",
+      "poem": "使至塞上",
+      "cardTypes": "抽牌1、破军1、破军3、破军2",
+      "fullTypes": "攻击3、破军2",
+      "resonanceTypes": "—",
+      "eventAP": 15.85,
+      "eventAPWithRes": 15.85,
+      "rawAttack": 4,
+      "rawPierce": 9,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 9,
+      "fullShare": 0.489
+    },
+    {
+      "poet": "王维",
+      "poem": "杂诗·其二",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "护甲5、攻击3、归卷4",
+      "resonanceTypes": "—",
+      "eventAP": 18.5,
+      "eventAPWithRes": 18.5,
+      "rawAttack": 4,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6189
+    },
+    {
+      "poet": "王维",
+      "poem": "山中送别",
+      "cardTypes": "护甲3、护甲3、归卷3、攻击2",
+      "fullTypes": "归卷5、护甲4、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 19.55,
+      "eventAPWithRes": 19.55,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5831
+    },
+    {
+      "poet": "王维",
+      "poem": "终南别业",
+      "cardTypes": "寻句2、抽牌1、归卷3、攻击2",
+      "fullTypes": "归卷5、抽牌2、攻击4",
+      "resonanceTypes": "—",
+      "eventAP": 16.95,
+      "eventAPWithRes": 16.95,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6313
+    },
+    {
+      "poet": "王维",
+      "poem": "辛夷坞",
+      "cardTypes": "抽牌1、攻击2、护甲4、归卷3",
+      "fullTypes": "攻击4、归卷5",
+      "resonanceTypes": "—",
+      "eventAP": 16.25,
+      "eventAPWithRes": 16.25,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5477
+    },
+    {
+      "poet": "白居易",
+      "poem": "赋得古原草送别",
+      "cardTypes": "抽牌1、归卷3、护甲4、攻击2",
+      "fullTypes": "归卷5、抽牌2、护甲5",
+      "resonanceTypes": "归卷2",
+      "eventAP": 15.3,
+      "eventAPWithRes": 16.6,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5196
+    },
+    {
+      "poet": "白居易",
+      "poem": "大林寺桃花",
+      "cardTypes": "攻击2、抽牌2、寻句2、抽牌1",
+      "fullTypes": "抽牌2、归卷5、攻击5",
+      "resonanceTypes": "—",
+      "eventAP": 14.95,
+      "eventAPWithRes": 14.95,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6321
+    },
+    {
+      "poet": "白居易",
+      "poem": "暮江吟",
+      "cardTypes": "攻击2、护甲4、抽牌1、破军4",
+      "fullTypes": "破军4、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 18.4,
+      "eventAPWithRes": 18.4,
+      "rawAttack": 5,
+      "rawPierce": 8,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 8,
+      "fullShare": 0.4348
+    },
+    {
+      "poet": "白居易",
+      "poem": "问刘十九",
+      "cardTypes": "抽牌1、护甲4、抽牌1、寻句2",
+      "fullTypes": "抽牌3、护甲7",
+      "resonanceTypes": "抽牌2",
+      "eventAP": 12.4,
+      "eventAPWithRes": 13.6,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5403
+    },
+    {
+      "poet": "白居易",
+      "poem": "夜雪",
+      "cardTypes": "护甲2、抽牌1、护甲4、攻击2",
+      "fullTypes": "攻击5、护甲5",
+      "resonanceTypes": "归卷2",
+      "eventAP": 15.3,
+      "eventAPWithRes": 16.6,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5556
+    },
+    {
+      "poet": "白居易",
+      "poem": "池上",
+      "cardTypes": "抽牌1、归卷3、破军3、抽牌1",
+      "fullTypes": "破军3、抽牌2、归卷4",
+      "resonanceTypes": "—",
+      "eventAP": 14.45,
+      "eventAPWithRes": 14.45,
+      "rawAttack": 0,
+      "rawPierce": 6,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 6,
+      "fullShare": 0.5225
+    },
+    {
+      "poet": "白居易",
+      "poem": "钱塘湖春行",
+      "cardTypes": "护甲4、抽牌2、寻句2、归卷3",
+      "fullTypes": "抽牌2、护甲5、归卷4",
+      "resonanceTypes": "抽牌2",
+      "eventAP": 14.95,
+      "eventAPWithRes": 16.15,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4883
+    },
+    {
+      "poet": "白居易",
+      "poem": "琵琶行·节选",
+      "cardTypes": "寻句2、势1、势1、抽牌1",
+      "fullTypes": "势1、抽牌2",
+      "resonanceTypes": "势1",
+      "eventAP": 15.5,
+      "eventAPWithRes": 19.5,
+      "rawAttack": 12,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 16,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.3355
+    },
+    {
+      "poet": "白居易",
+      "poem": "长恨歌·节选",
+      "cardTypes": "攻击3、抽牌1、归卷3、势1",
+      "fullTypes": "势1、归卷5",
+      "resonanceTypes": "攻击1",
+      "eventAP": 16.8,
+      "eventAPWithRes": 17.8,
+      "rawAttack": 11,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 12,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4315
+    },
+    {
+      "poet": "白居易",
+      "poem": "忆江南·其一",
+      "cardTypes": "抽牌1、攻击2、归卷3、寻句2",
+      "fullTypes": "攻击5、归卷4、抽牌1",
+      "resonanceTypes": "—",
+      "eventAP": 14.45,
+      "eventAPWithRes": 14.45,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5675
+    },
+    {
+      "poet": "白居易",
+      "poem": "卖炭翁·节选",
+      "cardTypes": "裂甲2、抽牌1、护甲4、破军3",
+      "fullTypes": "破军3、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 14.9,
+      "eventAPWithRes": 14.9,
+      "rawAttack": 3,
+      "rawPierce": 6,
+      "rawShred": 2,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 6,
+      "fullShare": 0.453
+    },
+    {
+      "poet": "白居易",
+      "poem": "花非花",
+      "cardTypes": "寻句2、破军3、抽牌1、破军2",
+      "fullTypes": "破军3、抽牌2",
+      "resonanceTypes": "—",
+      "eventAP": 13.5,
+      "eventAPWithRes": 13.5,
+      "rawAttack": 0,
+      "rawPierce": 8,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 8,
+      "fullShare": 0.3667
+    },
+    {
+      "poet": "贾岛",
+      "poem": "寻隐者不遇",
+      "cardTypes": "寻句2、抽牌1、护甲4、寻句2",
+      "fullTypes": "护甲5、抽牌2、攻击3",
+      "resonanceTypes": "抽牌2",
+      "eventAP": 14.5,
+      "eventAPWithRes": 15.7,
+      "rawAttack": 3,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.531
+    },
+    {
+      "poet": "贾岛",
+      "poem": "剑客",
+      "cardTypes": "寻句2、破军2、裂甲2、攻击3",
+      "fullTypes": "攻击7、破军2",
+      "resonanceTypes": "攻击2",
+      "eventAP": 17.7,
+      "eventAPWithRes": 19.7,
+      "rawAttack": 10,
+      "rawPierce": 4,
+      "rawShred": 2,
+      "rawAttackWithRes": 12,
+      "rawPierceWithRes": 4,
+      "fullShare": 0.5367
+    },
+    {
+      "poet": "贾岛",
+      "poem": "题诗后",
+      "cardTypes": "寻句2、抽牌1、归卷3、护甲4",
+      "fullTypes": "抽牌2、归卷5、攻击4",
+      "resonanceTypes": "—",
+      "eventAP": 15.5,
+      "eventAPWithRes": 15.5,
+      "rawAttack": 4,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 4,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5452
+    },
+    {
+      "poet": "贾岛",
+      "poem": "题李凝幽居",
+      "cardTypes": "护甲4、寻句2、抽牌1、归卷3",
+      "fullTypes": "抽牌2、护甲5、破军3",
+      "resonanceTypes": "抽牌2",
+      "eventAP": 15.5,
+      "eventAPWithRes": 16.7,
+      "rawAttack": 0,
+      "rawPierce": 3,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 3,
+      "fullShare": 0.5452
+    },
+    {
+      "poet": "贾岛",
+      "poem": "忆江上吴处士",
+      "cardTypes": "抽牌1、攻击3、护甲4、寻句2",
+      "fullTypes": "攻击4、破军2、抽牌1",
+      "resonanceTypes": "破军1",
+      "eventAP": 15.2,
+      "eventAPWithRes": 16.45,
+      "rawAttack": 7,
+      "rawPierce": 2,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 3,
+      "fullShare": 0.4671
+    },
+    {
+      "poet": "贾岛",
+      "poem": "暮过山村",
+      "cardTypes": "寻句2、攻击2、护甲4、归卷3",
+      "fullTypes": "归卷5、护甲5、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 18.2,
+      "eventAPWithRes": 18.2,
+      "rawAttack": 5,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5357
+    },
+    {
+      "poet": "贾岛",
+      "poem": "宿山寺",
+      "cardTypes": "护甲4、破军2、抽牌1、寻句2",
+      "fullTypes": "破军3、护甲5",
+      "resonanceTypes": "护甲3",
+      "eventAP": 14.85,
+      "eventAPWithRes": 16.95,
+      "rawAttack": 0,
+      "rawPierce": 5,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.4882
+    },
+    {
+      "poet": "贾岛",
+      "poem": "送无可上人",
+      "cardTypes": "护甲4、抽牌1、寻句2、归卷3",
+      "fullTypes": "攻击3、护甲5、归卷5",
+      "resonanceTypes": "—",
+      "eventAP": 16.8,
+      "eventAPWithRes": 16.8,
+      "rawAttack": 3,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 3,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5804
+    },
+    {
+      "poet": "贾岛",
+      "poem": "病蝉",
+      "cardTypes": "抽牌1、攻击2、归卷3、护甲4",
+      "fullTypes": "攻击5、护甲5、归卷4",
+      "resonanceTypes": "—",
+      "eventAP": 18.45,
+      "eventAPWithRes": 18.45,
+      "rawAttack": 7,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.6016
+    },
+    {
+      "poet": "贾岛",
+      "poem": "寄韩潮州愈",
+      "cardTypes": "归卷3、攻击2、护甲4、归卷3",
+      "fullTypes": "归卷5、护甲5、抽牌1",
+      "resonanceTypes": "归卷2",
+      "eventAP": 16.05,
+      "eventAPWithRes": 17.35,
+      "rawAttack": 2,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 2,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4579
+    },
+    {
+      "poet": "贾岛",
+      "poem": "三月晦日赠刘评事",
+      "cardTypes": "抽牌1、寻句2、攻击2、归卷3",
+      "fullTypes": "抽牌3、归卷5、攻击4",
+      "resonanceTypes": "—",
+      "eventAP": 15.3,
+      "eventAPWithRes": 15.3,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5915
+    },
+    {
+      "poet": "贾岛",
+      "poem": "雪晴晚望",
+      "cardTypes": "寻句2、护甲4、攻击2、抽牌1",
+      "fullTypes": "护甲5、攻击4、抽牌1",
+      "resonanceTypes": "护甲2",
+      "eventAP": 15.2,
+      "eventAPWithRes": 16.6,
+      "rawAttack": 6,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.5329
+    },
+    {
+      "poet": "高适",
+      "poem": "别董大·其一",
+      "cardTypes": "护甲4、攻击2、寻句2、抽牌2",
+      "fullTypes": "攻击4、护甲4",
+      "resonanceTypes": "抽牌1、攻击2",
+      "eventAP": 15.75,
+      "eventAPWithRes": 18.35,
+      "rawAttack": 6,
+      "rawPierce": 1,
+      "rawShred": 0,
+      "rawAttackWithRes": 8,
+      "rawPierceWithRes": 1,
+      "fullShare": 0.5111
+    },
+    {
+      "poet": "高适",
+      "poem": "塞上听吹笛",
+      "cardTypes": "护甲4、抽牌1、寻句2、势1",
+      "fullTypes": "攻击3、护甲4、归卷3",
+      "resonanceTypes": "护甲2、抽牌1",
+      "eventAP": 18.1,
+      "eventAPWithRes": 20.1,
+      "rawAttack": 7,
+      "rawPierce": 1,
+      "rawShred": 0,
+      "rawAttackWithRes": 7,
+      "rawPierceWithRes": 1,
+      "fullShare": 0.4972
+    },
+    {
+      "poet": "高适",
+      "poem": "除夜作",
+      "cardTypes": "护甲4、寻句2、归卷3、护甲4",
+      "fullTypes": "归卷5、护甲5",
+      "resonanceTypes": "归卷2、抽牌1",
+      "eventAP": 16,
+      "eventAPWithRes": 17.9,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4219
+    },
+    {
+      "poet": "高适",
+      "poem": "营州歌",
+      "cardTypes": "裂甲1、寻句2、抽牌2、攻击2",
+      "fullTypes": "攻击4、破军3",
+      "resonanceTypes": "—",
+      "eventAP": 14.4,
+      "eventAPWithRes": 14.4,
+      "rawAttack": 6,
+      "rawPierce": 4,
+      "rawShred": 1,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 4,
+      "fullShare": 0.625
+    },
+    {
+      "poet": "高适",
+      "poem": "燕歌行·节选",
+      "cardTypes": "攻击1、破军2、攻击2、寻句2",
+      "fullTypes": "破军3、攻击3",
+      "resonanceTypes": "破军2",
+      "eventAP": 15.2,
+      "eventAPWithRes": 17.7,
+      "rawAttack": 6,
+      "rawPierce": 6,
+      "rawShred": 0,
+      "rawAttackWithRes": 6,
+      "rawPierceWithRes": 8,
+      "fullShare": 0.5263
+    },
+    {
+      "poet": "高适",
+      "poem": "送李少府贬峡中王少府贬长沙",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "抽牌2、归卷5、护甲4",
+      "resonanceTypes": "—",
+      "eventAP": 14.3,
+      "eventAPWithRes": 14.3,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.507
+    },
+    {
+      "poet": "高适",
+      "poem": "蓟中作·节选",
+      "cardTypes": "攻击2、护甲4、破军2、寻句2",
+      "fullTypes": "破军2、攻击3",
+      "resonanceTypes": "—",
+      "eventAP": 15.75,
+      "eventAPWithRes": 15.75,
+      "rawAttack": 5,
+      "rawPierce": 5,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 5,
+      "fullShare": 0.4286
+    },
+    {
+      "poet": "高适",
+      "poem": "塞下曲·节选",
+      "cardTypes": "攻击1、攻击2、寻句2、势1",
+      "fullTypes": "攻击2、破军2",
+      "resonanceTypes": "攻击2",
+      "eventAP": 14.45,
+      "eventAPWithRes": 16.45,
+      "rawAttack": 9,
+      "rawPierce": 3,
+      "rawShred": 0,
+      "rawAttackWithRes": 11,
+      "rawPierceWithRes": 3,
+      "fullShare": 0.3979
+    },
+    {
+      "poet": "高适",
+      "poem": "金城北楼",
+      "cardTypes": "抽牌1、攻击2、归卷3、寻句2",
+      "fullTypes": "攻击3、归卷5、护甲4",
+      "resonanceTypes": "—",
+      "eventAP": 16.55,
+      "eventAPWithRes": 16.55,
+      "rawAttack": 5,
+      "rawPierce": 1,
+      "rawShred": 0,
+      "rawAttackWithRes": 5,
+      "rawPierceWithRes": 1,
+      "fullShare": 0.6224
+    },
+    {
+      "poet": "高适",
+      "poem": "醉后赠张九旭",
+      "cardTypes": "抽牌1、寻句2、护甲4、归卷3",
+      "fullTypes": "抽牌3、归卷6",
+      "resonanceTypes": "—",
+      "eventAP": 12.75,
+      "eventAPWithRes": 12.75,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4471
+    },
+    {
+      "poet": "高适",
+      "poem": "咏史",
+      "cardTypes": "护甲4、归卷3、抽牌1、护甲4",
+      "fullTypes": "护甲5、归卷5、抽牌1",
+      "resonanceTypes": "—",
+      "eventAP": 15.5,
+      "eventAPWithRes": 15.5,
+      "rawAttack": 0,
+      "rawPierce": 0,
+      "rawShred": 0,
+      "rawAttackWithRes": 0,
+      "rawPierceWithRes": 0,
+      "fullShare": 0.4742
+    },
+    {
+      "poet": "高适",
+      "poem": "别董大·其二",
+      "cardTypes": "攻击2、破军2、攻击2、抽牌1",
+      "fullTypes": "攻击4、抽牌1",
+      "resonanceTypes": "攻击1、抽牌1",
+      "eventAP": 12.95,
+      "eventAPWithRes": 14.55,
+      "rawAttack": 8,
+      "rawPierce": 3,
+      "rawShred": 0,
+      "rawAttackWithRes": 9,
+      "rawPierceWithRes": 3,
+      "fullShare": 0.4517
+    }
+  ],
+  "poemDiff": [
+    {
+      "poet": "李白",
+      "poem": "静夜思",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "抽牌1、护甲4、寻句2、归卷3",
+      "newCards": "抽牌1、护甲4、寻句2、归卷3",
+      "oldFull": "抽牌2、归卷6、护甲5",
+      "newFull": "抽牌2、归卷5、护甲5",
+      "oldResonance": "归卷2、抽牌1",
+      "newResonance": "归卷2、抽牌1",
+      "oldEventAP": 17.65,
+      "newEventAP": 17,
+      "oldDirect": 2,
+      "newDirect": 2
+    },
+    {
+      "poet": "李白",
+      "poem": "望庐山瀑布",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、护甲4、攻击1、攻击2",
+      "newCards": "抽牌1、护甲4、攻击1、攻击2",
+      "oldFull": "攻击3、破军2",
+      "newFull": "攻击4、破军2",
+      "oldResonance": "攻击3",
+      "newResonance": "攻击3",
+      "oldEventAP": 13.9,
+      "newEventAP": 14.9,
+      "oldDirect": 10,
+      "newDirect": 11
+    },
+    {
+      "poet": "李白",
+      "poem": "早发白帝城",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、攻击2、破军2、护甲4",
+      "newCards": "抽牌1、攻击2、破军2、护甲4",
+      "oldFull": "抽牌2、攻击3",
+      "newFull": "抽牌2、攻击4",
+      "oldResonance": "抽牌2、攻击2",
+      "newResonance": "抽牌2、攻击2",
+      "oldEventAP": 14.1,
+      "newEventAP": 15.1,
+      "oldDirect": 9,
+      "newDirect": 10
+    },
+    {
+      "poet": "李白",
+      "poem": "赠汪伦",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 7,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "抽牌1、寻句2、护甲4、归卷3",
+      "newCards": "抽牌1、寻句2、护甲4、归卷3",
+      "oldFull": "归卷7、护甲6、抽牌1",
+      "newFull": "归卷5、护甲5、抽牌1",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 18.4,
+      "newEventAP": 16.4,
+      "oldDirect": 2,
+      "newDirect": 2
+    },
+    {
+      "poet": "李白",
+      "poem": "黄鹤楼送孟浩然之广陵",
+      "changed": false,
+      "fieldChanges": [],
+      "oldCards": "护甲4、抽牌2、破军2、归卷3",
+      "newCards": "护甲4、抽牌2、破军2、归卷3",
+      "oldFull": "破军3、抽牌2",
+      "newFull": "破军3、抽牌2",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 15.4,
+      "newEventAP": 15.4,
+      "oldDirect": 7,
+      "newDirect": 7
+    },
+    {
+      "poet": "李白",
+      "poem": "望天门山",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "攻击2、护甲4、抽牌1、攻击2",
+      "newCards": "攻击2、护甲4、抽牌1、攻击2",
+      "oldFull": "攻击3、护甲6",
+      "newFull": "攻击4、护甲5",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 16.6,
+      "newEventAP": 16.9,
+      "oldDirect": 9,
+      "newDirect": 10
+    },
+    {
+      "poet": "李白",
+      "poem": "独坐敬亭山",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "破军1、抽牌1、寻句2、护甲4",
+      "newCards": "破军1、抽牌1、寻句2、护甲4",
+      "oldFull": "护甲6、归卷6",
+      "newFull": "护甲5、归卷5",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 16.45,
+      "newEventAP": 15.1,
+      "oldDirect": 3,
+      "newDirect": 3
+    },
+    {
+      "poet": "李白",
+      "poem": "客中行",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[2].value",
+          "type": "attack",
+          "old": 1,
+          "next": 2
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "draw",
+          "old": 2,
+          "next": 3
+        }
+      ],
+      "oldCards": "抽牌1、寻句2、攻击1、归卷3",
+      "newCards": "抽牌1、寻句2、攻击2、归卷3",
+      "oldFull": "攻击3、抽牌2",
+      "newFull": "攻击5、抽牌3",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 11.45,
+      "newEventAP": 15.05,
+      "oldDirect": 6,
+      "newDirect": 9
+    },
+    {
+      "poet": "李白",
+      "poem": "将进酒·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[0].value",
+          "type": "attack",
+          "old": 1,
+          "next": 2
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "攻击1、抽牌1、归卷3、攻击2",
+      "newCards": "攻击2、抽牌1、归卷3、攻击2",
+      "oldFull": "攻击3、归卷5、抽牌1",
+      "newFull": "攻击4、归卷4、抽牌1",
+      "oldResonance": "攻击3",
+      "newResonance": "攻击2",
+      "oldEventAP": 14.4,
+      "newEventAP": 15.75,
+      "oldDirect": 8,
+      "newDirect": 10
+    },
+    {
+      "poet": "李白",
+      "poem": "侠客行·节选",
+      "changed": false,
+      "fieldChanges": [],
+      "oldCards": "势1、裂甲1、攻击1、破军1",
+      "newCards": "势1、裂甲1、攻击1、破军1",
+      "oldFull": "攻击2、破军2",
+      "newFull": "攻击2、破军2",
+      "oldResonance": "攻击2、破军1",
+      "newResonance": "攻击2、破军1",
+      "oldEventAP": 13.25,
+      "newEventAP": 13.25,
+      "oldDirect": 12,
+      "newDirect": 12
+    },
+    {
+      "poet": "李白",
+      "poem": "行路难·节选",
+      "changed": false,
+      "fieldChanges": [],
+      "oldCards": "抽牌1、攻击2、护甲4、势1",
+      "newCards": "抽牌1、攻击2、护甲4、势1",
+      "oldFull": "攻击4、抽牌2",
+      "newFull": "攻击4、抽牌2",
+      "oldResonance": "攻击2、抽牌1",
+      "newResonance": "攻击2、抽牌1",
+      "oldEventAP": 16.6,
+      "newEventAP": 16.6,
+      "oldDirect": 12,
+      "newDirect": 12
+    },
+    {
+      "poet": "李白",
+      "poem": "月下独酌·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、寻句2、护甲4、归卷3",
+      "newCards": "抽牌1、寻句2、护甲4、归卷3",
+      "oldFull": "攻击3、抽牌2、归卷5",
+      "newFull": "攻击4、抽牌2、归卷4",
+      "oldResonance": "抽牌2、归卷1",
+      "newResonance": "抽牌2、归卷1",
+      "oldEventAP": 16.5,
+      "newEventAP": 16.85,
+      "oldDirect": 5,
+      "newDirect": 6
+    },
+    {
+      "poet": "杜甫",
+      "poem": "春望",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "mend",
+          "old": 2,
+          "next": 1
+        }
+      ],
+      "oldCards": "护甲4、归卷3、攻击2、归卷3",
+      "newCards": "护甲4、归卷3、攻击2、归卷3",
+      "oldFull": "护甲6、归卷5",
+      "newFull": "护甲5、归卷4",
+      "oldResonance": "归卷2、护甲2",
+      "newResonance": "归卷1、护甲2",
+      "oldEventAP": 17.55,
+      "newEventAP": 16.2,
+      "oldDirect": 2,
+      "newDirect": 2
+    },
+    {
+      "poet": "杜甫",
+      "poem": "登高",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "chainatk",
+          "old": 2,
+          "next": 1
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、势1、护甲4、归卷3",
+      "newCards": "抽牌1、势1、护甲4、归卷3",
+      "oldFull": "势2、归卷5",
+      "newFull": "势1、归卷4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 21.3,
+      "newEventAP": 16.65,
+      "oldDirect": 12,
+      "newDirect": 8
+    },
+    {
+      "poet": "杜甫",
+      "poem": "绝句",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "draw",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、抽牌1、护甲4、寻句2",
+      "newCards": "抽牌1、抽牌1、护甲4、寻句2",
+      "oldFull": "抽牌3、护甲5、攻击3",
+      "newFull": "抽牌2、护甲5、攻击4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 15.4,
+      "newEventAP": 15.8,
+      "oldDirect": 3,
+      "newDirect": 4
+    },
+    {
+      "poet": "杜甫",
+      "poem": "望岳",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 8,
+          "next": 6
+        }
+      ],
+      "oldCards": "护甲4、抽牌1、寻句2、护甲4",
+      "newCards": "护甲4、抽牌1、寻句2、护甲4",
+      "oldFull": "护甲8、破军2",
+      "newFull": "护甲6、破军2",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 18.1,
+      "newEventAP": 16.7,
+      "oldDirect": 2,
+      "newDirect": 2
+    },
+    {
+      "poet": "杜甫",
+      "poem": "春夜喜雨",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "pierce",
+          "old": 4,
+          "next": 5
+        }
+      ],
+      "oldCards": "抽牌1、破军2、抽牌1、归卷3",
+      "newCards": "抽牌1、破军2、抽牌1、归卷3",
+      "oldFull": "破军4、归卷5",
+      "newFull": "破军5、归卷5",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 13.9,
+      "newEventAP": 15.15,
+      "oldDirect": 6,
+      "newDirect": 7
+    },
+    {
+      "poet": "杜甫",
+      "poem": "闻官军收河南河北",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "draw",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "抽牌1、抽牌2、攻击2、势1",
+      "newCards": "抽牌1、抽牌2、攻击2、势1",
+      "oldFull": "攻击6、抽牌3",
+      "newFull": "攻击6、抽牌2",
+      "oldResonance": "攻击2、抽牌1",
+      "newResonance": "攻击2、抽牌1",
+      "oldEventAP": 15.6,
+      "newEventAP": 15,
+      "oldDirect": 12,
+      "newDirect": 12
+    },
+    {
+      "poet": "杜甫",
+      "poem": "江南逢李龟年",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        }
+      ],
+      "oldCards": "寻句2、寻句2、抽牌1、归卷3",
+      "newCards": "寻句2、寻句2、抽牌1、归卷3",
+      "oldFull": "归卷6、抽牌2、攻击3",
+      "newFull": "归卷5、抽牌2、攻击4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 14.05,
+      "newEventAP": 14.4,
+      "oldDirect": 3,
+      "newDirect": 4
+    },
+    {
+      "poet": "杜甫",
+      "poem": "赠花卿",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "pierce",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "抽牌1、破军2、攻击3、归卷3",
+      "newCards": "抽牌1、破军2、攻击3、归卷3",
+      "oldFull": "攻击6、破军3",
+      "newFull": "攻击5、破军2",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 17.8,
+      "newEventAP": 15.55,
+      "oldDirect": 14,
+      "newDirect": 12
+    },
+    {
+      "poet": "杜甫",
+      "poem": "蜀相",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "寻句2、抽牌1、护甲4、攻击3",
+      "newCards": "寻句2、抽牌1、护甲4、攻击3",
+      "oldFull": "攻击4、归卷6",
+      "newFull": "攻击4、归卷5",
+      "oldResonance": "攻击3、归卷1",
+      "newResonance": "攻击2、归卷1",
+      "oldEventAP": 16.7,
+      "newEventAP": 16.05,
+      "oldDirect": 7,
+      "newDirect": 7
+    },
+    {
+      "poet": "杜甫",
+      "poem": "月夜忆舍弟",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "mend",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "破军1、归卷3、寻句2、归卷3",
+      "newCards": "破军1、归卷3、寻句2、归卷3",
+      "oldFull": "归卷6、护甲5",
+      "newFull": "归卷5、护甲5",
+      "oldResonance": "归卷3、抽牌1",
+      "newResonance": "归卷2、抽牌1",
+      "oldEventAP": 14.95,
+      "newEventAP": 14.3,
+      "oldDirect": 1,
+      "newDirect": 1
+    },
+    {
+      "poet": "杜甫",
+      "poem": "旅夜书怀",
+      "changed": false,
+      "fieldChanges": [],
+      "oldCards": "抽牌1、势1、归卷3、抽牌1",
+      "newCards": "抽牌1、势1、归卷3、抽牌1",
+      "oldFull": "抽牌3、归卷6",
+      "newFull": "抽牌3、归卷6",
+      "oldResonance": "抽牌2、护甲2",
+      "newResonance": "抽牌2、护甲2",
+      "oldEventAP": 12.85,
+      "newEventAP": 12.85,
+      "oldDirect": 4,
+      "newDirect": 4
+    },
+    {
+      "poet": "杜甫",
+      "poem": "茅屋为秋风所破歌·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 7,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "defense",
+          "old": 6,
+          "next": 3
+        }
+      ],
+      "oldCards": "护甲4、归卷3、抽牌1、护甲4",
+      "newCards": "护甲4、归卷3、抽牌1、护甲4",
+      "oldFull": "护甲7、归卷5",
+      "newFull": "护甲5、归卷4",
+      "oldResonance": "护甲6",
+      "newResonance": "护甲3",
+      "oldEventAP": 18.4,
+      "newEventAP": 16.35,
+      "oldDirect": 0,
+      "newDirect": 0
+    },
+    {
+      "poet": "王维",
+      "poem": "鹿柴",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[1].value",
+          "type": "mend",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "cards[2].value",
+          "type": "attack",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "draw",
+          "old": 2,
+          "next": 1
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "attack",
+          "old": 5,
+          "next": 4
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "defense",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "寻句2、归卷3、攻击3、护甲4",
+      "newCards": "寻句2、归卷2、攻击2、护甲4",
+      "oldFull": "抽牌2、攻击5、护甲5",
+      "newFull": "抽牌1、攻击4、护甲4",
+      "oldResonance": "归卷2、抽牌2",
+      "newResonance": "归卷2、抽牌2",
+      "oldEventAP": 21.45,
+      "newEventAP": 17.5,
+      "oldDirect": 9,
+      "newDirect": 7
+    },
+    {
+      "poet": "王维",
+      "poem": "竹里馆",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[1].value",
+          "type": "attack",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "draw",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "护甲4、攻击3、寻句2、抽牌1",
+      "newCards": "护甲4、攻击2、寻句2、抽牌1",
+      "oldFull": "抽牌3、护甲6、攻击5",
+      "newFull": "抽牌2、护甲5、攻击4",
+      "oldResonance": "抽牌2、归卷1",
+      "newResonance": "抽牌2、归卷1",
+      "oldEventAP": 21.4,
+      "newEventAP": 18.1,
+      "oldDirect": 9,
+      "newDirect": 7
+    },
+    {
+      "poet": "王维",
+      "poem": "相思",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 7,
+          "next": 6
+        }
+      ],
+      "oldCards": "归卷3、抽牌1、寻句2、归卷3",
+      "newCards": "归卷3、抽牌1、寻句2、归卷3",
+      "oldFull": "归卷7、攻击5",
+      "newFull": "归卷6、攻击5",
+      "oldResonance": "归卷2、抽牌1",
+      "newResonance": "归卷2、抽牌1",
+      "oldEventAP": 17.4,
+      "newEventAP": 16.75,
+      "oldDirect": 6,
+      "newDirect": 6
+    },
+    {
+      "poet": "王维",
+      "poem": "九月九日忆山东兄弟",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 5,
+          "next": 4
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 4,
+          "next": 3
+        }
+      ],
+      "oldCards": "护甲4、抽牌1、寻句2、归卷3",
+      "newCards": "护甲4、抽牌1、寻句2、归卷3",
+      "oldFull": "归卷6、护甲5、攻击4",
+      "newFull": "归卷5、护甲4、攻击3",
+      "oldResonance": "归卷2、抽牌1",
+      "newResonance": "归卷2、抽牌1",
+      "oldEventAP": 20.8,
+      "newEventAP": 18.45,
+      "oldDirect": 5,
+      "newDirect": 4
+    },
+    {
+      "poet": "王维",
+      "poem": "送元二使安西",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "pierce",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "attack",
+          "old": 2,
+          "next": 1
+        },
+        {
+          "path": "full.resonanceOps[1].value",
+          "type": "pierce",
+          "old": 2,
+          "next": 1
+        }
+      ],
+      "oldCards": "护甲4、抽牌1、攻击2、破军1",
+      "newCards": "护甲4、抽牌1、攻击2、破军1",
+      "oldFull": "攻击4、破军3",
+      "newFull": "攻击4、破军2",
+      "oldResonance": "攻击2、破军2",
+      "newResonance": "攻击1、破军1",
+      "oldEventAP": 16.65,
+      "newEventAP": 15.4,
+      "oldDirect": 12,
+      "newDirect": 11
+    },
+    {
+      "poet": "王维",
+      "poem": "鸟鸣涧",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 5,
+          "next": 6
+        }
+      ],
+      "oldCards": "归卷3、寻句2、攻击2、抽牌1",
+      "newCards": "归卷3、寻句2、攻击2、抽牌1",
+      "oldFull": "攻击5、抽牌2",
+      "newFull": "攻击6、抽牌2",
+      "oldResonance": "攻击2、抽牌1",
+      "newResonance": "攻击2、抽牌1",
+      "oldEventAP": 14.05,
+      "newEventAP": 15.05,
+      "oldDirect": 8,
+      "newDirect": 9
+    },
+    {
+      "poet": "王维",
+      "poem": "山居秋暝",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[2].value",
+          "type": "attack",
+          "old": 2,
+          "next": 1
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 6,
+          "next": 4
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 6,
+          "next": 3
+        }
+      ],
+      "oldCards": "护甲4、护甲4、攻击2、寻句2",
+      "newCards": "护甲4、护甲4、攻击1、寻句2",
+      "oldFull": "护甲6、归卷5、攻击6",
+      "newFull": "护甲4、归卷4、攻击3",
+      "oldResonance": "护甲3、抽牌1",
+      "newResonance": "护甲3、抽牌1",
+      "oldEventAP": 25.1,
+      "newEventAP": 19.05,
+      "oldDirect": 9,
+      "newDirect": 5
+    },
+    {
+      "poet": "王维",
+      "poem": "使至塞上",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[2].value",
+          "type": "pierce",
+          "old": 4,
+          "next": 3
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "pierce",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "抽牌1、破军1、破军4、破军2",
+      "newCards": "抽牌1、破军1、破军3、破军2",
+      "oldFull": "攻击3、破军3",
+      "newFull": "攻击3、破军2",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 18.35,
+      "newEventAP": 15.85,
+      "oldDirect": 15,
+      "newDirect": 13
+    },
+    {
+      "poet": "王维",
+      "poem": "杂诗·其二",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "attack",
+          "old": 5,
+          "next": 3
+        }
+      ],
+      "oldCards": "抽牌1、寻句2、护甲4、归卷3",
+      "newCards": "抽牌1、寻句2、护甲4、归卷3",
+      "oldFull": "护甲6、攻击5、归卷4",
+      "newFull": "护甲5、攻击3、归卷4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 21.2,
+      "newEventAP": 18.5,
+      "oldDirect": 6,
+      "newDirect": 4
+    },
+    {
+      "poet": "王维",
+      "poem": "山中送别",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[0].value",
+          "type": "defense",
+          "old": 4,
+          "next": 3
+        },
+        {
+          "path": "cards[1].value",
+          "type": "defense",
+          "old": 4,
+          "next": 3
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 7,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "护甲4、护甲4、归卷3、攻击2",
+      "newCards": "护甲3、护甲3、归卷3、攻击2",
+      "oldFull": "归卷7、护甲5、攻击3",
+      "newFull": "归卷5、护甲4、攻击3",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 22.95,
+      "newEventAP": 19.55,
+      "oldDirect": 6,
+      "newDirect": 6
+    },
+    {
+      "poet": "王维",
+      "poem": "终南别业",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 7,
+          "next": 5
+        }
+      ],
+      "oldCards": "寻句2、抽牌1、归卷3、攻击2",
+      "newCards": "寻句2、抽牌1、归卷3、攻击2",
+      "oldFull": "归卷7、抽牌2、攻击4",
+      "newFull": "归卷5、抽牌2、攻击4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 18.25,
+      "newEventAP": 16.95,
+      "oldDirect": 7,
+      "newDirect": 7
+    },
+    {
+      "poet": "王维",
+      "poem": "辛夷坞",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 6,
+          "next": 4
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 7,
+          "next": 5
+        }
+      ],
+      "oldCards": "抽牌1、攻击2、护甲4、归卷3",
+      "newCards": "抽牌1、攻击2、护甲4、归卷3",
+      "oldFull": "攻击6、归卷7",
+      "newFull": "攻击4、归卷5",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 19.55,
+      "newEventAP": 16.25,
+      "oldDirect": 9,
+      "newDirect": 7
+    },
+    {
+      "poet": "白居易",
+      "poem": "赋得古原草送别",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "defense",
+          "old": 7,
+          "next": 5
+        }
+      ],
+      "oldCards": "抽牌1、归卷3、护甲4、攻击2",
+      "newCards": "抽牌1、归卷3、护甲4、攻击2",
+      "oldFull": "归卷6、抽牌2、护甲7",
+      "newFull": "归卷5、抽牌2、护甲5",
+      "oldResonance": "归卷2",
+      "newResonance": "归卷2",
+      "oldEventAP": 17.35,
+      "newEventAP": 15.3,
+      "oldDirect": 2,
+      "newDirect": 2
+    },
+    {
+      "poet": "白居易",
+      "poem": "大林寺桃花",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 3,
+          "next": 5
+        }
+      ],
+      "oldCards": "攻击2、抽牌2、寻句2、抽牌1",
+      "newCards": "攻击2、抽牌2、寻句2、抽牌1",
+      "oldFull": "抽牌2、归卷6、攻击3",
+      "newFull": "抽牌2、归卷5、攻击5",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 13.6,
+      "newEventAP": 14.95,
+      "oldDirect": 5,
+      "newDirect": 7
+    },
+    {
+      "poet": "白居易",
+      "poem": "暮江吟",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "pierce",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "攻击2、护甲4、抽牌1、破军4",
+      "newCards": "攻击2、护甲4、抽牌1、破军4",
+      "oldFull": "破军5、攻击3",
+      "newFull": "破军4、攻击3",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 19.65,
+      "newEventAP": 18.4,
+      "oldDirect": 14,
+      "newDirect": 13
+    },
+    {
+      "poet": "白居易",
+      "poem": "问刘十九",
+      "changed": false,
+      "fieldChanges": [],
+      "oldCards": "抽牌1、护甲4、抽牌1、寻句2",
+      "newCards": "抽牌1、护甲4、抽牌1、寻句2",
+      "oldFull": "抽牌3、护甲7",
+      "newFull": "抽牌3、护甲7",
+      "oldResonance": "抽牌2",
+      "newResonance": "抽牌2",
+      "oldEventAP": 12.4,
+      "newEventAP": 12.4,
+      "oldDirect": 0,
+      "newDirect": 0
+    },
+    {
+      "poet": "白居易",
+      "poem": "夜雪",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "护甲2、抽牌1、护甲4、攻击2",
+      "newCards": "护甲2、抽牌1、护甲4、攻击2",
+      "oldFull": "攻击6、护甲6",
+      "newFull": "攻击5、护甲5",
+      "oldResonance": "归卷2",
+      "newResonance": "归卷2",
+      "oldEventAP": 17,
+      "newEventAP": 15.3,
+      "oldDirect": 8,
+      "newDirect": 7
+    },
+    {
+      "poet": "白居易",
+      "poem": "池上",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "pierce",
+          "old": 4,
+          "next": 3
+        }
+      ],
+      "oldCards": "抽牌1、归卷3、破军3、抽牌1",
+      "newCards": "抽牌1、归卷3、破军3、抽牌1",
+      "oldFull": "破军4、抽牌2、归卷4",
+      "newFull": "破军3、抽牌2、归卷4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 15.7,
+      "newEventAP": 14.45,
+      "oldDirect": 7,
+      "newDirect": 6
+    },
+    {
+      "poet": "白居易",
+      "poem": "钱塘湖春行",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "护甲4、抽牌2、寻句2、归卷3",
+      "newCards": "护甲4、抽牌2、寻句2、归卷3",
+      "oldFull": "抽牌2、护甲6、归卷5",
+      "newFull": "抽牌2、护甲5、归卷4",
+      "oldResonance": "抽牌2",
+      "newResonance": "抽牌2",
+      "oldEventAP": 16.3,
+      "newEventAP": 14.95,
+      "oldDirect": 0,
+      "newDirect": 0
+    },
+    {
+      "poet": "白居易",
+      "poem": "琵琶行·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "chainatk",
+          "old": 2,
+          "next": 1
+        }
+      ],
+      "oldCards": "寻句2、势1、势1、抽牌1",
+      "newCards": "寻句2、势1、势1、抽牌1",
+      "oldFull": "势2、抽牌2",
+      "newFull": "势1、抽牌2",
+      "oldResonance": "势1",
+      "newResonance": "势1",
+      "oldEventAP": 19.5,
+      "newEventAP": 15.5,
+      "oldDirect": 16,
+      "newDirect": 12
+    },
+    {
+      "poet": "白居易",
+      "poem": "长恨歌·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "chainatk",
+          "old": 2,
+          "next": 1
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "attack",
+          "old": 2,
+          "next": 1
+        }
+      ],
+      "oldCards": "攻击3、抽牌1、归卷3、势1",
+      "newCards": "攻击3、抽牌1、归卷3、势1",
+      "oldFull": "势2、归卷6",
+      "newFull": "势1、归卷5",
+      "oldResonance": "攻击2",
+      "newResonance": "攻击1",
+      "oldEventAP": 21.45,
+      "newEventAP": 16.8,
+      "oldDirect": 15,
+      "newDirect": 11
+    },
+    {
+      "poet": "白居易",
+      "poem": "忆江南·其一",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 4,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、攻击2、归卷3、寻句2",
+      "newCards": "抽牌1、攻击2、归卷3、寻句2",
+      "oldFull": "攻击4、归卷5、抽牌1",
+      "newFull": "攻击5、归卷4、抽牌1",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 14.1,
+      "newEventAP": 14.45,
+      "oldDirect": 6,
+      "newDirect": 7
+    },
+    {
+      "poet": "白居易",
+      "poem": "卖炭翁·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[3].value",
+          "type": "pierce",
+          "old": 4,
+          "next": 3
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "pierce",
+          "old": 4,
+          "next": 3
+        }
+      ],
+      "oldCards": "裂甲2、抽牌1、护甲4、破军4",
+      "newCards": "裂甲2、抽牌1、护甲4、破军3",
+      "oldFull": "破军4、攻击3",
+      "newFull": "破军3、攻击3",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 17.4,
+      "newEventAP": 14.9,
+      "oldDirect": 11,
+      "newDirect": 9
+    },
+    {
+      "poet": "白居易",
+      "poem": "花非花",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "pierce",
+          "old": 4,
+          "next": 3
+        }
+      ],
+      "oldCards": "寻句2、破军3、抽牌1、破军2",
+      "newCards": "寻句2、破军3、抽牌1、破军2",
+      "oldFull": "破军4、抽牌2",
+      "newFull": "破军3、抽牌2",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 14.75,
+      "newEventAP": 13.5,
+      "oldDirect": 9,
+      "newDirect": 8
+    },
+    {
+      "poet": "贾岛",
+      "poem": "寻隐者不遇",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "draw",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "寻句2、抽牌1、护甲4、寻句2",
+      "newCards": "寻句2、抽牌1、护甲4、寻句2",
+      "oldFull": "护甲6、抽牌3、攻击3",
+      "newFull": "护甲5、抽牌2、攻击3",
+      "oldResonance": "抽牌2",
+      "newResonance": "抽牌2",
+      "oldEventAP": 15.8,
+      "newEventAP": 14.5,
+      "oldDirect": 3,
+      "newDirect": 3
+    },
+    {
+      "poet": "贾岛",
+      "poem": "剑客",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[3].value",
+          "type": "attack",
+          "old": 4,
+          "next": 3
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 9,
+          "next": 7
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "pierce",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "attack",
+          "old": 4,
+          "next": 2
+        }
+      ],
+      "oldCards": "寻句2、破军2、裂甲2、攻击4",
+      "newCards": "寻句2、破军2、裂甲2、攻击3",
+      "oldFull": "攻击9、破军3",
+      "newFull": "攻击7、破军2",
+      "oldResonance": "攻击4",
+      "newResonance": "攻击2",
+      "oldEventAP": 21.95,
+      "newEventAP": 17.7,
+      "oldDirect": 18,
+      "newDirect": 14
+    },
+    {
+      "poet": "贾岛",
+      "poem": "题诗后",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "draw",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        }
+      ],
+      "oldCards": "寻句2、抽牌1、归卷3、护甲4",
+      "newCards": "寻句2、抽牌1、归卷3、护甲4",
+      "oldFull": "抽牌3、归卷6、攻击3",
+      "newFull": "抽牌2、归卷5、攻击4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 15.75,
+      "newEventAP": 15.5,
+      "oldDirect": 3,
+      "newDirect": 4
+    },
+    {
+      "poet": "贾岛",
+      "poem": "题李凝幽居",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "draw",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "护甲4、寻句2、抽牌1、归卷3",
+      "newCards": "护甲4、寻句2、抽牌1、归卷3",
+      "oldFull": "抽牌3、护甲6、破军3",
+      "newFull": "抽牌2、护甲5、破军3",
+      "oldResonance": "抽牌2",
+      "newResonance": "抽牌2",
+      "oldEventAP": 16.8,
+      "newEventAP": 15.5,
+      "oldDirect": 3,
+      "newDirect": 3
+    },
+    {
+      "poet": "贾岛",
+      "poem": "忆江上吴处士",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 5,
+          "next": 4
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "pierce",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "pierce",
+          "old": 2,
+          "next": 1
+        }
+      ],
+      "oldCards": "抽牌1、攻击3、护甲4、寻句2",
+      "newCards": "抽牌1、攻击3、护甲4、寻句2",
+      "oldFull": "攻击5、破军3、抽牌1",
+      "newFull": "攻击4、破军2、抽牌1",
+      "oldResonance": "破军2",
+      "newResonance": "破军1",
+      "oldEventAP": 17.45,
+      "newEventAP": 15.2,
+      "oldDirect": 11,
+      "newDirect": 9
+    },
+    {
+      "poet": "贾岛",
+      "poem": "暮过山村",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "cards[1].value",
+          "type": "attack",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 4,
+          "next": 3
+        }
+      ],
+      "oldCards": "寻句2、攻击3、护甲4、归卷3",
+      "newCards": "寻句2、攻击2、护甲4、归卷3",
+      "oldFull": "归卷6、护甲6、攻击4",
+      "newFull": "归卷5、护甲5、攻击3",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 21.55,
+      "newEventAP": 18.2,
+      "oldDirect": 7,
+      "newDirect": 5
+    },
+    {
+      "poet": "贾岛",
+      "poem": "宿山寺",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "护甲4、破军2、抽牌1、寻句2",
+      "newCards": "护甲4、破军2、抽牌1、寻句2",
+      "oldFull": "破军3、护甲6",
+      "newFull": "破军3、护甲5",
+      "oldResonance": "护甲3",
+      "newResonance": "护甲3",
+      "oldEventAP": 15.55,
+      "newEventAP": 14.85,
+      "oldDirect": 5,
+      "newDirect": 5
+    },
+    {
+      "poet": "贾岛",
+      "poem": "送无可上人",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[2].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "护甲4、抽牌1、寻句2、归卷3",
+      "newCards": "护甲4、抽牌1、寻句2、归卷3",
+      "oldFull": "攻击3、护甲5、归卷6",
+      "newFull": "攻击3、护甲5、归卷5",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 17.45,
+      "newEventAP": 16.8,
+      "oldDirect": 3,
+      "newDirect": 3
+    },
+    {
+      "poet": "贾岛",
+      "poem": "病蝉",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "mend",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、攻击2、归卷3、护甲4",
+      "newCards": "抽牌1、攻击2、归卷3、护甲4",
+      "oldFull": "攻击6、护甲6、归卷5",
+      "newFull": "攻击5、护甲5、归卷4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 20.8,
+      "newEventAP": 18.45,
+      "oldDirect": 8,
+      "newDirect": 7
+    },
+    {
+      "poet": "贾岛",
+      "poem": "寄韩潮州愈",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "mend",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "归卷3、攻击2、护甲4、归卷3",
+      "newCards": "归卷3、攻击2、护甲4、归卷3",
+      "oldFull": "归卷6、护甲6、抽牌1",
+      "newFull": "归卷5、护甲5、抽牌1",
+      "oldResonance": "归卷3",
+      "newResonance": "归卷2",
+      "oldEventAP": 17.4,
+      "newEventAP": 16.05,
+      "oldDirect": 2,
+      "newDirect": 2
+    },
+    {
+      "poet": "贾岛",
+      "poem": "三月晦日赠刘评事",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、寻句2、攻击2、归卷3",
+      "newCards": "抽牌1、寻句2、攻击2、归卷3",
+      "oldFull": "抽牌3、归卷6、攻击3",
+      "newFull": "抽牌3、归卷5、攻击4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 14.95,
+      "newEventAP": 15.3,
+      "oldDirect": 5,
+      "newDirect": 6
+    },
+    {
+      "poet": "贾岛",
+      "poem": "雪晴晚望",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 7,
+          "next": 5
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "defense",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "寻句2、护甲4、攻击2、抽牌1",
+      "newCards": "寻句2、护甲4、攻击2、抽牌1",
+      "oldFull": "护甲7、攻击4、抽牌1",
+      "newFull": "护甲5、攻击4、抽牌1",
+      "oldResonance": "护甲3",
+      "newResonance": "护甲2",
+      "oldEventAP": 16.6,
+      "newEventAP": 15.2,
+      "oldDirect": 6,
+      "newDirect": 6
+    },
+    {
+      "poet": "高适",
+      "poem": "别董大·其一",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "护甲4、攻击2、寻句2、抽牌2",
+      "newCards": "护甲4、攻击2、寻句2、抽牌2",
+      "oldFull": "攻击4、护甲5",
+      "newFull": "攻击4、护甲4",
+      "oldResonance": "抽牌1、攻击2",
+      "newResonance": "抽牌1、攻击2",
+      "oldEventAP": 17.7,
+      "newEventAP": 15.75,
+      "oldDirect": 8,
+      "newDirect": 7
+    },
+    {
+      "poet": "高适",
+      "poem": "塞上听吹笛",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 5,
+          "next": 4
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "defense",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "护甲4、抽牌1、寻句2、势1",
+      "newCards": "护甲4、抽牌1、寻句2、势1",
+      "oldFull": "攻击3、护甲5、归卷3",
+      "newFull": "攻击3、护甲4、归卷3",
+      "oldResonance": "护甲3、抽牌1",
+      "newResonance": "护甲2、抽牌1",
+      "oldEventAP": 20.05,
+      "newEventAP": 18.1,
+      "oldDirect": 9,
+      "newDirect": 8
+    },
+    {
+      "poet": "高适",
+      "poem": "除夜作",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "mend",
+          "old": 7,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "护甲4、寻句2、归卷3、护甲4",
+      "newCards": "护甲4、寻句2、归卷3、护甲4",
+      "oldFull": "归卷7、护甲6",
+      "newFull": "归卷5、护甲5",
+      "oldResonance": "归卷2、抽牌1",
+      "newResonance": "归卷2、抽牌1",
+      "oldEventAP": 18,
+      "newEventAP": 16,
+      "oldDirect": 0,
+      "newDirect": 0
+    },
+    {
+      "poet": "高适",
+      "poem": "营州歌",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 4
+        }
+      ],
+      "oldCards": "裂甲1、寻句2、抽牌2、攻击2",
+      "newCards": "裂甲1、寻句2、抽牌2、攻击2",
+      "oldFull": "攻击3、破军3",
+      "newFull": "攻击4、破军3",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 14.65,
+      "newEventAP": 14.4,
+      "oldDirect": 10,
+      "newDirect": 10
+    },
+    {
+      "poet": "高适",
+      "poem": "燕歌行·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "pierce",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "攻击1、破军2、攻击2、寻句2",
+      "newCards": "攻击1、破军2、攻击2、寻句2",
+      "oldFull": "破军3、攻击3",
+      "newFull": "破军3、攻击3",
+      "oldResonance": "破军3",
+      "newResonance": "破军2",
+      "oldEventAP": 16.45,
+      "newEventAP": 15.2,
+      "oldDirect": 13,
+      "newDirect": 12
+    },
+    {
+      "poet": "高适",
+      "poem": "送李少府贬峡中王少府贬长沙",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "defense",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、寻句2、护甲4、归卷3",
+      "newCards": "抽牌1、寻句2、护甲4、归卷3",
+      "oldFull": "抽牌2、归卷6、护甲5",
+      "newFull": "抽牌2、归卷5、护甲4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 15.65,
+      "newEventAP": 14.3,
+      "oldDirect": 0,
+      "newDirect": 0
+    },
+    {
+      "poet": "高适",
+      "poem": "蓟中作·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "pierce",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "攻击2、护甲4、破军2、寻句2",
+      "newCards": "攻击2、护甲4、破军2、寻句2",
+      "oldFull": "破军3、攻击3",
+      "newFull": "破军2、攻击3",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 18.25,
+      "newEventAP": 15.75,
+      "oldDirect": 12,
+      "newDirect": 10
+    },
+    {
+      "poet": "高适",
+      "poem": "塞下曲·节选",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 2
+        },
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "attack",
+          "old": 3,
+          "next": 2
+        }
+      ],
+      "oldCards": "攻击1、攻击2、寻句2、势1",
+      "newCards": "攻击1、攻击2、寻句2、势1",
+      "oldFull": "攻击3、破军2",
+      "newFull": "攻击2、破军2",
+      "oldResonance": "攻击3",
+      "newResonance": "攻击2",
+      "oldEventAP": 16.7,
+      "newEventAP": 14.45,
+      "oldDirect": 14,
+      "newDirect": 12
+    },
+    {
+      "poet": "高适",
+      "poem": "金城北楼",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[2].value",
+          "type": "defense",
+          "old": 5,
+          "next": 4
+        }
+      ],
+      "oldCards": "抽牌1、攻击2、归卷3、寻句2",
+      "newCards": "抽牌1、攻击2、归卷3、寻句2",
+      "oldFull": "攻击3、归卷6、护甲5",
+      "newFull": "攻击3、归卷5、护甲4",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 19.15,
+      "newEventAP": 16.55,
+      "oldDirect": 7,
+      "newDirect": 6
+    },
+    {
+      "poet": "高适",
+      "poem": "醉后赠张九旭",
+      "changed": false,
+      "fieldChanges": [],
+      "oldCards": "抽牌1、寻句2、护甲4、归卷3",
+      "newCards": "抽牌1、寻句2、护甲4、归卷3",
+      "oldFull": "抽牌3、归卷6",
+      "newFull": "抽牌3、归卷6",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 12.75,
+      "newEventAP": 12.75,
+      "oldDirect": 0,
+      "newDirect": 0
+    },
+    {
+      "poet": "高适",
+      "poem": "咏史",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.ops[0].value",
+          "type": "defense",
+          "old": 6,
+          "next": 5
+        },
+        {
+          "path": "full.ops[1].value",
+          "type": "mend",
+          "old": 6,
+          "next": 5
+        }
+      ],
+      "oldCards": "护甲4、归卷3、抽牌1、护甲4",
+      "newCards": "护甲4、归卷3、抽牌1、护甲4",
+      "oldFull": "护甲6、归卷6、抽牌1",
+      "newFull": "护甲5、归卷5、抽牌1",
+      "oldResonance": "—",
+      "newResonance": "—",
+      "oldEventAP": 16.85,
+      "newEventAP": 15.5,
+      "oldDirect": 0,
+      "newDirect": 0
+    },
+    {
+      "poet": "高适",
+      "poem": "别董大·其二",
+      "changed": true,
+      "fieldChanges": [
+        {
+          "path": "full.resonanceOps[0].value",
+          "type": "attack",
+          "old": 2,
+          "next": 1
+        }
+      ],
+      "oldCards": "攻击2、破军2、攻击2、抽牌1",
+      "newCards": "攻击2、破军2、攻击2、抽牌1",
+      "oldFull": "攻击4、抽牌1",
+      "newFull": "攻击4、抽牌1",
+      "oldResonance": "攻击2、抽牌1",
+      "newResonance": "攻击1、抽牌1",
+      "oldEventAP": 14.2,
+      "newEventAP": 12.95,
+      "oldDirect": 12,
+      "newDirect": 11
+    }
+  ],
+  "simulation": {
+    "baseline2PoemFast": {
+      "seed": 1361051649,
+      "matches": 1440,
+      "model": "2首随机构筑、6起/3回抽/7手上限、当前快英雄；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 2.86,
+        "timeoutRate": 0,
+        "firstWholeCumulativeR1toR8": [
+          0.4299,
+          0.8403,
+          0.8444,
+          0.8444,
+          0.8444,
+          0.8444,
+          0.8444,
+          0.8444
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0.3667,
+          0.5153,
+          0.516,
+          0.516,
+          0.516,
+          0.516,
+          0.516
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.3083,
+          "drawRate": 0.1833,
+          "timeoutRate": 0,
+          "avgRounds": 2.92,
+          "firstWholeRate": 0.8458,
+          "secondWholeRate": 0.475,
+          "avgWholeEvents": 1.32
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.3958,
+          "drawRate": 0.2625,
+          "timeoutRate": 0,
+          "avgRounds": 2.95,
+          "firstWholeRate": 0.8,
+          "secondWholeRate": 0.4583,
+          "avgWholeEvents": 1.26
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.4333,
+          "drawRate": 0.2583,
+          "timeoutRate": 0,
+          "avgRounds": 3.09,
+          "firstWholeRate": 0.8708,
+          "secondWholeRate": 0.5667,
+          "avgWholeEvents": 1.44
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.2167,
+          "drawRate": 0.275,
+          "timeoutRate": 0,
+          "avgRounds": 2.74,
+          "firstWholeRate": 0.8667,
+          "secondWholeRate": 0.5542,
+          "avgWholeEvents": 1.42
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3042,
+          "drawRate": 0.2958,
+          "timeoutRate": 0,
+          "avgRounds": 2.79,
+          "firstWholeRate": 0.8417,
+          "secondWholeRate": 0.5375,
+          "avgWholeEvents": 1.38
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.2667,
+          "drawRate": 0.2375,
+          "timeoutRate": 0,
+          "avgRounds": 2.7,
+          "firstWholeRate": 0.8417,
+          "secondWholeRate": 0.5042,
+          "avgWholeEvents": 1.35
+        }
+      ]
+    },
+    "baseline3PoemFast": {
+      "seed": 1361051650,
+      "matches": 1440,
+      "model": "3首随机构筑、6起/3回抽/7手上限、当前快英雄；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 4.51,
+        "timeoutRate": 0.0042,
+        "firstWholeCumulativeR1toR8": [
+          0.091,
+          0.3194,
+          0.4069,
+          0.4465,
+          0.4563,
+          0.4625,
+          0.4632,
+          0.4639
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0.05,
+          0.2285,
+          0.2597,
+          0.2667,
+          0.2708,
+          0.2743,
+          0.275
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.4125,
+          "drawRate": 0.1375,
+          "timeoutRate": 0.0042,
+          "avgRounds": 4.47,
+          "firstWholeRate": 0.4333,
+          "secondWholeRate": 0.3042,
+          "avgWholeEvents": 0.93
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4375,
+          "drawRate": 0.1167,
+          "timeoutRate": 0.0125,
+          "avgRounds": 4.78,
+          "firstWholeRate": 0.5542,
+          "secondWholeRate": 0.3125,
+          "avgWholeEvents": 1.06
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.45,
+          "drawRate": 0.1167,
+          "timeoutRate": 0.0042,
+          "avgRounds": 4.68,
+          "firstWholeRate": 0.4917,
+          "secondWholeRate": 0.2875,
+          "avgWholeEvents": 0.93
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.3542,
+          "drawRate": 0.1542,
+          "timeoutRate": 0,
+          "avgRounds": 4.25,
+          "firstWholeRate": 0.4583,
+          "secondWholeRate": 0.25,
+          "avgWholeEvents": 0.89
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3208,
+          "drawRate": 0.1292,
+          "timeoutRate": 0.0042,
+          "avgRounds": 4.5,
+          "firstWholeRate": 0.4333,
+          "secondWholeRate": 0.2958,
+          "avgWholeEvents": 0.9
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.3667,
+          "drawRate": 0.15,
+          "timeoutRate": 0,
+          "avgRounds": 4.37,
+          "firstWholeRate": 0.4125,
+          "secondWholeRate": 0.2167,
+          "avgWholeEvents": 0.72
+        }
+      ]
+    },
+    "baseline4PoemMid": {
+      "seed": 1361051652,
+      "matches": 1440,
+      "model": "4首随机构筑、5起/2回抽/7手上限、当前中英雄；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 6.25,
+        "timeoutRate": 0.0215,
+        "firstWholeCumulativeR1toR8": [
+          0.0146,
+          0.0722,
+          0.1583,
+          0.2222,
+          0.2743,
+          0.3049,
+          0.3146,
+          0.3201
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0.0056,
+          0.0278,
+          0.0542,
+          0.0708,
+          0.0861,
+          0.0938
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.5042,
+          "drawRate": 0.125,
+          "timeoutRate": 0.0083,
+          "avgRounds": 6.07,
+          "firstWholeRate": 0.3083,
+          "secondWholeRate": 0.0875,
+          "avgWholeEvents": 0.42
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4542,
+          "drawRate": 0.0833,
+          "timeoutRate": 0.0417,
+          "avgRounds": 6.69,
+          "firstWholeRate": 0.4042,
+          "secondWholeRate": 0.1667,
+          "avgWholeEvents": 0.64
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.4667,
+          "drawRate": 0.0875,
+          "timeoutRate": 0.0333,
+          "avgRounds": 6.63,
+          "firstWholeRate": 0.3917,
+          "secondWholeRate": 0.0958,
+          "avgWholeEvents": 0.55
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.425,
+          "drawRate": 0.1125,
+          "timeoutRate": 0,
+          "avgRounds": 5.41,
+          "firstWholeRate": 0.2458,
+          "secondWholeRate": 0.0708,
+          "avgWholeEvents": 0.34
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3542,
+          "drawRate": 0.1167,
+          "timeoutRate": 0.0292,
+          "avgRounds": 6.67,
+          "firstWholeRate": 0.3208,
+          "secondWholeRate": 0.1,
+          "avgWholeEvents": 0.45
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.5167,
+          "drawRate": 0.1167,
+          "timeoutRate": 0.0167,
+          "avgRounds": 6.02,
+          "firstWholeRate": 0.2792,
+          "secondWholeRate": 0.0708,
+          "avgWholeEvents": 0.38
+        }
+      ]
+    },
+    "rejected12PoemMid": {
+      "seed": 1367343104,
+      "matches": 1440,
+      "model": "3首随机构筑、4起/2回抽/8手上限、第一版（产品否决）的12张中形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 5.26,
+        "timeoutRate": 0.0118,
+        "firstWholeCumulativeR1toR8": [
+          0.0056,
+          0.1049,
+          0.4229,
+          0.5875,
+          0.6153,
+          0.6194,
+          0.6208,
+          0.6208
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0.0014,
+          0.0368,
+          0.1861,
+          0.2674,
+          0.2861,
+          0.2903,
+          0.2924
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.4333,
+          "drawRate": 0.1792,
+          "timeoutRate": 0,
+          "avgRounds": 5.05,
+          "firstWholeRate": 0.5625,
+          "secondWholeRate": 0.2417,
+          "avgWholeEvents": 0.93
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4917,
+          "drawRate": 0.1,
+          "timeoutRate": 0.0292,
+          "avgRounds": 5.61,
+          "firstWholeRate": 0.6792,
+          "secondWholeRate": 0.375,
+          "avgWholeEvents": 1.23
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.3792,
+          "drawRate": 0.1333,
+          "timeoutRate": 0.0208,
+          "avgRounds": 5.43,
+          "firstWholeRate": 0.5917,
+          "secondWholeRate": 0.2708,
+          "avgWholeEvents": 0.95
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.4,
+          "drawRate": 0.1208,
+          "timeoutRate": 0.0042,
+          "avgRounds": 4.83,
+          "firstWholeRate": 0.7042,
+          "secondWholeRate": 0.2917,
+          "avgWholeEvents": 1.14
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3875,
+          "drawRate": 0.0708,
+          "timeoutRate": 0.0125,
+          "avgRounds": 5.57,
+          "firstWholeRate": 0.5917,
+          "secondWholeRate": 0.2875,
+          "avgWholeEvents": 1
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.3625,
+          "drawRate": 0.1542,
+          "timeoutRate": 0.0042,
+          "avgRounds": 5.09,
+          "firstWholeRate": 0.5958,
+          "secondWholeRate": 0.2875,
+          "avgWholeEvents": 1.04
+        }
+      ]
+    },
+    "retainOriginal4Fast": {
+      "seed": 1367408641,
+      "matches": 1440,
+      "model": "4首随机构筑、6起/3回抽/7手上限、候选A：保留原快参数；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 5.65,
+        "timeoutRate": 0.009,
+        "firstWholeCumulativeR1toR8": [
+          0.0319,
+          0.1264,
+          0.1785,
+          0.2299,
+          0.2632,
+          0.2806,
+          0.2868,
+          0.2903
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0.0069,
+          0.0271,
+          0.0507,
+          0.066,
+          0.0806,
+          0.0826,
+          0.0861
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.5,
+          "drawRate": 0.1292,
+          "timeoutRate": 0.0083,
+          "avgRounds": 5.43,
+          "firstWholeRate": 0.3,
+          "secondWholeRate": 0.0958,
+          "avgWholeEvents": 0.45
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.425,
+          "drawRate": 0.1042,
+          "timeoutRate": 0.025,
+          "avgRounds": 6.19,
+          "firstWholeRate": 0.3208,
+          "secondWholeRate": 0.1167,
+          "avgWholeEvents": 0.53
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.425,
+          "drawRate": 0.125,
+          "timeoutRate": 0.0125,
+          "avgRounds": 6.11,
+          "firstWholeRate": 0.3667,
+          "secondWholeRate": 0.1083,
+          "avgWholeEvents": 0.5
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.3667,
+          "drawRate": 0.1583,
+          "timeoutRate": 0,
+          "avgRounds": 5.24,
+          "firstWholeRate": 0.2167,
+          "secondWholeRate": 0.0542,
+          "avgWholeEvents": 0.29
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.4042,
+          "drawRate": 0.1167,
+          "timeoutRate": 0.0042,
+          "avgRounds": 5.67,
+          "firstWholeRate": 0.2375,
+          "secondWholeRate": 0.0417,
+          "avgWholeEvents": 0.3
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.4917,
+          "drawRate": 0.1458,
+          "timeoutRate": 0.0042,
+          "avgRounds": 5.25,
+          "firstWholeRate": 0.3083,
+          "secondWholeRate": 0.1167,
+          "avgWholeEvents": 0.49
+        }
+      ]
+    },
+    "retainOriginal5Mid": {
+      "seed": 1367408642,
+      "matches": 1440,
+      "model": "5首随机构筑、5起/2回抽/7手上限、候选A：保留原中参数；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 7.81,
+        "timeoutRate": 0.0451,
+        "firstWholeCumulativeR1toR8": [
+          0.0063,
+          0.0382,
+          0.0903,
+          0.1271,
+          0.1674,
+          0.2125,
+          0.2354,
+          0.2549
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0.0007,
+          0.0014,
+          0.0118,
+          0.0174,
+          0.0278,
+          0.034,
+          0.0403
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.3917,
+          "drawRate": 0.1167,
+          "timeoutRate": 0.0292,
+          "avgRounds": 7.88,
+          "firstWholeRate": 0.2792,
+          "secondWholeRate": 0.0667,
+          "avgWholeEvents": 0.36
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4792,
+          "drawRate": 0.0917,
+          "timeoutRate": 0.0708,
+          "avgRounds": 8.58,
+          "firstWholeRate": 0.325,
+          "secondWholeRate": 0.0625,
+          "avgWholeEvents": 0.41
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.5292,
+          "drawRate": 0.0875,
+          "timeoutRate": 0.0583,
+          "avgRounds": 8.04,
+          "firstWholeRate": 0.3125,
+          "secondWholeRate": 0.0708,
+          "avgWholeEvents": 0.4
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.475,
+          "drawRate": 0.1042,
+          "timeoutRate": 0.0083,
+          "avgRounds": 6.67,
+          "firstWholeRate": 0.2208,
+          "secondWholeRate": 0.0292,
+          "avgWholeEvents": 0.27
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3542,
+          "drawRate": 0.0958,
+          "timeoutRate": 0.0792,
+          "avgRounds": 8.51,
+          "firstWholeRate": 0.2792,
+          "secondWholeRate": 0.0667,
+          "avgWholeEvents": 0.35
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.5125,
+          "drawRate": 0.1083,
+          "timeoutRate": 0.025,
+          "avgRounds": 7.18,
+          "firstWholeRate": 0.2167,
+          "secondWholeRate": 0.05,
+          "avgWholeEvents": 0.28
+        }
+      ]
+    },
+    "retainOriginal6Slow": {
+      "seed": 1367408643,
+      "matches": 1440,
+      "model": "6首随机构筑、4起/1回抽/9手上限、候选A：保留原慢参数；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 10.65,
+        "timeoutRate": 0.4688,
+        "firstWholeCumulativeR1toR8": [
+          0.0007,
+          0.0028,
+          0.0181,
+          0.0368,
+          0.0729,
+          0.1257,
+          0.1861,
+          0.2347
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0,
+          0.0007,
+          0.0042,
+          0.0076,
+          0.0153,
+          0.0264
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.1,
+          "drawRate": 0.0333,
+          "timeoutRate": 0.5708,
+          "avgRounds": 10.95,
+          "firstWholeRate": 0.3042,
+          "secondWholeRate": 0.0333,
+          "avgWholeEvents": 0.34
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.1292,
+          "drawRate": 0.0167,
+          "timeoutRate": 0.6333,
+          "avgRounds": 11.28,
+          "firstWholeRate": 0.3583,
+          "secondWholeRate": 0.075,
+          "avgWholeEvents": 0.46
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.15,
+          "drawRate": 0.0333,
+          "timeoutRate": 0.6417,
+          "avgRounds": 11.17,
+          "firstWholeRate": 0.2792,
+          "secondWholeRate": 0.0333,
+          "avgWholeEvents": 0.33
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.5375,
+          "drawRate": 0.0542,
+          "timeoutRate": 0.1542,
+          "avgRounds": 9.48,
+          "firstWholeRate": 0.6,
+          "secondWholeRate": 0.2125,
+          "avgWholeEvents": 0.88
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.1958,
+          "drawRate": 0.0333,
+          "timeoutRate": 0.525,
+          "avgRounds": 10.91,
+          "firstWholeRate": 0.3958,
+          "secondWholeRate": 0.1,
+          "avgWholeEvents": 0.53
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.4667,
+          "drawRate": 0.0458,
+          "timeoutRate": 0.2875,
+          "avgRounds": 10.11,
+          "firstWholeRate": 0.2708,
+          "secondWholeRate": 0.0375,
+          "avgWholeEvents": 0.31
+        }
+      ]
+    },
+    "proposal4Fast": {
+      "seed": 1367474177,
+      "matches": 1440,
+      "model": "4首随机构筑、5起/2回抽/7手上限、推荐B：快形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 6.33,
+        "timeoutRate": 0.0139,
+        "firstWholeCumulativeR1toR8": [
+          0.0132,
+          0.0903,
+          0.175,
+          0.2549,
+          0.3229,
+          0.3549,
+          0.3674,
+          0.3764
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0.0007,
+          0.0139,
+          0.0417,
+          0.0729,
+          0.091,
+          0.0979,
+          0.1028
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.5625,
+          "drawRate": 0.0917,
+          "timeoutRate": 0,
+          "avgRounds": 6.03,
+          "firstWholeRate": 0.3958,
+          "secondWholeRate": 0.1333,
+          "avgWholeEvents": 0.6
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.5417,
+          "drawRate": 0.1083,
+          "timeoutRate": 0.0208,
+          "avgRounds": 6.63,
+          "firstWholeRate": 0.3875,
+          "secondWholeRate": 0.1208,
+          "avgWholeEvents": 0.6
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.4458,
+          "drawRate": 0.1292,
+          "timeoutRate": 0.0208,
+          "avgRounds": 6.78,
+          "firstWholeRate": 0.4208,
+          "secondWholeRate": 0.1208,
+          "avgWholeEvents": 0.58
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.4333,
+          "drawRate": 0.1167,
+          "timeoutRate": 0.0042,
+          "avgRounds": 5.56,
+          "firstWholeRate": 0.2875,
+          "secondWholeRate": 0.0833,
+          "avgWholeEvents": 0.41
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.4083,
+          "drawRate": 0.0792,
+          "timeoutRate": 0.025,
+          "avgRounds": 6.9,
+          "firstWholeRate": 0.4083,
+          "secondWholeRate": 0.1167,
+          "avgWholeEvents": 0.59
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.4167,
+          "drawRate": 0.1167,
+          "timeoutRate": 0.0125,
+          "avgRounds": 6.1,
+          "firstWholeRate": 0.375,
+          "secondWholeRate": 0.1,
+          "avgWholeEvents": 0.51
+        }
+      ]
+    },
+    "analysis4FastDraw3": {
+      "seed": 1367474182,
+      "matches": 1440,
+      "model": "4首随机构筑、5起/3回抽/7手上限、分析用：快形态把唯一加点投回抽；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 5.83,
+        "timeoutRate": 0.0035,
+        "firstWholeCumulativeR1toR8": [
+          0.0139,
+          0.109,
+          0.1701,
+          0.2306,
+          0.2667,
+          0.2799,
+          0.2854,
+          0.2889
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0.0007,
+          0.0208,
+          0.0451,
+          0.0569,
+          0.0701,
+          0.0792,
+          0.0813
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.5208,
+          "drawRate": 0.1083,
+          "timeoutRate": 0,
+          "avgRounds": 5.67,
+          "firstWholeRate": 0.2792,
+          "secondWholeRate": 0.0708,
+          "avgWholeEvents": 0.38
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4708,
+          "drawRate": 0.0917,
+          "timeoutRate": 0.0083,
+          "avgRounds": 6.25,
+          "firstWholeRate": 0.3167,
+          "secondWholeRate": 0.1042,
+          "avgWholeEvents": 0.49
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.4083,
+          "drawRate": 0.15,
+          "timeoutRate": 0.0042,
+          "avgRounds": 6.1,
+          "firstWholeRate": 0.3208,
+          "secondWholeRate": 0.0792,
+          "avgWholeEvents": 0.45
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.3792,
+          "drawRate": 0.1125,
+          "timeoutRate": 0,
+          "avgRounds": 5.25,
+          "firstWholeRate": 0.2083,
+          "secondWholeRate": 0.0458,
+          "avgWholeEvents": 0.27
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.4542,
+          "drawRate": 0.1,
+          "timeoutRate": 0.0042,
+          "avgRounds": 6.13,
+          "firstWholeRate": 0.3708,
+          "secondWholeRate": 0.1333,
+          "avgWholeEvents": 0.58
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.3917,
+          "drawRate": 0.1458,
+          "timeoutRate": 0.0042,
+          "avgRounds": 5.6,
+          "firstWholeRate": 0.2417,
+          "secondWholeRate": 0.0625,
+          "avgWholeEvents": 0.36
+        }
+      ]
+    },
+    "proposal4Mid": {
+      "seed": 1367474183,
+      "matches": 1440,
+      "model": "4首随机构筑、4起/2回抽/8手上限、主方案：中形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 6.63,
+        "timeoutRate": 0.0264,
+        "firstWholeCumulativeR1toR8": [
+          0.0007,
+          0.0382,
+          0.166,
+          0.3403,
+          0.4438,
+          0.4854,
+          0.4938,
+          0.4965
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0.0014,
+          0.0403,
+          0.1111,
+          0.1639,
+          0.1854,
+          0.1944
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.5458,
+          "drawRate": 0.1,
+          "timeoutRate": 0.0083,
+          "avgRounds": 6.38,
+          "firstWholeRate": 0.4667,
+          "secondWholeRate": 0.1917,
+          "avgWholeEvents": 0.79
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4667,
+          "drawRate": 0.0708,
+          "timeoutRate": 0.0625,
+          "avgRounds": 7.43,
+          "firstWholeRate": 0.5542,
+          "secondWholeRate": 0.2917,
+          "avgWholeEvents": 1.05
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.425,
+          "drawRate": 0.1292,
+          "timeoutRate": 0.0333,
+          "avgRounds": 7.01,
+          "firstWholeRate": 0.4667,
+          "secondWholeRate": 0.1625,
+          "avgWholeEvents": 0.71
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.4333,
+          "drawRate": 0.1208,
+          "timeoutRate": 0,
+          "avgRounds": 5.8,
+          "firstWholeRate": 0.5083,
+          "secondWholeRate": 0.1458,
+          "avgWholeEvents": 0.72
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3375,
+          "drawRate": 0.125,
+          "timeoutRate": 0.0458,
+          "avgRounds": 6.9,
+          "firstWholeRate": 0.5125,
+          "secondWholeRate": 0.2333,
+          "avgWholeEvents": 0.89
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.4417,
+          "drawRate": 0.0917,
+          "timeoutRate": 0.0083,
+          "avgRounds": 6.25,
+          "firstWholeRate": 0.4917,
+          "secondWholeRate": 0.1792,
+          "avgWholeEvents": 0.8
+        }
+      ]
+    },
+    "analysis4SlowDraw1": {
+      "seed": 1367474184,
+      "matches": 1440,
+      "model": "4首随机构筑、4起/1回抽/9手上限、分析用：慢形态保留原回抽1；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 8.08,
+        "timeoutRate": 0.1132,
+        "firstWholeCumulativeR1toR8": [
+          0.0042,
+          0.0201,
+          0.0597,
+          0.1465,
+          0.2451,
+          0.3285,
+          0.3722,
+          0.4111
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0,
+          0.0049,
+          0.0208,
+          0.0458,
+          0.0688,
+          0.091
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.425,
+          "drawRate": 0.0875,
+          "timeoutRate": 0.0917,
+          "avgRounds": 8.14,
+          "firstWholeRate": 0.3833,
+          "secondWholeRate": 0.1125,
+          "avgWholeEvents": 0.52
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.425,
+          "drawRate": 0.0542,
+          "timeoutRate": 0.1417,
+          "avgRounds": 8.49,
+          "firstWholeRate": 0.4292,
+          "secondWholeRate": 0.1542,
+          "avgWholeEvents": 0.62
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.375,
+          "drawRate": 0.0583,
+          "timeoutRate": 0.175,
+          "avgRounds": 8.59,
+          "firstWholeRate": 0.3542,
+          "secondWholeRate": 0.0708,
+          "avgWholeEvents": 0.43
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.5083,
+          "drawRate": 0.0917,
+          "timeoutRate": 0.025,
+          "avgRounds": 6.94,
+          "firstWholeRate": 0.5667,
+          "secondWholeRate": 0.1958,
+          "avgWholeEvents": 0.86
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3708,
+          "drawRate": 0.075,
+          "timeoutRate": 0.1375,
+          "avgRounds": 8.58,
+          "firstWholeRate": 0.4833,
+          "secondWholeRate": 0.1417,
+          "avgWholeEvents": 0.69
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.4208,
+          "drawRate": 0.1292,
+          "timeoutRate": 0.1083,
+          "avgRounds": 7.74,
+          "firstWholeRate": 0.4042,
+          "secondWholeRate": 0.0708,
+          "avgWholeEvents": 0.5
+        }
+      ]
+    },
+    "proposal4Slow": {
+      "seed": 1367474185,
+      "matches": 1440,
+      "model": "4首随机构筑、4起/2回抽/9手上限、主方案：慢形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 6.63,
+        "timeoutRate": 0.0299,
+        "firstWholeCumulativeR1toR8": [
+          0.0014,
+          0.0486,
+          0.209,
+          0.409,
+          0.5299,
+          0.5681,
+          0.5819,
+          0.5868
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0.0056,
+          0.0604,
+          0.1701,
+          0.2389,
+          0.266,
+          0.2743
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.5042,
+          "drawRate": 0.0875,
+          "timeoutRate": 0.0083,
+          "avgRounds": 6.54,
+          "firstWholeRate": 0.5958,
+          "secondWholeRate": 0.2583,
+          "avgWholeEvents": 1.04
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4667,
+          "drawRate": 0.0625,
+          "timeoutRate": 0.0708,
+          "avgRounds": 7.13,
+          "firstWholeRate": 0.6,
+          "secondWholeRate": 0.2917,
+          "avgWholeEvents": 1.15
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.3917,
+          "drawRate": 0.0667,
+          "timeoutRate": 0.0375,
+          "avgRounds": 6.79,
+          "firstWholeRate": 0.5417,
+          "secondWholeRate": 0.2583,
+          "avgWholeEvents": 0.96
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.5,
+          "drawRate": 0.1292,
+          "timeoutRate": 0.0042,
+          "avgRounds": 5.84,
+          "firstWholeRate": 0.6292,
+          "secondWholeRate": 0.3083,
+          "avgWholeEvents": 1.17
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3875,
+          "drawRate": 0.075,
+          "timeoutRate": 0.0375,
+          "avgRounds": 7,
+          "firstWholeRate": 0.5667,
+          "secondWholeRate": 0.3167,
+          "avgWholeEvents": 1.13
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.4667,
+          "drawRate": 0.0917,
+          "timeoutRate": 0.0208,
+          "avgRounds": 6.46,
+          "firstWholeRate": 0.5958,
+          "secondWholeRate": 0.2542,
+          "avgWholeEvents": 1.04
+        }
+      ]
+    },
+    "proposal5Mid": {
+      "seed": 1367474178,
+      "matches": 1440,
+      "model": "5首随机构筑、5起/2回抽/8手上限、推荐B：中形态；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 7.94,
+        "timeoutRate": 0.059,
+        "firstWholeCumulativeR1toR8": [
+          0.0014,
+          0.0458,
+          0.1319,
+          0.241,
+          0.334,
+          0.3861,
+          0.4194,
+          0.4431
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0.0007,
+          0.0215,
+          0.0542,
+          0.0972,
+          0.1243,
+          0.1444
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.5458,
+          "drawRate": 0.0875,
+          "timeoutRate": 0.0125,
+          "avgRounds": 7.42,
+          "firstWholeRate": 0.45,
+          "secondWholeRate": 0.15,
+          "avgWholeEvents": 0.63
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.5375,
+          "drawRate": 0.0708,
+          "timeoutRate": 0.1042,
+          "avgRounds": 8.54,
+          "firstWholeRate": 0.5458,
+          "secondWholeRate": 0.2375,
+          "avgWholeEvents": 0.91
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.3833,
+          "drawRate": 0.0833,
+          "timeoutRate": 0.0917,
+          "avgRounds": 8.56,
+          "firstWholeRate": 0.4833,
+          "secondWholeRate": 0.1875,
+          "avgWholeEvents": 0.77
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.4458,
+          "drawRate": 0.1042,
+          "timeoutRate": 0.0125,
+          "avgRounds": 7.17,
+          "firstWholeRate": 0.4333,
+          "secondWholeRate": 0.1417,
+          "avgWholeEvents": 0.63
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3792,
+          "drawRate": 0.0708,
+          "timeoutRate": 0.0875,
+          "avgRounds": 8.43,
+          "firstWholeRate": 0.4333,
+          "secondWholeRate": 0.15,
+          "avgWholeEvents": 0.69
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.3917,
+          "drawRate": 0.1417,
+          "timeoutRate": 0.0458,
+          "avgRounds": 7.54,
+          "firstWholeRate": 0.425,
+          "secondWholeRate": 0.15,
+          "avgWholeEvents": 0.62
+        }
+      ]
+    },
+    "proposal6Slow": {
+      "seed": 1367474179,
+      "matches": 1440,
+      "model": "6首随机构筑、4起/2回抽/9手上限、推荐B：慢形态（回抽补偿）；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 9.66,
+        "timeoutRate": 0.1792,
+        "firstWholeCumulativeR1toR8": [
+          0.0007,
+          0.0118,
+          0.0521,
+          0.1278,
+          0.2215,
+          0.3174,
+          0.3993,
+          0.4465
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0,
+          0.0035,
+          0.0139,
+          0.0528,
+          0.0903,
+          0.1278
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.4333,
+          "drawRate": 0.0792,
+          "timeoutRate": 0.125,
+          "avgRounds": 9.53,
+          "firstWholeRate": 0.5167,
+          "secondWholeRate": 0.1833,
+          "avgWholeEvents": 0.76
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4208,
+          "drawRate": 0.0333,
+          "timeoutRate": 0.2708,
+          "avgRounds": 10.37,
+          "firstWholeRate": 0.55,
+          "secondWholeRate": 0.2208,
+          "avgWholeEvents": 0.86
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.3083,
+          "drawRate": 0.0458,
+          "timeoutRate": 0.275,
+          "avgRounds": 10.32,
+          "firstWholeRate": 0.5542,
+          "secondWholeRate": 0.2333,
+          "avgWholeEvents": 0.93
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.4667,
+          "drawRate": 0.0833,
+          "timeoutRate": 0.0625,
+          "avgRounds": 8.56,
+          "firstWholeRate": 0.4792,
+          "secondWholeRate": 0.1958,
+          "avgWholeEvents": 0.82
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.2875,
+          "drawRate": 0.0667,
+          "timeoutRate": 0.2333,
+          "avgRounds": 10.1,
+          "firstWholeRate": 0.4875,
+          "secondWholeRate": 0.2292,
+          "avgWholeEvents": 0.87
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.3917,
+          "drawRate": 0.0792,
+          "timeoutRate": 0.1083,
+          "avgRounds": 9.05,
+          "firstWholeRate": 0.475,
+          "secondWholeRate": 0.125,
+          "avgWholeEvents": 0.65
+        }
+      ]
+    },
+    "proposal6SlowPlusInit": {
+      "seed": 1367474180,
+      "matches": 1440,
+      "model": "6首随机构筑、5起/2回抽/9手上限、备选B+：慢形态起手补偿；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 9.42,
+        "timeoutRate": 0.1639,
+        "firstWholeCumulativeR1toR8": [
+          0.0021,
+          0.0271,
+          0.0819,
+          0.1868,
+          0.284,
+          0.3639,
+          0.434,
+          0.4764
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0.0035,
+          0.0076,
+          0.0319,
+          0.0625,
+          0.1097,
+          0.1368
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.4792,
+          "drawRate": 0.0542,
+          "timeoutRate": 0.1417,
+          "avgRounds": 9.3,
+          "firstWholeRate": 0.5083,
+          "secondWholeRate": 0.2,
+          "avgWholeEvents": 0.79
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.35,
+          "drawRate": 0.0542,
+          "timeoutRate": 0.2708,
+          "avgRounds": 10.06,
+          "firstWholeRate": 0.5292,
+          "secondWholeRate": 0.225,
+          "avgWholeEvents": 0.85
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.3333,
+          "drawRate": 0.025,
+          "timeoutRate": 0.2208,
+          "avgRounds": 9.98,
+          "firstWholeRate": 0.5625,
+          "secondWholeRate": 0.225,
+          "avgWholeEvents": 0.85
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.4542,
+          "drawRate": 0.0917,
+          "timeoutRate": 0.0458,
+          "avgRounds": 8.33,
+          "firstWholeRate": 0.4708,
+          "secondWholeRate": 0.1542,
+          "avgWholeEvents": 0.73
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3083,
+          "drawRate": 0.0667,
+          "timeoutRate": 0.2,
+          "avgRounds": 9.83,
+          "firstWholeRate": 0.575,
+          "secondWholeRate": 0.2208,
+          "avgWholeEvents": 0.91
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.3917,
+          "drawRate": 0.0917,
+          "timeoutRate": 0.1042,
+          "avgRounds": 9,
+          "firstWholeRate": 0.4542,
+          "secondWholeRate": 0.1833,
+          "avgWholeEvents": 0.72
+        }
+      ]
+    },
+    "analysis6SlowDraw3": {
+      "seed": 1367474181,
+      "matches": 1440,
+      "model": "6首随机构筑、4起/3回抽/9手上限、分析用：慢形态回抽3；当前AI同型保护整诗评分、按引擎先A后B结算；不代表人类胜率。",
+      "overall": {
+        "avgRounds": 8.98,
+        "timeoutRate": 0.0965,
+        "firstWholeCumulativeR1toR8": [
+          0,
+          0.0215,
+          0.0993,
+          0.1979,
+          0.2924,
+          0.3528,
+          0.3938,
+          0.4278
+        ],
+        "secondWholeCumulativeR1toR8": [
+          0,
+          0,
+          0.0021,
+          0.0188,
+          0.0542,
+          0.0951,
+          0.125,
+          0.1444
+        ]
+      },
+      "poets": [
+        {
+          "poet": "李白",
+          "matches": 240,
+          "winRate": 0.5458,
+          "drawRate": 0.0542,
+          "timeoutRate": 0.0667,
+          "avgRounds": 8.76,
+          "firstWholeRate": 0.4875,
+          "secondWholeRate": 0.1917,
+          "avgWholeEvents": 0.78
+        },
+        {
+          "poet": "杜甫",
+          "matches": 240,
+          "winRate": 0.4708,
+          "drawRate": 0.0333,
+          "timeoutRate": 0.175,
+          "avgRounds": 9.65,
+          "firstWholeRate": 0.4625,
+          "secondWholeRate": 0.2,
+          "avgWholeEvents": 0.8
+        },
+        {
+          "poet": "王维",
+          "matches": 240,
+          "winRate": 0.3833,
+          "drawRate": 0.0417,
+          "timeoutRate": 0.1583,
+          "avgRounds": 9.4,
+          "firstWholeRate": 0.5375,
+          "secondWholeRate": 0.2542,
+          "avgWholeEvents": 0.91
+        },
+        {
+          "poet": "白居易",
+          "matches": 240,
+          "winRate": 0.3917,
+          "drawRate": 0.1,
+          "timeoutRate": 0.0208,
+          "avgRounds": 8.19,
+          "firstWholeRate": 0.35,
+          "secondWholeRate": 0.1208,
+          "avgWholeEvents": 0.53
+        },
+        {
+          "poet": "贾岛",
+          "matches": 240,
+          "winRate": 0.3667,
+          "drawRate": 0.0708,
+          "timeoutRate": 0.1125,
+          "avgRounds": 9.36,
+          "firstWholeRate": 0.5,
+          "secondWholeRate": 0.1958,
+          "avgWholeEvents": 0.87
+        },
+        {
+          "poet": "高适",
+          "matches": 240,
+          "winRate": 0.3542,
+          "drawRate": 0.1125,
+          "timeoutRate": 0.0458,
+          "avgRounds": 8.55,
+          "firstWholeRate": 0.4333,
+          "secondWholeRate": 0.1458,
+          "avgWholeEvents": 0.63
+        }
+      ]
+    }
+  }
+}

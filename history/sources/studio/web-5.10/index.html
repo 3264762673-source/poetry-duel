@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b0e">
+  <meta name="description" content="诗牌5.10·曲水对令：承、和、驳与四句成章的轻策略诗词卡牌对决。">
+  <title>诗牌 5.10 · 曲水对令</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rulebook.css">
+</head>
+<body>
+  <canvas id="shaderCanvas" class="shader-canvas" aria-hidden="true"></canvas>
+  <div class="world-grid" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-route="home" aria-label="返回首页">
+      <span class="brand__mark">令</span>
+      <span class="brand__copy"><b>诗牌 <i>5.10</i></b><small>曲水对令 / VERSE PROTOCOL</small></span>
+    </button>
+    <nav class="main-nav" aria-label="主要导航">
+      <button type="button" data-route="home" class="is-active"><i>01</i>首页</button>
+      <button type="button" data-route="rules"><i>02</i>速览</button>
+      <button type="button" data-rulebook-open="quickstart" aria-haspopup="dialog"><i>03</i>规则书</button>
+      <button type="button" data-route="build"><i>04</i>构筑</button>
+      <button type="button" data-route="battle" id="navBattle" disabled><i>05</i>对决</button>
+    </nav>
+    <div class="top-tools">
+      <span class="data-state"><i></i><b>80诗 / 320句</b><small>4.7 DATA ONLINE</small></span>
+      <button type="button" class="network-button" id="onlineButton" aria-haspopup="dialog" aria-controls="onlineModal">
+        <i id="networkDot"></i><span><b id="networkLabel">远程联机</b><small id="networkSubLabel">RELAY OFFLINE</small></span>
+      </button>
+      <button type="button" class="square-button is-on" id="soundToggle" aria-label="切换音效">♫</button>
+      <button type="button" class="square-button" id="fullscreenToggle" aria-label="切换全屏">⛶</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="screen screen--home is-active" id="screen-home" data-screen="home">
+      <div class="home-index" aria-hidden="true">510</div>
+      <div class="home-copy">
+        <p class="eyebrow"><i></i> TACTICAL VERSE CARD GAME</p>
+        <h1>一句承古意，<br><em>一驳夺诗声。</em></h1>
+        <p class="lead">把五行从数值相克变成真正的牌桌交锋。逐句吟诵，用「承」延续诗脉、用「和」并声唱答、用「驳」截句夺权；同诗前三句闯过反制，便可自动引出第四句成章。</p>
+        <div class="home-actions">
+          <button type="button" class="action-button action-button--primary action-button--xl" data-route="build"><span>开始构筑</span><small>BUILD DECK</small></button>
+          <button type="button" class="action-button action-button--ghost action-button--xl" id="homeTutorial"><span>90秒上手</span><small>QUICK GUIDE</small></button>
+        </div>
+        <div class="metric-row">
+          <article><b>10–15</b><span>分钟 / 局</span></article>
+          <article><b>3+1</b><span>普通连携 / 成章</span></article>
+          <article><b>8</b><span>差异诗人</span></article>
+          <article><b>0</b><span>费用曲线</span></article>
+        </div>
+      </div>
+      <div class="home-stage" aria-label="核心机制展示">
+        <div class="stage-crosshair"></div>
+        <div class="stage-card stage-card--back"><span>和</span><b>同色唱答</b></div>
+        <div class="stage-card stage-card--main" id="homeCard">
+          <div class="stage-card__head"><span>金</span><small>03 / 04</small></div>
+          <div class="stage-card__verse">举头望明月</div>
+          <div class="stage-card__meta"><b>采</b><span>接 土 / 水</span></div>
+        </div>
+        <div class="stage-card stage-card--front"><span>驳</span><b>相克截句</b></div>
+        <div class="mechanic-ribbon"><i>R13 SELECTED</i><b>三句引章</b><span>同诗前三句不断，末句自动从手牌或诗囊而来。</span></div>
+      </div>
+      <div class="home-footer">
+        <span>CORE LOOP</span>
+        <ol><li><b>承</b>可接色续句</li><li><b>和</b>同色并声</li><li><b>驳</b>相克截断</li><li><b>章</b>三句引末句</li></ol>
+      </div>
+    </section>
+
+    <section class="screen screen--rules" id="screen-rules" data-screen="rules">
+      <header class="page-heading">
+        <div><p class="eyebrow"><i></i> FIELD MANUAL / 01</p><h1>四个字，开始第一局</h1><p>卡面已经写出全部连接信息；相克关系同时印在右侧战术盘，无需背表。</p></div>
+        <div class="page-heading__actions">
+          <button type="button" class="action-button action-button--ghost" data-rulebook-open="quickstart" aria-haspopup="dialog">打开完整规则书</button>
+          <button type="button" class="action-button action-button--primary" id="rulesTutorial">播放交互引导</button>
+        </div>
+      </header>
+      <div class="rule-command-grid">
+        <article data-rule="承"><span>01</span><i>承</i><div><h2>按诗印承句</h2><p>上一句的可接色包含你的自身色，即可打出。连吟2句未被驳，文势追加1。</p><small>CONNECT / ACTIVE</small></div></article>
+        <article data-rule="和"><span>02</span><i>和</i><div><h2>同色并声唱和</h2><p>对手落句时，你可打出同色牌。双方句效都结算，诗脉仍由对方继续。</p><small>HARMONY / RESPONSE</small></div></article>
+        <article data-rule="驳"><span>03</span><i>驳</i><div><h2>花雅兴相克截句</h2><p>打出克制该句五行的牌，花1雅兴，取消目标句效并立刻截断连携。</p><small>REFUTE / INTERRUPT</small></div></article>
+        <article data-rule="章"><span>04</span><i>章</i><div><h2>三句引章，四句成诗</h2><p>同诗一至三句均未被驳，自动从手牌或诗囊引出第四句；也可直接提交完整四句。</p><small>AUTO CHAPTER / FINISHER</small></div></article>
+      </div>
+      <div class="rules-dashboard">
+        <section class="manual-panel">
+          <header><span>ROUND FLOW</span><b>一个回合</b></header>
+          <ol class="turn-flow">
+            <li><i>1</i><div><b>摸一张</b><span>手牌最多7张</span></div></li>
+            <li><i>2</i><div><b>逐句承接</b><span>普通最多3句</span></div></li>
+            <li><i>3</i><div><b>对手响应</b><span>整回合仅和或驳一次</span></div></li>
+            <li><i>4</i><div><b>留下题句</b><span>成为对手的接句起点</span></div></li>
+          </ol>
+        </section>
+        <section class="manual-panel">
+          <header><span>VERSE EFFECT</span><b>四类句效</b></header>
+          <div class="effect-manual">
+            <div class="edge"><i>锋</i><b>锋芒</b><span>削减1文心</span></div>
+            <div class="guard"><i>守</i><b>风骨</b><span>获得1风骨</span></div>
+            <div class="inspire"><i>采</i><b>采思</b><span>摸1张牌</span></div>
+            <div class="heal"><i>养</i><b>养气</b><span>恢复1文心</span></div>
+          </div>
+          <p class="panel-note">三句引章仍会逐句开启响应窗口；前三句任一句被驳都会截断，引出的第四句不可驳。第四句基础句效为2，成章再按原4.7绝技触发至多两项归一化奖励。</p>
+        </section>
+        <section class="manual-panel wuxing-panel">
+          <header><span>COUNTER TABLE</span><b>五行驳句</b></header>
+          <div class="counter-wheel">
+            <span class="gold">金<small>克木</small></span><span class="wood">木<small>克土</small></span><span class="earth">土<small>克水</small></span><span class="water">水<small>克火</small></span><span class="fire">火<small>克金</small></span>
+          </div>
+          <p class="panel-note">无牌可承：弃1张“换韵”，随后自由起句，不损失文心。六巡结束依次比较文心、成章数、雅兴。</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen screen--build" id="screen-build" data-screen="build">
+      <header class="page-heading page-heading--compact">
+        <div><p class="eyebrow"><i></i> DECK TERMINAL / 02</p><h1>整备诗囊</h1><p>选择诗人、形态、3点研习与4首诗。所有选择都会进入实际对局。</p></div>
+        <div class="build-status"><span>牌组协议</span><b id="buildStatus">尚未完成</b><i id="buildProgress"></i></div>
+      </header>
+      <div class="build-layout">
+        <div class="build-main">
+          <section class="build-section">
+            <header><span>01</span><div><h2>选择诗人</h2><p>八位诗人拥有不同的交互被动。</p></div></header>
+            <div class="poet-grid" id="poetGrid"></div>
+          </section>
+          <section class="build-section">
+            <header><span>02</span><div><h2>选择形态</h2><p>锋形、守形、和形各自改变一条开局策略。</p></div></header>
+            <div class="form-grid" id="formGrid"></div>
+          </section>
+          <section class="build-section">
+            <header><span>03</span><div><h2>分配研习点</h2><p>三系共投入3点，单系最多2点。</p></div><button type="button" class="text-button" id="resetTalents">重置</button></header>
+            <div class="talent-grid" id="talentGrid"></div>
+          </section>
+          <section class="build-section">
+            <header><span>04</span><div><h2>选择四首诗</h2><p>每首诗4张，构成固定16张诗囊。</p></div><button type="button" class="text-button" id="recommendDeck">推荐构筑</button></header>
+            <div class="poem-toolbar"><b id="poemCounter">0 / 4</b><span id="tagCounter">等待选择</span></div>
+            <div class="poem-grid" id="poemGrid"></div>
+          </section>
+        </div>
+        <aside class="loadout" id="loadoutPanel">
+          <div class="loadout__stripe">LOADOUT / P01</div>
+          <div class="loadout__portrait" id="loadoutPortrait"><span>诗</span></div>
+          <p class="eyebrow">SELECTED OPERATOR</p>
+          <h2 id="loadoutName">李白</h2>
+          <p id="loadoutRole"></p>
+          <div class="loadout__passive" id="loadoutPassive"></div>
+          <div class="loadout__form" id="loadoutForm"></div>
+          <div class="loadout__talents" id="loadoutTalents"></div>
+          <div class="loadout__deck" id="loadoutDeck"></div>
+          <button type="button" class="action-button action-button--primary action-button--block" id="confirmBuild" disabled><span>确认整备</span><small>LOCK LOADOUT</small></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen screen--battle" id="screen-battle" data-screen="battle">
+      <div class="battle-shell" id="battleShell">
+        <header class="battle-header">
+          <div class="round-readout"><span>ROUND</span><b id="roundReadout">01 / 06</b></div>
+          <div class="topic-readout"><span>本巡雅题 / TOPIC</span><b id="topicReadout">月</b><small>打出含此意境的诗句，获得1雅兴</small></div>
+          <div class="turn-readout"><i></i><b id="turnReadout">等待开局</b><span id="timerReadout"></span></div>
+          <button class="square-button" type="button" id="battleRules" aria-label="查看规则">?</button>
+          <button class="square-button" type="button" id="leaveBattle" aria-label="退出对局">×</button>
+        </header>
+
+        <section class="combatant combatant--enemy" id="enemyHud"></section>
+
+        <section class="battle-board">
+          <div class="board-lane board-lane--enemy">
+            <span>ENEMY VERSE QUEUE</span>
+            <div class="mini-chain" id="enemyQueue"></div>
+          </div>
+          <div class="table-zone">
+            <div class="table-zone__label"><span>公共诗脉</span><b id="tableRequirement">自由起句</b></div>
+            <div class="table-history" id="tableHistory"></div>
+            <div class="table-card" id="tableCard"></div>
+            <div class="resolve-card" id="resolveCard" hidden></div>
+            <div class="response-signal" id="responseSignal" hidden><i></i><b>响应窗口</b><span>和 / 驳 / 过</span></div>
+          </div>
+          <div class="board-lane board-lane--player">
+            <span>YOUR VERSE QUEUE</span>
+            <div class="chain-slots" id="chainSlots"></div>
+          </div>
+        </section>
+
+        <aside class="battle-console">
+          <section class="console-panel objective-panel">
+            <header><span>TACTICAL STATUS</span><b>行动提示</b></header>
+            <div class="objective" id="objectiveText">请选择一张可承接的诗牌</div>
+            <div class="legend"><p><i class="green"></i>可承接</p><p><i class="blue"></i>可和句</p><p><i class="red"></i>可驳句</p></div>
+          </section>
+          <section class="console-panel">
+            <header><span>BATTLE LOG</span><b>结算记录</b></header>
+            <div class="battle-log" id="battleLog" role="log" aria-live="polite"></div>
+          </section>
+          <section class="console-panel counter-mini">
+            <header><span>COUNTER</span><b>驳句速查</b></header>
+            <p>金→木　木→土　土→水</p><p>水→火　火→金</p>
+          </section>
+        </aside>
+
+        <section class="combatant combatant--player" id="playerHud"></section>
+
+        <section class="hand-console">
+          <div class="hand-head"><div><span>HAND / <b id="handCount">0</b></span><small id="handHint">绿色高亮为可承接牌</small></div><button type="button" class="text-button" id="sortHand">按诗分组</button></div>
+          <div class="hand" id="playerHand"></div>
+          <div class="battle-actions">
+            <button type="button" class="action-button action-button--ghost" id="clearChain" disabled>撤回选择</button>
+            <div class="action-copy" id="actionCopy"><b>等待行动</b><span>选择诗牌以预览连携</span></div>
+            <button type="button" class="action-button action-button--warning" id="exchangeCard" disabled>确认换韵</button>
+            <button type="button" class="action-button action-button--primary" id="commitChain" disabled>落句 / COMMIT</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="response-dock" id="responseDock" hidden aria-live="assertive">
+        <header><div><p class="eyebrow"><i></i> RESPONSE WINDOW</p><h2>对手落句，你要回应吗？</h2></div><div class="response-timer" id="responseTimer">08</div></header>
+        <p id="responsePrompt">选择同色牌「和」，或花1雅兴用相克牌「驳」。本回合只能响应一次。</p>
+        <div class="response-options" id="responseOptions"></div>
+        <button type="button" class="action-button action-button--ghost" id="passResponse">不响应 / PASS</button>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal__shade"></div>
+    <section class="modal__panel modal__panel--confirm">
+      <p class="eyebrow"><i></i> FINAL CHECK</p>
+      <h2 id="confirmTitle">确认本次整备</h2>
+      <div id="confirmSummary"></div>
+      <p class="modal-note">对手将从其余诗人中随机选择，并使用同样的16张牌组规则。</p>
+      <div class="modal-actions"><button type="button" class="action-button action-button--ghost" id="cancelConfirm">返回调整</button><button type="button" class="action-button action-button--primary" id="startBattle">进入对决</button></div>
+    </section>
+  </div>
+
+  <div class="modal" id="tutorialModal" hidden role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="modal__shade"></div>
+    <section class="modal__panel modal__panel--tutorial">
+      <div class="tutorial-visual" id="tutorialVisual"><b>承</b><span>CONNECT</span></div>
+      <div class="tutorial-copy">
+        <p class="eyebrow" id="tutorialStep"><i></i> GUIDE 01 / 06</p>
+        <h2 id="tutorialTitle">先看可接色</h2>
+        <p id="tutorialText"></p>
+        <div class="tutorial-demo" id="tutorialDemo"></div>
+        <div class="tutorial-dots" id="tutorialDots"></div>
+        <div class="modal-actions"><button type="button" class="action-button action-button--ghost" id="skipTutorial">跳过</button><button type="button" class="action-button action-button--primary" id="nextTutorial">下一步</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="quickRulesModal" hidden role="dialog" aria-modal="true" aria-labelledby="quickRulesTitle">
+    <div class="modal__shade"></div>
+    <section class="modal__panel modal__panel--quick">
+      <p class="eyebrow"><i></i> QUICK REFERENCE</p><h2 id="quickRulesTitle">场内规则速查</h2>
+      <div class="quick-rule-grid"><div><b>承</b><span>按可接色出牌；连2句文势+1</span></div><div><b>和</b><span>同色响应，双方效果结算</span></div><div><b>驳</b><span>花1雅兴，相克取消该句</span></div><div><b>章</b><span>同诗1–3句成功后自动引第四句</span></div></div>
+      <div class="modal-actions">
+        <button type="button" class="action-button action-button--ghost" id="openFullRulebook" data-rulebook-open="response" aria-haspopup="dialog">完整规则书</button>
+        <button type="button" class="action-button action-button--primary" id="closeQuickRules">继续对决</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="resultModal" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal__shade"></div>
+    <section class="modal__panel modal__panel--result">
+      <div class="result-rank" id="resultRank">胜</div>
+      <p class="eyebrow"><i></i> DUEL COMPLETE</p><h2 id="resultTitle">诗成千秋</h2><p id="resultReason"></p>
+      <div class="result-stats" id="resultStats"></div>
+      <div class="modal-actions"><button type="button" class="action-button action-button--ghost" id="backToBuild">返回构筑</button><button type="button" class="action-button action-button--primary" id="rematch">再次对决</button></div>
+    </section>
+  </div>
+
+  <div class="modal" id="onlineModal" hidden role="dialog" aria-modal="true" aria-labelledby="onlineTitle">
+    <div class="modal__shade"></div>
+    <section class="modal__panel modal__panel--online">
+      <div class="online-heading">
+        <div><p class="eyebrow"><i></i> REMOTE DUEL / PROTOCOL 2</p><h2 id="onlineTitle">远程曲水对令</h2></div>
+        <span class="online-version">GAME 5.10</span>
+      </div>
+      <p class="modal-note">双方先完成各自构筑，再使用同一房间号连接。房主负责权威结算，客方仅提交经校验的出牌指令。</p>
+      <div class="online-fields">
+        <label><span>中继地址 / RELAY URL</span><input id="relayUrl" type="url" value="ws://127.0.0.1:8787" spellcheck="false" autocomplete="off"></label>
+        <label><span>房间号 / ROOM</span><input id="roomCode" type="text" value="qushui510" maxlength="24" pattern="[A-Za-z0-9_-]+" spellcheck="false" autocomplete="off"></label>
+      </div>
+      <div class="online-status" id="onlineStatus" data-state="closed" role="status" aria-live="polite"><i></i><div><b>尚未连接</b><span>先在 server 文件夹启动中继服务。</span></div></div>
+      <div class="online-help"><b>快速开始</b><ol><li>房主点击“创建房间”</li><li>另一位玩家输入同一房间号并加入</li><li>双方5.10构筑校验通过后自动开局</li></ol></div>
+      <div class="modal-actions modal-actions--online">
+        <button type="button" class="action-button action-button--ghost" id="disconnectNet" disabled>断开连接</button>
+        <button type="button" class="action-button action-button--ghost" id="closeOnline">关闭</button>
+        <button type="button" class="action-button action-button--secondary" id="joinRoom">加入房间</button>
+        <button type="button" class="action-button action-button--primary" id="hostRoom">创建房间</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="center-callout" id="centerCallout" aria-live="assertive"></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <script src="../web-5.9/game-data.js"></script>
+  <script src="game-data.js"></script>
+  <script src="engine.js"></script>
+  <script src="netcode.js"></script>
+  <script src="rulebook.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

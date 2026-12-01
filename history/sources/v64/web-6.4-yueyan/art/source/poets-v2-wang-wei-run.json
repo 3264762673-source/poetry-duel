@@ -1,0 +1,54 @@
+{
+  "poet": "wang-wei",
+  "prompt_id": "eeb5bb85-c99e-470a-968c-641957b15d5a",
+  "status": {
+    "status_str": "success",
+    "completed": true,
+    "messages": [
+      [
+        "execution_start",
+        {
+          "prompt_id": "eeb5bb85-c99e-470a-968c-641957b15d5a",
+          "timestamp": 1796115610564
+        }
+      ],
+      [
+        "execution_cached",
+        {
+          "nodes": [
+            "1",
+            "2",
+            "3",
+            "5",
+            "6"
+          ],
+          "prompt_id": "eeb5bb85-c99e-470a-968c-641957b15d5a",
+          "timestamp": 1796115610565
+        }
+      ],
+      [
+        "execution_success",
+        {
+          "prompt_id": "eeb5bb85-c99e-470a-968c-641957b15d5a",
+          "timestamp": 1796115637551
+        }
+      ]
+    ]
+  },
+  "outputs": {
+    "9": {
+      "images": [
+        {
+          "filename": "poets-v2-wang-wei-anima_00001_.png",
+          "subfolder": "",
+          "type": "output",
+          "metadata": {
+            "kind": "image",
+            "width": 704,
+            "height": 1088
+          }
+        }
+      ]
+    }
+  }
+}

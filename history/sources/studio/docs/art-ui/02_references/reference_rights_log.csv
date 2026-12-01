@@ -1,0 +1,15 @@
+id,source,platform,usage,stored_locally,rights_note
+R01,https://thewitcheroldworld.com/about-game,Official site,mechanic abstraction,no,Do not copy IP assets or card frame
+R02,https://www.youtube.com/watch?v=GhzuFdlTwoQ,YouTube,teaching sequence,no,Link only
+R03,https://furuyoni.sekiseiro.com/re/rules/,Official site,layout and teaching abstraction,no,Do not copy goddess art icons or board
+R04,https://www.alderac.com/sakura-arms/,Publisher site,identity hierarchy,no,Do not copy product assets
+R05,https://www.artstation.com/artwork/9Nr9GW,Artist portfolio,thumbnail readability,no,Do not imitate named artist or design
+R06,https://www.artstation.com/artwork/vJVK46,Artist portfolio,strong symbol method,no,Do not imitate named artist or design
+R07,https://www.artstation.com/artwork/xDo3rY,Artist portfolio,ink as narrative behavior,no,Do not reuse character or prop idea directly
+R08,https://www.behance.net/gallery/13839615/Card-Game-Illustration,Portfolio,card storytelling,no,Do not copy composition
+R09,https://www.behance.net/gallery/27069061/Tichu-%28Italian-Edition%29,Portfolio,suit visual mother motifs,no,Do not copy suit system
+R10,https://endfield.gryphline.com/en-us/news/1340,Official site,regional visual cohesion,no,Do not copy Wuling assets
+R11,https://www.w3.org/TR/WCAG22/,Standard,accessibility rules,no,Normative reference
+R12,https://www.gameres.com/883473.html,Production retrospective,workflow abstraction,no,Link and paraphrase only
+R13,https://search.bilibili.com/all?keyword=%E4%B8%AD%E5%9B%BD%E9%A3%8Eui,Bilibili search,trend discovery,no,Search results are not licensed production assets
+R14,Pixiv and Pinterest search results,Discovery only,mood discovery,no,Unverified reposts excluded from production library

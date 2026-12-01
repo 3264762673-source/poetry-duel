@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "masterpiece, highres, solo, one adult Chinese man, premium Japanese anime strategy card game character key visual, full length standing, whole head and each shoe visible, bare neutral light studio background, confident dark-to-color linework, restrained glowing sunlight, handsome expressive eyes, fine intricate Tang dynasty textile folds, sophisticated cel shading with shadow planes, isolated game sprite. Jia Dao, spare young adult Chinese male former monk age 28, visibly short closely shaved dark hair, high cheekbones, long narrow angular face, light grey eyes, thoughtful cool expression, prominent calm nose, no facial hair, wiry slender narrow-shouldered figure. Leaning a little forward and looking up thoughtfully at a point off to his right while counting syllables with one hand. One hand rests around a long slender natural unsharpened bamboo walking staff extending quietly toward the ground. Thin ash grey and muted dusty purple-lotus rough linen monk robes, wrapped diagonal collar with sparse woven geometric details, simple tied cloth belt with wrinkled plum sachet, dark brown cloth gaiters and hemp shoes, old plain square travel bag. Tall restrained silhouette with staff visible inside frame."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "different people, two men, girl, woman, chibi, child, cropped feet, closeup, landscape, scenery, extra hands, deformed fingers, text, lettering, modern glasses, modern clothing, anime mascot, logo, watermark, frame, soldiers in background, weapons"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 704,
+      "height": 1088,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 642305,
+      "steps": 32,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "poets-v2-jia-dao-anima"
+    }
+  }
+}

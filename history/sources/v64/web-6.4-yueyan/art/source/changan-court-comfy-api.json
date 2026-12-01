@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "masterpiece, best quality, highres, no humans, scenery, panoramic anime environmental concept art. The grand imperial precinct of Chang'an, Daming Palace, Hanyuan Hall, Tang dynasty China, from the broad warm ochre flagstone forecourt looking toward the main hall. Tall massive earthen platform faced with pale stone, twin symmetrical long ascending vermilion covered corridors sweeping down to the plaza, heroic great Tang ceremonial hall at the central rear with a broad gently sloping imposing charcoal gray hipped-and-gabled tiled roof and short subtly lifted eaves, monumental vermilion pillars and clearly readable heavy layers of compact dougong brackets under a strongly projecting roof. Two long galleries and cream rammed earth perimeter walls, willow foliage along left edge, restrained crimson peonies by stones, clear azure sky, soft cream clouds, majestic early warm sunlight in an open, expansive Chinese palace courtyard. Left foreground quiet paving for a character overlay, right middle third uncluttered quiet darker arcaded corridor for menu overlay. Elaborate hand-painted background, premium vibrant 2D anime game key art, strong architecture perspective, muted weathered red ochre cream and teal blue. All scenery, no people, no words."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "low quality, text, logo, signage, person, crowd, human, calligraphy, UI, placeholders, cherry blossoms, sakura, purple mountain, stream, river, garden bridge, japanese pagoda, five story tower, torii, mountain shrine, fantasy floating mountain, forbidden city yellow roof, sharply upturned roof, ornate Qing dynasty, photograph, blur, night"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1216,
+      "height": 704,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 640947812,
+      "steps": 32,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "changan-court-anima"
+    }
+  }
+}

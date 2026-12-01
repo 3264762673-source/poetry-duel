@@ -1,0 +1,6 @@
+{
+  "name": "poem-card-5-10-variants",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "test": "node tests/smoke.js && node tests/interaction.js" }
+}

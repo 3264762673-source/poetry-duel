@@ -1,0 +1,13 @@
+{
+  "name": "poemfight-card-5.18",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render:samples": "node card-generator.mjs --profile profiles/original.json --representative",
+    "verify:samples": "node verify-output.mjs ../../outputs/card-5.18-samples/original",
+    "balance:build": "node balance/build-balanced-profile.mjs",
+    "balance:check": "node balance/build-balanced-profile.mjs --check",
+    "preflight": "node production-generator.mjs --preflight --edition both --concurrency 2",
+    "verify:preflight": "node verify-production.mjs ../../outputs/card-5.18-preflight"
+  }
+}

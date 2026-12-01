@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "masterpiece, highres, solo, one adult Chinese man, premium Japanese anime strategy card game character key visual, full length standing, whole head and each shoe visible, bare neutral light studio background, confident dark-to-color linework, restrained glowing sunlight, handsome expressive eyes, fine intricate Tang dynasty textile folds, sophisticated cel shading with shadow planes, isolated game sprite. Gao Shi, imposing middle aged Chinese frontier-traveler poet, broad shoulders, deep bronze sun-tanned skin, square tough jaw, heavy straight brows, narrow dark eyes, short moustache and chin stubble, large nose, black hair tied in practical half ponytail. Front three-quarter view, far-sighted face with head turned slightly right into the wind. An indigo Tang border rider narrow-sleeved tunic, practical antiqued leather waistbelt, russet red wine cloak with geometric ochre brocade woven hem blowing off his left shoulder in a bold diagonal, dark tall Tang riding boots with solid soles, wide stance. The only object held is a rolled parchment frontier map in his left hand with subtle unlettered cartographic ink lines, his other hand rests on his hip, messenger satchel. Dramatic rugged tapered silhouette, no weapon."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "different people, two men, girl, woman, chibi, child, cropped feet, closeup, landscape, scenery, extra hands, deformed fingers, text, lettering, modern glasses, modern clothing, anime mascot, logo, watermark, frame, soldiers in background, weapons"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 704,
+      "height": 1088,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 642306,
+      "steps": 32,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "poets-v2-gao-shi-anima"
+    }
+  }
+}

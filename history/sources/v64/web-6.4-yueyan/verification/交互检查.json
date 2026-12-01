@@ -1,0 +1,29 @@
+{
+  "desktop": {
+    "gold": 360,
+    "selectedPoet": "贾岛",
+    "picked": 6,
+    "cardback": "b",
+    "comparison": {
+      "selected": [
+        "9ltntny"
+      ],
+      "round": 1,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    "privateHand": true,
+    "playAdvanced": true,
+    "outcome": "败 北",
+    "finalRound": 9,
+    "rematchBuild": true
+  },
+  "mobile": {
+    "homeWidth": 390,
+    "battleWidth": 390
+  },
+  "errors": [],
+  "failedResources": []
+}

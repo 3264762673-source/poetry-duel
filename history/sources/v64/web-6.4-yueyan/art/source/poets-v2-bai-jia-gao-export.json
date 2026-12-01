@@ -1,0 +1,107 @@
+[
+  {
+    "poet": "bai-ju-yi",
+    "comfyPromptId": "56fd00d6-7767-45ca-9211-26ad0ca320f1",
+    "seed": 642304,
+    "cellBounds": [
+      0,
+      0,
+      512,
+      1024
+    ],
+    "bodyBoundsInCell": [
+      2,
+      0,
+      485,
+      1020
+    ],
+    "bodySize": [
+      499,
+      1036
+    ],
+    "paddingPx": 8,
+    "faceBoundsInSheet": [
+      147,
+      -8,
+      397,
+      242
+    ],
+    "faceSize": [
+      384,
+      384
+    ],
+    "transparentFraction": 0.3591,
+    "bodyBytes": 170274,
+    "faceBytes": 42874
+  },
+  {
+    "poet": "jia-dao",
+    "comfyPromptId": "38896491-2aae-44bd-b4e7-cb0e3e572d32",
+    "seed": 642305,
+    "cellBounds": [
+      512,
+      0,
+      1024,
+      1024
+    ],
+    "bodyBoundsInCell": [
+      60,
+      26,
+      469,
+      1012
+    ],
+    "bodySize": [
+      425,
+      1002
+    ],
+    "paddingPx": 8,
+    "faceBoundsInSheet": [
+      651,
+      -3,
+      895,
+      241
+    ],
+    "faceSize": [
+      384,
+      384
+    ],
+    "transparentFraction": 0.3564,
+    "bodyBytes": 143620,
+    "faceBytes": 39268
+  },
+  {
+    "poet": "gao-shi",
+    "comfyPromptId": "b46a7822-94a1-4953-bb6b-921992586db8",
+    "seed": 642306,
+    "cellBounds": [
+      1024,
+      0,
+      1536,
+      1024
+    ],
+    "bodyBoundsInCell": [
+      12,
+      15,
+      500,
+      1022
+    ],
+    "bodySize": [
+      504,
+      1023
+    ],
+    "paddingPx": 8,
+    "faceBoundsInSheet": [
+      1155,
+      -6,
+      1405,
+      244
+    ],
+    "faceSize": [
+      384,
+      384
+    ],
+    "transparentFraction": 0.3804,
+    "bodyBytes": 146292,
+    "faceBytes": 41606
+  }
+]

@@ -1,0 +1,814 @@
+[
+  {
+    "poet": "李白",
+    "poem": "望庐山瀑布",
+    "field": "lines",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "李白",
+    "poem": "望庐山瀑布",
+    "field": "lines",
+    "index": 4,
+    "before": {
+      "type": "draw",
+      "value": 1
+    },
+    "after": {
+      "type": "pierce",
+      "value": 1
+    }
+  },
+  {
+    "poet": "李白",
+    "poem": "赠汪伦",
+    "field": "lines",
+    "index": 2,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "李白",
+    "poem": "黄鹤楼送孟浩然之广陵",
+    "field": "lines",
+    "index": 3,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "defense",
+      "value": 3
+    }
+  },
+  {
+    "poet": "杜甫",
+    "poem": "春望",
+    "field": "lines",
+    "index": 2,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "pierce",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "鹿柴",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "mend",
+      "value": 3
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "鹿柴",
+    "field": "fullOps",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 2
+    },
+    "after": {
+      "type": "defense",
+      "value": 1
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "竹里馆",
+    "field": "lines",
+    "index": 1,
+    "before": {
+      "type": "defense",
+      "value": 2
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "竹里馆",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 3
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "竹里馆",
+    "field": "fullOps",
+    "index": 2,
+    "before": {
+      "type": "mend",
+      "value": 3
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "相思",
+    "field": "lines",
+    "index": 4,
+    "before": {
+      "type": "mend",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "相思",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "mend",
+      "value": 3
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "相思",
+    "field": "fullOps",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 2
+    },
+    "after": {
+      "type": "defense",
+      "value": 1
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "九月九日忆山东兄弟",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 3
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "九月九日忆山东兄弟",
+    "field": "fullOps",
+    "index": 2,
+    "before": {
+      "type": "mend",
+      "value": 3
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "送元二使安西",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 3
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "送元二使安西",
+    "field": "fullOps",
+    "index": 2,
+    "before": {
+      "type": "mend",
+      "value": 3
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "鸟鸣涧",
+    "field": "lines",
+    "index": 1,
+    "before": {
+      "type": "draw",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "鸟鸣涧",
+    "field": "lines",
+    "index": 2,
+    "before": {
+      "type": "defense",
+      "value": 2
+    },
+    "after": {
+      "type": "defense",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "鸟鸣涧",
+    "field": "lines",
+    "index": 4,
+    "before": {
+      "type": "mend",
+      "value": 1
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "鸟鸣涧",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "mend",
+      "value": 3
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "鸟鸣涧",
+    "field": "fullOps",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 2
+    },
+    "after": {
+      "type": "defense",
+      "value": 1
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "山居秋暝",
+    "field": "lines",
+    "index": 3,
+    "before": {
+      "type": "attack",
+      "value": 2
+    },
+    "after": {
+      "type": "pierce",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "山居秋暝",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 4
+    },
+    "after": {
+      "type": "attack",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "山居秋暝",
+    "field": "fullOps",
+    "index": 2,
+    "before": {
+      "type": "mend",
+      "value": 4
+    },
+    "after": {
+      "type": "mend",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "山居秋暝",
+    "field": "fullOps",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 3
+    },
+    "after": {
+      "type": "defense",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "使至塞上",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 4
+    },
+    "after": {
+      "type": "attack",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "使至塞上",
+    "field": "fullOps",
+    "index": 2,
+    "before": {
+      "type": "mend",
+      "value": 4
+    },
+    "after": {
+      "type": "mend",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "使至塞上",
+    "field": "fullOps",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 3
+    },
+    "after": {
+      "type": "defense",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "杂诗·其二",
+    "field": "lines",
+    "index": 3,
+    "before": {
+      "type": "attack",
+      "value": 2
+    },
+    "after": {
+      "type": "pierce",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "杂诗·其二",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 3
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "杂诗·其二",
+    "field": "fullOps",
+    "index": 2,
+    "before": {
+      "type": "mend",
+      "value": 3
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "山中送别",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "mend",
+      "value": 3
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "山中送别",
+    "field": "fullOps",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 2
+    },
+    "after": {
+      "type": "defense",
+      "value": 1
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "终南别业",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 4
+    },
+    "after": {
+      "type": "attack",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "终南别业",
+    "field": "fullOps",
+    "index": 2,
+    "before": {
+      "type": "mend",
+      "value": 4
+    },
+    "after": {
+      "type": "mend",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "终南别业",
+    "field": "fullOps",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 3
+    },
+    "after": {
+      "type": "defense",
+      "value": 2
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "辛夷坞",
+    "field": "fullOps",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 4
+    },
+    "after": {
+      "type": "attack",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "辛夷坞",
+    "field": "fullOps",
+    "index": 2,
+    "before": {
+      "type": "mend",
+      "value": 4
+    },
+    "after": {
+      "type": "mend",
+      "value": 3
+    }
+  },
+  {
+    "poet": "王维",
+    "poem": "辛夷坞",
+    "field": "fullOps",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 3
+    },
+    "after": {
+      "type": "defense",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "大林寺桃花",
+    "field": "lines",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "大林寺桃花",
+    "field": "lines",
+    "index": 4,
+    "before": {
+      "type": "draw",
+      "value": 1
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "暮江吟",
+    "field": "lines",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "暮江吟",
+    "field": "lines",
+    "index": 4,
+    "before": {
+      "type": "draw",
+      "value": 1
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "夜雪",
+    "field": "lines",
+    "index": 1,
+    "before": {
+      "type": "draw",
+      "value": 1
+    },
+    "after": {
+      "type": "defense",
+      "value": 3
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "池上",
+    "field": "lines",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "池上",
+    "field": "lines",
+    "index": 4,
+    "before": {
+      "type": "draw",
+      "value": 1
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "钱塘湖春行",
+    "field": "lines",
+    "index": 2,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "琵琶行·节选",
+    "field": "lines",
+    "index": 2,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "长恨歌·节选",
+    "field": "lines",
+    "index": 2,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "卖炭翁·节选",
+    "field": "lines",
+    "index": 1,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "pierce",
+      "value": 3
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "卖炭翁·节选",
+    "field": "lines",
+    "index": 4,
+    "before": {
+      "type": "draw",
+      "value": 1
+    },
+    "after": {
+      "type": "mend",
+      "value": 2
+    }
+  },
+  {
+    "poet": "白居易",
+    "poem": "花非花",
+    "field": "lines",
+    "index": 2,
+    "before": {
+      "type": "attack",
+      "value": 1
+    },
+    "after": {
+      "type": "pierce",
+      "value": 2
+    }
+  },
+  {
+    "poet": "贾岛",
+    "poem": "寻隐者不遇",
+    "field": "lines",
+    "index": 3,
+    "before": {
+      "type": "defense",
+      "value": 1
+    },
+    "after": {
+      "type": "defense",
+      "value": 2
+    }
+  },
+  {
+    "poet": "贾岛",
+    "poem": "病蝉",
+    "field": "lines",
+    "index": 2,
+    "before": {
+      "type": "defense",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  },
+  {
+    "poet": "高适",
+    "poem": "除夜作",
+    "field": "lines",
+    "index": 4,
+    "before": {
+      "type": "draw",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 1
+    }
+  },
+  {
+    "poet": "高适",
+    "poem": "送李少府贬峡中王少府贬长沙",
+    "field": "lines",
+    "index": 3,
+    "before": {
+      "type": "shred",
+      "value": 1
+    },
+    "after": {
+      "type": "pierce",
+      "value": 2
+    }
+  },
+  {
+    "poet": "高适",
+    "poem": "咏史",
+    "field": "lines",
+    "index": 3,
+    "before": {
+      "type": "shred",
+      "value": 1
+    },
+    "after": {
+      "type": "attack",
+      "value": 2
+    }
+  }
+]

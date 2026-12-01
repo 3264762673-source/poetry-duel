@@ -1,0 +1,32 @@
+:root { --accent: #54c7bd; --accent-2: #e5b354; }
+.team-hud { display: grid; grid-template-columns: 1fr 1fr minmax(118px,.42fr); border-bottom: 1px solid var(--line); background: rgba(0,0,0,.2); }
+.player-team { border: 1px solid var(--line); border-width: 1px 0 0; }
+.poet-slot { padding: 12px 16px; display: flex; align-items: center; gap: 11px; border-right: 1px solid var(--line); opacity: .62; transition: .25s; }
+.poet-slot.is-front { opacity: 1; background: linear-gradient(90deg,color-mix(in srgb,var(--accent) 15%,transparent),transparent); }
+.poet-slot__avatar { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); font: 22px/1 "KaiTi",serif; }
+.poet-slot b,.poet-slot small { display: block; }
+.poet-slot small { color: var(--muted); margin-top: 4px; }
+.formation-tag { margin-left: auto; padding: 4px 7px; font-size: 10px; border: 1px solid var(--line); color: var(--muted); }
+.is-front .formation-tag { color: #111; background: var(--accent); border-color: var(--accent); }
+.team-score { min-width: 118px; padding: 10px 14px; display: grid; align-content: center; gap: 4px; border-left: 1px solid var(--line); text-align: right; }
+.team-score span { color: var(--muted); font-size: 10px; letter-spacing: .08em; }
+.team-score b { color: var(--accent); font-size: 24px; line-height: 1; }
+.team-score i { width: 100%; height: 4px; overflow: hidden; background: rgba(255,255,255,.08); }
+.team-score em { display: block; width: var(--fill,100%); height: 100%; background: var(--accent); transition: width .3s; }
+.twin-board { background: radial-gradient(circle at 50% 50%,rgba(85,199,189,.12),transparent 48%); }
+.duet-preview { width: min(720px,96%); display: grid; grid-template-columns: 1fr 52px 1fr; align-items: center; }
+.preview-slot { min-height: 110px; padding: 17px; display: grid; place-items: center; border: 1px dashed var(--line); background: rgba(0,0,0,.2); text-align: center; }
+.preview-slot span { font-size: 10px; color: var(--muted); letter-spacing: .15em; }
+.preview-slot b { font: 17px/1.5 "KaiTi",serif; }
+.preview-slot.is-filled { border-style: solid; border-color: var(--accent); background: color-mix(in srgb,var(--accent) 9%,transparent); }
+.link-glyph { text-align: center; font-size: 27px; color: var(--accent); }
+.last-play { font: 17px/1.6 "KaiTi",serif; color: #cbd5db; }
+.poem-card.from-rear { opacity: .58; }
+.poem-card.can-assist { opacity: 1; border-color: #ebc169; box-shadow: inset 0 0 20px rgba(235,193,105,.12); }
+@media(max-width:650px) {
+  .team-hud { grid-template-columns: 1fr; }
+  .poet-slot { border-right: 0; border-bottom: 1px solid var(--line); }
+  .team-score { border-left: 0; text-align: left; }
+  .duet-preview { grid-template-columns: 1fr; }
+  .link-glyph { padding: 5px; }
+}

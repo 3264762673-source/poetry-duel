@@ -1,0 +1,36 @@
+#cardBackDialog{width:min(1130px,calc(100vw - 32px));max-height:92dvh;padding:0;border:1px solid #8d7c59;border-radius:14px;background:#142421;color:#f1e7ce;box-shadow:0 30px 100px #000b;overflow:auto;font-family:var(--serif)}
+#cardBackDialog::backdrop{background:#04100de0;backdrop-filter:blur(6px)}
+#cardBackDetail{padding:16px;border:1px solid #8d7c59;border-radius:10px;background:#10221c;color:#f1e7ce;max-width:96vw;max-height:96dvh}#cardBackDetail::backdrop{background:#02100ded}#cardBackDetail header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:13px}#cardBackDetail button{width:auto;min-height:40px;padding:8px 10px;font-size:12px}#cardBackDetail img{display:block;max-height:78dvh;max-width:87vw;width:auto;margin:auto;border-radius:7px}
+#cardBackDialog button{width:auto;min-height:40px;touch-action:manipulation}
+#cardBackDialog button:focus-visible,#cardBackOpen:focus-visible,#tableCardBacks:focus-visible{outline:3px solid #b5e6d1;outline-offset:4px}
+#cardBackDialog .cb-header{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;background:#192c27;border-bottom:1px solid #87745166;position:sticky;top:0;z-index:3}
+#cardBackDialog .cb-header small{color:#ccaf75;letter-spacing:3px;font-size:12px}
+#cardBackDialog h2{font-size:27px;margin:4px 0 0;font-weight:500;letter-spacing:3px}
+#cardBackDialog #cb-close{font:27px/1 sans-serif;width:42px;padding:0;background:transparent;color:#f1e7ce}
+.cb-content{padding:22px 28px 28px}.cb-poets{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+#cardBackDialog .cb-poets button{padding:8px 23px;background:#21362d;border:1px solid #576348;color:#dedac7;border-radius:5px}
+#cardBackDialog .cb-poets button[aria-pressed=true]{background:#d8bd83;color:#18271f;border-color:#f3dba3}
+.cb-layout{display:grid;grid-template-columns:300px 1fr;gap:30px}.cb-preview{min-width:0;background:radial-gradient(ellipse at 50% 30%,#354b3f,#0d1b18);padding:20px 18px 12px;border:1px solid #61725755;border-radius:9px}
+.cb-stage{display:flex;flex-direction:column;align-items:center;gap:19px;overflow:hidden}.cb-stage>#cb-large{width:210px;aspect-ratio:65/90;object-fit:cover;border-radius:8px;box-shadow:0 16px 30px #0009;transition:transform .25s}
+.cb-fan{height:113px;position:relative;width:250px;isolation:isolate}.cb-fan img{position:absolute;left:calc(43px + var(--i)*25px);top:calc((var(--i) - 2)*(var(--i) - 2)*3px);width:70px;aspect-ratio:65/90;object-fit:cover;transform:rotate(calc((var(--i) - 2)*9deg));border-radius:4px;box-shadow:-4px 5px 9px #0007;border:1px solid #baa37655}
+.cb-preview-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}.cb-preview p{font-size:11px;color:#aebbae;text-align:center;margin-bottom:0}
+#cardBackDialog #cb-rotate{font-size:12px;padding:6px 10px;background:#20372e;color:#e6d7b3;border:1px solid #7d8762;border-radius:5px}
+.cb-choices{min-width:0}.cb-choices h3{font-size:22px;font-weight:500;margin:0 0 5px}.cb-note{font:13px/1.6 sans-serif;color:#aebcad;margin:5px 0 18px}
+.cb-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#cardBackDialog .cb-option{display:flex;flex-direction:column;align-items:stretch;background:#1f322a;padding:9px;border:1px solid #59644d;border-radius:7px;color:#e7ddc3;text-align:left;transition:transform .18s,border-color .18s;box-shadow:none;min-width:0}
+#cardBackDialog .cb-option:hover{transform:translateY(-3px);border-color:#ebd091}
+#cardBackDialog .cb-option[aria-pressed=true]{border:2px solid #e0bd76;padding:8px;background:#344332;box-shadow:0 0 0 2px #d8bd8320}
+.cb-option img{width:100%;aspect-ratio:65/90;object-fit:cover;border-radius:4px}.cb-option strong{font-size:14px;font-weight:500;margin-top:12px}.cb-option small{font:11px/1.6 sans-serif;min-height:35px;color:#aebeaa;margin:6px 0}.cb-selected-label{padding-top:8px;border-top:1px solid #71815a55;font-size:12px;color:#e2ca95}
+#cb-status{font:13px/1.6 sans-serif;min-height:22px;color:#e5c98a;margin:16px 0 10px}.cb-actions{display:flex;flex-wrap:wrap;gap:10px}
+#cardBackDialog .cb-actions button{padding:10px 14px;border-radius:5px;border:1px solid #829168;font-size:13px;background:#283c30;color:#e0e4ce}
+#cardBackDialog #cb-return{background:#d5bb82;color:#17271e;border-color:#d5bb82}
+#cardBackBattlePreview{display:flex;gap:16px;justify-content:space-between;align-items:center;border:1px solid #8d795345;padding:12px;border-radius:8px;background:#10221cd9;margin:12px 0}
+#cardBackBattlePreview[hidden],.table-enabled #cardBackBattlePreview{display:none}
+#cardBackBattlePreview .cb-deck{display:flex;gap:10px;align-items:center;background:transparent;color:var(--ink);padding:0;border:0;font-size:12px;width:auto}
+.cb-deck img{width:58px;height:80px;object-fit:cover;border-radius:4px;box-shadow:3px 3px #a6a084,5px 5px #4c5d4a}.cb-deck span{max-width:85px;text-align:left}
+.cb-enemy-fan{min-width:0;text-align:center;font-size:12px;color:#b6c1ac}.cb-enemy-fan>div{display:flex;justify-content:center;margin:9px 0 0 20px;max-width:260px;overflow:hidden}.cb-enemy-fan img{width:43px;height:60px;object-fit:cover;border-radius:3px;margin-left:-17px;box-shadow:-2px 0 4px #0008}
+@media(max-width:780px){#cardBackDialog{width:calc(100vw - 16px);max-height:95dvh}.cb-content{padding:16px}.cb-layout{grid-template-columns:1fr}.cb-preview{display:none}.cb-poets{gap:6px}#cardBackDialog .cb-poets button{flex:1;padding:8px 12px;min-width:70px}.cb-options{gap:8px}.cb-option strong{font-size:12px}.cb-option small{font-size:10px;min-height:48px}#cardBackDialog .cb-header{padding:15px 17px}.cb-choices h3{font-size:20px}.cb-actions{flex-direction:column}#cardBackBattlePreview{gap:8px}.cb-deck span{max-width:55px}.cb-deck img{width:40px;height:55px}.cb-enemy-fan img{width:30px;height:42px;margin-left:-14px}.cb-enemy-fan>div{max-width:95px}.cb-enemy-fan{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#cardBackDialog *{transition:none!important}}
+.cb-enemy-fan img{flex:0 0 43px;display:block}
+@media(max-width:780px){.cb-enemy-fan img{flex-basis:30px}}
+@media(max-width:780px){.cb-poets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#cardBackDialog .cb-poets button{min-width:0;padding:8px;white-space:nowrap}.cb-option small{letter-spacing:0}#cardBackOpen{flex-shrink:0}}

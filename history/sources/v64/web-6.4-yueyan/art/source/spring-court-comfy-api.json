@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "masterpiece, best quality, highres, safe, 1boy, solo, Bishounen, anime illustration, wide landscape. Asymmetric composition, main character AT THE FAR LEFT OF THE PICTURE. On the left third is an expressive smiling young Chinese poet Li Bai with bright jade eyes and black hair tied with a thin ribbon, wearing soft cream white Tang dynasty hanfu, a crimson and gold sash, jade-green stole, and a wine gourd at his waist. Tall thigh-up frontal view of the young man, his face in the upper left quarter, his sleeve spreads along the bottom left. Behind him a sunny anime spring garden: blue sky, pink peach blossoms floating lazily, vermilion bridges, Chinese palace rooftops and a rocky mountain stream, atmospheric light and air. The right half is an open sunny courtyard with only quiet landscape in softened focus, soft cream sky, pale green, faint blush blossoms. Lively cheerful warm daylight. Detailed clean hand-drawn line art and luminous cel shading, painted scenic background, bright anime game home screen, no typography."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "low quality, worst quality, face on the right, subject on right, centered portrait, close-up only, full moon, night, dark background, text, logo, UI, frames, panels, signs, borders, letters, numbers, watermark, signature, extra fingers, second person, photorealism"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1216,
+      "height": 704,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 640947127,
+      "steps": 32,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "spring-court-anima"
+    }
+  }
+}

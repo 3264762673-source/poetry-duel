@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Best quality game inventory item icon drawing, a square contact sheet with a precise 4 by 4 array of sixteen separate colored objects floating on plain pure white, no labels. The icon silhouettes are broad, chunky, clear in miniature. High quality cel shaded original illustration, rich color, dark brown ink contour, gleaming gilded rims, smooth enamel, deep ink blue, cinnabar lacquer, bronze and celadon. Traditional Chinese Tang dynasty game setting. One centered object in each equally sized square cell, equal spacing with wide margins. Reading left to right from the top: a command brush dipping into a jade command token; red cinnabar square stone official stamp; two thick curved bronze arrows in opposite directions; golden musical note with red tassel; musical note struck out by red diagonal; four outward pointing golden corners; bronze eight toothed gear inset with turquoise; stack of Chinese cash coins with square holes; a black jade ink cake in blue stone ink well; red fabric awning market stall; Tang court silk robe; lidded brocade storage chest; five pointed gold favorite star; flared bronze filter funnel; single left-pointing brass chevron; single right-pointing brass chevron."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "text, characters, writing, labels, watermark, people, photorealistic, soft fuzzy edges, blur, gradient wallpaper, group scene, horizontal composition, cropped objects, checkerboard, border, shared shadow, connected icons"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 640445242,
+      "steps": 28,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "yueyan-icon-study-tools"
+    }
+  }
+}

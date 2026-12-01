@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-09-01",
+  "generator": "built-in imagegen; one independent 26:9 mother-scroll call per poem; three supplied images used as style/mood references only",
+  "globalPromptSummary": "Tang narrative Chinese ink handscroll; heavy blue-gray ink, rice-paper-white highlights, forceful brushwork, thick painterly ink-wash fusion, scattered perspective; four equal independent crop zones with continuous seam anchors; no text, calligraphy, seals, signatures, logos, watermarks, panels, dividers, or collage.",
+  "excluded": [
+    { "moduleId": "高适|别董大·其一", "status": "skipped-existing-by-request" }
+  ],
+  "items": [
+    { "moduleId": "贾岛|寻隐者不遇", "path": "assets/art_v4/poems/贾岛/寻隐者不遇/source.png", "size": "2106x729", "status": "generated", "promptSummary": "pine, visitor and child, herb path into clouded peaks" },
+    { "moduleId": "贾岛|剑客", "path": "assets/art_v4/poems/贾岛/剑客/source.png", "size": "2132x738", "status": "generated", "promptSummary": "ten-year sword sharpening, justice-bound blade light" },
+    { "moduleId": "贾岛|题诗后", "path": "assets/art_v4/poems/贾岛/题诗后/source.png", "size": "2106x729", "status": "generated", "promptSummary": "painstaking poet, tears, paper becoming autumn return road" },
+    { "moduleId": "贾岛|题李凝幽居", "path": "assets/art_v4/poems/贾岛/题李凝幽居/source.png", "size": "2106x729", "status": "generated", "promptSummary": "moonlit secluded dwelling, knock at gate, bridge and return path" },
+    { "moduleId": "贾岛|忆江上吴处士", "path": "assets/art_v4/poems/贾岛/忆江上吴处士/source.png", "size": "2106x729", "status": "generated", "promptSummary": "departing boat, autumn river, storm memory, moonlit sea" },
+    { "moduleId": "贾岛|暮过山村", "path": "assets/art_v4/poems/贾岛/暮过山村/source.png", "size": "2106x729", "status": "generated", "promptSummary": "cold creek road, strange bird, beacon and village lamps" },
+    { "moduleId": "贾岛|宿山寺", "path": "assets/art_v4/poems/贾岛/宿山寺/source.png", "size": "2106x729", "status": "generated", "promptSummary": "temple stairs, meteor, lone crane and old monk" },
+    { "moduleId": "贾岛|送无可上人", "path": "assets/art_v4/poems/贾岛/送无可上人/source.png", "size": "2106x729", "status": "generated", "promptSummary": "rain-cleared monk farewell, reflection and Tiantai promise" },
+    { "moduleId": "贾岛|病蝉", "path": "assets/art_v4/poems/贾岛/病蝉/source.png", "size": "2134x737", "status": "generated", "promptSummary": "protected sick cicada, branch and protective arm" },
+    { "moduleId": "贾岛|寄韩潮州愈", "path": "assets/art_v4/poems/贾岛/寄韩潮州愈/source.png", "size": "2134x737", "status": "generated", "promptSummary": "letter's sea-and-mountain journey to clear moonlit coast" },
+    { "moduleId": "贾岛|三月晦日赠刘评事", "path": "assets/art_v4/poems/贾岛/三月晦日赠刘评事/source.png", "size": "2134x737", "status": "generated", "promptSummary": "last spring blossoms, vigil, candle smoke and dawn bell" },
+    { "moduleId": "贾岛|雪晴晚望", "path": "assets/art_v4/poems/贾岛/雪晴晚望/source.png", "size": "2134x737", "status": "generated", "promptSummary": "snow valley, woodcutter, field smoke, temple road" },
+    { "moduleId": "高适|塞上听吹笛", "path": "assets/art_v4/poems/高适/塞上听吹笛/source.png", "size": "2135x737", "status": "generated", "promptSummary": "frontier flute, ridgeline, imagined plum snow" },
+    { "moduleId": "高适|除夜作", "path": "assets/art_v4/poems/高适/除夜作/source.png", "size": "2134x737", "status": "generated", "promptSummary": "New Year's Eve inn, lattice window and homeland vision" },
+    { "moduleId": "高适|营州歌", "path": "assets/art_v4/poems/高适/营州歌/source.png", "size": "2135x737", "status": "generated", "promptSummary": "Yingzhou riders, city wall, drink and safe pony riding" },
+    { "moduleId": "高适|燕歌行·节选", "path": "assets/art_v4/poems/高适/燕歌行·节选/source.png", "size": "2134x737", "status": "generated", "promptSummary": "frontier departure, command contrast, defense and remembrance" },
+    { "moduleId": "高适|送李少府贬峡中王少府贬长沙", "path": "assets/art_v4/poems/高适/送李少府贬峡中王少府贬长沙/source.png", "size": "2131x738", "status": "generated", "promptSummary": "three friends, gorge routes, autumn sail and rain farewell" },
+    { "moduleId": "高适|蓟中作·节选", "path": "assets/art_v4/poems/高适/蓟中作·节选/source.png", "size": "2134x737", "status": "generated", "promptSummary": "desert ride, border city, distant conflict and closed door" },
+    { "moduleId": "高适|塞下曲·节选", "path": "assets/art_v4/poems/高适/塞下曲·节选/source.png", "size": "2135x737", "status": "generated", "promptSummary": "drums, flags, clouded array and dawnward homeward gaze" },
+    { "moduleId": "高适|金城北楼", "path": "assets/art_v4/poems/高适/金城北楼/source.png", "size": "2129x738", "status": "generated", "promptSummary": "north tower, river wall, fisherman and frontier flute" },
+    { "moduleId": "高适|醉后赠张九旭", "path": "assets/art_v4/poems/高适/醉后赠张九旭/source.png", "size": "2134x737", "status": "generated", "promptSummary": "cottage friends, abstract brush flight, clouds and wine jar" },
+    { "moduleId": "高适|咏史", "path": "assets/art_v4/poems/高适/咏史/source.png", "size": "2134x737", "status": "generated", "promptSummary": "gifted robe, snow road and unrecognized common clothes" },
+    { "moduleId": "高适|别董大·其二", "path": "assets/art_v4/poems/高适/别董大·其二/source.png", "size": "2134x737", "status": "generated", "promptSummary": "lone bird, ten-year road, poor friends and empty wine jar" }
+  ],
+  "summary": { "generated": 23, "redrawn": 0, "failed": [] }
+}

@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "anima-base-v1.0.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen_3_06b_base.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Solo adult Chinese man, a full height completely visible Tang dynasty game character, including entire headwear and two complete feet, realistic anime proportions, original refined Chinese guofeng collectible-game illustration, vibrant detailed thoughtful costume design, fine tapering ink outlines, sophisticated restrained cel-shading, silk sheen, rich varied sharp and soft textile detail, nuanced and expressive face, precise natural hands. Beautiful isolated full-length pose, head and feet inside frame, plain warm white studio background, show entire figure. Jia Dao in his late twenties as the obsessive itinerant Tang poet. Same narrow high cheekbones, long nose and searching dark eyes; lean wiry build, short dark buzzed hair with a few strands above temples, plain small grey travelling headcloth open at the forehead. Walks in an arresting frozen movement leaning left, ONE HAND raised at temple level with knuckles folded, poised to knock on a door which is not shown, other hand clutches a tiny folded stitched manuscript at his chest. A slim pale bamboo staff lashed diagonally to the outside of his smudged brown traveller's knapsack, brush case and a little tied straw rain cape. Layered smoky indigo and desaturated lavender Tang travel robe, dull copper-red bindings and cloth gaiters. Asymmetrical, kinetic sleeves, withdrawn raised knuckles clearly displayed, grounded walking boots."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "two people, background scenery, text, letters, watermark, frame, cropped head, cropped feet, cut off shoes, modern clothing, smug smile, arrogant, smirk, mocking, one raised eyebrow, cocky, winking, sleepy half-closed eyes, extremely elongated legs, identical hands, extra fingers, bad anatomy, floating magic, giant shoulder pads, bodybuilder, chibi"
+    }
+  },
+  "6": {
+    "class_type": "EmptySD3LatentImage",
+    "inputs": {
+      "width": 608,
+      "height": 928,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 641906,
+      "steps": 24,
+      "cfg": 4.6,
+      "sampler_name": "er_sde",
+      "scheduler": "simple",
+      "denoise": 1
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "poet-forms-bai-jia/jia-dao-2-anima"
+    }
+  }
+}

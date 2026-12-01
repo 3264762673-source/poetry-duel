@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c12">
+  <meta name="description" content="诗牌5.9：轻规则、快节奏、有抉择的中国诗词卡牌对决。">
+  <title>诗牌 5.9 · 一脉千秋</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="world" aria-hidden="true">
+    <div class="world__mountains"></div>
+    <div class="world__moon"></div>
+    <div class="world__grain"></div>
+  </div>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-route="home" aria-label="返回首页">
+      <span class="brand__seal">脉</span>
+      <span><b>诗牌 5.9</b><small>一脉千秋</small></span>
+    </button>
+    <nav class="nav" aria-label="主要导航">
+      <button type="button" class="nav__item is-active" data-route="home">首页</button>
+      <button type="button" class="nav__item" data-route="rules">规则</button>
+      <button type="button" class="nav__item" data-route="setup">备战</button>
+      <button type="button" class="nav__item" data-route="battle" id="navBattle" disabled>对决</button>
+    </nav>
+    <div class="topbar__tools">
+      <span class="version-pill">72诗 · 288句</span>
+      <button type="button" class="icon-button" id="soundToggle" aria-label="切换音效" title="切换音效">♫</button>
+      <button type="button" class="icon-button" id="fullscreenToggle" aria-label="切换全屏" title="切换全屏">⛶</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="screen is-active" id="screen-home" data-screen="home">
+      <div class="home-hero">
+        <div class="home-hero__copy">
+          <p class="eyebrow">轻规则 · 强互动 · 一局五分钟起</p>
+          <h1>接一句诗，<br><em>压一手好韵。</em></h1>
+          <p class="home-hero__lead">看诗印接句，按顺序连出一至四张，再把诗脉停在对手最难接的位置。没有费用、没有响应窗口；读懂一张牌，就能开始第一局。</p>
+          <div class="home-actions">
+            <button type="button" class="button button--primary button--large" data-route="setup">开始备战</button>
+            <button type="button" class="button button--secondary button--large" id="homeTutorial">90秒学会</button>
+          </div>
+          <div class="home-facts" aria-label="游戏特点">
+            <div><strong>1–4</strong><span>张自由连牌</span></div>
+            <div><strong>5 / 10</strong><span>分钟线上 / 线下</span></div>
+            <div><strong>6×12</strong><span>诗人与名篇</span></div>
+          </div>
+        </div>
+        <div class="home-hero__stage" aria-label="诗牌展示">
+          <div class="hero-halo"></div>
+          <div class="showcase-card showcase-card--left" id="showcaseLeft"></div>
+          <div class="showcase-card showcase-card--main" id="showcaseMain"></div>
+          <div class="showcase-card showcase-card--right" id="showcaseRight"></div>
+          <div class="stage-caption"><span>5.9 新机制</span><b>诗脉压句</b><small>你连几张、停在哪一句，会直接决定对手下一步能否接上。</small></div>
+        </div>
+      </div>
+      <div class="feature-strip">
+        <article><span>接</span><div><h2>看一眼就会接</h2><p>中央牌写着可接什么，你就出对应诗印；五行只是清晰的连接接口，没有相克表。</p></div></article>
+        <article><span>压</span><div><h2>每回合都有交锋</h2><p>多出一张就多一点声势，但何时收手会决定留给对手的诗印。</p></div></article>
+        <article><span>成</span><div><h2>联句与成诗</h2><p>同回合依次接出同诗相邻句可获奖励，完整一二三四句则触发整诗演出。</p></div></article>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-rules" data-screen="rules">
+      <header class="page-heading">
+        <p class="eyebrow">RULEBOOK · 90秒上手</p>
+        <h1>会玩 UNO，就会玩诗牌</h1>
+        <p>基础对决只认接句、连牌、换韵和生命。四种句效都写在牌面上，不需要背表。</p>
+        <button type="button" class="button button--primary" id="rulesTutorial">播放交互引导</button>
+      </header>
+      <div class="rule-flow">
+        <article class="rule-card"><span>01</span><i>接</i><h2>按诗印接句</h2><p>上一张右下角的“可接诗印”，必须包含下一张左上角的“自身诗印”。</p></article>
+        <article class="rule-card rule-card--jade"><span>02</span><i>连</i><h2>按点击顺序连牌</h2><p>每回合至少出一张，只要前后相接就能继续，最多四张；你可以随时收句。</p></article>
+        <article class="rule-card"><span>03</span><i>势</i><h2>每张都有声势</h2><p>每打出一张就造成一点基础伤害。“锋”会加伤，“守、灵、愈”分别给盾、抽牌、回血。</p></article>
+        <article class="rule-card rule-card--red"><span>04</span><i>换</i><h2>断句立即换韵</h2><p>抽牌后仍无牌可接：自选弃一张、失去一点生命，然后自由起句，仍可正常连牌。</p></article>
+        <article class="rule-card rule-card--gold"><span>05</span><i>胜</i><h2>六轮之内决胜</h2><p>先让对手生命归零者获胜；第六轮结束时生命较高者胜，同生命则平局。</p></article>
+      </div>
+      <div class="rules-lower">
+        <section class="rules-panel">
+          <div class="section-title"><span>句效</span><div><h2>四枚图标，见字知意</h2><p>旧版八类数据完整保留，并在基础对决中收束为四种统一效果。</p></div></div>
+          <div class="effect-grid" id="effectGrid"></div>
+        </section>
+        <section class="rules-panel rules-panel--scroll">
+          <div class="section-title"><span>联句</span><div><h2>同回合按顺序成诗</h2><p>相邻句奖励一次，完整四句奖励更高。</p></div></div>
+          <ol class="scroll-demo">
+            <li class="is-done"><b>一</b><span>床前明月光</span></li>
+            <li class="is-done"><b>二</b><span>疑是地上霜</span></li>
+            <li class="is-current"><b>三</b><span>举头望明月</span></li>
+            <li><b>四</b><span>低头思故乡</span></li>
+          </ol>
+          <p class="scroll-note">相邻联句总伤害 +1；一至四句完整成诗则改为 +2。第四句自身效果翻倍，但可能让对手安全自由起句。</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-setup" data-screen="setup">
+      <header class="page-heading page-heading--compact">
+        <p class="eyebrow">PREPARE · 三步开局</p>
+        <h1>选择你的诗战风格</h1>
+        <p id="setupSummary">先选择对局节奏，系统会自动准备一套可用卡组。</p>
+      </header>
+      <div class="setup-layout">
+        <div class="setup-main">
+          <section class="setup-section">
+            <div class="setup-section__head"><span>01</span><div><h2>选择对局</h2><p>两种模式使用同一套轻规则，只改变思考节奏与演出速度。</p></div></div>
+            <div class="mode-grid" id="modeGrid"></div>
+          </section>
+          <section class="setup-section">
+            <div class="setup-section__head"><span>02</span><div><h2>选择诗人</h2><p>每位诗人只有一条自动触发的被动，新人也能快速理解。</p></div></div>
+            <div class="poet-grid" id="poetGrid"></div>
+          </section>
+          <section class="setup-section">
+            <div class="setup-section__head"><span>03</span><div><h2>选择五首诗</h2><p>每首诗四张牌，共二十张；可以直接使用推荐牌组，也可自由替换。</p></div><button type="button" class="button button--secondary button--small" id="autoDeck">使用推荐牌组</button></div>
+            <div class="deck-toolbar"><div id="deckCounter"></div><div id="tagSummary"></div></div>
+            <div class="poem-pick-grid" id="poemPickGrid"></div>
+          </section>
+        </div>
+        <aside class="loadout-panel">
+          <p class="eyebrow">YOUR LOADOUT</p>
+          <div class="loadout-portrait" id="loadoutPortrait"></div>
+          <h2 id="loadoutName">请选择诗人</h2>
+          <p id="loadoutRole"></p>
+          <div class="loadout-skill" id="loadoutSkill"></div>
+          <div class="loadout-stats" id="loadoutStats"></div>
+          <div class="loadout-poems" id="loadoutPoems"></div>
+          <button type="button" class="button button--primary button--large button--block" id="startDuel" disabled>进入对决</button>
+          <p class="loadout-note">首次对决会显示场内引导，可随时跳过。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen screen--battle" id="screen-battle" data-screen="battle">
+      <div class="battle-layout">
+        <section class="battle-field" id="battleField">
+          <div class="fighter fighter--enemy" id="enemyHud"></div>
+          <div class="battle-center">
+            <div class="round-track" id="roundTrack"></div>
+            <div class="turn-banner" id="turnBanner" role="status" aria-live="polite">准备开卷</div>
+            <div class="thread-heading">
+              <div><span>公共诗脉</span><b id="threadRequirement">自由起句</b></div>
+              <div class="resonance-charge" id="pressureMeter"><i></i><span>声势 0</span></div>
+            </div>
+            <div class="thread-lane" id="threadLane"></div>
+            <div class="chain-preview" id="chainPreview" aria-label="本回合连牌顺序"></div>
+          </div>
+          <div class="fighter fighter--player" id="playerHud"></div>
+          <div class="hand-dock">
+            <div class="hand-dock__head">
+              <div><h2>我的手牌</h2><p id="handHint">亮起的牌可以接句；点击顺序就是出牌顺序</p></div>
+              <div class="hand-tools"><button type="button" id="sortHand" class="mini-button">按诗分组</button><button type="button" id="openRuleQuick" class="mini-button">规则</button></div>
+            </div>
+            <div class="hand" id="playerHand"></div>
+            <div class="battle-actions">
+              <button type="button" class="button button--danger" id="exchangeButton" disabled>断句换韵</button>
+              <div class="action-message" id="actionMessage">请选择一张亮起的诗牌</div>
+              <button type="button" class="button button--primary" id="playButton" disabled>打出 0 张</button>
+              <button type="button" class="button button--secondary" id="clearSelection" disabled>重选</button>
+            </div>
+          </div>
+        </section>
+        <aside class="battle-sidebar">
+          <section class="side-panel poem-scroll-panel">
+            <header><span>本回合联句</span><small>按顺序排入四个槽位</small></header>
+            <div id="poemProgress"></div>
+          </section>
+          <section class="side-panel">
+            <header><span>对局战报</span><button type="button" id="toggleLog">收起</button></header>
+            <div class="battle-log" id="battleLog" role="log" aria-live="polite"></div>
+          </section>
+          <section class="side-panel quick-help">
+            <header><span>本局提示</span></header>
+            <p><b>诗印接句</b>：上一张可接色 → 下一张自身色</p>
+            <p><b>主动收句</b>：打得多伤害高，停得巧更难接</p>
+            <p><b>断句换韵</b>：弃一张、失一点，随后自由起句</p>
+          </section>
+          <button type="button" class="button button--ghost button--block" id="leaveBattle">退出本局</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="tutorial" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" hidden>
+    <div class="tutorial__shade"></div>
+    <section class="tutorial__card">
+      <div class="tutorial__art" id="tutorialArt"></div>
+      <div class="tutorial__content">
+        <p class="eyebrow" id="tutorialStep">新手引导 1/5</p>
+        <h2 id="tutorialTitle">看右下角，接左上角</h2>
+        <p id="tutorialText"></p>
+        <div class="tutorial__demo" id="tutorialDemo"></div>
+        <div class="tutorial__dots" id="tutorialDots"></div>
+        <div class="tutorial__actions"><button type="button" class="button button--ghost" id="tutorialSkip">跳过</button><button type="button" class="button button--primary" id="tutorialNext">下一步</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="result-modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+    <div class="result-modal__card">
+      <div class="result-seal" id="resultSeal">胜</div>
+      <p class="eyebrow">对局结束</p>
+      <h2 id="resultTitle">诗成千秋</h2>
+      <p id="resultText"></p>
+      <div class="result-stats" id="resultStats"></div>
+      <div class="result-actions"><button type="button" class="button button--secondary" id="resultSetup">重新构筑</button><button type="button" class="button button--primary" id="resultRematch">再来一局</button></div>
+    </div>
+  </div>
+
+  <div class="center-callout" id="centerCallout" aria-live="assertive"></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <script src="game-data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

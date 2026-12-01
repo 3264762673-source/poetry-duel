@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-09-01",
+  "generator": "built-in imagegen; one independent 26:9 mother-scroll call per poem; supplied images used only as style/mood references",
+  "globalPromptSummary": "Tang narrative Chinese ink handscroll; heavy blue-gray ink, rice-paper-white highlights, forceful brushwork, thick painterly ink-wash fusion, scattered perspective; four equal independent focus zones; three seams carry at least two continuous anchors; no text, calligraphy, seals, signatures, logos, watermarks, panels, dividers, or collage.",
+  "items": [
+    { "moduleId": "白居易|钱塘湖春行", "path": "assets/art_v4/poems/白居易/钱塘湖春行/source.png", "size": "2134x737", "status": "generated", "promptSummary": "White Causeway spring tour: lake temple, birds, flower grass, poplar dike" },
+    { "moduleId": "白居易|琵琶行·节选", "path": "assets/art_v4/poems/白居易/琵琶行·节选/source.png", "size": "2134x737", "status": "generated", "promptSummary": "night boat pipa: emergence, strings, pearl-like sound, shared exile" },
+    { "moduleId": "白居易|长恨歌·节选", "path": "assets/art_v4/poems/白居易/长恨歌·节选/source.png", "size": "2132x737", "status": "generated", "promptSummary": "palace corridor: turning smile, Qixi vow, paired birds, endless stars" },
+    { "moduleId": "白居易|忆江南·其一", "path": "assets/art_v4/poems/白居易/忆江南·其一/source.png", "size": "2134x737", "status": "generated", "promptSummary": "Jiangnan canal: water town, red sunrise flowers, blue-green water, longing view" },
+    { "moduleId": "白居易|卖炭翁·节选", "path": "assets/art_v4/poems/白居易/卖炭翁·节选/source.png", "size": "2132x738", "status": "generated", "promptSummary": "charcoal seller: kiln, coins and food, thin coat, snowy ox cart" },
+    { "moduleId": "白居易|花非花", "path": "assets/art_v4/poems/白居易/花非花/source.png", "size": "2134x737", "status": "generated", "promptSummary": "dream mist: flower haze, moonlit arrival, adult dream meeting, dawn dispersal" }
+  ],
+  "summary": { "generated": 6, "skippedExisting": 0, "redrawn": 0, "failed": [] }
+}

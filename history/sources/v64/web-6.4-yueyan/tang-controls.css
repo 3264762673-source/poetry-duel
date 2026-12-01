@@ -1,0 +1,165 @@
+/* Chang'an hall controls. The landscape and the poet occupy their own layers. */
+#page-home .spring-stage {
+  --tang-ivory:#fff0cb;
+  --tang-copper:#d9ad72;
+  --tang-red:#a34836;
+  --tang-blue:#284c58;
+  --tang-ink:#202c35;
+  --tang-serif:"KaiTi","STKaiti","Songti SC","SimSun",serif;
+}
+#page-home .spring-top {
+  inset:0 max(16px,2.45%) auto; height:auto;
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:start; gap:clamp(10px,1.7vw,32px);
+}
+#page-home .spring-brand {position:relative;margin-top:clamp(8px,1.55vh,18px)}
+#page-home .spring-brand::before {
+  background:linear-gradient(100deg,#292629f5,#353637f2 75%,#4b4032e8);
+  border-color:var(--tang-copper);
+}
+#page-home .spring-stats {
+  position:static;justify-self:center;align-self:start;
+  display:flex;align-items:center;gap:clamp(7px,.9vw,14px);
+  margin-top:clamp(16px,3.2vh,32px);
+}
+#page-home .tang-balance {
+  position:relative;box-sizing:border-box;
+  display:grid;grid-template-columns:auto auto minmax(2ch,1fr);align-items:center;column-gap:7px;
+  min-width:clamp(119px,11.1vw,178px);height:clamp(39px,3.6vw,53px);padding:3px 15px 3px 6px;
+  border:1px solid #ba9564;border-radius:24px 5px 5px 24px;
+  background:linear-gradient(110deg,#4c3730,#342e2f 48%,#292b2e);
+  box-shadow:inset 0 0 0 2px #e8be7817,0 2px 4px #1d1a236b;
+}
+#page-home .tang-balance[data-currency="ink"] {
+  border-color:#9b9a7b;background:linear-gradient(110deg,#2c4a4b,#253638 45%,#242c32);
+}
+#page-home .tang-balance>span:not(.tang-currency-icon) {
+  color:#ffe7bd;margin:0;white-space:nowrap;font:600 clamp(13px,1.1vw,17px)/1.2 var(--tang-serif);text-shadow:none;
+}
+#page-home .tang-balance>b {
+  justify-self:end;white-space:nowrap;color:#fff5d9;margin:0;
+  font:700 clamp(18px,1.65vw,27px)/1 Georgia,"Microsoft YaHei",serif;font-variant-numeric:tabular-nums;
+}
+#page-home .tang-currency-icon {
+  position:relative;display:block;box-sizing:border-box;width:clamp(27px,2.3vw,37px);aspect-ratio:1;
+  margin:0!important;line-height:1;font-size:0;border-radius:50%;border:1px solid #78452d;
+  background:linear-gradient(135deg,#fff0b3 5%,#e0b671 35%,#c28748 70%,#e3b46b 95%);
+  box-shadow:inset 0 0 0 2px #f1cf8c,inset 0 0 0 3px #ad7544,0 1px 2px #151824;
+}
+#page-home .tang-balance[data-currency="gold"] .tang-currency-icon::after {
+  content:"";position:absolute;left:35%;top:35%;width:30%;height:30%;
+  transform:rotate(8deg);background:#513b31;box-shadow:1px 1px 0 #f8da92,inset 1px 1px 2px #261f24;
+}
+#page-home .tang-balance[data-currency="ink"] .tang-currency-icon {
+  border-color:#ab956b;background:radial-gradient(ellipse at 32% 24%,#d7ede1 0%,#78a399 22%,#3f6563 47%,#213d40 74%,#30494a 90%);
+  box-shadow:inset 0 0 0 2px #98ada0,inset 0 -3px 2px #193033,0 1px 2px #101e21;
+}
+#page-home .tang-balance[data-currency="ink"] .tang-currency-icon::after {
+  content:"";position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:#172e35;box-shadow:1px 1px 0 #90b0a5;
+}
+#page-home .spring-tags {position:static;justify-self:end;display:flex;align-items:flex-start;gap:clamp(6px,.7vw,13px)}
+#page-home .spring-tags button:not(#springSettings),
+#page-home .spring-tags #springSettings {
+  position:relative;display:grid;place-items:center;width:clamp(65px,5.65vw,86px);height:clamp(76px,6.4vw,100px);
+  margin:0;aspect-ratio:auto;border:0;clip-path:none;isolation:isolate;
+  background:transparent;box-shadow:none;padding:0;color:var(--tang-ivory);
+}
+#page-home .spring-tags .spring-sprite {width:100%;height:100%;inset:0}
+#page-home .spring-tags .spring-sprite[data-sprite="tag-coral"] {filter:saturate(1.19) contrast(1.03)}
+#page-home .spring-tags button>span {
+  display:block;position:relative;margin:3% 0 0;color:#fff0ce;
+  font:700 clamp(17px,1.4vw,23px)/1 var(--tang-serif);letter-spacing:.01em;
+  text-shadow:0 1px 1px #45231e,0 2px 3px #371d22;
+}
+#page-home .spring-tags #springSettings {
+  grid-template-rows:1fr auto auto 1fr;gap:1px;color:var(--tang-ivory);
+}
+#page-home #springSettings::before {
+  content:"";position:absolute;inset:10% 9% 5%;z-index:-1;
+  border:2px solid #c8ab77;border-radius:4px 4px 12px 12px;
+  background:linear-gradient(140deg,#5b4c3e,#383739 72%);box-shadow:inset 0 0 0 2px #3b3329,0 2px 4px #2d231f8a;
+}
+#page-home #springSettings>i {grid-row:2;font:normal clamp(21px,1.65vw,27px)/1 "Segoe UI Symbol",sans-serif;color:#ebca87}
+#page-home .spring-tags #springSettings>span {grid-row:3;margin:0;font-size:clamp(14px,1.12vw,18px)}
+
+#page-home .spring-modes {
+  right:clamp(22px,3.8%,86px);top:49%;bottom:auto;transform:translateY(-50%);
+  width:clamp(460px,45.3%,620px);max-width:none;display:grid;gap:clamp(0px,.5vh,9px);
+}
+#page-home .spring-modes button.spring-mode {
+  position:relative;width:100%;height:auto;aspect-ratio:4.35;
+  display:grid;place-items:center;min-width:0;min-height:0;
+  font:700 clamp(34px,3.45vw,57px)/1.08 var(--tang-serif);color:#fff0c8;
+  text-shadow:0 2px #443026,0 4px 6px #20222b91;
+}
+#page-home .spring-mode>.spring-sprite {width:100%;height:100%;inset:0}
+#page-home .spring-mode>[data-sprite="duel"] {filter:hue-rotate(-15deg) saturate(.91)}
+#page-home .spring-mode>[data-sprite="online"] {filter:hue-rotate(-6deg) saturate(1.18)}
+#page-home .spring-mode>[data-sprite="practice"] {filter:sepia(.72) saturate(1.13)}
+#page-home .spring-mode>span {margin:0;transform:translateY(-2%);letter-spacing:.13em;text-indent:.13em}
+
+#page-home nav.spring-dock {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;
+  left:auto;right:clamp(18px,3.7%,85px);bottom:max(17px,env(safe-area-inset-bottom),2.4%);
+  width:clamp(480px,43.5%,640px);max-width:none;margin:0;padding:0;gap:clamp(8px,.85vw,15px);
+  border:0;background:none;box-shadow:none;backdrop-filter:none;
+}
+#page-home nav.spring-dock button {
+  position:relative;width:100%;max-width:none;aspect-ratio:1.33;box-sizing:border-box;height:auto;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;
+  border:1px solid #bda172;border-radius:8px 3px 8px 3px;
+  background:linear-gradient(155deg,#46565aee,#2c383cea 65%,#303235f0);
+  box-shadow:inset 0 0 0 2px #303335,inset 0 0 0 3px #b59f6a70,0 3px 5px #1d202b69;
+}
+#page-home .spring-dock button:first-child {background:linear-gradient(155deg,#416464f5,#2d4142ef 74%,#343438)}
+#page-home .spring-dock button:last-child {background:linear-gradient(155deg,#815341f2,#593d34f2 69%,#493832)}
+#page-home .spring-dock .spring-sprite {inset:7% auto 8% 6%;width:88%;height:85%;opacity:.17;filter:grayscale(.5);z-index:-1}
+#page-home .spring-dock button>b.yy-icon {--glyph-size:clamp(38px,3.3vw,55px);margin:0}
+#page-home .spring-dock button>span {
+  display:block;margin:0;color:#ffedc3;font:700 clamp(19px,1.65vw,26px)/1.15 var(--tang-serif);
+  letter-spacing:.09em;text-indent:.09em;text-shadow:0 2px 2px #221e20;
+}
+
+@media (min-width:781px) and (max-width:999px) and (min-height:521px) {
+  #page-home .spring-modes {width:46%;right:3%;min-width:360px}
+  #page-home nav.spring-dock {width:48%;right:3%;gap:6px}
+}
+@media (max-width:780px) and (orientation:portrait) {
+  #page-home .spring-top {inset:0 max(8px,env(safe-area-inset-right)) auto max(8px,env(safe-area-inset-left));gap:0 4px;grid-template-columns:auto 1fr}
+  #page-home .spring-brand {grid-row:1;grid-column:1;margin-top:8px}
+  #page-home .spring-tags {grid-row:1;grid-column:2;gap:1px}
+  #page-home .spring-tags button:not(#springSettings),#page-home .spring-tags #springSettings {width:clamp(48px,15.4vw,68px);height:clamp(61px,18.4vw,84px)}
+  #page-home .spring-tags button>span {font-size:17px}
+  #page-home #springSettings>i {font-size:18px}
+  #page-home .spring-stats {grid-row:2;grid-column:1/-1;justify-self:end;display:flex;margin-top:1px;gap:5px}
+  #page-home .tang-balance {min-width:92px;height:31px;padding:2px 7px 2px 3px;column-gap:4px}
+  #page-home .tang-balance>b {font-size:17px}
+  #page-home .tang-balance>span:not(.tang-currency-icon) {font-size:12px}
+  #page-home .tang-currency-icon {width:24px}
+  #page-home .spring-modes {width:min(89%,415px);right:50%;top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + clamp(70px,21vw,100px) + 12px);transform:translateX(50%);gap:0}
+  #page-home .spring-modes button.spring-mode {font-size:clamp(27px,7.2vw,38px)}
+  #page-home nav.spring-dock {right:max(8px,env(safe-area-inset-right));left:max(8px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));width:auto;gap:4px}
+  #page-home nav.spring-dock button {height:clamp(66px,20vw,94px);aspect-ratio:auto}
+  #page-home .spring-dock button>b.yy-icon {--glyph-size:clamp(32px,9.3vw,44px)}
+  #page-home .spring-dock button>span {font-size:clamp(16px,4.55vw,22px)}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #page-home .spring-top {left:1.4%;right:1.4%;gap:5px}
+  #page-home .spring-brand {margin-top:3px}
+  #page-home .spring-stats {margin-top:9px;gap:6px}
+  #page-home .tang-balance {min-width:92px;height:30px;padding:2px 8px 2px 3px;column-gap:4px}
+  #page-home .tang-currency-icon {width:23px}
+  #page-home .tang-balance>b {font-size:16px}
+  #page-home .tang-balance>span:not(.tang-currency-icon) {font-size:12px}
+  #page-home .spring-tags {gap:3px}
+  #page-home .spring-tags button:not(#springSettings),#page-home .spring-tags #springSettings {width:60px;height:60px}
+  #page-home .spring-tags button>span {font-size:16px}
+  #page-home #springSettings>i {font-size:16px}
+  #page-home .spring-tags #springSettings>span {font-size:13px}
+  #page-home .spring-modes {right:3.2%;top:49%;width:min(43%,83vh);min-width:0;gap:0}
+  #page-home .spring-modes button.spring-mode {font-size:clamp(21px,3.2vw,29px)}
+  #page-home nav.spring-dock {right:2.6%;bottom:max(5px,env(safe-area-inset-bottom));width:min(43.8%,93vh);gap:5px}
+  #page-home nav.spring-dock button {height:clamp(45px,14.8vh,66px);aspect-ratio:auto}
+  #page-home .spring-dock button>b.yy-icon {--glyph-size:clamp(22px,7.6vh,33px)}
+  #page-home .spring-dock button>span {font-size:clamp(13px,3.8vh,17px)}
+}
