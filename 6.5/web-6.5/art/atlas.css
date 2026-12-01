@@ -1,0 +1,22 @@
+/* Tang enamel atlas. Set --glyph-size on the icon or its container. */
+.yy-icon[data-glyph] {
+  display:inline-block; inline-size:var(--glyph-size,28px); block-size:var(--glyph-size,28px);
+  flex:none; vertical-align:middle; pointer-events:none; background-image:url("yueyan-atlas.png");
+  background-repeat:no-repeat; background-size:400% 400%;
+}
+.yy-icon[data-glyph="moon"] { background-position:0.0000000% 0.0000000%; }
+.yy-icon[data-glyph="duel"] { background-position:33.3333333% 0.0000000%; }
+.yy-icon[data-glyph="hero"] { background-position:66.6666667% 0.0000000%; }
+.yy-icon[data-glyph="deck"] { background-position:100.0000000% 0.0000000%; }
+.yy-icon[data-glyph="online"] { background-position:0.0000000% 33.3333333%; }
+.yy-icon[data-glyph="codex"] { background-position:33.3333333% 33.3333333%; }
+.yy-icon[data-glyph="forge"] { background-position:66.6666667% 33.3333333%; }
+.yy-icon[data-glyph="guide"] { background-position:100.0000000% 33.3333333%; }
+.yy-icon[data-glyph="metal"] { background-position:0.0000000% 66.6666667%; }
+.yy-icon[data-glyph="wood"] { background-position:33.3333333% 66.6666667%; }
+.yy-icon[data-glyph="water"] { background-position:66.6666667% 66.6666667%; }
+.yy-icon[data-glyph="fire"] { background-position:100.0000000% 66.6666667%; }
+.yy-icon[data-glyph="earth"] { background-position:0.0000000% 100.0000000%; }
+.yy-icon[data-glyph="back"] { background-position:33.3333333% 100.0000000%; }
+.yy-icon[data-glyph="journal"] { background-position:66.6666667% 100.0000000%; }
+.yy-icon[data-glyph="hall"] { background-position:100.0000000% 100.0000000%; }
