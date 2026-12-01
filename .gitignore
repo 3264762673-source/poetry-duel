@@ -1,0 +1,7 @@
+node_modules/
+6.5/web-6.5/tools/server-state.json
+6.5/web-6.5/tools/server.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
