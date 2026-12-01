@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="42" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="343" cy="166" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,445 75,420 150,417 225,401 300,391 375,438 450,444 525,396 600,390 600,760 0,760" fill="#49311e" opacity="0.18"/><polygon points="0,542 0,504 75,492 150,490 225,450 300,445 375,469 450,472 525,448 600,477 600,760 0,760" fill="#49311e" opacity="0.30"/><polygon points="0,584 0,561 75,555 150,522 225,502 300,532 375,544 450,513 525,501 600,548 600,760 0,760" fill="#49311e" opacity="0.42"/><polygon points="0,626 0,585 75,582 150,566 225,556 300,603 375,609 450,561 525,555 600,579 600,760 0,760" fill="#49311e" opacity="0.54"/>
+<circle cx="234" cy="380" r="26" fill="#17211f" opacity=".82"/><circle cx="243.1" cy="376.1" r="21.32" fill="#11182c"/><path d="M37.8,153 L69.7,103.7 L90,128.35 L110.3,95 L142.2,153 Z" fill="#c69a62" opacity=".38"/><path d="M303.76,376 L317.2,360.0 L330.64,376 V396.8 H303.76Z" fill="#17211f" opacity="0.32"/><path d="M332.56,376 L346.0,360.0 L359.44,376 V396.8 H332.56Z" fill="#17211f" opacity="0.42000000000000004"/><path d="M361.36,376 L374.8,360.0 L388.24,376 V396.8 H361.36Z" fill="#17211f" opacity="0.52"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#c69a62" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">除夜作</text>
+<text x="76" y="710" fill="#c69a62" font-size="17" font-family="serif">故乡今夜思千里，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">高适</text>
+<text x="78" y="94" fill="#c69a62" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

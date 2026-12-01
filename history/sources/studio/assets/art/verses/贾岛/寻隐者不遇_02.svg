@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="27" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="356" cy="163" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,410 75,440 150,396 225,414 300,433 375,451 450,437 525,419 600,409 600,760 0,760" fill="#173e2a" opacity="0.18"/><polygon points="0,542 0,455 75,470 150,480 225,489 300,498 375,507 450,500 525,459 600,486 600,760 0,760" fill="#173e2a" opacity="0.30"/><polygon points="0,584 0,537 75,512 150,549 225,522 300,558 375,531 450,559 525,539 600,552 600,760 0,760" fill="#173e2a" opacity="0.42"/><polygon points="0,626 0,605 75,561 150,579 225,598 300,616 375,602 450,584 525,574 600,581 600,760 0,760" fill="#173e2a" opacity="0.54"/>
+<path d="M443.2,150 L471.8,105.8 L490,127.9 L508.2,98 L536.8,150 Z" fill="#17211f" opacity=".38"/><path d="M338.75,326.7 Q317,376 302.5,425.3 M353.25,326.7 Q366.3,376 383.7,425.3" fill="none" stroke="#7ed39d" stroke-width="2.61" opacity=".46"/><path d="M234,328.0 L200.4,385.6 H267.6Z M234,350.4 L190.8,404.8 H277.2Z" fill="#17211f" opacity=".42"/><path d="M234,360.0 Q229.2,388.8 234,430.4" stroke="#17211f" stroke-width="5.76" fill="none"/>
+<circle cx="396" cy="588" r="1" fill="#f2d49b" opacity=".28"/><circle cx="479" cy="635" r="2" fill="#f2d49b" opacity=".28"/><circle cx="562" cy="682" r="3" fill="#f2d49b" opacity=".28"/><circle cx="45" cy="729" r="1" fill="#f2d49b" opacity=".28"/><circle cx="128" cy="16" r="2" fill="#f2d49b" opacity=".28"/><circle cx="211" cy="63" r="3" fill="#f2d49b" opacity=".28"/><circle cx="294" cy="110" r="1" fill="#f2d49b" opacity=".28"/><circle cx="377" cy="157" r="2" fill="#f2d49b" opacity=".28"/><circle cx="460" cy="204" r="3" fill="#f2d49b" opacity=".28"/><circle cx="543" cy="251" r="1" fill="#f2d49b" opacity=".28"/><circle cx="26" cy="298" r="2" fill="#f2d49b" opacity=".28"/><circle cx="109" cy="345" r="3" fill="#f2d49b" opacity=".28"/><circle cx="192" cy="392" r="1" fill="#f2d49b" opacity=".28"/><circle cx="275" cy="439" r="2" fill="#f2d49b" opacity=".28"/><circle cx="358" cy="486" r="3" fill="#f2d49b" opacity=".28"/><circle cx="441" cy="533" r="1" fill="#f2d49b" opacity=".28"/><circle cx="524" cy="580" r="2" fill="#f2d49b" opacity=".28"/><circle cx="7" cy="627" r="3" fill="#f2d49b" opacity=".28"/><circle cx="90" cy="674" r="1" fill="#f2d49b" opacity=".28"/><circle cx="173" cy="721" r="2" fill="#f2d49b" opacity=".28"/><circle cx="256" cy="8" r="3" fill="#f2d49b" opacity=".28"/><circle cx="339" cy="55" r="1" fill="#f2d49b" opacity=".28"/><circle cx="422" cy="102" r="2" fill="#f2d49b" opacity=".28"/><circle cx="505" cy="149" r="3" fill="#f2d49b" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#7ed39d" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">寻隐者不遇</text>
+<text x="76" y="710" fill="#7ed39d" font-size="17" font-family="serif">言师采药去。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">贾岛</text>
+<text x="78" y="94" fill="#7ed39d" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

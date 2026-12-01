@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="6" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="93" cy="109" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,427 75,450 150,453 225,405 300,407 375,392 450,406 525,408 600,440 600,760 0,760" fill="#49311e" opacity="0.18"/><polygon points="0,542 0,495 75,507 150,508 225,452 300,453 375,446 450,453 525,454 600,502 600,760 0,760" fill="#49311e" opacity="0.30"/><polygon points="0,584 0,557 75,563 150,531 225,535 300,504 375,532 450,536 525,536 600,528 600,760 0,760" fill="#49311e" opacity="0.42"/><polygon points="0,626 0,615 75,618 150,570 225,572 300,557 375,571 450,573 525,605 600,601 600,760 0,760" fill="#49311e" opacity="0.54"/>
+<path d="M427.2,376 Q448,356.5 467.5,376 T510.4,372.88" fill="none" stroke="#17211f" stroke-width="4.16" opacity=".4"/><path d="M67.72,124 L79.9,109.5 L92.08000000000001,124 V142.85 H67.72Z" fill="#c69a62" opacity="0.32"/><path d="M93.82,124 L106.0,109.5 L118.18,124 V142.85 H93.82Z" fill="#c69a62" opacity="0.42000000000000004"/><path d="M119.91999999999999,124 L132.1,109.5 L144.28,124 V142.85 H119.91999999999999Z" fill="#c69a62" opacity="0.52"/><path d="M346,75.2 L351.76,152 L340.24,152 Z" fill="#17211f" opacity=".85"/><path d="M328.4,134.4 L363.6,134.4" stroke="#17211f" stroke-width="4.48"/><circle cx="490" cy="353.25" r="9.8" fill="#c69a62"/><path d="M490,363.75 L473.2,407.5 L506.8,407.5 Z" fill="#c69a62" opacity=".72"/>
+<circle cx="453" cy="239" r="1" fill="#f2d49b" opacity=".28"/><circle cx="536" cy="286" r="2" fill="#f2d49b" opacity=".28"/><circle cx="19" cy="333" r="3" fill="#f2d49b" opacity=".28"/><circle cx="102" cy="380" r="1" fill="#f2d49b" opacity=".28"/><circle cx="185" cy="427" r="2" fill="#f2d49b" opacity=".28"/><circle cx="268" cy="474" r="3" fill="#f2d49b" opacity=".28"/><circle cx="351" cy="521" r="1" fill="#f2d49b" opacity=".28"/><circle cx="434" cy="568" r="2" fill="#f2d49b" opacity=".28"/><circle cx="517" cy="615" r="3" fill="#f2d49b" opacity=".28"/><circle cx="0" cy="662" r="1" fill="#f2d49b" opacity=".28"/><circle cx="83" cy="709" r="2" fill="#f2d49b" opacity=".28"/><circle cx="166" cy="756" r="3" fill="#f2d49b" opacity=".28"/><circle cx="249" cy="43" r="1" fill="#f2d49b" opacity=".28"/><circle cx="332" cy="90" r="2" fill="#f2d49b" opacity=".28"/><circle cx="415" cy="137" r="3" fill="#f2d49b" opacity=".28"/><circle cx="498" cy="184" r="1" fill="#f2d49b" opacity=".28"/><circle cx="581" cy="231" r="2" fill="#f2d49b" opacity=".28"/><circle cx="64" cy="278" r="3" fill="#f2d49b" opacity=".28"/><circle cx="147" cy="325" r="1" fill="#f2d49b" opacity=".28"/><circle cx="230" cy="372" r="2" fill="#f2d49b" opacity=".28"/><circle cx="313" cy="419" r="3" fill="#f2d49b" opacity=".28"/><circle cx="396" cy="466" r="1" fill="#f2d49b" opacity=".28"/><circle cx="479" cy="513" r="2" fill="#f2d49b" opacity=".28"/><circle cx="562" cy="560" r="3" fill="#f2d49b" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#c69a62" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">燕歌行·节选</text>
+<text x="76" y="710" fill="#c69a62" font-size="17" font-family="serif">汉家烟尘在东北，汉将辞家破残贼。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">高适</text>
+<text x="78" y="94" fill="#c69a62" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffd48a" stop-opacity=".38"/><stop offset="1" stop-color="#9a5661" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="72" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#9a5661" opacity=".12"/>
+<circle cx="365" cy="168" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,395 75,414 150,409 225,440 300,436 375,411 450,408 525,432 600,411 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,479 75,457 150,454 225,502 300,468 375,455 450,486 525,466 600,455 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,549 75,538 150,536 225,528 300,543 375,537 450,520 525,542 600,505 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,579 75,574 150,605 225,601 300,576 375,573 450,597 525,576 600,589 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<circle cx="218" cy="376" r="26" fill="#17211f" opacity=".88"/><circle cx="218" cy="376" r="40.300000000000004" fill="none" stroke="#17211f" opacity=".25"/><circle cx="474" cy="376" r="29" fill="#ef7566" opacity=".88"/><circle cx="474" cy="376" r="44.95" fill="none" stroke="#ef7566" opacity=".25"/><path d="M291.6,124 Q320.4,106.4 346,124 T400.4,124" fill="none" stroke="#17211f" stroke-width="5.12" opacity=".8"/><circle cx="218.0" cy="103.0" r="13.3" fill="#ef7566" opacity=".72"/><circle cx="238.0" cy="117.5" r="13.3" fill="#ef7566" opacity=".72"/><circle cx="230.3" cy="141.0" r="13.3" fill="#ef7566" opacity=".72"/><circle cx="205.7" cy="141.0" r="13.3" fill="#ef7566" opacity=".72"/><circle cx="198.0" cy="117.5" r="13.3" fill="#ef7566" opacity=".72"/><circle cx="218" cy="124" r="7.7" fill="#f8e4a8"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">忆江南·其一</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">日出江花红胜火，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">白居易</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="22" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="441" cy="157" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,399 75,423 150,450 225,453 300,429 375,402 450,391 525,414 600,401 600,760 0,760" fill="#132e4c" opacity="0.18"/><polygon points="0,542 0,449 75,493 150,507 225,476 300,496 375,451 450,477 525,489 600,450 600,760 0,760" fill="#132e4c" opacity="0.30"/><polygon points="0,584 0,502 75,556 150,563 225,515 300,525 375,503 450,548 525,522 600,534 600,760 0,760" fill="#132e4c" opacity="0.42"/><polygon points="0,626 0,588 75,615 150,618 225,594 300,567 375,556 450,579 525,566 600,604 600,760 0,760" fill="#132e4c" opacity="0.54"/>
+<path d="M299.2,402 L327.8,357.8 L346,379.9 L364.2,350 L392.8,402 Z" fill="#17211f" opacity=".38"/><path d="M195.72,124 L207.9,109.5 L220.08,124 V142.85 H195.72Z" fill="#73bdf0" opacity="0.32"/><path d="M221.82,124 L234.0,109.5 L246.18,124 V142.85 H221.82Z" fill="#73bdf0" opacity="0.42000000000000004"/><path d="M247.92000000000002,124 L260.1,109.5 L272.28000000000003,124 V142.85 H247.92000000000002Z" fill="#73bdf0" opacity="0.52"/><path d="M51.6,124 Q80.4,106.4 106,124 T160.4,124" fill="none" stroke="#17211f" stroke-width="5.12" opacity=".8"/><path d="M106,323.5 L69.25,386.5 H142.75Z M106,348.0 L58.75,407.5 H153.25Z" fill="#73bdf0" opacity=".42"/><path d="M106,358.5 Q100.75,390.0 106,435.5" stroke="#73bdf0" stroke-width="6.3" fill="none"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#73bdf0" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">忆江南·其一</text>
+<text x="76" y="710" fill="#73bdf0" font-size="17" font-family="serif">江南好，风景旧曾谙。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">白居易</text>
+<text x="78" y="94" fill="#73bdf0" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

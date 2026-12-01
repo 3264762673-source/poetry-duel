@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f0a45a" stop-opacity=".38"/><stop offset="1" stop-color="#743849" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="73" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#743849" opacity=".12"/>
+<circle cx="106" cy="223" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,416 75,449 150,397 225,430 300,419 375,393 450,406 525,440 600,444 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,490 75,474 150,480 225,497 300,459 375,446 450,453 525,470 600,472 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,554 75,514 150,517 225,558 300,507 375,532 450,536 525,544 600,545 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,614 75,562 150,595 225,584 300,558 375,571 450,605 525,609 600,609 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<path d="M443.2,150 L471.8,105.8 L490,127.9 L508.2,98 L536.8,150 Z" fill="#17211f" opacity=".38"/><circle cx="474" cy="357.15" r="8.120000000000001" fill="#ef7566"/><path d="M474,365.85 L460.08,402.1 L487.92,402.1 Z" fill="#ef7566" opacity=".72"/><path d="M346,79.2 L351.76,156 L340.24,156 Z" fill="#17211f" opacity=".85"/><path d="M328.4,138.4 L363.6,138.4" stroke="#17211f" stroke-width="4.48"/><rect x="474.25" y="351.5" width="31.5" height="47.25" rx="2.8000000000000003" fill="#ef7566" opacity=".34" stroke="#ef7566" stroke-width="2.8000000000000003"/><circle cx="490" cy="376" r="6.3" fill="#ffe3a3" opacity=".9"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">燕歌行·节选</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">战士军前半死生，美人帐下犹歌舞。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">高适</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

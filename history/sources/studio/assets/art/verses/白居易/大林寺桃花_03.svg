@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="46" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="390" cy="270" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,396 75,398 150,399 225,399 300,439 375,452 450,445 525,452 600,421 600,760 0,760" fill="#173e2a" opacity="0.18"/><polygon points="0,542 0,480 75,481 150,481 225,449 300,501 375,476 450,504 525,508 600,492 600,760 0,760" fill="#173e2a" opacity="0.30"/><polygon points="0,584 0,517 75,518 150,518 225,534 300,560 375,547 450,561 525,563 600,555 600,760 0,760" fill="#173e2a" opacity="0.42"/><polygon points="0,626 0,563 75,564 150,564 225,604 300,617 375,610 450,617 525,586 600,614 600,760 0,760" fill="#173e2a" opacity="0.54"/>
+<path d="M43.199999999999996,146 L71.8,101.8 L90,123.9 L108.2,94 L136.8,146 Z" fill="#17211f" opacity=".38"/><path d="M82.75,74.7 Q61,124 46.5,173.3 M97.25,74.7 Q110.3,124 127.7,173.3" fill="none" stroke="#7ed39d" stroke-width="2.61" opacity=".46"/><circle cx="362" cy="355.2" r="8.96" fill="#17211f"/><path d="M362,364.8 L346.64,404.8 L377.36,404.8 Z" fill="#17211f" opacity=".72"/>
+<circle cx="310" cy="322" r="1" fill="#f2d49b" opacity=".28"/><circle cx="393" cy="369" r="2" fill="#f2d49b" opacity=".28"/><circle cx="476" cy="416" r="3" fill="#f2d49b" opacity=".28"/><circle cx="559" cy="463" r="1" fill="#f2d49b" opacity=".28"/><circle cx="42" cy="510" r="2" fill="#f2d49b" opacity=".28"/><circle cx="125" cy="557" r="3" fill="#f2d49b" opacity=".28"/><circle cx="208" cy="604" r="1" fill="#f2d49b" opacity=".28"/><circle cx="291" cy="651" r="2" fill="#f2d49b" opacity=".28"/><circle cx="374" cy="698" r="3" fill="#f2d49b" opacity=".28"/><circle cx="457" cy="745" r="1" fill="#f2d49b" opacity=".28"/><circle cx="540" cy="32" r="2" fill="#f2d49b" opacity=".28"/><circle cx="23" cy="79" r="3" fill="#f2d49b" opacity=".28"/><circle cx="106" cy="126" r="1" fill="#f2d49b" opacity=".28"/><circle cx="189" cy="173" r="2" fill="#f2d49b" opacity=".28"/><circle cx="272" cy="220" r="3" fill="#f2d49b" opacity=".28"/><circle cx="355" cy="267" r="1" fill="#f2d49b" opacity=".28"/><circle cx="438" cy="314" r="2" fill="#f2d49b" opacity=".28"/><circle cx="521" cy="361" r="3" fill="#f2d49b" opacity=".28"/><circle cx="4" cy="408" r="1" fill="#f2d49b" opacity=".28"/><circle cx="87" cy="455" r="2" fill="#f2d49b" opacity=".28"/><circle cx="170" cy="502" r="3" fill="#f2d49b" opacity=".28"/><circle cx="253" cy="549" r="1" fill="#f2d49b" opacity=".28"/><circle cx="336" cy="596" r="2" fill="#f2d49b" opacity=".28"/><circle cx="419" cy="643" r="3" fill="#f2d49b" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#7ed39d" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">大林寺桃花</text>
+<text x="76" y="710" fill="#7ed39d" font-size="17" font-family="serif">长恨春归无觅处，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">白居易</text>
+<text x="78" y="94" fill="#7ed39d" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

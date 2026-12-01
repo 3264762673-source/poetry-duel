@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1152" viewBox="0 0 768 1152">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070d19"/><stop offset=".5" stop-color="#2f68aa"/><stop offset="1" stop-color="#1a1022"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#f4d089" stop-opacity=".45"/><stop offset="1" stop-color="#f4d089" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="768" height="1152" fill="url(#bg)"/>
+<circle cx="374" cy="330" r="300" fill="url(#halo)"/>
+<circle cx="374" cy="330" r="188" fill="none" stroke="#f4d089" stroke-width="6" opacity=".56"/>
+<circle cx="384" cy="275" r="112" fill="#e8c3b0"/>
+<path d="M250 300 Q250 85 384 98 Q530 100 528 316 Q475 208 384 215 Q302 216 250 300Z" fill="#151525"/>
+<path d="M170 1040 Q178 510 384 410 Q594 520 608 1040Z" fill="#101725" stroke="#d8ab5a" stroke-width="5"/>
+<path d="M194 1018 Q260 570 384 480 Q515 578 578 1018Z" fill="#2f68aa" opacity=".72"/>
+<path d="M292 380 Q384 430 476 380 L528 560 Q384 650 240 560Z" fill="#f2e4ce" opacity=".88"/>
+<path d="M210 760 Q384 650 558 760" fill="none" stroke="#f4d089" stroke-width="12" opacity=".75"/>
+<text x="82" y="950" fill="#f8e9c8" font-size="66" font-family="serif">李白</text>
+<text x="86" y="1002" fill="#f4d089" font-size="30" font-family="serif">青莲 · 酒剑</text>
+<text x="86" y="1048" fill="#d8cdb7" font-size="23" font-family="serif">长剑与酒樽 · 女体化概念立绘占位</text>
+</svg>

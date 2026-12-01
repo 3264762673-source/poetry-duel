@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8e1cf"/><stop offset=".5" stop-color="#c9d0c5"/><stop offset="1" stop-color="#929d93"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#bc8b55" stop-opacity=".62"/><stop offset="1" stop-color="#bc8b55" stop-opacity="0"/></radialGradient>
+  <filter id="ink"><feTurbulence baseFrequency=".018 .065" numOctaves="3" seed="86"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="3" seed="40" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .09 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#paper)"/>
+<rect width="600" height="800" fill="#75bcae" opacity=".10"/>
+<circle cx="175" cy="119" r="150" fill="url(#light)"/>
+<circle cx="175" cy="119" r="46" fill="#f4ecd3" opacity=".64"/>
+<g filter="url(#ink)"><polygon points="0,440 0,413 75,381 150,382 225,365 300,384 375,396 450,364 525,425 600,446 600,800 0,800" fill="#493522" opacity="0.13"/><polygon points="0,498 0,436 75,447 150,442 225,501 300,448 375,424 450,459 525,455 600,445 600,800 0,800" fill="#493522" opacity="0.22"/><polygon points="0,556 0,510 75,526 150,556 225,554 300,496 375,568 450,563 525,555 600,557 600,800 0,800" fill="#493522" opacity="0.30"/><polygon points="0,614 0,570 75,540 150,628 225,601 300,602 375,583 450,582 525,548 600,555 600,800 0,800" fill="#493522" opacity="0.39"/><polygon points="0,672 0,669 75,628 150,629 225,657 300,661 375,688 450,636 525,628 600,684 600,800 0,800" fill="#493522" opacity="0.47"/></g>
+<path d="M454 73q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="470" cy="109" r="1" fill="#bc8b55" opacity=".18"/><circle cx="399" cy="134" r="2" fill="#bc8b55" opacity=".18"/><path d="M256 570q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="413" cy="426" r="1" fill="#bc8b55" opacity=".18"/><circle cx="352" cy="300" r="2" fill="#bc8b55" opacity=".18"/><path d="M582 427q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="151" cy="116" r="1" fill="#bc8b55" opacity=".18"/><circle cx="311" cy="600" r="2" fill="#bc8b55" opacity=".18"/><path d="M579 377q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="253" cy="592" r="1" fill="#bc8b55" opacity=".18"/><circle cx="468" cy="614" r="2" fill="#bc8b55" opacity=".18"/><path d="M303 550q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="205" cy="438" r="1" fill="#bc8b55" opacity=".18"/><circle cx="358" cy="395" r="2" fill="#bc8b55" opacity=".18"/><path d="M245 58q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="537" cy="69" r="1" fill="#bc8b55" opacity=".18"/><circle cx="248" cy="90" r="2" fill="#bc8b55" opacity=".18"/><path d="M67 232q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="522" cy="524" r="1" fill="#bc8b55" opacity=".18"/><circle cx="216" cy="541" r="2" fill="#bc8b55" opacity=".18"/><path d="M437 88q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="589" cy="262" r="1" fill="#bc8b55" opacity=".18"/><circle cx="587" cy="526" r="2" fill="#bc8b55" opacity=".18"/><path d="M460 516q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="59" cy="599" r="1" fill="#bc8b55" opacity=".18"/><circle cx="168" cy="191" r="2" fill="#bc8b55" opacity=".18"/><path d="M109 127q12 -11 22 0" fill="none" stroke="#bc8b55" stroke-width="3" opacity=".24"/><circle cx="142" cy="19" r="1" fill="#bc8b55" opacity=".18"/><circle cx="479" cy="444" r="2" fill="#bc8b55" opacity=".18"/>
+<path d="M42 70Q298 38 558 72M44 70Q28 396 46 724M44 724Q300 760 556 724M556 70Q575 402 554 724" fill="none" stroke="#151a19" stroke-width="5" opacity=".62"/>
+<path d="M56 84H544V710H56Z" fill="none" stroke="#bc8b55" stroke-width="2" opacity=".76"/>
+<text x="78" y="130" fill="#493522" font-size="76" font-family="serif" opacity=".15">思</text>
+<text x="522" y="105" fill="#171b19" font-size="25" font-family="serif" writing-mode="tb">李清照</text>
+<rect x="62" y="610" width="476" height="104" rx="3" fill="#090e11" opacity=".78"/>
+<text x="82" y="650" fill="#f5ead1" font-size="25" font-family="serif">声声慢·节选</text>
+<text x="82" y="686" fill="#bc8b55" font-size="18" font-family="serif">乍暖还寒时候，最难将息。</text>
+<text x="82" y="116" fill="#bc8b55" font-size="23" font-family="monospace">02 / 04</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".5"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="76" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="186" cy="113" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,408 75,424 150,450 225,445 300,412 375,416 450,393 525,406 600,408 600,760 0,760" fill="#173e2a" opacity="0.18"/><polygon points="0,542 0,454 75,494 150,475 225,472 300,488 375,458 450,446 525,453 600,454 600,760 0,760" fill="#173e2a" opacity="0.30"/><polygon points="0,584 0,504 75,556 150,547 225,545 300,553 375,506 450,532 525,536 600,536 600,760 0,760" fill="#173e2a" opacity="0.42"/><polygon points="0,626 0,589 75,615 150,610 225,577 300,581 375,558 450,571 525,573 600,573 600,760 0,760" fill="#173e2a" opacity="0.54"/>
+<circle cx="362" cy="380" r="26" fill="#17211f" opacity=".82"/><circle cx="371.1" cy="376.1" r="21.32" fill="#11182c"/><circle cx="234.0" cy="106.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="250.5" cy="118.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="244.2" cy="138.1" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="223.8" cy="138.1" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="217.5" cy="118.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="234" cy="124" r="6.38" fill="#f8e4a8"/><circle cx="106" cy="103.2" r="8.96" fill="#17211f"/><path d="M106,112.8 L90.64,152.8 L121.36,152.8 Z" fill="#17211f" opacity=".72"/>
+<circle cx="466" cy="584" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="549" cy="631" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="32" cy="678" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="115" cy="725" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="198" cy="12" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="281" cy="59" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="364" cy="106" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="447" cy="153" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="530" cy="200" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="13" cy="247" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="96" cy="294" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="179" cy="341" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="262" cy="388" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="345" cy="435" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="428" cy="482" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="511" cy="529" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="594" cy="576" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="77" cy="623" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="160" cy="670" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="243" cy="717" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="326" cy="4" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="409" cy="51" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="492" cy="98" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="575" cy="145" r="3" fill="#7fb6ef" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#7ed39d" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">塞上听吹笛</text>
+<text x="76" y="710" fill="#7ed39d" font-size="17" font-family="serif">借问梅花何处落，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">高适</text>
+<text x="78" y="94" fill="#7ed39d" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,374 @@
+[
+ {
+  "id": "early",
+  "name": "早期独立网页及初代数据",
+  "origin": "根目录 HTML、旧版本和构建源码",
+  "files": 97,
+  "entry": [
+   "0.5.html",
+   "0.6.html",
+   "0.7.html",
+   "0.7五行版.html",
+   "0.8.html",
+   "0.8五行版.html",
+   "0.9.html",
+   "2.0.html",
+   "诗战0.9·典藏版.html",
+   "诗战3.0·千秋诗宴·联机版.html",
+   "诗战4.0·千秋诗宴.html"
+  ]
+ },
+ {
+  "id": "studio",
+  "name": "Godot 源工程、网页版分支与退役卡池",
+  "origin": "godotpoemfight",
+  "files": 3707,
+  "entry": [
+   "godot-packages/2.0.2-5.12/project.godot",
+   "godot-packages/2.0.2-5.12/web-5.12/index.html",
+   "project.godot",
+   "tools/package-5.20last/index.html",
+   "web-5.10-variants/banquet-roles/index.html",
+   "web-5.10-variants/feihua-wager/index.html",
+   "web-5.10-variants/index.html",
+   "web-5.10-variants/stance-duel/index.html",
+   "web-5.10-variants/twin-poets/index.html",
+   "web-5.10-variants/verse-court/index.html",
+   "web-5.10/index.html",
+   "web-5.12/index.html",
+   "web-5.13/index.html",
+   "web-5.15/index.html",
+   "web-5.16-female/index.html",
+   "web-5.16-gufeng/index.html",
+   "web-5.16-male/index.html",
+   "web-5.17-female/index.html",
+   "web-5.17-gufeng/index.html",
+   "web-5.17-inkscroll/index.html",
+   "web-5.17-male/index.html",
+   "web-5.18-balanced/index.html",
+   "web-5.18-original/index.html",
+   "web-5.18-portal/index.html",
+   "web-5.20last/index.html",
+   "web-5.8/index.html",
+   "web-5.9/index.html",
+   "web-6.0.1/index.html",
+   "web-6.2/index.html",
+   "web-6.3/index.html",
+   "web-6.35test/index.html",
+   "web-6.4test/index.html",
+   "诗战4.5·千秋诗宴.html",
+   "诗战4.7·千秋诗宴.html"
+  ]
+ },
+ {
+  "id": "studio-original",
+  "name": "Godot 早期工程快照",
+  "origin": "godotpoemfight.zip",
+  "files": 1086,
+  "entry": [
+   "godot-packages/2.0.2-5.12/project.godot",
+   "godot-packages/2.0.2-5.12/web-5.12/index.html",
+   "project.godot",
+   "web-5.10-variants/banquet-roles/index.html",
+   "web-5.10-variants/feihua-wager/index.html",
+   "web-5.10-variants/index.html",
+   "web-5.10-variants/stance-duel/index.html",
+   "web-5.10-variants/twin-poets/index.html",
+   "web-5.10-variants/verse-court/index.html",
+   "web-5.10/index.html",
+   "web-5.12/index.html",
+   "web-5.8/index.html",
+   "web-5.9/index.html",
+   "诗战4.5·千秋诗宴.html",
+   "诗战4.7·千秋诗宴.html"
+  ]
+ },
+ {
+  "id": "web510-release",
+  "name": "5.10 Web 五玩法发行快照",
+  "origin": "godotpoemfight/build/5.10-web/诗战5.10-Web与五玩法.zip",
+  "files": 969,
+  "entry": [
+   "web-5.10-variants/banquet-roles/index.html",
+   "web-5.10-variants/feihua-wager/index.html",
+   "web-5.10-variants/index.html",
+   "web-5.10-variants/stance-duel/index.html",
+   "web-5.10-variants/twin-poets/index.html",
+   "web-5.10-variants/verse-court/index.html",
+   "web-5.10/index.html",
+   "web-5.9/index.html"
+  ]
+ },
+ {
+  "id": "web512-release",
+  "name": "5.12 发行快照",
+  "origin": "godotpoemfight/build/诗战.zip",
+  "files": 15,
+  "entry": [
+   "web-5.12/index.html"
+  ]
+ },
+ {
+  "id": "web-515-delivery",
+  "name": "发布包 · 诗战5.15-完整项目-健康重玩候选版",
+  "origin": "godotpoemfight/deliverables/诗战5.15-完整项目-健康重玩候选版.zip",
+  "files": 978,
+  "entry": [
+   "project.godot",
+   "web-5.15/index.html"
+  ]
+ },
+ {
+  "id": "web-516-delivery",
+  "name": "发布包 · 诗战5.16-三版可编辑卡图Web游戏",
+  "origin": "godotpoemfight/deliverables/诗战5.16-三版可编辑卡图Web游戏.zip",
+  "files": 201,
+  "entry": [
+   "index.html",
+   "web-5.15/index.html",
+   "web-5.16-female/index.html",
+   "web-5.16-gufeng/index.html",
+   "web-5.16-male/index.html"
+  ]
+ },
+ {
+  "id": "web-517-delivery",
+  "name": "发布包 · 诗战5.17-三主题全卡长卷Web游戏",
+  "origin": "godotpoemfight/deliverables/诗战5.17-三主题全卡长卷Web游戏.zip",
+  "files": 639,
+  "entry": [
+   "index.html",
+   "web-5.16-female/index.html",
+   "web-5.16-gufeng/index.html",
+   "web-5.16-male/index.html",
+   "web-5.17-female/index.html",
+   "web-5.17-gufeng/index.html",
+   "web-5.17-inkscroll/index.html",
+   "web-5.17-male/index.html"
+  ]
+ },
+ {
+  "id": "web518-delivery",
+  "name": "5.18 网站发布包",
+  "origin": "godotpoemfight/deliverables/5.18/poemfight-5.18-website.zip",
+  "files": 414,
+  "entry": [
+   "web-5.18-balanced/index.html",
+   "web-5.18-original/index.html",
+   "web-5.18-portal/index.html"
+  ]
+ },
+ {
+  "id": "web518-full",
+  "name": "5.18 双版本及网页版卡图库",
+  "origin": "godotpoemfight/deliverables/5.18/poemfight-5.18-complete-delivery.zip",
+  "files": 996,
+  "entry": [
+   "web-5.18-balanced/index.html",
+   "web-5.18-original/index.html",
+   "web-5.18-portal/index.html"
+  ]
+ },
+ {
+  "id": "native510",
+  "name": "Windows 原生发行 · 5.10-win64",
+  "origin": "godotpoemfight/build/5.10-win64",
+  "files": 1,
+  "entry": []
+ },
+ {
+  "id": "native515",
+  "name": "Windows 原生发行 · 5.15-portable",
+  "origin": "godotpoemfight/build/5.15-portable",
+  "files": 4,
+  "entry": []
+ },
+ {
+  "id": "native201",
+  "name": "Windows 原生发行 · releases/2.0.1-5.10",
+  "origin": "godotpoemfight/build/releases/2.0.1-5.10",
+  "files": 3,
+  "entry": []
+ },
+ {
+  "id": "native202",
+  "name": "Windows 原生发行 · releases/2.0.2-5.12",
+  "origin": "godotpoemfight/build/releases/2.0.2-5.12",
+  "files": 3,
+  "entry": []
+ },
+ {
+  "id": "native510-zip",
+  "name": "诗战5.10-曲水对令-win64",
+  "origin": "godotpoemfight/build/5.10-win64/诗战5.10-曲水对令-win64.zip",
+  "files": 3,
+  "entry": []
+ },
+ {
+  "id": "native-release-1",
+  "name": "诗战2.0.1-5.10-Godot-Windows",
+  "origin": "godotpoemfight/build/releases/诗战2.0.1-5.10-Godot-Windows.zip",
+  "files": 3,
+  "entry": []
+ },
+ {
+  "id": "native-release-2",
+  "name": "诗战2.0.2-5.12-Godot-Windows",
+  "origin": "godotpoemfight/build/releases/诗战2.0.2-5.12-Godot-Windows.zip",
+  "files": 3,
+  "entry": []
+ },
+ {
+  "id": "native47",
+  "name": "4.7 Windows 原生发行",
+  "origin": "诗战4.7-千秋诗宴.exe",
+  "files": 1,
+  "entry": []
+ },
+ {
+  "id": "v520",
+  "name": "5.20last 源目录",
+  "origin": "5.20last/5.20last/5.20last",
+  "files": 399,
+  "entry": [
+   "index.html",
+   "web-5.20last/index.html",
+   "卡图总览.html",
+   "开始游戏.html"
+  ]
+ },
+ {
+  "id": "v601",
+  "name": "6.0.1 源目录",
+  "origin": "6.0.1",
+  "files": 718,
+  "entry": [
+   "web-6.0.1/index.html"
+  ]
+ },
+ {
+  "id": "v62",
+  "name": "6.2 源目录",
+  "origin": "6.2",
+  "files": 719,
+  "entry": [
+   "web-6.2/index.html"
+  ]
+ },
+ {
+  "id": "v63",
+  "name": "6.3 源目录",
+  "origin": "6.3",
+  "files": 731,
+  "entry": [
+   "web-6.3/index.html"
+  ]
+ },
+ {
+  "id": "v635",
+  "name": "6.35test 源目录",
+  "origin": "6.35test",
+  "files": 744,
+  "entry": [
+   "web-6.35test/index.html"
+  ]
+ },
+ {
+  "id": "v64",
+  "name": "6.4test 源目录",
+  "origin": "6.4test",
+  "files": 1180,
+  "entry": [
+   "web-6.4-cardbacks/index.html",
+   "web-6.4-yueyan/index.html",
+   "web-6.4test/index.html"
+  ]
+ },
+ {
+  "id": "release-1",
+  "name": "诗战-6.0.1-三维修订版",
+  "origin": "诗战-6.0.1-三维修订版.zip",
+  "files": 712,
+  "entry": [
+   "web-6.0.1/index.html"
+  ]
+ },
+ {
+  "id": "release-2",
+  "name": "诗战-6.0.1-书案交互版",
+  "origin": "诗战-6.0.1-书案交互版.zip",
+  "files": 718,
+  "entry": [
+   "web-6.0.1/index.html"
+  ]
+ },
+ {
+  "id": "release-3",
+  "name": "诗战-6.0.1",
+  "origin": "诗战-6.0.1.zip",
+  "files": 705,
+  "entry": [
+   "web-6.0.1/index.html"
+  ]
+ },
+ {
+  "id": "release-4",
+  "name": "诗战-6.3-卡牌书案整合版",
+  "origin": "诗战-6.3-卡牌书案整合版.zip",
+  "files": 726,
+  "entry": [
+   "web-6.3/index.html"
+  ]
+ },
+ {
+  "id": "release-5",
+  "name": "诗战-6.3-平衡微调版",
+  "origin": "诗战-6.3-平衡微调版.zip",
+  "files": 731,
+  "entry": [
+   "web-6.3/index.html"
+  ]
+ },
+ {
+  "id": "release-6",
+  "name": "诗战-6.35test-留诗待成实验版",
+  "origin": "诗战-6.35test-留诗待成实验版.zip",
+  "files": 744,
+  "entry": [
+   "web-6.35test/index.html"
+  ]
+ },
+ {
+  "id": "release-7",
+  "name": "诗战-6.4test-形态流派实验版",
+  "origin": "诗战-6.4test-形态流派实验版.zip",
+  "files": 745,
+  "entry": [
+   "web-6.4test/index.html"
+  ]
+ },
+ {
+  "id": "release-520",
+  "name": "5.20last 大包（含网页卡图）",
+  "origin": "5.20last/5.20last.zip",
+  "files": 728,
+  "entry": [
+   "index.html",
+   "web-5.20last/index.html",
+   "卡图总览.html",
+   "开始游戏.html"
+  ]
+ },
+ {
+  "id": "release-520-small",
+  "name": "5.20last 内层发行快照",
+  "origin": "5.20last/5.20last/5.20last.zip",
+  "files": 399,
+  "entry": [
+   "index.html",
+   "web-5.20last/index.html",
+   "卡图总览.html",
+   "开始游戏.html"
+  ]
+ }
+]

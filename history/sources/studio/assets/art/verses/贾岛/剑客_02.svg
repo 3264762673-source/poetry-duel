@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="5" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="470" cy="266" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,412 75,416 150,425 225,450 300,405 375,423 450,410 525,448 600,445 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,488 75,458 150,494 225,507 300,452 375,461 450,487 525,474 600,472 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,553 75,506 150,556 225,531 300,503 375,540 450,553 525,546 600,513 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,581 75,590 150,615 225,570 300,588 375,575 450,613 525,610 600,593 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<circle cx="234" cy="124" r="26" fill="#17211f" opacity=".82"/><circle cx="243.1" cy="120.1" r="21.32" fill="#11182c"/><path d="M490,335.4 L495.22,405 L484.78,405 Z" fill="#f1d180" opacity=".85"/><path d="M474.05,389.05 L505.95,389.05" stroke="#f1d180" stroke-width="4.0600000000000005"/>
+<circle cx="430" cy="574" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="513" cy="621" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="596" cy="668" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="79" cy="715" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="162" cy="2" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="245" cy="49" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="328" cy="96" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="411" cy="143" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="494" cy="190" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="577" cy="237" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="60" cy="284" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="143" cy="331" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="226" cy="378" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="309" cy="425" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="392" cy="472" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="475" cy="519" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="558" cy="566" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="41" cy="613" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="124" cy="660" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="207" cy="707" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="290" cy="754" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="373" cy="41" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="456" cy="88" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="539" cy="135" r="3" fill="#7fb6ef" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">剑客</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">霜刃未曾试。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">贾岛</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

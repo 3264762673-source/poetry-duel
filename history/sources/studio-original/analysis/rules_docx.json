@@ -1,0 +1,853 @@
+{
+  "source": "对战规则书.docx",
+  "paragraph_count": 169,
+  "table_count": 0,
+  "paragraphs": [
+    {
+      "index": 0,
+      "style": "Heading 1",
+      "text": "推背·唐 对战规则书"
+    },
+    {
+      "index": 2,
+      "style": "Normal",
+      "text": "前言："
+    },
+    {
+      "index": 3,
+      "style": "Normal",
+      "text": "我们是一位唐诗享受者"
+    },
+    {
+      "index": 4,
+      "style": "Normal",
+      "text": "我们为文学所吸引，沉醉于诗词，喜爱盛世的繁荣"
+    },
+    {
+      "index": 5,
+      "style": "Normal",
+      "text": "我们渴望复现诗词的繁盛，希望重构历史的评价"
+    },
+    {
+      "index": 6,
+      "style": "Normal",
+      "text": "于是，我们重温诗的对决，让文学，跨越千年，碰撞出盛世的景致。"
+    },
+    {
+      "index": 7,
+      "style": "Normal",
+      "text": "诗人在这里：无功过，无地位，无贵贱，无名利。"
+    },
+    {
+      "index": 8,
+      "style": "Normal",
+      "text": "诗词在这里：既分高下，也决生死。"
+    },
+    {
+      "index": 10,
+      "style": "Normal",
+      "text": "推背之间，文学之最"
+    },
+    {
+      "index": 11,
+      "style": "Normal",
+      "text": "欢迎来到：推背-唐"
+    },
+    {
+      "index": 13,
+      "style": "Heading 2",
+      "text": "游戏目标"
+    },
+    {
+      "index": 14,
+      "style": "Normal (Web)",
+      "text": "在对局中，通过构筑更高的【诗力】，赢得回合得分。\n任意玩家率先获得："
+    },
+    {
+      "index": 15,
+      "style": "Heading 1",
+      "text": "2 分"
+    },
+    {
+      "index": 16,
+      "style": "Normal (Web)",
+      "text": "即可获得整局游戏胜利。"
+    },
+    {
+      "index": 18,
+      "style": "Heading 1",
+      "text": "二、游戏流程"
+    },
+    {
+      "index": 19,
+      "style": "Normal (Web)",
+      "text": "游戏按照以下循环进行："
+    },
+    {
+      "index": 20,
+      "style": "Normal",
+      "text": "准备阶段"
+    },
+    {
+      "index": 21,
+      "style": "Normal",
+      "text": "主要阶段"
+    },
+    {
+      "index": 22,
+      "style": "Normal",
+      "text": "结束阶段"
+    },
+    {
+      "index": 23,
+      "style": "Normal",
+      "text": "若无人达到 2 分，则开始下一轮。"
+    },
+    {
+      "index": 26,
+      "style": "Heading 1",
+      "text": "1：准备阶段"
+    },
+    {
+      "index": 27,
+      "style": "Normal (Web)",
+      "text": "准备阶段依次执行以下步骤："
+    },
+    {
+      "index": 29,
+      "style": "Heading 2",
+      "text": "（1）确定先后手"
+    },
+    {
+      "index": 30,
+      "style": "Heading 3",
+      "text": "第一回合"
+    },
+    {
+      "index": 31,
+      "style": "Normal (Web)",
+      "text": "双方抛硬币决定先后手"
+    },
+    {
+      "index": 32,
+      "style": "Normal",
+      "text": "胜者优先选择。"
+    },
+    {
+      "index": 34,
+      "style": "Heading 3",
+      "text": "非第一回合"
+    },
+    {
+      "index": 35,
+      "style": "Normal (Web)",
+      "text": "上一回合的胜者成为先手。"
+    },
+    {
+      "index": 36,
+      "style": "Normal (Web)",
+      "text": "若上一回合平局，则先手不变。"
+    },
+    {
+      "index": 38,
+      "style": "Heading 2",
+      "text": "（2）抽牌"
+    },
+    {
+      "index": 39,
+      "style": "Heading 3",
+      "text": "第一回合"
+    },
+    {
+      "index": 40,
+      "style": "Normal (Web)",
+      "text": "双方各抽："
+    },
+    {
+      "index": 41,
+      "style": "Heading 1",
+      "text": "9 张牌"
+    },
+    {
+      "index": 43,
+      "style": "Heading 3",
+      "text": "非第一回合"
+    },
+    {
+      "index": 44,
+      "style": "Normal (Web)",
+      "text": "双方各抽："
+    },
+    {
+      "index": 45,
+      "style": "Heading 1",
+      "text": "3 张牌"
+    },
+    {
+      "index": 47,
+      "style": "Heading 2",
+      "text": "（3） 重铸"
+    },
+    {
+      "index": 48,
+      "style": "Normal (Web)",
+      "text": "每位玩家可以选择至多："
+    },
+    {
+      "index": 49,
+      "style": "Heading 1",
+      "text": "3 张手牌"
+    },
+    {
+      "index": 50,
+      "style": "Normal (Web)",
+      "text": "将其放回牌库底部，然后抽取等量的新牌。"
+    },
+    {
+      "index": 51,
+      "style": "Normal (Web)",
+      "text": "双方完成后，进入主要阶段。"
+    },
+    {
+      "index": 53,
+      "style": "Heading 1",
+      "text": "2：主要阶段"
+    },
+    {
+      "index": 54,
+      "style": "Normal (Web)",
+      "text": "由先手玩家开始行动。"
+    },
+    {
+      "index": 55,
+      "style": "Normal (Web)",
+      "text": "双方轮流行动，直到双方都选择放弃跟牌。"
+    },
+    {
+      "index": 57,
+      "style": "Heading 2",
+      "text": "玩家行动"
+    },
+    {
+      "index": 58,
+      "style": "Normal (Web)",
+      "text": "在自己的行动轮次中，玩家必须选择以下其中一项："
+    },
+    {
+      "index": 60,
+      "style": "Heading 2",
+      "text": "① 召唤一个意象"
+    },
+    {
+      "index": 61,
+      "style": "Normal (Web)",
+      "text": "玩家可以从手牌中打出："
+    },
+    {
+      "index": 62,
+      "style": "Heading 1",
+      "text": "1 张【意象牌】"
+    },
+    {
+      "index": 63,
+      "style": "Normal (Web)",
+      "text": "进入场上。"
+    },
+    {
+      "index": 64,
+      "style": "Heading 3",
+      "text": "规则说明"
+    },
+    {
+      "index": 65,
+      "style": "Normal",
+      "text": "每次行动只能召唤 1 个意象"
+    },
+    {
+      "index": 66,
+      "style": "Normal",
+      "text": "意象进入场上后立即生效"
+    },
+    {
+      "index": 67,
+      "style": "Normal",
+      "text": "若拥有登场效果，则立刻结算"
+    },
+    {
+      "index": 69,
+      "style": "Heading 2",
+      "text": "② 发动志趣"
+    },
+    {
+      "index": 70,
+      "style": "Normal (Web)",
+      "text": "玩家可以发动满足条件的："
+    },
+    {
+      "index": 71,
+      "style": "Heading 1",
+      "text": "【志趣效果】"
+    },
+    {
+      "index": 72,
+      "style": "Heading 3",
+      "text": "志趣规则"
+    },
+    {
+      "index": 73,
+      "style": "Normal",
+      "text": "必须满足发动条件"
+    },
+    {
+      "index": 74,
+      "style": "Normal",
+      "text": "必须支付对应代价（若存在）"
+    },
+    {
+      "index": 75,
+      "style": "Normal",
+      "text": "效果结算后进入弃牌区（若卡牌有说明则例外）"
+    },
+    {
+      "index": 77,
+      "style": "Heading 2",
+      "text": "③ 放弃跟牌"
+    },
+    {
+      "index": 78,
+      "style": "Normal (Web)",
+      "text": "玩家可以选择："
+    },
+    {
+      "index": 79,
+      "style": "Heading 1",
+      "text": "不再继续行动"
+    },
+    {
+      "index": 80,
+      "style": "Normal (Web)",
+      "text": "当玩家放弃后："
+    },
+    {
+      "index": 81,
+      "style": "Normal",
+      "text": "本阶段不能再次行动"
+    },
+    {
+      "index": 82,
+      "style": "Normal",
+      "text": "等待对手决定是否继续"
+    },
+    {
+      "index": 84,
+      "style": "Normal (Web)",
+      "text": "当满足以下条件时："
+    },
+    {
+      "index": 85,
+      "style": "Normal",
+      "text": "双方玩家均已放弃跟牌"
+    },
+    {
+      "index": 86,
+      "style": "Normal (Web)",
+      "text": "则主要阶段结束。"
+    },
+    {
+      "index": 87,
+      "style": "Normal (Web)",
+      "text": "进入结束阶段。"
+    },
+    {
+      "index": 89,
+      "style": "Heading 1",
+      "text": "3：结束阶段"
+    },
+    {
+      "index": 90,
+      "style": "Normal (Web)",
+      "text": "结束阶段依次执行以下步骤："
+    },
+    {
+      "index": 92,
+      "style": "Heading 2",
+      "text": "（1） 计算诗力"
+    },
+    {
+      "index": 93,
+      "style": "Normal (Web)",
+      "text": "双方统计当前总诗力，并把卡全部送去墓地。"
+    },
+    {
+      "index": 94,
+      "style": "Normal (Web)",
+      "text": "诗力来源包括："
+    },
+    {
+      "index": 95,
+      "style": "Normal",
+      "text": "场上的意象"
+    },
+    {
+      "index": 96,
+      "style": "Normal",
+      "text": "志趣提供的加成"
+    },
+    {
+      "index": 97,
+      "style": "Normal",
+      "text": "持续效果"
+    },
+    {
+      "index": 99,
+      "style": "Heading 2",
+      "text": "（2） 回合得分"
+    },
+    {
+      "index": 100,
+      "style": "Normal (Web)",
+      "text": "诗力更高的玩家获得："
+    },
+    {
+      "index": 101,
+      "style": "Heading 1",
+      "text": "+1 分"
+    },
+    {
+      "index": 102,
+      "style": "Normal (Web)",
+      "text": "若双方诗力相同："
+    },
+    {
+      "index": 103,
+      "style": "Normal",
+      "text": "每个人各加+1分。"
+    },
+    {
+      "index": 104,
+      "style": "Heading 2",
+      "text": "（3） 弃牌"
+    },
+    {
+      "index": 105,
+      "style": "Normal",
+      "text": "初始手牌上限为9，"
+    },
+    {
+      "index": 106,
+      "style": "Normal",
+      "text": "弃掉超过手牌上限的牌。"
+    },
+    {
+      "index": 110,
+      "style": "Heading 2",
+      "text": "（4） 胜利判定"
+    },
+    {
+      "index": 111,
+      "style": "Normal (Web)",
+      "text": "结束阶段后进行胜利检查。"
+    },
+    {
+      "index": 112,
+      "style": "Normal (Web)",
+      "text": "若有玩家达到："
+    },
+    {
+      "index": 113,
+      "style": "Heading 1",
+      "text": "2 分"
+    },
+    {
+      "index": 114,
+      "style": "Normal (Web)",
+      "text": "则该玩家立即获胜。"
+    },
+    {
+      "index": 115,
+      "style": "Normal (Web)",
+      "text": "否则："
+    },
+    {
+      "index": 116,
+      "style": "Normal",
+      "text": "开始下一轮"
+    },
+    {
+      "index": 117,
+      "style": "Normal",
+      "text": "返回准备阶段"
+    },
+    {
+      "index": 119,
+      "style": "Heading 1",
+      "text": "四、场地规则"
+    },
+    {
+      "index": 120,
+      "style": "Normal (Web)",
+      "text": "每位玩家场上最多存在："
+    },
+    {
+      "index": 121,
+      "style": "Heading 1",
+      "text": "6 个意象"
+    },
+    {
+      "index": 122,
+      "style": "Heading 1",
+      "text": "6个志趣"
+    },
+    {
+      "index": 126,
+      "style": "Heading 2",
+      "text": "五、卡牌分类"
+    },
+    {
+      "index": 127,
+      "style": "Normal (Web)",
+      "text": "游戏中的卡牌共分为三大类型："
+    },
+    {
+      "index": 128,
+      "style": "Normal",
+      "text": "志趣牌"
+    },
+    {
+      "index": 129,
+      "style": "Normal",
+      "text": "意象牌"
+    },
+    {
+      "index": 130,
+      "style": "Normal",
+      "text": "诗人牌"
+    },
+    {
+      "index": 131,
+      "style": "Normal (Web)",
+      "text": "不同类型的卡牌拥有不同的功能与定位。"
+    },
+    {
+      "index": 133,
+      "style": "Heading 1",
+      "text": "1、志趣牌"
+    },
+    {
+      "index": 135,
+      "style": "Heading 2",
+      "text": "志趣牌分类"
+    },
+    {
+      "index": 136,
+      "style": "Normal (Web)",
+      "text": "志趣牌分为以下三种："
+    },
+    {
+      "index": 138,
+      "style": "Heading 2",
+      "text": "① 永续（嘲）"
+    },
+    {
+      "index": 139,
+      "style": "Heading 3",
+      "text": "类型特点"
+    },
+    {
+      "index": 140,
+      "style": "Normal (Web)",
+      "text": "永续志趣在发动后："
+    },
+    {
+      "index": 141,
+      "style": "Normal",
+      "text": "不会立刻离场，会持续存在于场上"
+    },
+    {
+      "index": 142,
+      "style": "Normal",
+      "text": "回合结束时离场"
+    },
+    {
+      "index": 143,
+      "style": "Heading 2",
+      "text": "② 通常（诂）"
+    },
+    {
+      "index": 144,
+      "style": "Heading 3",
+      "text": "类型特点"
+    },
+    {
+      "index": 145,
+      "style": "Heading 1",
+      "text": "一次性效果牌"
+    },
+    {
+      "index": 146,
+      "style": "Normal (Web)",
+      "text": "发动并结算后，立即进入弃牌区。"
+    },
+    {
+      "index": 148,
+      "style": "Heading 2",
+      "text": "③ 速攻（净）"
+    },
+    {
+      "index": 149,
+      "style": "Heading 3",
+      "text": "类型特点"
+    },
+    {
+      "index": 150,
+      "style": "Normal (Web)",
+      "text": "速攻志趣可以："
+    },
+    {
+      "index": 151,
+      "style": "Heading 3",
+      "text": "可以在主要阶段任意时机发动"
+    },
+    {
+      "index": 152,
+      "style": "Normal",
+      "text": "可以响应对方志趣"
+    },
+    {
+      "index": 153,
+      "style": "Normal",
+      "text": "结算后进入弃牌区"
+    },
+    {
+      "index": 155,
+      "style": "Heading 1",
+      "text": "2、意象牌"
+    },
+    {
+      "index": 156,
+      "style": "Normal (Web)",
+      "text": "意象是场上的核心存在。"
+    },
+    {
+      "index": 157,
+      "style": "Normal (Web)",
+      "text": "它们构成玩家主要的："
+    },
+    {
+      "index": 158,
+      "style": "Heading 1",
+      "text": "诗力来源"
+    },
+    {
+      "index": 160,
+      "style": "Heading 1",
+      "text": "3、诗人牌"
+    },
+    {
+      "index": 161,
+      "style": "Normal (Web)",
+      "text": "诗人牌代表整套卡组的核心风格。"
+    },
+    {
+      "index": 162,
+      "style": "Normal (Web)",
+      "text": "每位玩家只能选择："
+    },
+    {
+      "index": 163,
+      "style": "Heading 1",
+      "text": "1 张诗人牌"
+    },
+    {
+      "index": 164,
+      "style": "Normal (Web)",
+      "text": "作为自己的核心诗人。"
+    },
+    {
+      "index": 166,
+      "style": "Heading 2",
+      "text": "诗人规则"
+    },
+    {
+      "index": 167,
+      "style": "Heading 3",
+      "text": "基础规则"
+    },
+    {
+      "index": 168,
+      "style": "Normal",
+      "text": "游戏开始前公开"
+    },
+    {
+      "index": 169,
+      "style": "Normal",
+      "text": "不计入主卡组数量"
+    },
+    {
+      "index": 170,
+      "style": "Normal",
+      "text": "默认始终处于场外区域"
+    },
+    {
+      "index": 172,
+      "style": "Heading 3",
+      "text": "诗人作用"
+    },
+    {
+      "index": 173,
+      "style": "Normal (Web)",
+      "text": "诗人通常决定："
+    },
+    {
+      "index": 174,
+      "style": "Normal",
+      "text": "卡组流派"
+    },
+    {
+      "index": 175,
+      "style": "Normal",
+      "text": "特殊能力"
+    },
+    {
+      "index": 176,
+      "style": "Normal",
+      "text": "构筑方向"
+    },
+    {
+      "index": 177,
+      "style": "Normal",
+      "text": "联动核心"
+    },
+    {
+      "index": 178,
+      "style": "Normal",
+      "text": "发动诗人技能需要消耗一次主要阶段的行动"
+    },
+    {
+      "index": 180,
+      "style": "Heading 1",
+      "text": "六：构筑规则"
+    },
+    {
+      "index": 181,
+      "style": "Normal (Web)",
+      "text": "玩家在对战前，需要构筑自己的卡组。"
+    },
+    {
+      "index": 182,
+      "style": "Normal (Web)",
+      "text": "需要有四个限制："
+    },
+    {
+      "index": 183,
+      "style": "Heading 1",
+      "text": "1：每套主卡组必须包含：20～30 张牌"
+    },
+    {
+      "index": 184,
+      "style": "Heading 1",
+      "text": "2：整套卡组的总费用必须满足：90～100"
+    },
+    {
+      "index": 185,
+      "style": "Heading 1",
+      "text": "3：只能选择1位诗人的卡（或者中立卡）"
+    },
+    {
+      "index": 186,
+      "style": "Heading 1",
+      "text": "4：每张同名卡最多投入：2 张"
+    },
+    {
+      "index": 190,
+      "style": "Normal",
+      "text": "结语：你已经学会了推背·唐对战桌游的全部规则\n是时候去开启一场属于自己的对战了。"
+    },
+    {
+      "index": 191,
+      "style": "Normal",
+      "text": "祝享受诗词之美，祝享受卡牌之乐"
+    },
+    {
+      "index": 196,
+      "style": "Heading 1",
+      "text": "八、术语说明"
+    },
+    {
+      "index": 197,
+      "style": "Heading 2",
+      "text": "意象"
+    },
+    {
+      "index": 198,
+      "style": "Normal (Web)",
+      "text": "代表场上的核心存在。\n通常提供诗力，并拥有持续效果或登场能力。"
+    },
+    {
+      "index": 200,
+      "style": "Heading 2",
+      "text": "志趣"
+    },
+    {
+      "index": 201,
+      "style": "Normal (Web)",
+      "text": "代表瞬时发动的技巧、情绪或诗意表达。\n通常用于强化、干扰、联动或逆转局势。"
+    },
+    {
+      "index": 203,
+      "style": "Heading 2",
+      "text": "诗力"
+    },
+    {
+      "index": 204,
+      "style": "Normal (Web)",
+      "text": "用于决定回合胜负的核心数值。"
+    },
+    {
+      "index": 205,
+      "style": "Normal (Web)",
+      "text": "诗力越高，越容易获得回合得分。"
+    },
+    {
+      "index": 208,
+      "style": "Heading 2",
+      "text": "冲：（战吼）"
+    },
+    {
+      "index": 209,
+      "style": "Normal (Web)",
+      "text": "意象召唤到场上之后，立刻发动的效果"
+    },
+    {
+      "index": 211,
+      "style": "Heading 2",
+      "text": "镇：（光环）"
+    },
+    {
+      "index": 212,
+      "style": "Normal (Web)",
+      "text": "意象在场上时，一直存在的效果"
+    },
+    {
+      "index": 215,
+      "style": "Heading 2",
+      "text": "罡：（千古）"
+    },
+    {
+      "index": 216,
+      "style": "Normal (Web)",
+      "text": "意象召唤到场上之后，不受到任何卡的效果影响，包括自己的卡"
+    },
+    {
+      "index": 219,
+      "style": "Heading 2",
+      "text": "煞：（亡语）"
+    },
+    {
+      "index": 220,
+      "style": "Normal (Web)",
+      "text": "意象进入墓地的时候，立刻发动的效果"
+    }
+  ],
+  "tables": []
+}

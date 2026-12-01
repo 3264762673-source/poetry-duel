@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="74" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="247" cy="241" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,453 75,445 150,436 225,403 300,391 375,438 450,420 525,409 600,416 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,476 75,504 150,500 225,451 300,445 375,501 450,460 525,486 600,490 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,547 75,529 150,527 225,503 300,532 375,560 450,539 525,552 600,522 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,610 75,601 150,568 225,556 300,603 375,585 450,574 525,581 600,566 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<path d="M443.2,150 L471.8,105.8 L490,127.9 L508.2,98 L536.8,150 Z" fill="#17211f" opacity=".38"/><path d="M69.75,124.0 Q106,110.95 142.25,124.0 L132.1,130.38 H79.9Z" fill="#ef7566" opacity="0.55"/><rect x="88.6" y="129.8" width="34.8" height="33.349999999999994" fill="#ef7566" opacity=".38"/><circle cx="474" cy="355.2" r="8.96" fill="#17211f"/><path d="M474,364.8 L458.64,404.8 L489.36,404.8 Z" fill="#17211f" opacity=".72"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">蜀相</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">三顾频烦天下计，两朝开济老臣心。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">杜甫</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

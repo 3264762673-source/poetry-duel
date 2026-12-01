@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>诗牌2.0 - 快速对战原型</title>
+  <style>
+    :root{
+      --bg:#f6f0e4; --ink:#2b241b; --muted:#7b6f61; --panel:#fffaf0;
+      --blue:#4d7cff; --red:#e85d5d; --green:#59c45a; --gold:#d49b32;
+      --line:#d9cdbb; --shadow:0 10px 30px rgba(80,60,30,.12);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top,#fff8e8,var(--bg));color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;}
+    button,select{font:inherit}
+    button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--ink);color:white;box-shadow:var(--shadow)}
+    button.secondary{background:#efe5d1;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .app{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:16px;max-width:1500px;margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:rgba(255,250,240,.76);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+    .title h1{font-size:24px;margin:0}
+    .title p{margin:4px 0 0;color:var(--muted);font-size:14px}
+    .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .controls label{font-size:14px;color:var(--muted)}
+    select{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 10px;color:var(--ink)}
+    .battle{display:grid;grid-template-columns:300px 1fr 380px;gap:14px;min-height:0}
+    .panel{background:rgba(255,250,240,.82);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:14px;min-height:0}
+    .panel h2{font-size:17px;margin:0 0 10px}
+    .panel h3{font-size:14px;margin:12px 0 8px;color:var(--muted)}
+    .flow{display:flex;flex-direction:column;gap:8px}
+    .step{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px;color:var(--muted);font-size:14px}
+    .step.active{border-color:var(--blue);background:#eaf0ff;color:#1b3e9b;font-weight:700}
+    .step.danger{border-color:var(--red);background:#fff0f0;color:#9b2222}
+    .board{display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-width:0}
+    .enemy,.player{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .stat{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+    .stat .num{font-size:28px;font-weight:800}
+    .stat .name{font-size:13px;color:var(--muted);margin-top:4px}
+    .stat.red .num{color:var(--red)}.stat.blue .num{color:var(--blue)}.stat.gold .num{color:var(--gold)}
+    .center{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+    .playzone{background:rgba(255,255,255,.55);border:1px dashed #c9bba8;border-radius:20px;padding:12px;min-height:230px}
+    .playzone h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .played{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+    .hint{font-size:13px;color:var(--muted);line-height:1.6}
+    .hand{display:flex;gap:10px;overflow-x:auto;padding:4px 0 10px;min-height:230px}
+    .card{--accent:#8a6b40;flex:0 0 178px;min-height:218px;border-radius:18px;border:2px solid color-mix(in srgb, var(--accent), #cbbda6 45%);background:linear-gradient(180deg,#fffdf7,#f7eddc);padding:12px;box-shadow:0 8px 18px rgba(60,40,20,.10);display:flex;flex-direction:column;gap:8px;position:relative;transition:.16s transform,.16s border-color,.16s background,.16s box-shadow;overflow:hidden}
+    .card::before{content:"";position:absolute;left:0;top:0;width:100%;height:7px;background:var(--accent)}
+    .card:hover{transform:translateY(-4px)}
+    .card.selected{border-color:var(--blue);background:linear-gradient(180deg,#f3f7ff,#e5edff);transform:translateY(-8px);box-shadow:0 12px 24px rgba(50,80,180,.18)}
+    .poet{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:6px;margin-top:2px}
+    .poem{font-size:13px;color:#7f5621;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .verse{font-size:18px;line-height:1.45;font-weight:800;writing-mode:vertical-rl;letter-spacing:.05em;margin:auto;max-height:118px}
+    .colorRow{display:grid;grid-template-columns:1fr;gap:4px;font-size:12px;color:#5c5144;background:rgba(255,255,255,.76);border:1px solid #eadfce;border-radius:10px;padding:6px;line-height:1.35}
+    .colorPills{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 7px;background:#f0eadf;border:1px solid #ded2c1;color:#3b3328}.dot{width:8px;height:8px;border-radius:99px;background:var(--pill-color,#8a6b40);display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+    .effect{font-size:12px;color:#5c5144;background:rgba(255,255,255,.7);border:1px solid #eadfce;border-radius:10px;padding:6px;line-height:1.35}.tag{position:absolute;right:10px;bottom:10px;font-size:12px;border-radius:999px;padding:4px 8px;background:#eee}.tag.attack{background:#ffe2e2;color:#a62222}.tag.defense{background:#e4ecff;color:#1d4fb8}.tag.draw{background:#fff1cc;color:#8a5a00}
+    .sideStats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .log{height:500px;overflow:auto;background:#201a14;color:#f5ead7;border-radius:16px;padding:12px;font-size:13px;line-height:1.55}.log p{margin:0 0 8px}.log b{color:#ffe08a}.log .verseLog{color:#cde1ff}
+    .miniList{display:grid;gap:6px;max-height:190px;overflow:auto}.mini{font-size:12px;background:white;border:1px solid var(--line);border-radius:10px;padding:7px;color:#5c5144}.mini b{color:#7f5621}
+    .actionbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:rgba(255,250,240,.82);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    .actionbar .msg{font-size:14px;color:var(--muted)}
+    @media (max-width:1100px){.battle{grid-template-columns:1fr}.center{grid-template-columns:1fr}.log{height:260px}.enemy,.player{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title"><h1>诗牌2.0：快速对战原型</h1><p>固定诗人预组卡组｜牌库即生命｜颜色连携｜完整诗句巨大效果</p></div>
+    <div class="controls">
+      <label>我方诗人 <select id="playerPoet"><option value="李白">李白</option><option value="杜甫">杜甫</option></select></label>
+      <label>对方诗人 <select id="enemyPoet"><option value="杜甫">杜甫</option><option value="李白">李白</option></select></label>
+      <button id="startBtn">开始对战</button><button id="resetBtn" class="secondary">重置</button>
+    </div>
+  </header>
+
+  <main class="battle">
+    <section class="panel"><h2>流程</h2><div class="flow" id="flow"></div><h3>连携规则</h3><div class="hint">现在改成<strong>颜色连携</strong>：上一张牌的“可接颜色”包含下一张牌的“自身颜色”，就可以继续接。<br><br>“可接颜色”为<strong>无</strong>时，这张牌不能再往后接。每首诗都被设置成从第一句到最后一句一定可以连上。<br><br>一次打出完整诗句，会触发该诗人的巨大效果。</div></section>
+
+    <section class="board panel">
+      <div class="enemy" id="enemyStats"></div>
+      <div class="center">
+        <div class="playzone"><h2>对方出牌 <span id="enemyAction" class="hint"></span></h2><div class="played" id="enemyPlayed"></div></div>
+        <div class="playzone"><h2>我方出牌 <span id="comboInfo" class="hint"></span></h2><div class="played" id="playerPlayed"></div></div>
+      </div>
+      <div><h2>我的手牌</h2><div class="hand" id="hand"></div></div>
+    </section>
+
+    <aside class="panel"><h2>战况</h2><div class="sideStats" id="playerStats"></div><h3>弃牌/墓地</h3><div class="miniList" id="graveList"></div><h3>日志</h3><div class="log" id="log"></div></aside>
+  </main>
+
+  <footer class="actionbar"><div class="msg" id="message">选择诗人后点击开始。现在先不做自由构筑，只做固定诗人预组。</div><div><button id="playBtn" disabled>打出选中诗句</button> <button id="endBtn" class="secondary" disabled>不出牌 / 结束阶段</button></div></footer>
+</div>
+
+<script>
+const basePoems = {
+  "李白": [
+    {title:"望庐山瀑布", colorSeq:["紫","白","青","银"], lines:["日照香炉生紫烟，","遥看瀑布挂前川。","飞流直下三千尺，","疑是银河落九天。"]},
+    {title:"送孟浩然之广陵", colorSeq:["黄","粉","碧","蓝"], lines:["故人西辞黄鹤楼，","烟花三月下扬州。","孤帆远影碧空尽，","唯见长江天际流。"]},
+    {title:"赠郭将军", colorSeq:["金","玄","月","酒"], lines:["将军少年出武威，入掌银台护紫微。","平明拂剑朝天去，薄暮垂鞭醉酒归。","爱子临风吹玉笛，美人向月舞罗衣。","畴昔雄豪如梦里，相逢且欲醉春晖。"]}
+  ],
+  "杜甫": [
+    {title:"登高", colorSeq:["苍","黄","青","灰"], lines:["风急天高猿啸哀，渚清沙白鸟飞回。","无边落木萧萧下，不尽长江滚滚来。","万里悲秋常作客，百年多病独登台。","艰难苦恨繁霜鬓，潦倒新停浊酒杯。"]},
+    {title:"绝句·两个黄鹂鸣翠柳", colorSeq:["翠","白","雪","蓝"], lines:["两个黄鹂鸣翠柳，","一行白鹭上青天。","窗含西岭千秋雪，","门泊东吴万里船。"]},
+    {title:"咏怀古迹五首其五", colorSeq:["玄","云","青","赤"], lines:["诸葛大名垂宇宙，宗臣遗像肃清高。","三分割据纡筹策，万古云霄一羽毛。","伯仲之间见伊吕，指挥若定失萧曹。","运移汉祚终难复，志决身歼军务劳。"]},
+    {title:"春望", colorSeq:["绿","红","火","白"], lines:["国破山河在，城春草木深。","感时花溅泪，恨别鸟惊心。","烽火连三月，家书抵万金。","白头搔更短，浑欲不胜簪。"]}
+  ]
+};
+
+const colorHex = {
+  "紫":"#8b5cf6", "白":"#d8dbe2", "青":"#2aa6a1", "银":"#a8b3c5",
+  "黄":"#d8a31f", "粉":"#f09ac1", "碧":"#2fbf71", "蓝":"#3d7fe0",
+  "金":"#d49b32", "玄":"#2e3440", "月":"#d9cc8f", "酒":"#9c3b31",
+  "苍":"#5f7f8e", "灰":"#8a8a8a", "翠":"#33a852", "雪":"#c7e8ff",
+  "云":"#b6bdc8", "赤":"#d24b3f", "绿":"#4daa57", "红":"#e85d5d", "火":"#f26b2c"
+};
+
+const archetype = {
+  "李白": {
+    full:"青莲银河：造成8点攻击，抽2张。",
+    effects:[
+      {type:"defense", value:2, text:"防御2"}, {type:"draw", value:1, text:"抽1"}, {type:"attack", value:4, text:"攻击4"}, {type:"attack", value:5, text:"攻击5"},
+      {type:"draw", value:1, text:"抽1"}, {type:"defense", value:3, text:"防御3"}, {type:"attack", value:3, text:"攻击3"}, {type:"attack", value:4, text:"攻击4"},
+      {type:"attack", value:3, text:"攻击3"}, {type:"defense", value:2, text:"防御2"}, {type:"draw", value:1, text:"抽1"}, {type:"attack", value:4, text:"攻击4"}
+    ]
+  },
+  "杜甫": {
+    full:"诗史长河：获得6防御，并造成6点攻击。",
+    effects:[
+      {type:"attack", value:3, text:"攻击3"}, {type:"attack", value:4, text:"攻击4"}, {type:"defense", value:4, text:"防御4"}, {type:"draw", value:1, text:"抽1"},
+      {type:"draw", value:1, text:"抽1"}, {type:"attack", value:2, text:"攻击2"}, {type:"defense", value:3, text:"防御3"}, {type:"defense", value:2, text:"防御2"},
+      {type:"defense", value:3, text:"防御3"}, {type:"draw", value:1, text:"抽1"}, {type:"attack", value:3, text:"攻击3"}, {type:"attack", value:4, text:"攻击4"},
+      {type:"defense", value:2, text:"防御2"}, {type:"attack", value:2, text:"攻击2"}, {type:"draw", value:2, text:"抽2"}, {type:"defense", value:3, text:"防御3"}
+    ]
+  }
+};
+
+let state = null;
+const flowNames = ["卡组构筑", "开始", "准备：双方洗混卡组", "双方抽取手牌5张", "战斗阶段", "轮流出牌", "准备阶段：抽2", "出牌阶段：颜色连携", "结算阶段", "游戏结束"];
+const $ = s => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2,9);
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+function canConnect(a,b){ return Array.isArray(a.accept) && a.accept.includes(b.color); }
+function colorDot(name){ return `<span class="dot" style="--pill-color:${colorHex[name]||'#8a6b40'}"></span>${name}`; }
+function colorPill(name){ return `<span class="pill" style="--pill-color:${colorHex[name]||'#8a6b40'}">${colorDot(name)}</span>`; }
+function acceptText(card){ return card.accept.length ? card.accept.map(colorPill).join('') : '<span class="pill">无</span>'; }
+function makeDeck(poet){
+  const arc = archetype[poet]; let idx=0;
+  return basePoems[poet].flatMap((poem,pIndex)=> poem.lines.map((line,i)=>{
+    const eff = arc.effects[idx++ % arc.effects.length];
+    const color = poem.colorSeq[i];
+    const accept = i < poem.colorSeq.length - 1 ? [poem.colorSeq[i+1]] : [];
+    return { id:uid(), poet, poem:poem.title, poemIndex:pIndex, lineNo:i+1, maxLine:poem.lines.length, verse:line, color, accept, fullText:arc.full, type:eff.type, value:eff.value, effectText:eff.text };
+  }));
+}
+function newPlayer(name, poet){ return {name, poet, deck:shuffle(makeDeck(poet)), hand:[], grave:[], armor:0, played:[]}; }
+function draw(p,n){ let c=0; while(n-- >0 && p.deck.length){ p.hand.push(p.deck.shift()); c++; } return c; }
+function damage(target, amount){
+  let left=amount;
+  const blocked=Math.min(target.armor,left); target.armor-=blocked; left-=blocked;
+  let deckLost=0, handLost=0;
+  while(left>0 && target.deck.length){ target.grave.push(target.deck.shift()); left--; deckLost++; }
+  while(left>0 && target.hand.length){ target.grave.push(target.hand.shift()); left--; handLost++; }
+  return {blocked, deckLost, handLost};
+}
+function log(html){ $('#log').innerHTML = `<p>${html}</p>` + $('#log').innerHTML; }
+function setStep(name){ state.step=name; renderFlow(); }
+function renderFlow(){ $('#flow').innerHTML = flowNames.map(n=>`<div class="step ${state&&state.step===n?'active':''} ${n==='游戏结束'?'danger':''}">${n}</div>`).join(''); }
+function statHTML(p, enemy=false){
+  return `
+  <div class="stat red"><div class="num">${p.hand.length}</div><div class="name">${enemy?'对方手牌数量':'我的手牌'}</div></div>
+  <div class="stat blue"><div class="num">${p.armor}</div><div class="name">护甲</div></div>
+  <div class="stat gold"><div class="num">${p.deck.length}</div><div class="name">抽牌堆</div></div>
+  <div class="stat"><div class="num">${p.grave.length}</div><div class="name">墓地</div></div>`;
+}
+function cardHTML(c){
+  const tag = c.type==='attack'?'attack':c.type==='defense'?'defense':'draw';
+  return `<div class="card ${state?.selected?.includes(c.id)?'selected':''}" data-id="${c.id}" style="--accent:${colorHex[c.color]||'#8a6b40'}">
+    <div class="poet"><span>${c.poet}</span><span>${colorDot(c.color)}</span></div>
+    <div class="poem">《${c.poem}》</div>
+    <div class="verse">${c.verse}</div>
+    <div class="colorRow">
+      <div>自身颜色：<span class="colorPills">${colorPill(c.color)}</span></div>
+      <div>可以接：<span class="colorPills">${acceptText(c)}</span></div>
+    </div>
+    <div class="effect">效果：${c.effectText}</div>
+    <div class="tag ${tag}">${c.type==='attack'?'攻':c.type==='defense'?'防':'抽'}</div>
+  </div>`;
+}
+function selectedCards(){ return state ? state.player.hand.filter(c=>state.selected.includes(c.id)) : []; }
+function isCompletePoem(cards){
+  if(cards.length===0) return false;
+  const first = cards[0];
+  const samePoem = cards.every(c=>c.poem===first.poem && c.poet===first.poet);
+  const nums = cards.map(c=>c.lineNo).sort((a,b)=>a-b);
+  return samePoem && cards.length===first.maxLine && nums[0]===1 && nums[nums.length-1]===first.maxLine;
+}
+function sortedPoem(cards){ return [...cards].sort((a,b)=>a.lineNo-b.lineNo); }
+function findColorChain(cards){
+  if(cards.length<=1) return cards;
+  const complete = isCompletePoem(cards);
+  if(complete){
+    const ordered = sortedPoem(cards);
+    if(ordered.every((c,i)=> i===ordered.length-1 || canConnect(c, ordered[i+1]))) return ordered;
+  }
+  let result = null;
+  function dfs(path, rest){
+    if(result) return;
+    if(rest.length===0){ result = path; return; }
+    const last = path[path.length-1];
+    for(let i=0;i<rest.length;i++){
+      if(canConnect(last, rest[i])){
+        dfs([...path, rest[i]], [...rest.slice(0,i), ...rest.slice(i+1)]);
+      }
+    }
+  }
+  for(let i=0;i<cards.length;i++) dfs([cards[i]], [...cards.slice(0,i), ...cards.slice(i+1)]);
+  return result;
+}
+function analyzeCards(cards){
+  if(cards.length===0) return {ok:false,cards,message:'未选择'};
+  const ordered = findColorChain(cards);
+  if(!ordered) return {ok:false,cards,message:'连携失败：选中的牌无法按“可接颜色 → 自身颜色”拼成一条链。'};
+  const complete = isCompletePoem(ordered);
+  const chain = ordered.map(c=>`${c.color}`).join(' → ');
+  return {ok:true,cards:ordered,complete,message: complete ? `完整诗句！颜色链：${chain}` : cards.length>1 ? `颜色连携成立：${chain}` : `单句出牌：${cards[0].color}`};
+}
+function analyzeSelection(){ return analyzeCards(selectedCards()); }
+function playCards(actor, cards){
+  actor.played = cards;
+  cards.forEach(c=>{ actor.hand = actor.hand.filter(x=>x.id!==c.id); actor.grave.push(c); });
+}
+function verseList(cards){ return cards.map(c=>`<span class="verseLog">${c.verse}</span>`).join(' → '); }
+function resolveCards(actor, target, cards){
+  let ana = analyzeCards(cards); if(!ana.ok) return;
+  log(`<b>${actor.name}</b>打出：${verseList(ana.cards)}（${ana.message}）`);
+  for(const c of ana.cards){
+    if(c.type==='attack'){ const r=damage(target,c.value); log(`　${c.verse} → 攻击${c.value}，抵消${r.blocked}，削牌库${r.deckLost}，削手牌${r.handLost}`); }
+    if(c.type==='defense'){ actor.armor+=c.value; log(`　${c.verse} → ${actor.name}获得防御${c.value}`); }
+    if(c.type==='draw'){ const n=draw(actor,c.value); log(`　${c.verse} → ${actor.name}抽${n}张`); }
+  }
+  if(ana.complete){
+    if(actor.poet==='李白'){
+      const r=damage(target,8); const n=draw(actor,2);
+      log(`<b>完整诗句：${ana.cards[0].poem} / 青莲银河</b> → 攻击8，抽${n}张；削牌库${r.deckLost}，削手牌${r.handLost}`);
+    }
+    if(actor.poet==='杜甫'){
+      actor.armor+=6; const r=damage(target,6);
+      log(`<b>完整诗句：${ana.cards[0].poem} / 诗史长河</b> → 防御6，攻击6；削牌库${r.deckLost}，削手牌${r.handLost}`);
+    }
+  }
+}
+function checkEnd(){
+  const pDead = state.player.deck.length===0 && state.player.hand.length===0;
+  const eDead = state.enemy.deck.length===0 && state.enemy.hand.length===0;
+  if(pDead || eDead){ state.over=true; setStep('游戏结束'); state.result = eDead && pDead ? '双方同时无牌，平局。' : eDead ? '对方牌库与手牌归零，我方胜利！' : '我方牌库与手牌归零，对方胜利。'; log(`<b>${state.result}</b>`); return true; }
+  return false;
+}
+function render(){
+  if(!state){ renderFlow(); return; }
+  $('#enemyStats').innerHTML = statHTML(state.enemy,true);
+  $('#playerStats').innerHTML = statHTML(state.player,false);
+  $('#hand').innerHTML = state.player.hand.map(cardHTML).join('');
+  $('#playerPlayed').innerHTML = state.player.played.map(cardHTML).join('') || '<div class="hint">选择手牌后点击“打出选中诗句”。系统会自动寻找可成立的颜色链。</div>';
+  $('#enemyPlayed').innerHTML = state.enemy.played.map(cardHTML).join('') || '<div class="hint">对方本轮还没有出牌。</div>';
+  $('#graveList').innerHTML = state.player.grave.slice(-18).reverse().map(c=>`<div class="mini"><b>${c.poet}《${c.poem}》</b><br>${c.verse}<br>自身：${c.color} ｜ 可接：${c.accept.join('、')||'无'}</div>`).join('') || '<div class="hint">暂无弃牌。</div>';
+  $('#playBtn').disabled = state.turn!=='player' || state.over;
+  $('#endBtn').disabled = state.turn!=='player' || state.over;
+  const combo = analyzeSelection(); $('#comboInfo').textContent = combo.cards.length ? combo.message : '';
+  $('#message').textContent = state.over ? state.result : (state.turn==='player' ? '我方出牌阶段：按颜色拼接。可接为空的牌适合放在连携末尾。' : '对方行动中……');
+  document.querySelectorAll('#hand .card').forEach(el=> el.onclick=()=>toggleSelect(el.dataset.id));
+}
+function toggleSelect(id){ if(!state || state.turn!=='player') return; const i=state.selected.indexOf(id); if(i>=0) state.selected.splice(i,1); else state.selected.push(id); render(); }
+function playerPlay(){
+  const ana = analyzeSelection();
+  if(!ana.ok){ $('#message').textContent=ana.message; return; }
+  setStep('出牌阶段：颜色连携');
+  playCards(state.player, ana.cards); state.selected=[]; render();
+  setTimeout(()=>{ enemyTurn(); }, 450);
+}
+function longestColorChain(cards, limit=4){
+  let best = [];
+  function dfs(path, rest){
+    if(path.length > best.length) best = path;
+    if(path.length >= limit) return;
+    const last = path[path.length-1];
+    for(let i=0;i<rest.length;i++){
+      if(canConnect(last, rest[i])) dfs([...path, rest[i]], [...rest.slice(0,i), ...rest.slice(i+1)]);
+    }
+  }
+  for(let i=0;i<cards.length;i++) dfs([cards[i]], [...cards.slice(0,i), ...cards.slice(i+1)]);
+  return best;
+}
+function enemyChoose(){
+  const h = [...state.enemy.hand];
+  for(const poem of [...new Set(h.map(c=>`${c.poet}|${c.poem}`))]){
+    const cards=h.filter(c=>`${c.poet}|${c.poem}`===poem);
+    if(isCompletePoem(cards)) return sortedPoem(cards);
+  }
+  const chain = longestColorChain(h,4);
+  if(chain.length>1) return chain;
+  return [h.sort((a,b)=>(b.type==='attack'?b.value+2:b.value)-(a.type==='attack'?a.value+2:a.value))[0]].filter(Boolean);
+}
+function enemyTurn(){
+  if(checkEnd()) { render(); return; }
+  state.turn='enemy'; $('#enemyAction').textContent='思考中'; setStep('轮流出牌'); render();
+  setTimeout(()=>{
+    const chosen = enemyChoose(); playCards(state.enemy, chosen); render();
+    setTimeout(()=>roundResolve(), 600);
+  }, 550);
+}
+function roundResolve(){
+  setStep('结算阶段');
+  resolveCards(state.player,state.enemy,state.player.played);
+  resolveCards(state.enemy,state.player,state.enemy.played);
+  state.player.played=[]; state.enemy.played=[];
+  if(checkEnd()){ render(); return; }
+  setTimeout(nextRound, 600);
+}
+function nextRound(){
+  state.round++; setStep('准备阶段：抽2');
+  const p=draw(state.player,2), e=draw(state.enemy,2);
+  log(`<b>第${state.round}轮准备阶段</b>：我方抽${p}张，对方抽${e}张。`);
+  if(checkEnd()){ render(); return; }
+  state.turn='player'; setStep('出牌阶段：颜色连携'); render();
+}
+function passTurn(){ state.player.played=[]; state.selected=[]; enemyTurn(); }
+function startGame(){
+  const pPoet=$('#playerPoet').value, ePoet=$('#enemyPoet').value;
+  state={player:newPlayer('我方',pPoet), enemy:newPlayer('对方',ePoet), round:1, turn:'player', selected:[], over:false, result:'', step:'开始'};
+  $('#log').innerHTML=''; log('<b>开始：</b>进入固定诗人预组卡组。');
+  setStep('准备：双方洗混卡组');
+  draw(state.player,5); draw(state.enemy,5);
+  setStep('双方抽取手牌5张'); log('<b>准备：</b>双方洗混卡组，并各抽5张手牌。');
+  setStep('战斗阶段'); setTimeout(()=>{ setStep('出牌阶段：颜色连携'); render(); },250);
+  render();
+}
+$('#startBtn').onclick=startGame;
+$('#resetBtn').onclick=()=>{state=null; $('#log').innerHTML=''; $('#message').textContent='选择诗人后点击开始。现在先不做自由构筑，只做固定诗人预组。'; $('#hand').innerHTML=''; $('#enemyStats').innerHTML=''; $('#playerStats').innerHTML=''; $('#playerPlayed').innerHTML=''; $('#enemyPlayed').innerHTML=''; $('#graveList').innerHTML=''; renderFlow();};
+$('#playBtn').onclick=playerPlay;
+$('#endBtn').onclick=passTurn;
+renderFlow();
+</script>
+</body>
+</html>

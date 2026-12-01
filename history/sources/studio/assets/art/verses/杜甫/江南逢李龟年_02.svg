@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="17" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="132" cy="217" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,426 75,434 150,403 225,423 300,394 375,422 450,394 525,406 600,424 600,760 0,760" fill="#49311e" opacity="0.18"/><polygon points="0,542 0,495 75,499 150,451 225,461 300,447 375,461 450,447 525,453 600,494 600,760 0,760" fill="#49311e" opacity="0.30"/><polygon points="0,584 0,525 75,527 150,503 225,508 300,501 375,508 450,533 525,504 600,556 600,760 0,760" fill="#49311e" opacity="0.42"/><polygon points="0,626 0,599 75,568 150,588 225,559 300,587 375,559 450,571 525,589 600,615 600,760 0,760" fill="#49311e" opacity="0.54"/>
+<path d="M313.5,120.0 Q346,108.3 378.5,120.0 L369.4,125.72 H322.6Z" fill="#17211f" opacity="0.55"/><rect x="330.4" y="125.2" width="31.2" height="29.9" fill="#17211f" opacity=".38"/><path d="M218,80.5 L187.55,132.7 H248.45Z M218,100.8 L178.85,150.1 H257.15Z" fill="#c69a62" opacity=".42"/><path d="M218,109.5 Q213.65,135.6 218,173.3" stroke="#c69a62" stroke-width="5.22" fill="none"/><path d="M43.6,391.2 Q90,375.2 136.4,391.2 L128.4,402.4 H51.6Z" fill="#17211f" opacity=".55"/><path d="M54.8,388.0 H125.2" stroke="#f3ddb0" stroke-width="1" opacity=".55"/><path d="M54.8,390.56 H125.2" stroke="#f3ddb0" stroke-width="1" opacity=".55"/><path d="M54.8,393.12 H125.2" stroke="#f3ddb0" stroke-width="1" opacity=".55"/><path d="M54.8,395.68 H125.2" stroke="#f3ddb0" stroke-width="1" opacity=".55"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#c69a62" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">江南逢李龟年</text>
+<text x="76" y="710" fill="#c69a62" font-size="17" font-family="serif">崔九堂前几度闻。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">杜甫</text>
+<text x="78" y="94" fill="#c69a62" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="6" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="182" cy="301" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,412 75,432 150,403 225,431 300,395 375,398 450,407 525,400 600,439 600,760 0,760" fill="#561f26" opacity="0.18"/><polygon points="0,542 0,488 75,498 150,483 225,465 300,479 375,449 450,485 525,450 600,469 600,760 0,760" fill="#561f26" opacity="0.30"/><polygon points="0,584 0,521 75,526 150,519 225,510 300,517 375,534 450,520 525,534 600,512 600,760 0,760" fill="#561f26" opacity="0.42"/><polygon points="0,626 0,597 75,568 150,596 225,560 300,563 375,572 450,565 525,604 600,561 600,760 0,760" fill="#561f26" opacity="0.54"/>
+<circle cx="333.4" cy="114.9" r="2.08" fill="#17211f" opacity=".75"/><circle cx="347.7" cy="124.0" r="2.08" fill="#17211f" opacity=".75"/><circle cx="362.0" cy="124.0" r="2.08" fill="#17211f" opacity=".75"/><circle cx="376.3" cy="114.9" r="2.08" fill="#17211f" opacity=".75"/><circle cx="390.6" cy="124.0" r="2.08" fill="#17211f" opacity=".75"/><path d="M210.75,74.7 Q189,124 174.5,173.3 M225.25,74.7 Q238.3,124 255.7,173.3" fill="none" stroke="#ef7566" stroke-width="2.61" opacity=".46"/><path d="M323.6,140.0 Q339.6,108.0 371.6,120.8 L397.2,98.4 L387.6,128.8 Q371.6,149.6 333.2,149.6Z" fill="#17211f" opacity=".76"/><path d="M339.6,143.2 L333.2,172.0 M373.2,141.6 L379.6,172.0" stroke="#17211f" stroke-width="4.16"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#ef7566" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">侠客行·节选</text>
+<text x="76" y="710" fill="#ef7566" font-size="17" font-family="serif">银鞍照白马，飒沓如流星。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">李白</text>
+<text x="78" y="94" fill="#ef7566" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

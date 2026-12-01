@@ -1,0 +1,17 @@
+{
+ "web-5.12/README.md": "8db50d26417ce5a3748e4cd0dabc23239a5153de0c48985c4f9ffff5421e8d38",
+ "web-5.12/app.js": "ad78eb7e73671b7fc58ca0b7516ffd978f38cf801320ae61303b4fa0a45d7a55",
+ "web-5.12/engine.js": "4521c0ec64589e2fa9efefdd75b8039da183c87f3d0430f360e4f3117badc367",
+ "web-5.12/game-data.js": "1a4649d9abd32fc7797ff85c7fdcbeacc12d909df8efa64b29fcb3d8bdeef043",
+ "web-5.12/index.html": "e62e715a862a7eca603855279d0a59ac79ae8c10e267d812c06f7a5ea856c1a2",
+ "web-5.12/netcode.js": "3a253c80343a780c7bf82c984d5cb0d9300174b8fc70b0a036d03838187a2de0",
+ "web-5.12/styles.css": "180e2fc6cd84e020b641e8785866887c57f2809b82407d8a666fdb3911df5ac7",
+ "web-5.12/tests/AUDIT_4_7.md": "770c25b0013120c8ba7d09595946e327dfdf46068088fa37bd3019e8b140c4ae",
+ "web-5.12/tests/data-parity.test.mjs": "538e4a1729511eca0a95391c422c54a29b5269ffb3885a316a03889c05cc6585",
+ "web-5.12/tests/rules-parity.test.mjs": "6ee649203dc721b935a4c9b2e83463e1b328b6da99197d012ef6b84ea9058313",
+ "web-5.12/tests/run-all.mjs": "cb7e5387f731ee9b5683180ab0e5636cb8a2f82365011cf9946de98c06a29696",
+ "web-5.12/tests/source-parity.test.mjs": "4ab7c0c360b48144207f1560da91ae8c191e22f3e79c3eaa14d65052552990ba",
+ "web-5.12/tests/test-helpers.mjs": "7a34f7e8f1541f47308d20bd0f0d26600be3f1d9b4a814e81bff32538fefbf36",
+ "web-5.12/vfx.css": "7384bc040a4524ba81ba78fb71d272e23a9b1758164b74d20be50496d74dcf32",
+ "web-5.12/vfx.js": "aa70cf0ed3b68a58b06b8a09bbee95c757b0cd31cc6a6a2ae5ce3b076da93839"
+}

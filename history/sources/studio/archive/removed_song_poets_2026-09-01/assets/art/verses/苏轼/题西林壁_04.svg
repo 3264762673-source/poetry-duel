@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8e1cf"/><stop offset=".5" stop-color="#c9d0c5"/><stop offset="1" stop-color="#929d93"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#62c995" stop-opacity=".62"/><stop offset="1" stop-color="#62c995" stop-opacity="0"/></radialGradient>
+  <filter id="ink"><feTurbulence baseFrequency=".018 .065" numOctaves="3" seed="74"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="3" seed="18" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .09 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#paper)"/>
+<rect width="600" height="800" fill="#d06b42" opacity=".10"/>
+<circle cx="234" cy="120" r="150" fill="url(#light)"/>
+<circle cx="234" cy="120" r="58" fill="#f4ecd3" opacity=".64"/>
+<g filter="url(#ink)"><polygon points="0,440 0,381 75,384 150,437 225,395 300,380 375,369 450,437 525,387 600,368 600,800 0,800" fill="#173f30" opacity="0.13"/><polygon points="0,498 0,471 75,473 150,481 225,444 300,454 375,488 450,424 525,462 600,486 600,800 0,800" fill="#173f30" opacity="0.22"/><polygon points="0,556 0,532 75,478 150,517 225,528 300,566 375,483 450,507 525,547 600,512 600,800 0,800" fill="#173f30" opacity="0.30"/><polygon points="0,614 0,601 75,571 150,618 225,552 300,569 375,566 450,598 525,603 600,564 600,800 0,800" fill="#173f30" opacity="0.39"/><polygon points="0,672 0,691 75,663 150,613 225,610 300,694 375,640 450,681 525,646 600,619 600,800 0,800" fill="#173f30" opacity="0.47"/></g>
+<path d="M203 606q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="352" cy="487" r="3" fill="#62c995" opacity=".18"/><circle cx="186" cy="282" r="1" fill="#62c995" opacity=".18"/><path d="M128 304q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="84" cy="199" r="3" fill="#62c995" opacity=".18"/><circle cx="162" cy="167" r="1" fill="#62c995" opacity=".18"/><path d="M90 524q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="453" cy="351" r="3" fill="#62c995" opacity=".18"/><circle cx="491" cy="568" r="1" fill="#62c995" opacity=".18"/><path d="M236 156q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="198" cy="591" r="3" fill="#62c995" opacity=".18"/><circle cx="519" cy="78" r="1" fill="#62c995" opacity=".18"/><path d="M159 6q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="596" cy="176" r="3" fill="#62c995" opacity=".18"/><circle cx="517" cy="596" r="1" fill="#62c995" opacity=".18"/><path d="M273 521q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="343" cy="558" r="3" fill="#62c995" opacity=".18"/><circle cx="509" cy="489" r="1" fill="#62c995" opacity=".18"/><path d="M509 92q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="118" cy="9" r="3" fill="#62c995" opacity=".18"/><circle cx="230" cy="328" r="1" fill="#62c995" opacity=".18"/><path d="M131 448q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="141" cy="470" r="3" fill="#62c995" opacity=".18"/><circle cx="557" cy="489" r="1" fill="#62c995" opacity=".18"/><path d="M336 89q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="247" cy="507" r="3" fill="#62c995" opacity=".18"/><circle cx="532" cy="581" r="1" fill="#62c995" opacity=".18"/><path d="M515 562q16 -9 26 0" fill="none" stroke="#62c995" stroke-width="2" opacity=".24"/><circle cx="96" cy="9" r="3" fill="#62c995" opacity=".18"/><circle cx="88" cy="237" r="1" fill="#62c995" opacity=".18"/>
+<path d="M42 70Q298 38 558 72M44 70Q28 396 46 724M44 724Q300 760 556 724M556 70Q575 402 554 724" fill="none" stroke="#151a19" stroke-width="5" opacity=".62"/>
+<path d="M56 84H544V710H56Z" fill="none" stroke="#62c995" stroke-width="2" opacity=".76"/>
+<text x="78" y="130" fill="#173f30" font-size="76" font-family="serif" opacity=".15">禅</text>
+<text x="522" y="105" fill="#171b19" font-size="25" font-family="serif" writing-mode="tb">苏轼</text>
+<rect x="62" y="610" width="476" height="104" rx="3" fill="#090e11" opacity=".78"/>
+<text x="82" y="650" fill="#f5ead1" font-size="25" font-family="serif">题西林壁</text>
+<text x="82" y="686" fill="#62c995" font-size="18" font-family="serif">只缘身在此山中。</text>
+<text x="82" y="116" fill="#62c995" font-size="23" font-family="monospace">04 / 04</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".5"/>
+</svg>

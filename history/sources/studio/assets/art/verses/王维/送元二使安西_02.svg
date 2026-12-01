@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffd48a" stop-opacity=".38"/><stop offset="1" stop-color="#9a5661" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="65" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#9a5661" opacity=".12"/>
+<circle cx="282" cy="95" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,400 75,447 150,453 225,453 300,405 375,447 450,397 525,430 600,443 600,760 0,760" fill="#173e2a" opacity="0.18"/><polygon points="0,542 0,482 75,505 150,508 225,508 300,484 375,473 450,480 525,465 600,471 600,760 0,760" fill="#173e2a" opacity="0.30"/><polygon points="0,584 0,550 75,562 150,563 225,531 300,551 375,514 450,517 525,542 600,513 600,760 0,760" fill="#173e2a" opacity="0.42"/><polygon points="0,626 0,612 75,618 150,618 225,570 300,612 375,562 450,595 525,608 600,593 600,760 0,760" fill="#173e2a" opacity="0.54"/>
+<path d="M439.68,376 L450.6,363.0 L461.52000000000004,376 V392.9 H439.68Z" fill="#17211f" opacity="0.32"/><path d="M463.08,376 L474.0,363.0 L484.92,376 V392.9 H463.08Z" fill="#17211f" opacity="0.42000000000000004"/><path d="M486.47999999999996,376 L497.4,363.0 L508.32,376 V392.9 H486.47999999999996Z" fill="#17211f" opacity="0.52"/><path d="M453.75,380.0 Q490,366.95 526.25,380.0 L516.1,386.38 H463.9Z" fill="#7ed39d" opacity="0.55"/><rect x="472.6" y="385.8" width="34.8" height="33.349999999999994" fill="#7ed39d" opacity=".38"/><path d="M106,332.0 L72.4,389.6 H139.6Z M106,354.4 L62.8,408.8 H149.2Z" fill="#17211f" opacity=".42"/><path d="M106,364.0 Q101.2,392.8 106,434.4" stroke="#17211f" stroke-width="5.76" fill="none"/>
+<circle cx="42" cy="406" r="1" fill="#ffd48a" opacity=".28"/><circle cx="125" cy="453" r="2" fill="#ffd48a" opacity=".28"/><circle cx="208" cy="500" r="3" fill="#ffd48a" opacity=".28"/><circle cx="291" cy="547" r="1" fill="#ffd48a" opacity=".28"/><circle cx="374" cy="594" r="2" fill="#ffd48a" opacity=".28"/><circle cx="457" cy="641" r="3" fill="#ffd48a" opacity=".28"/><circle cx="540" cy="688" r="1" fill="#ffd48a" opacity=".28"/><circle cx="23" cy="735" r="2" fill="#ffd48a" opacity=".28"/><circle cx="106" cy="22" r="3" fill="#ffd48a" opacity=".28"/><circle cx="189" cy="69" r="1" fill="#ffd48a" opacity=".28"/><circle cx="272" cy="116" r="2" fill="#ffd48a" opacity=".28"/><circle cx="355" cy="163" r="3" fill="#ffd48a" opacity=".28"/><circle cx="438" cy="210" r="1" fill="#ffd48a" opacity=".28"/><circle cx="521" cy="257" r="2" fill="#ffd48a" opacity=".28"/><circle cx="4" cy="304" r="3" fill="#ffd48a" opacity=".28"/><circle cx="87" cy="351" r="1" fill="#ffd48a" opacity=".28"/><circle cx="170" cy="398" r="2" fill="#ffd48a" opacity=".28"/><circle cx="253" cy="445" r="3" fill="#ffd48a" opacity=".28"/><circle cx="336" cy="492" r="1" fill="#ffd48a" opacity=".28"/><circle cx="419" cy="539" r="2" fill="#ffd48a" opacity=".28"/><circle cx="502" cy="586" r="3" fill="#ffd48a" opacity=".28"/><circle cx="585" cy="633" r="1" fill="#ffd48a" opacity=".28"/><circle cx="68" cy="680" r="2" fill="#ffd48a" opacity=".28"/><circle cx="151" cy="727" r="3" fill="#ffd48a" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#7ed39d" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">送元二使安西</text>
+<text x="76" y="710" fill="#7ed39d" font-size="17" font-family="serif">客舍青青柳色新。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">王维</text>
+<text x="78" y="94" fill="#7ed39d" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

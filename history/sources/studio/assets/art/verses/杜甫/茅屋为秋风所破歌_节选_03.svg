@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="1" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="178" cy="100" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,440 75,412 150,440 225,436 300,443 375,412 450,432 525,411 600,432 600,760 0,760" fill="#49311e" opacity="0.18"/><polygon points="0,542 0,470 75,456 150,502 225,468 300,471 375,488 450,466 525,487 600,466 600,760 0,760" fill="#49311e" opacity="0.30"/><polygon points="0,584 0,544 75,537 150,528 225,543 300,545 375,521 450,542 525,521 600,542 600,760 0,760" fill="#49311e" opacity="0.42"/><polygon points="0,626 0,577 75,605 150,601 225,608 300,577 375,597 450,576 525,597 600,576 600,760 0,760" fill="#49311e" opacity="0.54"/>
+<path d="M187.2,380 Q208,360.5 227.5,380 T270.4,376.88" fill="none" stroke="#17211f" stroke-width="4.16" opacity=".4"/><path d="M197.75,120.0 Q234,106.95 270.25,120.0 L260.1,126.38 H207.9Z" fill="#c69a62" opacity="0.55"/><rect x="216.6" y="125.8" width="34.8" height="33.349999999999994" fill="#c69a62" opacity=".38"/><circle cx="218" cy="103.2" r="8.96" fill="#17211f"/><path d="M218,112.8 L202.64,152.8 L233.36,152.8 Z" fill="#17211f" opacity=".72"/>
+<circle cx="98" cy="365" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="181" cy="412" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="264" cy="459" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="347" cy="506" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="430" cy="553" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="513" cy="600" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="596" cy="647" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="79" cy="694" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="162" cy="741" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="245" cy="28" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="328" cy="75" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="411" cy="122" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="494" cy="169" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="577" cy="216" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="60" cy="263" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="143" cy="310" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="226" cy="357" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="309" cy="404" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="392" cy="451" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="475" cy="498" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="558" cy="545" r="3" fill="#7fb6ef" opacity=".28"/><circle cx="41" cy="592" r="1" fill="#7fb6ef" opacity=".28"/><circle cx="124" cy="639" r="2" fill="#7fb6ef" opacity=".28"/><circle cx="207" cy="686" r="3" fill="#7fb6ef" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#c69a62" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">茅屋为秋风所破歌·节选</text>
+<text x="76" y="710" fill="#c69a62" font-size="17" font-family="serif">自经丧乱少睡眠，长夜沾湿何由彻！</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">杜甫</text>
+<text x="78" y="94" fill="#c69a62" font-size="20" font-family="serif">03</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

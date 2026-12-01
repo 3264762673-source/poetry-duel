@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1ebda"/><stop offset=".55" stop-color="#dcd5c2"/><stop offset="1" stop-color="#bcc3b7"/></linearGradient>
+  <radialGradient id="wash"><stop stop-color="#f0a45a" stop-opacity=".46"/><stop offset="1" stop-color="#271429" stop-opacity="0"/></radialGradient>
+  <filter id="paperGrain"><feTurbulence baseFrequency=".7" numOctaves="3" seed="5" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .11 0"/></filter>
+  <filter id="ink"><feGaussianBlur stdDeviation="1.8"/></filter>
+</defs>
+<rect width="720" height="960" fill="url(#paper)"/>
+<rect width="720" height="960" fill="#743849" opacity=".13"/>
+<circle cx="163" cy="250" r="185" fill="url(#wash)"/>
+<circle cx="163" cy="250" r="66" fill="#f0a45a" opacity=".65"/>
+<polygon points="-20,590 0,234 110,262 220,262 330,262 440,262 550,230 660,326 770,298 740,960 -20,960" fill="#4c8d73" opacity="0.080" filter="url(#ink)"/><polygon points="-20,666 0,370 110,374 220,374 330,374 440,310 550,402 660,310 770,306 740,960 -20,960" fill="#4c8d73" opacity="0.145" filter="url(#ink)"/><polygon points="-20,742 0,382 110,414 220,414 330,382 440,478 550,418 660,414 770,382 740,960 -20,960" fill="#17201e" opacity="0.210" filter="url(#ink)"/><polygon points="-20,818 0,522 110,526 220,462 330,522 440,558 550,558 660,462 770,458 740,960 -20,960" fill="#17201e" opacity="0.275" filter="url(#ink)"/><polygon points="-20,894 0,566 110,566 220,534 330,630 440,602 550,538 660,534 770,598 740,960 -20,960" fill="#17201e" opacity="0.340" filter="url(#ink)"/>
+<path d="M410.2,596 L438.8,551.8 L457,573.9 L475.2,544 L503.8,596 Z" fill="#c69a62" opacity=".38"/><path d="M320.5,256.2 Q295,314 278.0,371.8 M337.5,256.2 Q352.8,314 373.2,371.8" fill="none" stroke="#17211f" stroke-width="3.06" opacity=".46"/><circle cx="445" cy="538.7" r="11.760000000000002" fill="#17211f"/><path d="M445,551.3 L424.84,603.8 L465.16,603.8 Z" fill="#17211f" opacity=".72"/><circle cx="521" cy="186" r="50" fill="#c69a62" opacity=".88"/><circle cx="521" cy="186" r="77.5" fill="none" stroke="#c69a62" opacity=".25"/><path d="M188.5,182.0 Q221,170.3 253.5,182.0 L244.4,187.72 H197.6Z" fill="#17211f" opacity="0.55"/><rect x="205.4" y="187.2" width="31.2" height="29.9" fill="#17211f" opacity=".38"/><circle cx="489" cy="543.9" r="9.520000000000001" fill="#17211f"/><path d="M489,554.1 L472.68,596.6 L505.32,596.6 Z" fill="#17211f" opacity=".72"/><path d="M557,347.0 L512.9,422.6 H601.1Z M557,376.4 L500.3,447.8 H613.7Z" fill="#7ed39d" opacity=".42"/><path d="M557,389.0 Q550.7,426.8 557,481.4" stroke="#7ed39d" stroke-width="7.56" fill="none"/><circle cx="605.0" cy="124.0" r="19.0" fill="#17211f" opacity=".72"/><circle cx="633.5" cy="144.7" r="19.0" fill="#17211f" opacity=".72"/><circle cx="622.6" cy="178.3" r="19.0" fill="#17211f" opacity=".72"/><circle cx="587.4" cy="178.3" r="19.0" fill="#17211f" opacity=".72"/><circle cx="576.5" cy="144.7" r="19.0" fill="#17211f" opacity=".72"/><circle cx="605" cy="154" r="11.0" fill="#f8e4a8"/>
+
+<path d="M26 42 Q350 18 694 44 M42 28 Q18 480 44 925 M26 928 Q360 952 692 926 M692 36 Q710 480 690 932" fill="none" stroke="#17140f" stroke-width="7" opacity=".72"/>
+<path d="M48 62 H672 V900 H48 Z" fill="none" stroke="#4c8d73" stroke-width="2.5" opacity=".72"/>
+<rect x="64" y="678" width="592" height="190" rx="4" fill="#0a1113" opacity=".79"/>
+<path d="M84 698 H636" stroke="#c69a62" stroke-width="2" opacity=".75"/>
+<text x="102" y="750" fill="#f5ead1" font-size="45" font-family="serif">山中送别</text>
+<text x="104" y="794" fill="#c69a62" font-size="23" font-family="serif">王维 · 情 · 春</text>
+<text x="104" y="835" fill="#d6c49d" font-size="21" font-family="serif">❖ 春草再绿</text>
+<text x="610" y="118" fill="#1c1710" font-size="31" font-family="serif" writing-mode="tb" opacity=".86">王维</text>
+<circle cx="621" cy="332" r="22" fill="#4c8d73" opacity=".72"/><text x="610" y="341" fill="#f2e6cc" font-size="18" font-family="serif">王</text>
+<rect width="720" height="960" filter="url(#paperGrain)" opacity=".35"/>
+</svg>

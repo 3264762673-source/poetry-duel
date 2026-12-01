@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#7fb6ef" stop-opacity=".38"/><stop offset="1" stop-color="#151c3c" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="15" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#151c3c" opacity=".12"/>
+<circle cx="216" cy="178" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,390 75,406 150,432 225,419 300,449 375,429 450,402 525,399 600,447 600,760 0,760" fill="#6b4a1e" opacity="0.18"/><polygon points="0,542 0,445 75,485 150,498 225,491 300,474 375,496 450,483 525,481 600,505 600,760 0,760" fill="#6b4a1e" opacity="0.30"/><polygon points="0,584 0,532 75,520 150,558 225,555 300,514 375,525 450,519 525,550 600,562 600,760 0,760" fill="#6b4a1e" opacity="0.42"/><polygon points="0,626 0,571 75,597 150,584 225,614 300,594 375,567 450,564 525,612 600,586 600,760 0,760" fill="#6b4a1e" opacity="0.54"/>
+<circle cx="218" cy="120" r="26" fill="#17211f" opacity=".82"/><circle cx="227.1" cy="116.1" r="21.32" fill="#11182c"/><path d="M325.75,380.0 Q362,366.95 398.25,380.0 L388.1,386.38 H335.9Z" fill="#f1d180" opacity="0.55"/><rect x="344.6" y="385.8" width="34.8" height="33.349999999999994" fill="#f1d180" opacity=".38"/><path d="M218,331.2 L223.76,408 L212.24,408 Z" fill="#17211f" opacity=".85"/><path d="M200.4,390.4 L235.6,390.4" stroke="#17211f" stroke-width="4.48"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#f1d180" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">剑客</text>
+<text x="76" y="710" fill="#f1d180" font-size="17" font-family="serif">十年磨一剑，</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">贾岛</text>
+<text x="78" y="94" fill="#f1d180" font-size="20" font-family="serif">01</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

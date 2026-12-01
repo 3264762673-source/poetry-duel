@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8e1cf"/><stop offset=".5" stop-color="#c9d0c5"/><stop offset="1" stop-color="#929d93"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#59b8db" stop-opacity=".62"/><stop offset="1" stop-color="#59b8db" stop-opacity="0"/></radialGradient>
+  <filter id="ink"><feTurbulence baseFrequency=".018 .065" numOctaves="3" seed="79"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="3" seed="81" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .09 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#paper)"/>
+<rect width="600" height="800" fill="#75bcae" opacity=".10"/>
+<circle cx="185" cy="202" r="150" fill="url(#light)"/>
+<circle cx="185" cy="202" r="58" fill="#f4ecd3" opacity=".64"/>
+<g filter="url(#ink)"><polygon points="0,440 0,379 75,372 150,382 225,424 300,445 375,380 450,426 525,394 600,390 600,800 0,800" fill="#153a4c" opacity="0.13"/><polygon points="0,498 0,462 75,471 150,452 225,433 300,471 375,444 450,418 525,479 600,458 600,800 0,800" fill="#153a4c" opacity="0.22"/><polygon points="0,556 0,539 75,559 150,479 225,478 300,556 375,516 450,553 525,541 600,495 600,800 0,800" fill="#153a4c" opacity="0.30"/><polygon points="0,614 0,628 75,539 150,613 225,595 300,541 375,629 450,569 525,596 600,612 600,800 0,800" fill="#153a4c" opacity="0.39"/><polygon points="0,672 0,629 75,688 150,646 225,633 300,622 375,652 450,654 525,604 600,665 600,800 0,800" fill="#153a4c" opacity="0.47"/></g>
+<path d="M463 245q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="78" cy="451" r="3" fill="#59b8db" opacity=".18"/><circle cx="219" cy="474" r="1" fill="#59b8db" opacity=".18"/><path d="M568 42q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="381" cy="410" r="3" fill="#59b8db" opacity=".18"/><circle cx="291" cy="556" r="1" fill="#59b8db" opacity=".18"/><path d="M451 364q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="538" cy="344" r="3" fill="#59b8db" opacity=".18"/><circle cx="537" cy="431" r="1" fill="#59b8db" opacity=".18"/><path d="M550 536q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="87" cy="18" r="3" fill="#59b8db" opacity=".18"/><circle cx="126" cy="75" r="1" fill="#59b8db" opacity=".18"/><path d="M188 310q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="591" cy="609" r="3" fill="#59b8db" opacity=".18"/><circle cx="95" cy="315" r="1" fill="#59b8db" opacity=".18"/><path d="M265 490q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="429" cy="219" r="3" fill="#59b8db" opacity=".18"/><circle cx="535" cy="62" r="1" fill="#59b8db" opacity=".18"/><path d="M400 502q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="373" cy="253" r="3" fill="#59b8db" opacity=".18"/><circle cx="581" cy="325" r="1" fill="#59b8db" opacity=".18"/><path d="M504 224q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="115" cy="64" r="3" fill="#59b8db" opacity=".18"/><circle cx="163" cy="601" r="1" fill="#59b8db" opacity=".18"/><path d="M161 38q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="135" cy="346" r="3" fill="#59b8db" opacity=".18"/><circle cx="361" cy="616" r="1" fill="#59b8db" opacity=".18"/><path d="M147 321q16 -9 26 0" fill="none" stroke="#59b8db" stroke-width="2" opacity=".24"/><circle cx="449" cy="392" r="3" fill="#59b8db" opacity=".18"/><circle cx="372" cy="41" r="1" fill="#59b8db" opacity=".18"/>
+<path d="M42 70Q298 38 558 72M44 70Q28 396 46 724M44 724Q300 760 556 724M556 70Q575 402 554 724" fill="none" stroke="#151a19" stroke-width="5" opacity=".62"/>
+<path d="M56 84H544V710H56Z" fill="none" stroke="#59b8db" stroke-width="2" opacity=".76"/>
+<text x="78" y="130" fill="#153a4c" font-size="76" font-family="serif" opacity=".15">雁</text>
+<text x="522" y="105" fill="#171b19" font-size="25" font-family="serif" writing-mode="tb">李清照</text>
+<rect x="62" y="610" width="476" height="104" rx="3" fill="#090e11" opacity=".78"/>
+<text x="82" y="650" fill="#f5ead1" font-size="25" font-family="serif">一剪梅</text>
+<text x="82" y="686" fill="#59b8db" font-size="18" font-family="serif">花自飘零水自流。一种相思，两处闲愁。</text>
+<text x="82" y="116" fill="#59b8db" font-size="23" font-family="monospace">04 / 04</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".5"/>
+</svg>

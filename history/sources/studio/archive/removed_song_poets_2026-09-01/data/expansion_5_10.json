@@ -1,0 +1,194 @@
+{
+  "poetPassives": {
+    "苏轼": {
+      "name": "一蓑烟雨",
+      "desc": "每巡首次成功和句后，恢复1点文心。"
+    },
+    "李清照": {
+      "name": "漱玉词心",
+      "desc": "每巡首次命中雅题时，额外摸1张牌。"
+    }
+  },
+  "pools": [
+    {
+      "poet": "苏轼",
+      "identity": "豪放旷达，以唱和养势；擅长文心恢复、风骨与中长链。",
+      "heroes": [
+        {
+          "id": "凤翔签判",
+          "name": "凤翔签判",
+          "flavor": "少年意气，广采众长；起手充裕，适合主动寻找唱和。",
+          "base": {"initHand": 6, "drawPerTurn": 2, "maxPoems": 3, "handCap": 7}
+        },
+        {
+          "id": "东坡居士",
+          "name": "东坡居士",
+          "flavor": "竹杖芒鞋，一蓑烟雨；攻守均衡，容错最高。",
+          "base": {"initHand": 5, "drawPerTurn": 2, "maxPoems": 4, "handCap": 7}
+        },
+        {
+          "id": "赤壁词宗",
+          "name": "赤壁词宗",
+          "flavor": "大江东去，卷起千堆雪；慢热厚积，成章爆发。",
+          "base": {"initHand": 4, "drawPerTurn": 1, "maxPoems": 4, "handCap": 9}
+        }
+      ],
+      "poems": [
+        {
+          "title": "水调歌头",
+          "tags": ["月", "酒"],
+          "cards": [
+            {"verse": "明月几时有？把酒问青天。", "color": "水", "type": "draw", "value": 1},
+            {"verse": "不知天上宫阙，今夕是何年。", "color": "金", "type": "defense", "value": 3},
+            {"verse": "我欲乘风归去，又恐琼楼玉宇。", "color": "木", "type": "seek", "value": 1},
+            {"verse": "高处不胜寒，起舞弄清影。", "color": "火", "type": "mend", "value": 3, "extraAccept": ["水"]}
+          ],
+          "full": {
+            "name": "但愿人长久",
+            "ops": [{"type": "mend", "value": 5}, {"type": "defense", "value": 4}, {"type": "draw", "value": 1}],
+            "resonanceTag": "月",
+            "resonanceOps": [{"type": "mend", "value": 2}]
+          }
+        },
+        {
+          "title": "念奴娇·赤壁怀古",
+          "tags": ["水", "风"],
+          "cards": [
+            {"verse": "大江东去，浪淘尽，千古风流人物。", "color": "水", "type": "attack", "value": 3},
+            {"verse": "故垒西边，人道是，三国周郎赤壁。", "color": "火", "type": "shred", "value": 2},
+            {"verse": "乱石穿空，惊涛拍岸，卷起千堆雪。", "color": "金", "type": "chainatk", "value": 1},
+            {"verse": "江山如画，一时多少豪杰。", "color": "土", "type": "pierce", "value": 3, "extraAccept": ["水", "火"]}
+          ],
+          "full": {
+            "name": "大江东去",
+            "ops": [{"type": "attack", "value": 6}, {"type": "pierce", "value": 3}],
+            "resonanceTag": "水",
+            "resonanceOps": [{"type": "draw", "value": 1}]
+          }
+        },
+        {
+          "title": "定风波",
+          "tags": ["风", "酒"],
+          "cards": [
+            {"verse": "莫听穿林打叶声，何妨吟啸且徐行。", "color": "木", "type": "defense", "value": 3},
+            {"verse": "竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。", "color": "土", "type": "mend", "value": 3},
+            {"verse": "料峭春风吹酒醒，微冷，山头斜照却相迎。", "color": "火", "type": "draw", "value": 1},
+            {"verse": "回首向来萧瑟处，归去，也无风雨也无晴。", "color": "水", "type": "defense", "value": 4, "extraAccept": ["木"]}
+          ],
+          "full": {
+            "name": "也无风雨也无晴",
+            "ops": [{"type": "mend", "value": 5}, {"type": "defense", "value": 5}],
+            "resonanceTag": "风",
+            "resonanceOps": [{"type": "draw", "value": 1}]
+          }
+        },
+        {
+          "title": "题西林壁",
+          "tags": ["山", "禅"],
+          "cards": [
+            {"verse": "横看成岭侧成峰，", "color": "土", "type": "seek", "value": 1},
+            {"verse": "远近高低各不同。", "color": "金", "type": "defense", "value": 2},
+            {"verse": "不识庐山真面目，", "color": "水", "type": "draw", "value": 1},
+            {"verse": "只缘身在此山中。", "color": "木", "type": "mend", "value": 3, "extraAccept": ["土"]}
+          ],
+          "full": {
+            "name": "身在山中",
+            "ops": [{"type": "seek", "value": 2}, {"type": "defense", "value": 4}],
+            "resonanceTag": "山",
+            "resonanceOps": [{"type": "mend", "value": 2}]
+          }
+        }
+      ]
+    },
+    {
+      "poet": "李清照",
+      "identity": "婉约机敏，以雅题与手牌节奏取胜；擅长采思、换韵和精确响应。",
+      "heroes": [
+        {
+          "id": "溪亭少女",
+          "name": "溪亭少女",
+          "flavor": "争渡惊鸥鹭；轻快灵动，起手丰富。",
+          "base": {"initHand": 6, "drawPerTurn": 2, "maxPoems": 3, "handCap": 8}
+        },
+        {
+          "id": "漱玉词宗",
+          "name": "漱玉词宗",
+          "flavor": "词心玲珑，攻守相济；最适合围绕雅题构筑。",
+          "base": {"initHand": 5, "drawPerTurn": 2, "maxPoems": 4, "handCap": 7}
+        },
+        {
+          "id": "乱世归鸿",
+          "name": "乱世归鸿",
+          "flavor": "雁字回时，月满西楼；牌囊深厚，后劲绵长。",
+          "base": {"initHand": 4, "drawPerTurn": 1, "maxPoems": 4, "handCap": 9}
+        }
+      ],
+      "poems": [
+        {
+          "title": "如梦令·常记溪亭日暮",
+          "tags": ["舟", "花"],
+          "cards": [
+            {"verse": "常记溪亭日暮，", "color": "火", "type": "draw", "value": 1},
+            {"verse": "沉醉不知归路。", "color": "水", "type": "seek", "value": 1},
+            {"verse": "兴尽晚回舟，误入藕花深处。", "color": "木", "type": "defense", "value": 2},
+            {"verse": "争渡，争渡，惊起一滩鸥鹭。", "color": "金", "type": "chainatk", "value": 1, "extraAccept": ["水"]}
+          ],
+          "full": {
+            "name": "惊起鸥鹭",
+            "ops": [{"type": "draw", "value": 2}, {"type": "attack", "value": 4}],
+            "resonanceTag": "舟",
+            "resonanceOps": [{"type": "seek", "value": 1}]
+          }
+        },
+        {
+          "title": "声声慢",
+          "tags": ["秋", "酒"],
+          "cards": [
+            {"verse": "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。", "color": "金", "type": "seek", "value": 1},
+            {"verse": "乍暖还寒时候，最难将息。", "color": "火", "type": "mend", "value": 3},
+            {"verse": "三杯两盏淡酒，怎敌他、晚来风急！", "color": "木", "type": "shred", "value": 2},
+            {"verse": "梧桐更兼细雨，到黄昏、点点滴滴。", "color": "水", "type": "defense", "value": 3, "extraAccept": ["金"]}
+          ],
+          "full": {
+            "name": "点点滴滴",
+            "ops": [{"type": "mend", "value": 4}, {"type": "shred", "value": 3}, {"type": "draw", "value": 1}],
+            "resonanceTag": "秋",
+            "resonanceOps": [{"type": "defense", "value": 2}]
+          }
+        },
+        {
+          "title": "一剪梅",
+          "tags": ["月", "雁"],
+          "cards": [
+            {"verse": "红藕香残玉簟秋。轻解罗裳，独上兰舟。", "color": "木", "type": "draw", "value": 1},
+            {"verse": "云中谁寄锦书来？", "color": "土", "type": "seek", "value": 2},
+            {"verse": "雁字回时，月满西楼。", "color": "金", "type": "defense", "value": 3},
+            {"verse": "花自飘零水自流。一种相思，两处闲愁。", "color": "水", "type": "mend", "value": 3, "extraAccept": ["木", "金"]}
+          ],
+          "full": {
+            "name": "两处闲愁",
+            "ops": [{"type": "draw", "value": 2}, {"type": "mend", "value": 4}],
+            "resonanceTag": "月",
+            "resonanceOps": [{"type": "seek", "value": 1}]
+          }
+        },
+        {
+          "title": "夏日绝句",
+          "tags": ["军", "情"],
+          "cards": [
+            {"verse": "生当作人杰，", "color": "火", "type": "attack", "value": 3},
+            {"verse": "死亦为鬼雄。", "color": "金", "type": "pierce", "value": 2},
+            {"verse": "至今思项羽，", "color": "土", "type": "chainatk", "value": 1},
+            {"verse": "不肯过江东。", "color": "水", "type": "attack", "value": 4, "extraAccept": ["火"]}
+          ],
+          "full": {
+            "name": "不肯过江东",
+            "ops": [{"type": "attack", "value": 6}, {"type": "pierce", "value": 2}],
+            "resonanceTag": "军",
+            "resonanceOps": [{"type": "defense", "value": 2}]
+          }
+        }
+      ]
+    }
+  ]
+}

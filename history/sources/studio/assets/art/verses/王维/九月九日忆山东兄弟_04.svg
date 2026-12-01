@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="71" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="242" cy="82" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,432 75,411 150,424 225,434 300,435 375,395 450,438 525,436 600,411 600,760 0,760" fill="#173e2a" opacity="0.18"/><polygon points="0,542 0,466 75,455 150,494 225,499 300,467 375,447 450,501 525,468 600,455 600,760 0,760" fill="#173e2a" opacity="0.30"/><polygon points="0,584 0,542 75,505 150,524 225,527 300,511 375,533 450,528 525,543 600,505 600,760 0,760" fill="#173e2a" opacity="0.42"/><polygon points="0,626 0,576 75,589 150,599 225,600 300,560 375,603 450,601 525,576 600,589 600,760 0,760" fill="#173e2a" opacity="0.54"/>
+<path d="M171.2,146 L199.8,101.8 L218,123.9 L236.2,94 L264.8,146 Z" fill="#17211f" opacity=".38"/><circle cx="490.0" cy="358.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="506.5" cy="370.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="500.2" cy="390.1" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="479.8" cy="390.1" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="473.5" cy="370.6" r="11.0" fill="#7ed39d" opacity=".72"/><circle cx="490" cy="376" r="6.38" fill="#f8e4a8"/><circle cx="346" cy="103.2" r="8.96" fill="#17211f"/><path d="M346,112.8 L330.64,152.8 L361.36,152.8 Z" fill="#17211f" opacity=".72"/>
+<circle cx="482" cy="581" r="1" fill="#f2d49b" opacity=".28"/><circle cx="565" cy="628" r="2" fill="#f2d49b" opacity=".28"/><circle cx="48" cy="675" r="3" fill="#f2d49b" opacity=".28"/><circle cx="131" cy="722" r="1" fill="#f2d49b" opacity=".28"/><circle cx="214" cy="9" r="2" fill="#f2d49b" opacity=".28"/><circle cx="297" cy="56" r="3" fill="#f2d49b" opacity=".28"/><circle cx="380" cy="103" r="1" fill="#f2d49b" opacity=".28"/><circle cx="463" cy="150" r="2" fill="#f2d49b" opacity=".28"/><circle cx="546" cy="197" r="3" fill="#f2d49b" opacity=".28"/><circle cx="29" cy="244" r="1" fill="#f2d49b" opacity=".28"/><circle cx="112" cy="291" r="2" fill="#f2d49b" opacity=".28"/><circle cx="195" cy="338" r="3" fill="#f2d49b" opacity=".28"/><circle cx="278" cy="385" r="1" fill="#f2d49b" opacity=".28"/><circle cx="361" cy="432" r="2" fill="#f2d49b" opacity=".28"/><circle cx="444" cy="479" r="3" fill="#f2d49b" opacity=".28"/><circle cx="527" cy="526" r="1" fill="#f2d49b" opacity=".28"/><circle cx="10" cy="573" r="2" fill="#f2d49b" opacity=".28"/><circle cx="93" cy="620" r="3" fill="#f2d49b" opacity=".28"/><circle cx="176" cy="667" r="1" fill="#f2d49b" opacity=".28"/><circle cx="259" cy="714" r="2" fill="#f2d49b" opacity=".28"/><circle cx="342" cy="1" r="3" fill="#f2d49b" opacity=".28"/><circle cx="425" cy="48" r="1" fill="#f2d49b" opacity=".28"/><circle cx="508" cy="95" r="2" fill="#f2d49b" opacity=".28"/><circle cx="591" cy="142" r="3" fill="#f2d49b" opacity=".28"/>
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#7ed39d" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">九月九日忆山东兄弟</text>
+<text x="76" y="710" fill="#7ed39d" font-size="17" font-family="serif">遍插茱萸少一人。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">王维</text>
+<text x="78" y="94" fill="#7ed39d" font-size="20" font-family="serif">04</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>

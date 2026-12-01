@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ead8"/><stop offset=".62" stop-color="#d8d2bf"/><stop offset="1" stop-color="#b8c0b5"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f2d49b" stop-opacity=".38"/><stop offset="1" stop-color="#7e9da0" stop-opacity="0"/></radialGradient>
+  <filter id="bloom"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="3" seed="23" type="fractalNoise"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .08 0"/></filter>
+</defs>
+<rect width="600" height="800" fill="url(#sky)"/>
+<rect width="600" height="800" fill="#7e9da0" opacity=".12"/>
+<circle cx="80" cy="111" r="170" fill="url(#glow)" filter="url(#bloom)"/>
+<path d="M-20 165 Q105 92 218 172 T620 148" fill="none" stroke="#17211f" stroke-width="18" opacity=".055" filter="url(#bloom)"/>
+<polygon points="0,500 0,414 75,425 150,442 225,396 300,422 375,402 450,447 525,437 600,395 600,760 0,760" fill="#132e4c" opacity="0.18"/><polygon points="0,542 0,457 75,462 150,471 225,448 300,493 375,483 450,505 525,468 600,479 600,760 0,760" fill="#132e4c" opacity="0.30"/><polygon points="0,584 0,506 75,540 150,513 225,501 300,524 375,551 450,530 525,511 600,517 600,760 0,760" fill="#132e4c" opacity="0.42"/><polygon points="0,626 0,590 75,607 150,561 225,587 300,567 375,612 450,602 525,560 600,563 600,760 0,760" fill="#132e4c" opacity="0.54"/>
+<path d="M315.2,406 L343.8,361.8 L362,383.9 L380.2,354 L408.8,406 Z" fill="#17211f" opacity=".38"/><path d="M56.7,120 Q82.8,104.05 106,120 T155.3,120" fill="none" stroke="#73bdf0" stroke-width="4.64" opacity=".8"/><path d="M445.2,131.2 Q490,152 534.8,131.2 L522,152 L458,152Z" fill="#17211f" opacity=".72"/><path d="M490,131.2 V80.0 L518.8,122.56Z" fill="#17211f" opacity=".34"/>
+
+<path d="M34 46 H566 V754 H34 Z" fill="none" stroke="#73bdf0" stroke-width="3" opacity=".72"/>
+<path d="M48 60 H552 V740 H48 Z" fill="none" stroke="#f6dfaa" stroke-width="1" opacity=".45"/>
+<rect x="56" y="640" width="488" height="86" rx="8" fill="#08101f" opacity=".7"/>
+<text x="76" y="676" fill="#f7e8c3" font-size="23" font-family="serif">早发白帝城</text>
+<text x="76" y="710" fill="#73bdf0" font-size="17" font-family="serif">千里江陵一日还。</text>
+<text x="522" y="90" fill="#f7e8c3" font-size="26" font-family="serif" writing-mode="tb">李白</text>
+<text x="78" y="94" fill="#73bdf0" font-size="20" font-family="serif">02</text>
+<rect width="600" height="800" filter="url(#grain)" opacity=".42"/>
+</svg>
