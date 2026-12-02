@@ -2,15 +2,26 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.TABLE_URL||'http://127.0.0.1:8075/web-6.5/';
-const shots=path.resolve(__dirname,'../../试玩');
+const shots=process.env.TABLE_SHOTS_DIR||path.resolve(__dirname,'../../试玩');
 fs.mkdirSync(shots,{recursive:true});
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE,headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  async function newGamePage(options){
+    const page=await browser.newPage(options);
+    if(process.env.TABLE_LOCAL_ONLY==='1'){
+      const localOrigin=new URL(base).origin;
+      await page.route(/^https?:\/\//,route=>new URL(route.request().url()).origin===localOrigin?route.continue():route.abort());
+    }
+    return page;
+  }
   try{
-    const roster=await browser.newPage({viewport:{width:877,height:881},reducedMotion:'reduce'});
+    const roster=await newGamePage({viewport:{width:877,height:881},reducedMotion:'reduce'});
     await roster.goto(base);await roster.locator('.spring-dock [data-page=hero]').click();
     const poets=roster.locator('#poetGrid [data-poet]');
     await poets.first().waitFor();assert.equal(await poets.count(),6);
+    const drawer=roster.locator('#formStats'),toggle=roster.locator('#formStatsToggle');
+    assert.equal(await drawer.isVisible(),false);
+    await toggle.click();
     const skillNames=new Set();
     for(const poet of await poets.evaluateAll(els=>els.map(e=>e.dataset.poet))){
       await roster.locator('#poetGrid [data-poet="'+poet+'"]').click();
@@ -22,15 +33,42 @@ fs.mkdirSync(shots,{recursive:true});
         const form=await selected.getAttribute('data-hero');
         const rule=await roster.evaluate(id=>Poetry65.skills[id].desc,form);
         assert((await selected.innerText()).includes(rule));
+        assert.equal(await selected.locator('.hcBase').count(),0);
+        assert.equal(await roster.locator('#formStatsName').textContent(),poet+' · '+form);
+        const values=await roster.evaluate(()=>STAT_META.map(m=>String(heroStats()[m.key])));
+        assert.deepEqual(await drawer.locator('dd').evaluateAll(els=>els.map(el=>el.firstChild.textContent)),values);
+        await selected.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
         skillNames.add(await selected.locator('.form-skill-name').textContent());
       }
     }
     assert.equal(skillNames.size,18);
+    await roster.keyboard.press('Escape');assert.equal(await drawer.isVisible(),false);
     await roster.locator('#poetGrid [data-poet="杜甫"]').click();
     await roster.locator('#heroForms').scrollIntoViewIfNeeded();
-    await roster.screenshot({path:path.join(shots,'诗人形态技能.png')});await roster.close();
+    await roster.locator('#heroForms img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+    await roster.screenshot({path:path.join(shots,'诗人形态技能.png')});
+    await toggle.click();
+    const trayBounds=await roster.locator('#heroForms').boundingBox();
+    const drawerBounds=await drawer.boundingBox();
+    assert(drawerBounds.x>=trayBounds.x+trayBounds.width-1);
+    await roster.screenshot({path:path.join(shots,'形态数值侧栏.png')});
+    await drawer.getByRole('button',{name:'关闭数值栏'}).click();
+    await roster.setViewportSize({width:390,height:844});
+    const last=roster.locator('#heroForms [data-hero]').last();
+    await last.click();await toggle.click();assert(await drawer.evaluate(el=>el.matches(':modal')));
+    assert.equal(await drawer.locator('#formStatsName').textContent(),'杜甫 · 草堂诗圣');
+    await drawer.getByRole('button',{name:'关闭数值栏'}).click();
+    assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+    assert(await roster.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await roster.locator('#heroToDeck').click();
+    await roster.locator('#page-deck.show').waitFor();
+    assert.equal(await roster.evaluate(()=>build.heroId),'草堂诗圣');await roster.close();
+    if(process.argv.includes('--forms-only')){
+      console.log('Verified 18 distinct form skills, linked stats, desktop and mobile drawers, and deck selection.');
+      return;
+    }
     for(const [w,h] of [[1280,800],[390,844]]){
-      const p=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'}),errors=[];
+      const p=await newGamePage({viewport:{width:w,height:h},reducedMotion:'reduce'}),errors=[];
       p.on('pageerror',e=>errors.push(e.message));
       p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
       p.setDefaultTimeout(15000);await p.goto(base);
@@ -58,7 +96,7 @@ fs.mkdirSync(shots,{recursive:true});
       await p.locator('#tablePlay').click();await p.waitForFunction(()=>state.round>=2||state.over);
       await p.close();assert.deepEqual(errors,[]);
     }
-    const room=await browser.newPage();await room.goto(base);
+    const room=await newGamePage();await room.goto(base);
     await room.locator('#homeOnline').click();await room.locator('#qRoomDraft').click();
     for(let i=0;i<4;i++)await room.locator('.q-card').first().click();
     await room.locator('#qLaunch').click();await room.locator('#page-online.show').waitFor();

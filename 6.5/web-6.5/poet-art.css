@@ -1,33 +1,10 @@
-/* Portraits use the full-body cutout on stage and a dedicated crop in small slots. */
-#page-hero .form-poster{isolation:isolate;position:relative;display:grid;place-items:center;margin:0 0 10px;height:clamp(355px,52vh,620px);overflow:hidden;border:1px solid #ceb78388;background:#dbd2ba}
-.form-poster::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#f7edd9cc 0%,#f4efdf95 52%,#dee3ce77),url("art/changan-court.webp") center 52%/cover;filter:saturate(.4)}
-#formPosterArt{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;filter:drop-shadow(1px 4px 3px #32362e40)}
-.form-poster figcaption{position:absolute;top:18px;left:14px;display:flex;align-items:flex-start;gap:7px;color:#263a38;font-family:var(--y-serif);writing-mode:vertical-rl}
-#formPosterPoet{background:#953f2f;color:#fff1d7;padding:6px 3px;font-size:14px;letter-spacing:.18em}
-#formPosterName{font-size:clamp(22px,2.4vw,36px);line-height:1.25;letter-spacing:.12em;text-shadow:0 0 6px #fff2d3}
-#page-hero #pinHallForm{position:absolute;right:12px;bottom:12px;background:#21393b;color:#fff0c9;border:1px solid #d6b97e;padding:8px 14px;min-height:40px}
-#page-hero #poetGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-#page-hero #poetGrid .poetCard{height:auto;aspect-ratio:4/5;padding:0;min-width:0;background-position:center 32%}
-#page-hero #poetGrid .pcId,#page-hero #poetGrid .pcSel{display:none}
-#page-hero #poetGrid .roster-face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#475752}
-#page-hero #poetGrid .pcName{inset:auto 0 0;padding:6px 1px;text-align:center;font-size:clamp(14px,1.4vw,21px);color:#fff0d3;background:linear-gradient(transparent,#14272bec)}
-#page-hero #heroForms .heroCard{display:grid;grid-template-columns:clamp(60px,6vw,92px) minmax(0,1fr);gap:3px 14px;align-items:center;text-align:left;white-space:normal;padding:8px;cursor:pointer}
-.heroCard .formFace{display:block;grid-column:1;grid-row:1/4;width:100%;aspect-ratio:1;object-fit:cover;background:#405654;border:1px solid #a99166}
-#page-hero #heroForms button.heroCard{background:linear-gradient(100deg,#243b3d,#182f34)!important;border:1px solid #63716a!important;box-shadow:none!important}
-#page-hero #heroForms button.heroCard.sel{background:linear-gradient(100deg,#344848,#203b3f)!important;border:2px solid #e6bf7d!important;box-shadow:inset 3px 0 #e6bf7d!important;padding:7px}
-#page-hero #heroForms button.heroCard:hover{border-color:#efcf9b!important}
-#page-hero #heroForms .hcFlavor{color:#d1d9d0}#page-hero #heroForms .hcBase{color:#d7ccb5}
-#page-hero #pinHallForm{background:#1e3737!important;color:#fff1cc!important}
-#page-hero #heroForms .hcName,#page-hero #heroForms .hcFlavor,#page-hero #heroForms .hcBase{grid-column:2;margin:0}
 .codex-form-face{width:42px;height:42px;float:left;margin:1px 9px 1px 0;background:#314740;border:1px solid #95876e}
-@media(max-width:650px){#page-hero .form-poster{height:clamp(270px,45vh,380px)}#page-hero #poetGrid .pcName{font-size:14px}}
 #page-home .spring-host-painting #springHostArt[data-cut="illustrated"]{
   --tang-center-x:26%;--tang-center-y:74%;--tang-height:130%;
 }
 .spring-room .sr-full-portrait[data-cut="illustrated"]{
   clip-path:none;left:49%;bottom:-2%;height:103%;width:110%;object-fit:contain;object-position:center bottom;
 }
-#poetGrid .poetCard{background-size:cover;background-position:center 26%;background-color:#32414a}
 #page-home .spring-stats .yy-icon{--glyph-size:clamp(24px,2.5vw,36px)}
 #page-home #springSettings>.yy-icon{--glyph-size:clamp(22px,2.1vw,32px)}
 #page-deck .poet-deck-heading{display:flex;align-items:center;gap:10px}
@@ -52,5 +29,64 @@
   #tableLogButton .yy-icon{display:none}
 }
 
-#page-hero #heroForms .hcFlavor{font-size:clamp(14px,1.65vw,17px);line-height:1.5}
-#heroForms .form-skill-name{display:inline-block;margin-right:.4em;color:#f5cf8c;font-weight:700}
+
+/* The three forms share a folio. Artwork and rules stay on the card face. */
+#page-hero .poet-folio{max-width:1240px;margin:0 auto;color:#eadcb9;--folio-rule:#9d84545e}
+#page-hero #poetGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:0 0 18px;border-bottom:1px solid var(--folio-rule)}
+#page-hero #poetGrid .poetCard{position:relative;display:flex;align-items:center;gap:9px;width:100%;height:clamp(46px,5vw,62px);padding:0 8px 0 0;min-width:0;overflow:hidden;border:1px solid #55655e;background:#142c30;color:#d7d9c8;box-shadow:none;clip-path:none;transform:none;font:600 clamp(15px,1.5vw,20px) var(--y-serif)}
+#page-hero #poetGrid .poetCard img{display:block;width:40%;height:100%;object-fit:cover;object-position:center 25%;background:#465754}
+#page-hero #poetGrid .poetCard::before,#page-hero #poetGrid .poetCard::after{display:none}
+#page-hero #poetGrid .poetCard.sel{border-color:#e3c185;background:#39423b;color:#ffe2a9;box-shadow:inset 0 -2px #cca770}
+#page-hero #poetGrid .poetCard:hover{border-color:#c1a67e}
+
+.folio-heading,.folio-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.folio-heading{padding:clamp(15px,2.4vw,30px) 0 15px}
+.folio-heading h2{display:flex;align-items:baseline;gap:14px;margin:0;color:#fae1ac;font:600 clamp(28px,3.5vw,43px)/1.1 var(--y-serif)}
+.folio-heading h2 small{color:#c7b996;font:500 clamp(15px,1.4vw,20px) var(--y-serif);letter-spacing:.12em}
+#page-hero #formStatsToggle{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 12px}
+#formStatsToggle span{font-size:21px;line-height:1;transition:transform .15s}
+#formStatsToggle[aria-expanded=true] span{transform:rotate(180deg)}
+.folio-spread{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.folio-spread:has(#formStats[open]){grid-template-columns:minmax(0,1fr) clamp(180px,19vw,244px)}
+#page-hero #heroForms{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);margin:0}
+#page-hero #heroForms .heroCard{min-width:0;isolation:isolate;position:relative;display:grid;grid-template-rows:auto 1fr;align-items:stretch;align-content:start;gap:0;padding:5px;text-align:left;white-space:normal;overflow:hidden;border:1px solid #9d8863;border-radius:5px;clip-path:none;background:linear-gradient(135deg,#665c47,#282824 35%,#514636);color:#342d24;box-shadow:0 5px 12px #070c0d55;transform:none;transition:box-shadow .15s,border-color .15s}
+#page-hero #heroForms .heroCard:hover{border-color:#f2d29a;box-shadow:0 4px 16px #060c0d99}
+#page-hero #heroForms .heroCard.sel{border-color:#ffdf9c;background:linear-gradient(135deg,#dbbb7a,#6b5131 40%,#d1af73);box-shadow:0 0 0 1px #c6a05b,0 6px 16px #050b0c88}
+#heroForms .folio-art{isolation:isolate;position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#c2b798;border:1px solid #5b503d}
+.folio-art::after{content:"";position:absolute;inset:4px;border:1px solid #f2dfaf8a;pointer-events:none}
+.folio-landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.62);opacity:.7}
+.folio-portrait{position:absolute;left:-12%;top:-1%;width:124%;height:155%;object-fit:contain;object-position:center top;filter:drop-shadow(1px 3px 3px #332c264f)}
+.folio-name{position:absolute;top:0;left:7%;writing-mode:vertical-rl;text-orientation:upright;padding:12px 6px 18px;color:#ffedbf;background:linear-gradient(95deg,#322623,#59392c 80%,#382b25);border-inline-start:2px solid #d3b77b;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 6px),0 100%);font:700 clamp(18px,2vw,29px)/1.05 var(--y-serif);letter-spacing:.12em;text-shadow:0 1px #2d2017}
+.folio-picked{display:none}
+.heroCard.sel .folio-picked{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:23px;height:23px;border:1px solid #e6c990;border-radius:50%;background:#28483e;color:#ffe6ab;font:bold 15px/1 sans-serif}
+#heroForms .folio-skill{display:block;padding:clamp(10px,1.3vw,18px);border:1px solid #a98e65;border-top:3px double #ac9269;background:linear-gradient(110deg,#dccaa6,#f5eacf 47%,#e8d5ae);color:#32291e}
+.folio-skill-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:7px}
+.folio-skill-head .form-skill-name{font:700 clamp(21px,2.15vw,31px)/1.2 var(--y-serif);letter-spacing:.12em;color:#473026}
+.folio-skill-head small{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border:1px solid currentColor;border-radius:2px;font:600 13px/1 var(--y-serif);color:#82422e}
+.folio-skill-head [data-role="守"]{color:#37624e}.folio-skill-head [data-role="转"]{color:#425b71}
+.folio-rule{display:block;font:500 clamp(15px,1.38vw,19px)/1.52 var(--y-reading);letter-spacing:.01em}
+.folio-actions{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--folio-rule)}
+#page-hero .folio-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+#page-hero #formStats{box-sizing:border-box;position:static;inset:auto;align-self:stretch;width:100%;min-width:0;max-width:none;max-height:none;margin:0;padding:14px;background:#172e32;color:#f0dfb7;border:1px solid #a88d62;border-radius:3px}
+#formStats header,.folio-stat{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#formStats h3{margin:0;color:#d6c099;font:500 15px var(--y-serif)}
+#page-hero #formStatsClose{width:40px;min-height:40px;padding:0;font:22px/1 sans-serif}
+#formStatsName{display:block;margin:15px 0 8px;font:700 20px/1.5 var(--y-serif)}
+#page-hero #heroAlloc{padding:0;margin:0;border:0;background:transparent;box-shadow:none}
+.folio-stat{padding:12px 0;border-top:1px solid var(--folio-rule);font:14px var(--y-reading)}
+.folio-stat dd{margin:0;white-space:nowrap;color:#f4d08c;font:bold 22px var(--y-serif)}
+.folio-stat small{margin-left:3px;font:12px var(--y-reading)}
+@media(max-width:700px){
+  #page-hero #poetGrid{gap:4px;padding-bottom:10px;grid-template-columns:repeat(6,minmax(0,1fr))}
+  #page-hero #poetGrid .poetCard{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:0;padding:0 0 2px;height:65px;font-size:13px}
+  #page-hero #poetGrid .poetCard img{width:100%;height:100%;object-position:center 22%}
+  .folio-heading{padding:14px 0 12px}
+  #page-hero .folio-spread{display:block}
+  #page-hero #heroForms{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78%,310px);gap:12px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding:3px 2px 8px;scrollbar-width:thin;scrollbar-color:#aa9166 #233537}
+  #heroForms .heroCard{scroll-snap-align:center}
+  .folio-art .folio-name{font-size:24px}
+  .folio-actions{margin-top:8px;padding-top:10px}
+  #page-hero #formStats[open]{position:fixed;inset:0 0 0 auto;margin:0;width:min(84vw,320px);height:100dvh;padding:22px;overflow-y:auto;border-radius:0;box-shadow:-8px 0 28px #07111688}
+  #formStats::backdrop{background:#06111482}
+}
+@media(prefers-reduced-motion:reduce){#page-hero #heroForms .heroCard,#formStatsToggle span{transition:none}}

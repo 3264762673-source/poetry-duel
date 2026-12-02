@@ -96,24 +96,23 @@
 </section>
 <!-- ============ 选将 ============ -->
 <section class="page" id="page-hero">
-  <div class="heroLayout">
-    <div class="panel">
-      <h2>诗人名录</h2>
-      <figure class="form-poster">
-        <img id="formPosterArt" alt="">
-        <figcaption><span id="formPosterPoet"></span><strong id="formPosterName"></strong></figcaption>
-        <button type="button" id="pinHallForm">设为大厅立绘</button>
-      </figure>
-      <div class="poetGrid" id="poetGrid"></div>
+  <div class="poet-folio">
+    <div class="poetGrid" id="poetGrid" role="group" aria-label="选择诗人"></div>
+    <div class="folio-heading">
+      <h2><span id="folioPoet"></span><small>人生形态</small></h2>
+      <button type="button" class="secondary" id="formStatsToggle" aria-expanded="false" aria-controls="formStats">形态数值 <span aria-hidden="true">›</span></button>
     </div>
-    <div class="panel">
-      <h2>人生形态</h2>
-      <div class="heroForms" id="heroForms"></div>
-      <div class="heroNext">
-        <button id="heroToDeck">下一步 · 配卡组</button>
-      </div>
-      <details class="build-detail"><summary>形态数值详情</summary><div class="heroAlloc" id="heroAlloc"></div></details>
+    <div class="folio-spread">
+      <div id="heroForms" role="group" aria-label="选择形态"></div>
+      <dialog id="formStats" aria-labelledby="formStatsTitle">
+        <header><h3 id="formStatsTitle">形态数值</h3><button type="button" class="secondary" id="formStatsClose" aria-label="关闭数值栏">×</button></header>
+        <strong id="formStatsName"></strong><dl id="heroAlloc"></dl>
+      </dialog>
     </div>
+    <footer class="folio-actions">
+      <button type="button" class="secondary" id="pinHallForm">设为大厅立绘</button>
+      <button type="button" id="heroToDeck">下一步 · 配卡组</button>
+    </footer>
   </div>
 </section>
 

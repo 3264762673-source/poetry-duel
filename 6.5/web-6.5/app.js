@@ -179,6 +179,7 @@ const Pages={
   cur:'home',
   show(id){
     if(!document.getElementById('page-'+id)) return;
+    if(id!=='hero'&&$('#formStats').open) closeFormStats();
     const more=$('#navMore'),menuFocus=more.open&&more.contains(document.activeElement);
     more.open=false;
     if(!['hero','deck','online'].includes(id)) editingRoomDeck=false;
@@ -217,35 +218,84 @@ $('#guideStart').onclick=()=>Pages.show('hero');
 function selectPoet(p){
   if(build.poet!==p){ build.poet=p; build.heroId=(heroesFor(p)[0]||{}).id||null; build.alloc={initHand:0,drawPerTurn:0,maxPoems:0}; saveBuild(); }
 }
+const formStats=$('#formStats');
+const narrowFolio=window.matchMedia('(max-width:700px)');
+
+function syncFormChoice(){
+  const form=currentHero(),stats=heroStats();
+  for(const card of $$('#heroForms [data-hero]')){
+    const picked=card.dataset.hero===form.id;
+    card.classList.toggle('sel',picked);
+    card.setAttribute('aria-pressed',String(picked));
+  }
+  $('#poetGrid .sel img').src=heroArt(build.poet,form.id);
+  $('#formStatsName').textContent=build.poet+' · '+form.name;
+  $('#heroAlloc').innerHTML=STAT_META.map(m=>`
+    <div class="folio-stat"><dt>${m.label}</dt><dd>${stats[m.key]}<small>${m.key==='maxPoems'?'首':'张'}</small></dd></div>
+  `).join('');
+  if(narrowFolio.matches){
+    const tray=$('#heroForms'),card=tray.querySelector('.sel');
+    if(card)tray.scrollLeft=card.offsetLeft-(tray.clientWidth-card.offsetWidth)/2;
+  }
+}
 function renderHeroPage(){
   if(!build.poet) selectPoet(Object.keys(config)[0]);
-  $('#poetGrid').innerHTML = Object.keys(config).map(p=>{
-    const idt=(config[p].identity||'').split('。')[0];
-    return `<button type="button" class="poetCard ${p===build.poet?'sel':''}" data-poet="${p}" aria-label="${p}" aria-pressed="${p===build.poet}">
-      <img class="roster-face" src="${heroArt(p,p===build.poet?build.heroId:heroesFor(p)[0]?.id)}" alt="">
-      <div class="pcSel">${p===build.poet?'✓':''}</div>
-      <div class="pcName">${p}</div><div class="pcId">${escAttr(idt.slice(0,26))}</div>
+  const list=heroesFor(build.poet);
+  if(!list.some(h=>h.id===build.heroId)) build.heroId=list[0].id;
+  $('#folioPoet').textContent=build.poet;
+  $('#poetGrid').innerHTML=Object.keys(config).map(p=>`
+    <button type="button" class="poetCard secondary ${p===build.poet?'sel':''}" data-poet="${escAttr(p)}" aria-pressed="${p===build.poet}">
+      <img src="${escAttr(heroArt(p,heroesFor(p)[0]?.id))}" alt=""><span>${escAttr(p)}</span>
+    </button>`).join('');
+  $('#heroForms').innerHTML=list.map(h=>{
+    const skill=Poetry65.skills[h.id],role=Poetry65.heroes[h.id]?.role;
+    const title=window.POEM63_PRESETS?.[h.id]?.[0]?.titles?.[0]||config[build.poet].poems[0]?.title;
+    return `<button type="button" class="heroCard secondary" data-hero="${escAttr(h.id)}" aria-pressed="false">
+      <span class="folio-art">
+        ${title?`<img class="folio-landscape" src="${escAttr(artFor(build.poet,title))}" alt="">`:''}
+        <img class="folio-portrait" src="${escAttr(poetArtwork(build.poet,'original','full',h.id))}" alt="">
+        <strong class="folio-name">${escAttr(h.name)}</strong>
+        <span class="folio-picked" aria-hidden="true">✓</span>
+      </span>
+      <span class="folio-skill"><span class="folio-skill-head"><b class="form-skill-name">${escAttr(skill?.name||'')}</b>${role?`<small data-role="${role}">${role}</small>`:''}</span>
+        <span class="folio-rule">${escAttr(skill?.desc||h.flavor||'')}</span></span>
     </button>`;
   }).join('');
-  $$('#poetGrid .poetCard').forEach(el=>el.onclick=()=>{ selectPoet(el.dataset.poet); Sfx.pluck('金'); renderHeroPage(); });
-  const list=heroesFor(build.poet);
-  if(!list.find(h=>h.id===build.heroId)) build.heroId=(list[0]||{}).id||null;
-  const chosen=currentHero();
-  $('#formPosterArt').src=poetArtwork(build.poet,'original','full',chosen.id);
-  $('#formPosterArt').alt=build.poet+' · '+chosen.name+'全身立绘';
-  $('#formPosterPoet').textContent=build.poet;
-  $('#formPosterName').textContent=chosen.name;
-  const stats=heroStats();
-  $('#heroForms').innerHTML = list.map(h=>`
-    <button type="button" class="heroCard ${h.id===build.heroId?'sel':''}" data-hero="${escAttr(h.id)}" aria-pressed="${h.id===build.heroId}">
-      <img class="formFace" src="${heroArt(build.poet,h.id)}" alt="">
-      <div class="hcName">${h.name}</div>
-      <div class="hcFlavor"><b class="form-skill-name">${Poetry65.skills[h.id]?.name||''}</b> ${Poetry65.skills[h.id]?.desc||''}</div>
-      <div class="hcBase"><span>手牌<b>${h.base.initHand}</b></span><span>回抽<b>${h.base.drawPerTurn}</b></span><span>携诗<b>${h.base.maxPoems}</b></span><span data-kw="handcap">手上限<b>${h.base.handCap||HAND_CAP_DEF}</b></span></div>
-    </button>`).join('');
-  $$('#heroForms .heroCard').forEach(el=>el.onclick=()=>{ build.heroId=el.dataset.hero; build.alloc={initHand:0,drawPerTurn:0,maxPoems:0}; saveBuild(); Sfx.pluck('木'); renderHeroPage(); });
-  $('#heroAlloc').innerHTML='<div class="allocHead">诗人固定数值 · '+currentHero().name+'</div>'+STAT_META.map(m=>`<div class="statRow"><div><div class="statLabel">${m.label}</div><div class="statDesc">${m.desc}</div></div><div class="statVal">${stats[m.key]}</div></div>`).join('');
+  syncFormChoice();
 }
+$('#poetGrid').onclick=e=>{
+  const item=e.target.closest('[data-poet]');
+  if(!item||item.dataset.poet===build.poet)return;
+  selectPoet(item.dataset.poet);Sfx.pluck('金');renderHeroPage();
+};
+$('#heroForms').onclick=e=>{
+  const item=e.target.closest('[data-hero]');
+  if(!item)return;
+  build.heroId=item.dataset.hero;build.alloc={initHand:0,drawPerTurn:0,maxPoems:0};
+  saveBuild();Sfx.pluck('木');syncFormChoice();
+};
+function closeFormStats(){
+  formStats.close();
+  $('#formStatsToggle').setAttribute('aria-expanded','false');
+}
+$('#formStatsToggle').onclick=()=>{
+  if(formStats.open){closeFormStats();return}
+  if(narrowFolio.matches)formStats.showModal();else formStats.show();
+  $('#formStatsToggle').setAttribute('aria-expanded','true');
+};
+$('#formStatsClose').onclick=closeFormStats;
+formStats.addEventListener('close',()=>$('#formStatsToggle').setAttribute('aria-expanded',String(formStats.open)));
+formStats.addEventListener('click',e=>{
+  if(e.target!==formStats||!formStats.matches(':modal'))return;
+  const r=formStats.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeFormStats();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&formStats.open&&!formStats.matches(':modal')){
+    closeFormStats();$('#formStatsToggle').focus();
+  }
+});
+narrowFolio.addEventListener('change',()=>{if(formStats.open)closeFormStats()});
 $('#pinHallForm').onclick=()=>{
   const poet=build.poet,form=build.heroId;
   try {
