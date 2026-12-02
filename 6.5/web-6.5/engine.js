@@ -257,7 +257,7 @@ function playerPlay(){
   Sfx.play(ana.cards.length);
   flyFX(els, $('#playerPlayed'), ()=>{
     playCards(state.player, ana.cards); state.selected=[]; render();
-    setTimeout(()=>{ enemyTurn(); }, 450);
+    enemyTurn();
   });
 }
 function longestColorChain(cards, limit=4){
@@ -365,8 +365,8 @@ function enemyTurn(){
   state.turn='enemy'; $('#enemyAction').textContent='思考中…'; render();
   setTimeout(()=>{
     const chosen = enemyChoose(); playCards(state.enemy, chosen); $('#enemyAction').textContent=''; render();
-    setTimeout(()=>roundResolve(), 850);
-  }, 1100);
+    setTimeout(()=>roundResolve(), 230);
+  }, 150);
 }
 function roundResolve(online=false){
   if(!state||state.over)return;
@@ -378,7 +378,8 @@ function roundResolve(online=false){
   if(online){state.player.submitted=false;state.enemy.submitted=false;state.revealing=false}
   if(checkEnd()){ render(); return; }
   if(state.boon&&played&&VerseBoons.trigger(state)){render();return}
-  if(online)nextRound();else setTimeout(nextRound, 900);
+  if(online)nextRound();
+  else {render();setTimeout(nextRound, 300);}
 }
 function nextRound(){
   state.round++;

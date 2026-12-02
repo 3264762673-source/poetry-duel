@@ -3,7 +3,7 @@
   "buildId": "web-6.5",
   "edition": "6.5-quick-draft",
   "protocol": "poemfight-peer/5.12-hostauth-6.5-r1",
-  "mechanismHash": "f216f77e01d237327cfe0579b61de09ee809be94ee8e6014740c331a3a704676",
+  "mechanismHash": "2025c5c6a542fce7603d5f3a4d4d1c11c52afa79d95f00a8db8212be34e4eada",
   "gameplayDataHash": "df0e8bd2fffd32714005d5733bb31eb2ea0aeb0e141b4d40445343b74dffc210",
   "configMode": "official",
   "activeConfigHash": "df0e8bd2fffd32714005d5733bb31eb2ea0aeb0e141b4d40445343b74dffc210",

@@ -74,7 +74,7 @@ function maybeResolve(){
   if(!NET.host||!state) return;
   if(state.player.submitted&&state.enemy.submitted&&!state.revealing){
     state.revealing=true; render();
-    setTimeout(onlineResolve, 950);
+    setTimeout(onlineResolve, 320);
   }
 }
 function onlineResolve(){

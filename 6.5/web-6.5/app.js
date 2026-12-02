@@ -142,7 +142,7 @@ function render(){
     : (NET.on ? (state.revealing ? '双方亮牌，结算中……'
         : ((state.player.submitted||NET.pending) ? '已提交，等待对方出牌……'
           : '联机出牌：选牌后「打出选中诗句」，或「不出牌」。双方都提交后同时结算。'))
-      : (state.turn==='player' ? '我方出牌：点选手牌拼颜色链（可跨诗），绿框=当前可接。' : '对方行动中……'));
+      : (state.turn==='player' ? '我方出牌：点选手牌拼颜色链（可跨诗），金框表示当前可接。' : '对方行动中……'));
   $$('#hand .card').forEach(el=> el.onclick=()=>toggleSelect(el.dataset.id));
   if(combo.ok && combo.cards.length){
     const orderMap={}; combo.cards.forEach((c,i)=> orderMap[c.id]=i+1);
@@ -401,25 +401,54 @@ $('#joinBtn').onclick=joinRoom;
 $('#netDiscBtn').onclick=()=>{ cleanupNet(); netStatus('已断开。'); };
 
 /* ===== 图鉴 ===== */
-let codexPoet=null;
-function renderCodex(){
-  if(!codexPoet) codexPoet=Object.keys(config)[0];
-  $('#codexTabs').innerHTML=Object.keys(config).map(p=>`<div class="ct ${p===codexPoet?'sel':''}" data-poet="${p}">${p}</div>`).join('');
-  $$('#codexTabs .ct').forEach(el=>el.onclick=()=>{ codexPoet=el.dataset.poet; renderCodex(); });
-  const pc=config[codexPoet];
-  const heroLis=(pc.heroes||[]).map(h=>`<div class="chForm"><img class="codex-form-face" src="${heroArt(codexPoet,h.id)}" alt=""><b>${h.name}</b> · ${Poetry65.skills[h.id]?.name||''}<br>${Poetry65.skills[h.id]?.desc||''}<br>手牌${h.base.initHand} · 回抽${h.base.drawPerTurn} · 携诗${h.base.maxPoems}</div>`).join('');
-  $('#codexHero').innerHTML=`
-    <div class="chArt" style="background-image:url('${heroArt(codexPoet)}')"></div>
-    <div class="chInfo"><h3>${codexPoet}</h3>
-      <div class="ident">${escAttr(pc.identity||'')}</div><div class="chForms">${heroLis}</div></div>`;
-  $('#codexGrid').innerHTML=pc.poems.map((pm,pi)=>{
-    const c={poet:codexPoet, poem:pm.title, lineNo:1, maxLine:pm.lines.length, verse:pm.lines[0].verse,
-      color:pm.lines[0].color, accept:pm.lines.length>1?[pm.lines[1].color]:[], type:pm.lines[0].type,
-      value:pm.lines[0].value, tags:pm.tags, id:'cx'+pi};
-    return `<div style="position:relative" class="cxWrap" data-title="${escAttr(pm.title)}">${cardHTML(c)}</div>`;
-  }).join('');
-  $$('#codexGrid .cxWrap').forEach(el=>el.onclick=()=>openZoom(codexPoet, el.dataset.title));
+let codexPoet=null, codexTitle=null;
+const roleNames={攻:'进攻',守:'防御',转:'运转'};
+function codexEffect(line){
+  if(line.type==='chainatk')return '按连携张数攻击，倍率 '+line.value+'。散链最多计两句，本轮散链「势」合计最多攻击 3。';
+  return (FX_META[line.type]?.desc||effLabel(line.type,line.value)).replaceAll('N',String(line.value));
 }
+function renderCodex(){
+  if(!config[codexPoet])codexPoet=Object.keys(config)[0];
+  const pc=config[codexPoet];
+  $('#codexTabs').innerHTML=Object.keys(config).map(p=>`<button type="button" aria-pressed="${p===codexPoet}" data-poet="${escAttr(p)}">${escAttr(p)}</button>`).join('');
+  const introduction=(pc.identity||'').split('。').slice(0,2).filter(Boolean).join('。');
+  $('#codexHero').innerHTML=`<img src="${escAttr(heroArt(codexPoet))}" alt=""><div><h3>${escAttr(codexPoet)}</h3><p>${escAttr(introduction)}。</p></div>
+    <details><summary>诗人与形态</summary><p>${escAttr(pc.identity||'')}</p><ul>${pc.heroes.map(h=>`<li><b>${escAttr(h.name)} · ${escAttr(Poetry65.skills[h.id]?.name||'')}</b> ${escAttr(Poetry65.skills[h.id]?.desc||'')}<small>起手 ${h.base.initHand} · 回抽 ${h.base.drawPerTurn} · 携诗 ${h.base.maxPoems}</small></li>`).join('')}</ul></details>`;
+  $('#codexGrid').innerHTML=pc.poems.map(p=>`<button type="button" data-title="${escAttr(p.title)}"><img src="${escAttr(artFor(codexPoet,p.title))}" loading="lazy" alt=""><span>${escAttr(p.title)}</span></button>`).join('');
+  showCodexEntry(pc.poems.find(p=>p.title===codexTitle)||pc.poems[0]);
+}
+function showCodexEntry(pm){
+  const entry=$('#codexEntry');
+  if(!pm){entry.textContent='暂无诗篇';return}
+  codexTitle=pm.title;
+  for(const el of $$('#codexGrid button'))el.setAttribute('aria-pressed',String(el.dataset.title===pm.title));
+  const rule=Poetry65.poems[codexPoet]?.[pm.title],full=pm.full;
+  const related=full.resonanceTag?config[codexPoet].poems.filter(other=>other.title!==pm.title&&other.tags.includes(full.resonanceTag)):[];
+  entry.innerHTML=`<img class="archive-scroll" alt="" src="${escAttr(artFor(codexPoet,pm.title))}">
+    <div class="archive-sheet"><header><p>${escAttr(codexPoet)}${rule?'　·　'+roleNames[rule.role]+'　·　'+rule.phase+'期':''}</p><h3>${escAttr(pm.title)}</h3></header>
+    ${rule?.tip?`<p class="archive-tip">${escAttr(rule.tip)}</p>`:''}
+    <ol class="archive-lines">${pm.lines.map((line,i)=>`<li><span class="archive-num">第${CN_NUM[i]||i+1}句</span><div><strong>${escAttr(line.verse)}</strong><small>${escAttr(codexEffect(line))}</small></div><b>${escAttr(effLabel(line.type,line.value))}</b></li>`).join('')}</ol>
+    <div class="archive-finish"><h4>整诗 · ${escAttr(full.name||'成篇')}</h4><p>首次一次打出全诗，追加${escAttr(opsText(full.ops))}。</p>
+    ${full.resonanceTag?`<p>先打完整首「${escAttr(full.resonanceTag)}」意境的其他诗，再成此篇，追加${escAttr(opsText(full.resonanceOps))}。</p>`:''}
+    ${related.length?`<div class="archive-related"><span>共鸣搭配</span>${related.map(p=>`<button type="button" data-related="${escAttr(p.title)}">${escAttr(p.title)} ›</button>`).join('')}</div>`:''}</div>
+    <button type="button" class="secondary" data-zoom>查看四张牌面</button></div>`;
+}
+$('#codexTabs').onclick=e=>{
+  const button=e.target.closest('[data-poet]');if(!button||codexPoet===button.dataset.poet)return;
+  codexPoet=button.dataset.poet;codexTitle=null;renderCodex();
+  $('#codexTabs [aria-pressed=true]').focus({preventScroll:true});
+};
+$('#codexGrid').onclick=e=>{
+  const button=e.target.closest('[data-title]');if(!button)return;
+  showCodexEntry(config[codexPoet].poems.find(p=>p.title===button.dataset.title));
+  if(matchMedia('(max-width:700px)').matches)$('#codexEntry').scrollIntoView({block:'start'});
+};
+$('#codexEntry').onclick=e=>{
+  if(e.target.closest('[data-zoom]')){openZoom(codexPoet,codexTitle);return}
+  const button=e.target.closest('[data-related]');if(!button)return;
+  showCodexEntry(config[codexPoet].poems.find(p=>p.title===button.dataset.related));
+  $('#codexEntry h3').tabIndex=-1;$('#codexEntry h3').focus({preventScroll:true});$('#codexEntry').scrollIntoView({block:'start'});
+};
 function openZoom(poet, title){
   const pm=config[poet].poems.find(p=>p.title===title); if(!pm) return;
   const cards=pm.lines.map((ln,i)=>({poet, poem:title, lineNo:i+1, maxLine:pm.lines.length, verse:ln.verse,
@@ -902,7 +931,7 @@ function flyFX(els, targetEl, cb){
     });
     setTimeout(()=>ghost.remove(), 470);
   });
-  setTimeout(cb, 340);
+  setTimeout(cb, 150);
 }
 const _cineQueue=[]; let _cineBusy=false;
 function poemCinematic(cards, skillName, actor, resoTag){
@@ -925,20 +954,25 @@ function runCine(){
   const c0=cards[0]||{};
   $('#cineArt').style.backgroundImage=`url('${artFor(c0.poet,c0.poem)}')`;
   $('#cineTitle').textContent=`《${c0.poem||''}》· ${c0.poet||''}`;
-  $('#cineVerses').innerHTML=sortedPoem(cards).map((c,i)=>`<span style="animation-delay:${.12+i*.14}s">${c.verse}</span>`).join('');
+  $('#cineVerses').innerHTML=sortedPoem(cards).map((c,i)=>`<span style="animation-delay:${.04+i*.06}s">${c.verse}</span>`).join('');
   $('#cineSkill').textContent=skillName||'整诗爆发';
-  $('#cineSkill').style.animationDelay='.75s';
+  $('#cineSkill').style.animationDelay='.22s';
   const rs=$('#cineReso');
-  if(resoTag){ rs.style.display='block'; rs.textContent='✦ 共鸣 · '+resoTag+' ✦'; rs.style.animationDelay='1.05s'; }
+  if(resoTag){ rs.style.display='block'; rs.textContent='✦ 共鸣 · '+resoTag+' ✦'; rs.style.animationDelay='.32s'; }
   else rs.style.display='none';
   $('#cineActor').textContent=`${actorName} · 整诗爆发`;
   o.classList.add('show');
-  const close=()=>{ o.classList.remove('show'); o.onclick=null; _cineBusy=false; setTimeout(runCine,150); };
+  let closed=false;
+  const close=()=>{ if(closed)return;closed=true;o.classList.remove('show');o.onclick=null;_cineBusy=false;setTimeout(runCine,65); };
   o.onclick=close;
-  setTimeout(close, 2400);
+  setTimeout(close, 880);
 }
 function showEndOverlay(){
   const o=$('#endOverlay'); if(!o) return;
+  if(o.classList.contains('show')&&o.classList.contains(state.outcome))return;
+  const figure=o.querySelector('.victory-figure');
+  figure.hidden=state.outcome!=='win';
+  if(!figure.hidden)figure.src=poetArtwork(state.player.poet,'original','full',state.player.hero);
   o.classList.remove('win','lose','draw');
   o.classList.add(state.outcome||'draw');
   $('#endSeal').textContent = state.outcome==='win'?'勝':state.outcome==='lose'?'負':'和';

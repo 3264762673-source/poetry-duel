@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const url=process.env.TABLE_URL||'http://127.0.0.1:8075/web-6.5/';
-const output=path.resolve(__dirname,'../../试玩');
+const output=process.env.TABLE_SHOTS_DIR||path.resolve(__dirname,'../../试玩');
 // PeerJS normally exchanges these descriptions via its public signalling server.
 // Here two real, local RTC data channels carry the same game messages between isolated browsers.
 async function prepareChannel(host){

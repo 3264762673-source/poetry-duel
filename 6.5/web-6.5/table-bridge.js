@@ -8,7 +8,7 @@
   const oldShow=Pages.show.bind(Pages);
   Pages.show=function(id){oldShow(id);document.body.classList.toggle('table-battle',id==='battle');setTimeout(emit,220)};
   function canAct(){return !!state&&!state.over&&!state.boon?.pending&&(NET.on?!state.player.submitted&&!NET.pending&&!state.revealing:state.turn==='player')}
-  function getPublicState(){const s=root.PoemTableLayout?.publicSnapshot(state,NET.on);if(!s)return null;const a=analyzeSelection();return {...s,canAct:canAct(),selection:{ok:a.ok,complete:!!a.complete,message:a.message,ids:a.cards.map(c=>c.id)},handSort:!!root.__handSortOn,pending:!!NET.pending,log:[...(state.netlog||[])],passives:{player:Poetry65.skills[state.player.hero],enemy:Poetry65.skills[state.enemy.hero]}}}
+  function getPublicState(){const s=root.PoemTableLayout?.publicSnapshot(state,NET.on);if(!s)return null;const a=analyzeSelection();const receipt=state.lastClash;const lastClash=receipt&&NET.on&&!NET.host?{round:receipt.round,player:receipt.enemy,enemy:receipt.player}:receipt;return {...s,lastClash,canAct:canAct(),selection:{ok:a.ok,complete:!!a.complete,message:a.message,ids:a.cards.map(c=>c.id)},handSort:!!root.__handSortOn,pending:!!NET.pending,log:[...(state.netlog||[])],passives:{player:Poetry65.skills[state.player.hero],enemy:Poetry65.skills[state.enemy.hero]}}}
   function cardInfo(c){if(!c||c.hidden)return null;const entry=root.POEM517_INKSCROLL?.entryFor(c.poet,c.poem);const art=root.POEM517_INKSCROLL?.resolveCard(c.poet,c.poem,c.lineNo-1)||verseArt(c.poet,c.verse,c.color);const hi=entry?.cards?.print?.[c.lineNo-1]?.path;return {...c,art,largeArt:hi?new URL(hi,root.POEM517_INKSCROLL.baseUrl).href:art,scrollArt:artFor(c.poet,c.poem),effect:FX_META[c.type],fullText:opsText(c.fullOps),resonanceText:opsText(c.resonanceOps)}}
   function lookup(id,zone){const s=getPublicState();if(!s||!root.PoemTableLayout.isPublicCard(zone,s.network,s.bothSubmitted))return null;const [side,area]=zone.split('-');return cardInfo(s[side]?.[area==='hand'?'hand':area==='played'?'played':'grave']?.find(c=>c.id===id))}
   function prepareQuickBuild(){
@@ -33,7 +33,7 @@
   });
   // The legacy fly effect expects visible HTML rectangles. Cards now animate as WebGL meshes.
   const oldFly=flyFX;
-  flyFX=function(els,target,done){if(document.body.classList.contains('table-enabled')){state.turn='animating';emit();root.dispatchEvent(new CustomEvent('poem63:play'));setTimeout(done,180);return}return oldFly.apply(this,arguments)};
+  flyFX=function(els,target,done){if(document.body.classList.contains('table-enabled')){state.turn='animating';emit();root.dispatchEvent(new CustomEvent('poem63:play'));setTimeout(done,110);return}return oldFly.apply(this,arguments)};
   const oldPlayerPlay=playerPlay;
   playerPlay=function(){if(canAct())return oldPlayerPlay.apply(this,arguments)};
   document.getElementById('tableQuickStart').onclick=quickStart;

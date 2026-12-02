@@ -81,14 +81,18 @@
       return;
     }
     const {selected, selection} = snapshot;
+    for(const seat of ["player","enemy"]){
+      const p=snapshot[seat],fraction=p.life/Math.max(1,p.initialLife);
+      byId("arena").dataset[seat+"Wear"]=String(fraction<=.25?2:fraction<=.5?1:0);
+    }
     const count = selected.length;
     root.dataset.turn = snapshot.over ? "over" : snapshot.canAct ? "player" : "wait";
     chainCount.textContent = `连携　${count} / 4`;
+    chain.dataset.valid = String(count > 0 && selection.ok);
     if (!count) {
       chainText.textContent = snapshot.over ? "诗宴已终" : snapshot.canAct ? "选一句起笔" : byId("tableTurn").textContent;
     } else {
-      const verses = selection.ids.map(id => snapshot.player.hand.find(c => c.id === id)?.verse);
-      chainText.textContent = verses.filter(Boolean).join("  ›  ") || selection.message;
+      chainText.textContent = selection.ok ? (selection.complete ? "整诗已齐，可出牌" : "可出牌 · 金框可接") : "无法连携，再点已选牌可撤回";
     }
     chain.title = selection.message;
   }

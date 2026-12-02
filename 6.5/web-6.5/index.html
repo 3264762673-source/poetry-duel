@@ -227,10 +227,12 @@
 <!-- ============ 图鉴 ============ -->
 <section class="page" id="page-codex">
   <div class="panel">
-    <h2>诗人图鉴</h2>
     <div class="codexTabs" id="codexTabs"></div>
-    <div class="codexHero" id="codexHero"></div>
-    <div class="codexGrid" id="codexGrid"></div>
+    <div id="codexHero"></div>
+    <div class="archive-layout">
+      <nav id="codexGrid" aria-label="诗篇目录"></nav>
+      <article id="codexEntry" aria-label="诗篇详情"></article>
+    </div>
   </div>
 </section>
 
@@ -313,6 +315,9 @@
 <!-- 结束浮层 -->
 <div id="endOverlay" class="overlay endOverlay">
   <div class="endBox">
+    <div class="victory-paint" aria-hidden="true"></div>
+    <img class="victory-figure" alt="" hidden>
+    <img class="victory-script" src="art/ink-table/victory-brush.png" alt="" width="940" height="480">
     <div id="endSeal" class="endSeal">勝</div>
     <div id="endTitle" class="endTitle">胜 利</div>
     <div id="endSub" class="endSub"></div>
@@ -371,6 +376,6 @@
 <script src="card-backs.js"></script>
 <script defer src="table3d.bundle.js"></script>
 <dialog id="largeDialog" class="table-dialog"><header><h2 id="largeTitle">卡牌大图</h2><button id="largeClose" aria-label="关闭大图">×</button></header><div id="largeImageArea"></div><footer><span id="largeStatus" role="status"></span><div><button id="largeZoomOut" aria-label="缩小">−</button><button id="largeZoomReset"><span id="imageZoomValue">100%</span></button><button id="largeZoomIn" aria-label="放大">＋</button></div></footer></dialog><dialog id="graveDialog" class="table-dialog"><header><h2 id="graveDialogTitle">墓地</h2><button id="graveClose" aria-label="关闭墓地">×</button></header><div id="graveCards"></div></dialog>
-<script defer src="art/moonlight.js"></script><script defer src="moon.js"></script><script defer src="table-skin.js"></script><script defer src="spring-rooms.js"></script><script defer src="spring-records.js"></script><script defer src="spring-hall.js"></script><script defer src="tang-portrait.js"></script><script defer src="tang-market.js"></script><link rel="stylesheet" href="quick65.css"><script defer src="quick-draft.js"></script><script defer src="verse-bank.js"></script></body>
+<script defer src="art/moonlight.js"></script><script defer src="moon.js"></script><script defer src="table-skin.js"></script><script defer src="spring-rooms.js"></script><script defer src="spring-records.js"></script><script defer src="spring-hall.js"></script><script defer src="tang-portrait.js"></script><script defer src="tang-market.js"></script><link rel="stylesheet" href="quick65.css"><link rel="stylesheet" href="readability.css"><script defer src="quick-draft.js"></script><script defer src="verse-bank.js"></script></body>
 </html>
 
