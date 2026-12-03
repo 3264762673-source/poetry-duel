@@ -21,6 +21,8 @@ function poetArtwork(poet,style,view,formId=hallForm(poet)){
   if(!Object.hasOwn(poetArtNames,poet))return heroArtGen(poet);
   const forms=POOLS.find(pool=>pool.poet===poet).heroes;
   const variant=style==='spring'?'spring':1+Math.max(0,forms.findIndex(h=>h.id===formId));
+  if(view==='study'&&style!=='spring')return 'art/folio-edition/'+poetArtNames[poet]+'-'+variant+'.webp';
+  if(view==='face'&&style!=='spring')return 'art/folio-edition/avatars/'+poetArtNames[poet]+'-'+variant+'.webp';
   return 'art/poet-forms/'+poetArtNames[poet]+'-'+variant+(view==='face'?'-face':'')+'.webp';
 }
 function heroArt(poet,formId){return formId?poetArtwork(poet,'original','face',formId):poetArtwork(poet,equippedPoetStyles()[poet],'face')}
@@ -228,15 +230,21 @@ function syncFormChoice(){
     card.classList.toggle('sel',picked);
     card.setAttribute('aria-pressed',String(picked));
   }
-  $('#poetGrid .sel img').src=heroArt(build.poet,form.id);
+  const study=poetArtwork(build.poet,'original','study',form.id);
+  $('#poetGrid .sel img').src=study;
+  const portrait=$('#currentFormArt');
+  portrait.src=study;portrait.alt=build.poet+' · '+form.name;
+  $('#currentFormName').textContent=form.name;
+  $('#currentFormPoet').textContent=build.poet;
+  const skill=Poetry65.skills[form.id];
+  $('#currentSkillName').textContent=skill?.name||form.name;
+  $('#currentSkillRule').textContent=skill?.desc||form.flavor||'';
+  const role=Poetry65.heroes[form.id]?.role;
+  $('#currentFormRole').textContent=({攻:'进攻',守:'防守',转:'运转'})[role]||role||'';
   $('#formStatsName').textContent=build.poet+' · '+form.name;
   $('#heroAlloc').innerHTML=STAT_META.map(m=>`
     <div class="folio-stat"><dt>${m.label}</dt><dd>${stats[m.key]}<small>${m.key==='maxPoems'?'首':'张'}</small></dd></div>
   `).join('');
-  if(narrowFolio.matches){
-    const tray=$('#heroForms'),card=tray.querySelector('.sel');
-    if(card)tray.scrollLeft=card.offsetLeft-(tray.clientWidth-card.offsetWidth)/2;
-  }
 }
 function renderHeroPage(){
   if(!build.poet) selectPoet(Object.keys(config)[0]);
@@ -245,20 +253,11 @@ function renderHeroPage(){
   $('#folioPoet').textContent=build.poet;
   $('#poetGrid').innerHTML=Object.keys(config).map(p=>`
     <button type="button" class="poetCard secondary ${p===build.poet?'sel':''}" data-poet="${escAttr(p)}" aria-pressed="${p===build.poet}">
-      <img src="${escAttr(heroArt(p,heroesFor(p)[0]?.id))}" alt=""><span>${escAttr(p)}</span>
+      <img src="${escAttr(poetArtwork(p,'original','study',heroesFor(p)[0]?.id))}" alt=""><span>${escAttr(p)}</span>
     </button>`).join('');
   $('#heroForms').innerHTML=list.map(h=>{
-    const skill=Poetry65.skills[h.id],role=Poetry65.heroes[h.id]?.role;
-    const title=window.POEM63_PRESETS?.[h.id]?.[0]?.titles?.[0]||config[build.poet].poems[0]?.title;
     return `<button type="button" class="heroCard secondary" data-hero="${escAttr(h.id)}" aria-pressed="false">
-      <span class="folio-art">
-        ${title?`<img class="folio-landscape" src="${escAttr(artFor(build.poet,title))}" alt="">`:''}
-        <img class="folio-portrait" src="${escAttr(poetArtwork(build.poet,'original','full',h.id))}" alt="">
-        <strong class="folio-name">${escAttr(h.name)}</strong>
-        <span class="folio-picked" aria-hidden="true">✓</span>
-      </span>
-      <span class="folio-skill"><span class="folio-skill-head"><b class="form-skill-name">${escAttr(skill?.name||'')}</b>${role?`<small data-role="${role}">${role}</small>`:''}</span>
-        <span class="folio-rule">${escAttr(skill?.desc||h.flavor||'')}</span></span>
+      <img src="${escAttr(poetArtwork(build.poet,'original','study',h.id))}" alt=""><strong>${escAttr(h.name)}</strong>
     </button>`;
   }).join('');
   syncFormChoice();

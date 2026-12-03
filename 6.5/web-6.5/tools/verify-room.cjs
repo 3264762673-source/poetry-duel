@@ -30,11 +30,13 @@ async function description(kind){
   async function page(){
     const p=await browser.newPage({viewport:{width:1040,height:893},reducedMotion:'reduce'});
     p.setDefaultTimeout(16000);p.on('pageerror',e=>errors.push(e.message));
-    await p.goto(url);await p.locator('#boonEntry').click();return p;
+    await p.goto(url);await p.locator('#hallModesOpen').click();await p.locator('#boonEntry').click();return p;
   }
   // Force one of the five uniform outcomes while keeping card shuffles and the rest of the match intact.
   function archiveFixture(){
     for(const seat of [state.player,state.enemy])seat.grave.push(...seat.deck.splice(-4));
+    // A random first-turn AI burst can end the match before this recovery scenario.
+    if(!NET.on)state.enemy.deck.push(...state.enemy.hand.splice(1));
     const trigger=VerseBoons.trigger;
     VerseBoons.trigger=game=>{
       const random=Math.random;
@@ -55,7 +57,8 @@ async function description(kind){
     await p.waitForSelector('#boonDraft[open]',{state:'hidden'});
   }
   try{
-    const solo=await page();await solo.locator('#boonSolo').click();await solo.waitForFunction(()=>state?.boon);
+    const solo=await page();await solo.locator('#boonSolo').click();
+    await solo.waitForFunction(()=>state?.boon&&PoemTableBridge.canAct()&&document.querySelector('#page-battle.show')&&!document.getElementById('springLoad').open);
     assert.equal(await solo.locator('#boonDraft[open]').count(),0);
     await solo.evaluate(archiveFixture);await single(solo);await solo.waitForSelector('#boonDraft[open]');
     assert.equal(await solo.evaluate(()=>state.round),1);
@@ -76,7 +79,7 @@ async function description(kind){
     await host.evaluate(archiveFixture);
     for(const [p,own,other] of [[host,1,2],[guest,2,1]]){
       for(const [side,form] of [['player',own],['enemy',other]]){
-        const face='li-bai-'+form+'-face.webp';
+        const face='art/folio-edition/avatars/li-bai-'+form+'.webp';
         await p.waitForFunction(([side,face])=>document.getElementById(side+'HudPortrait').getAttribute('src')?.endsWith(face),[side,face]);
         assert((await p.locator('#'+side+'Portrait').evaluate(el=>el.style.backgroundImage)).includes(face));
       }

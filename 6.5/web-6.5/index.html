@@ -59,12 +59,18 @@
     <div class="spring-host-painting" hidden><img id="springHostArt" alt=""></div>
     <button id="springHostName" class="spring-host-label" data-page="residence" aria-label="前往诗人居所"><strong>李白</strong><span>举杯邀明月，对影成三人。</span></button>
     <button type="button" id="tangAdjust">调整立绘</button>
-    <div class="spring-modes" aria-label="选择玩法">
-      <button id="hallQuick" class="spring-mode"><i class="spring-sprite" data-sprite="duel"></i><span>现场构筑</span></button>
-      <button id="homeSolo" class="spring-mode"><i class="spring-sprite" data-sprite="online"></i><span>选将构筑</span></button>
-      <button id="homeOnline" class="spring-mode"><i class="spring-sprite" data-sprite="practice"></i><span>友人对战</span></button>
-      <button id="boonEntry" type="button" aria-haspopup="dialog"><i class="yy-icon" data-glyph="journal" aria-hidden="true"></i>诗签对弈</button>
+    <div class="spring-modes hall-entry" aria-label="选择玩法">
+      <button id="hallQuick" class="hall-feature" type="button"><span>现场构筑</span><small id="hallQuickMeta">临席选四首诗，迎战对手</small><b aria-hidden="true">↗</b></button>
+      <button id="hallModesOpen" type="button" class="hall-more" aria-haspopup="dialog" aria-controls="hallModes"><span>其他玩法</span><b aria-hidden="true">›</b></button>
     </div>
+    <dialog id="hallModes" class="folio-drawer" aria-labelledby="hallModesTitle">
+      <header><h2 id="hallModesTitle">选择玩法</h2><button type="button" class="folio-close" aria-label="关闭玩法选择">×</button></header>
+      <div class="mode-options">
+        <button id="homeSolo" type="button"><img src="art/folio-edition/mode-build.webp" alt=""><span><strong>选将构筑</strong><small>自选诗人、形态与诗篇</small></span><i aria-hidden="true">›</i></button>
+        <button id="homeOnline" type="button"><img src="art/folio-edition/mode-friend.webp" alt=""><span><strong>友人对战</strong><small>创建或加入好友房间</small></span><i aria-hidden="true">›</i></button>
+        <button id="boonEntry" type="button" aria-haspopup="dialog"><img src="art/folio-edition/mode-boon.webp" alt=""><span><strong>诗签对弈</strong><small>结算后抽一签，轮流受益</small></span><i aria-hidden="true">›</i></button>
+      </div>
+    </dialog>
     <nav class="spring-dock" aria-label="诗宴功能">
       <button data-page="deck" title="墨池 · 卡组构筑"><i class="spring-sprite" data-sprite="dock"></i><b class="yy-icon" data-glyph="deck"></b><span>墨池</span></button>
       <button data-page="hero" title="诗人 · 选择英雄"><i class="spring-sprite" data-sprite="dock"></i><b class="yy-icon" data-glyph="hero"></b><span>诗人</span></button>
@@ -97,13 +103,23 @@
 <!-- ============ 选将 ============ -->
 <section class="page" id="page-hero">
   <div class="poet-folio">
-    <div class="poetGrid" id="poetGrid" role="group" aria-label="选择诗人"></div>
     <div class="folio-heading">
-      <h2><span id="folioPoet"></span><small>人生形态</small></h2>
-      <button type="button" class="secondary" id="formStatsToggle" aria-expanded="false" aria-controls="formStats">形态数值 <span aria-hidden="true">›</span></button>
+      <h2 id="folioPoet"></h2>
+      <button type="button" id="rosterOpen" aria-haspopup="dialog" aria-controls="poetRoster">更换诗人 <span aria-hidden="true">›</span></button>
     </div>
+    <dialog id="poetRoster" class="folio-drawer" aria-labelledby="rosterTitle">
+      <header><h2 id="rosterTitle">诗人名册</h2><button type="button" class="folio-close" aria-label="关闭诗人名册">×</button></header>
+      <div class="poetGrid" id="poetGrid" role="group" aria-label="选择诗人"></div>
+    </dialog>
     <div class="folio-spread">
-      <div id="heroForms" role="group" aria-label="选择形态"></div>
+      <article class="folio-current" aria-labelledby="currentFormName">
+        <div class="folio-cover"><img id="currentFormArt" alt=""><div class="folio-cover-title"><small id="currentFormPoet"></small><h1 id="currentFormName"></h1></div></div>
+        <div class="folio-reading">
+          <div class="folio-switch"><h3>人生形态</h3><div id="heroForms" role="group" aria-label="选择形态"></div></div>
+          <section class="folio-ability" aria-live="polite"><div><small>形态技能</small><span id="currentFormRole"></span></div><h3 id="currentSkillName"></h3><p id="currentSkillRule"></p></section>
+          <button type="button" class="secondary" id="formStatsToggle" aria-expanded="false" aria-controls="formStats">查看形态数值 <span aria-hidden="true">›</span></button>
+        </div>
+      </article>
       <dialog id="formStats" aria-labelledby="formStatsTitle">
         <header><h3 id="formStatsTitle">形态数值</h3><button type="button" class="secondary" id="formStatsClose" aria-label="关闭数值栏">×</button></header>
         <strong id="formStatsName"></strong><dl id="heroAlloc"></dl>
@@ -386,6 +402,6 @@
 <script src="card-backs.js"></script>
 <script defer src="table3d.bundle.js"></script>
 <dialog id="largeDialog" class="table-dialog"><header><h2 id="largeTitle">卡牌大图</h2><button id="largeClose" aria-label="关闭大图">×</button></header><div id="largeImageArea"></div><footer><span id="largeStatus" role="status"></span><div><button id="largeZoomOut" aria-label="缩小">−</button><button id="largeZoomReset"><span id="imageZoomValue">100%</span></button><button id="largeZoomIn" aria-label="放大">＋</button></div></footer></dialog><dialog id="graveDialog" class="table-dialog"><header><h2 id="graveDialogTitle">墓地</h2><button id="graveClose" aria-label="关闭墓地">×</button></header><div id="graveCards"></div></dialog>
-<script defer src="art/moonlight.js"></script><script defer src="moon.js"></script><script defer src="table-skin.js"></script><script defer src="spring-rooms.js"></script><script defer src="spring-records.js"></script><script defer src="spring-hall.js"></script><script defer src="tang-portrait.js"></script><script defer src="tang-market.js"></script><link rel="stylesheet" href="quick65.css"><link rel="stylesheet" href="readability.css"><script defer src="quick-draft.js"></script><script defer src="verse-bank.js"></script><link rel="stylesheet" href="lesson.css"><script defer src="seat-strokes.js"></script><script defer src="lesson.js"></script></body>
+<script defer src="art/moonlight.js"></script><script defer src="moon.js"></script><script defer src="table-skin.js"></script><script defer src="spring-rooms.js"></script><script defer src="spring-records.js"></script><script defer src="spring-hall.js"></script><script defer src="tang-portrait.js"></script><script defer src="tang-market.js"></script><link rel="stylesheet" href="quick65.css"><link rel="stylesheet" href="readability.css"><script defer src="quick-draft.js"></script><script defer src="verse-bank.js"></script><link rel="stylesheet" href="lesson.css"><script defer src="seat-strokes.js"></script><script defer src="lesson.js"></script><link rel="stylesheet" href="folio-edition.css"><script defer src="folio-edition.js"></script></body>
 </html>
 

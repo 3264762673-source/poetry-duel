@@ -28,6 +28,7 @@
     plate.querySelector('span').textContent = verses[poet];
     plate.setAttribute('aria-label',poet+'，前往诗人居所');
     byId('hallQuick').querySelector('span').textContent = state && !state.over ? '返回对局' : '现场构筑';
+    byId('hallQuickMeta').textContent = state && !state.over ? '继续未结束的诗局' : '临席选四首诗，迎战对手';
     window.dispatchEvent(new Event('tang:hostdraw'));
   }
   window.addEventListener('spring:hostchange',drawHost);

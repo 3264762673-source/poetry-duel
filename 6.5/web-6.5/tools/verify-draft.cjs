@@ -18,12 +18,13 @@ fs.mkdirSync(shots,{recursive:true});
     const roster=await newGamePage({viewport:{width:877,height:881},reducedMotion:'reduce'});
     await roster.goto(base);await roster.locator('.spring-dock [data-page=hero]').click();
     const poets=roster.locator('#poetGrid [data-poet]');
-    await poets.first().waitFor();assert.equal(await poets.count(),6);
+    await poets.first().waitFor({state:'attached'});assert.equal(await poets.count(),6);
     const drawer=roster.locator('#formStats'),toggle=roster.locator('#formStatsToggle');
     assert.equal(await drawer.isVisible(),false);
     await toggle.click();
     const skillNames=new Set();
     for(const poet of await poets.evaluateAll(els=>els.map(e=>e.dataset.poet))){
+      await roster.locator('#rosterOpen').click();
       await roster.locator('#poetGrid [data-poet="'+poet+'"]').click();
       const forms=roster.locator('#heroForms [data-hero]');
       assert.equal(await forms.count(),3);
@@ -32,17 +33,19 @@ fs.mkdirSync(shots,{recursive:true});
         const selected=roster.locator('#heroForms [aria-pressed=true]');
         const form=await selected.getAttribute('data-hero');
         const rule=await roster.evaluate(id=>Poetry65.skills[id].desc,form);
-        assert((await selected.innerText()).includes(rule));
+        assert.equal(await roster.locator('#currentSkillRule').innerText(),rule);
+        assert(await roster.locator('#currentFormArt').evaluate(async img=>{await img.decode();return img.naturalWidth===640}));
         assert.equal(await selected.locator('.hcBase').count(),0);
         assert.equal(await roster.locator('#formStatsName').textContent(),poet+' · '+form);
         const values=await roster.evaluate(()=>STAT_META.map(m=>String(heroStats()[m.key])));
         assert.deepEqual(await drawer.locator('dd').evaluateAll(els=>els.map(el=>el.firstChild.textContent)),values);
         await selected.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
-        skillNames.add(await selected.locator('.form-skill-name').textContent());
+        skillNames.add(await roster.locator('#currentSkillName').textContent());
       }
     }
     assert.equal(skillNames.size,18);
     await roster.keyboard.press('Escape');assert.equal(await drawer.isVisible(),false);
+    await roster.locator('#rosterOpen').click();
     await roster.locator('#poetGrid [data-poet="杜甫"]').click();
     await roster.locator('#heroForms').scrollIntoViewIfNeeded();
     await roster.locator('#heroForms img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
@@ -97,7 +100,7 @@ fs.mkdirSync(shots,{recursive:true});
       await p.close();assert.deepEqual(errors,[]);
     }
     const room=await newGamePage();await room.goto(base);
-    await room.locator('#homeOnline').click();await room.locator('#qRoomDraft').click();
+    await room.locator('#hallModesOpen').click();await room.locator('#homeOnline').click();await room.locator('#qRoomDraft').click();
     for(let i=0;i<4;i++)await room.locator('.q-card').first().click();
     await room.locator('#qLaunch').click();await room.locator('#page-online.show').waitFor();
     assert(await room.evaluate(()=>validCurrentBuild()&&pickedTitles().length===4&&!state));

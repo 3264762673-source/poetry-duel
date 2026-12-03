@@ -40,9 +40,9 @@ fs.mkdirSync(out,{recursive:true});
   await p.locator('#endClose').click();assert(!await p.locator('#endOverlay').isVisible());
   await p.evaluate(()=>PoemTableBridge.quickStart());
   await p.waitForFunction(()=>PoemTable.view().desk.enemy.fissures===0&&PoemTable.view().desk.player.fissures===0);
-  await p.locator('#table2D').click();await p.waitForFunction(()=>!document.body.classList.contains('table-enabled'));
+  await p.locator('#deskToolsOpen').click();await p.locator('#table2D').click();await p.waitForFunction(()=>!document.body.classList.contains('table-enabled'));
   await p.locator('#hand .card').first().click();assert(await p.locator('#hand .card.selected').count());
-  await p.locator('#table2D').click();
+  await p.locator('#deskToolsOpen').click();await p.locator('#table2D').click();
   assert.deepEqual(errors,[]);
   console.log('Desktop GLB, shader, independent 50%/25% damage, recovered seat, lethal turn, victory, new game, and 2D selection passed.');
  }finally{await browser.close()}

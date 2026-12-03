@@ -1,5 +1,3 @@
-#page-home .spring-stage #boonEntry{justify-self:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:4px 23px;border:1px solid #deb875;border-radius:4px;background:linear-gradient(125deg,#235552,#16383d);color:#ffe7b7;font:700 clamp(17px,1.6vw,24px) var(--spring-serif);box-shadow:0 2px 5px #18181e75}
-#boonEntry .yy-icon{--glyph-size:26px}
 .boon-dialog{box-sizing:border-box;width:min(620px,94vw);max-height:90dvh;overflow:auto;margin:auto;padding:clamp(16px,3vw,30px);color:#f8e9ca;background:linear-gradient(130deg,#16373b,#18232e);border:2px solid #c59b62;border-radius:8px;box-shadow:0 16px 60px #111921aa;font:16px/1.6 var(--spring-sans)}
 .boon-dialog::backdrop{background:#0b121bc4}
 .boon-dialog header,.boon-dialog footer{display:flex;align-items:center;gap:12px}
@@ -18,5 +16,4 @@
 .boon-room-label{display:inline-flex;align-items:center;gap:12px;color:#e6ce9c;margin:6px 0 12px}
 #page-battle[data-boon-pending=true] #tableTurn{font-size:0!important}
 #page-battle[data-boon-pending=true] #tableTurn::after{content:"归卷选牌";font-size:14px;color:#f4d899}
-@media(max-width:580px){.boon-dialog footer{margin-top:10px}#page-home .spring-stage #boonEntry{min-height:34px;font-size:16px}}
-@media(max-height:520px) and (orientation:landscape){#page-home .spring-stage #boonEntry{min-height:26px;padding:1px 14px;font-size:15px}#boonEntry .yy-icon{--glyph-size:20px}}
+@media(max-width:580px){.boon-dialog footer{margin-top:10px}}
