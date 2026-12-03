@@ -21,8 +21,6 @@ function poetArtwork(poet,style,view,formId=hallForm(poet)){
   if(!Object.hasOwn(poetArtNames,poet))return heroArtGen(poet);
   const forms=POOLS.find(pool=>pool.poet===poet).heroes;
   const variant=style==='spring'?'spring':1+Math.max(0,forms.findIndex(h=>h.id===formId));
-  if(view==='study'&&style!=='spring')return 'art/folio-edition/'+poetArtNames[poet]+'-'+variant+'.webp';
-  if(view==='face'&&style!=='spring')return 'art/folio-edition/avatars/'+poetArtNames[poet]+'-'+variant+'.webp';
   return 'art/poet-forms/'+poetArtNames[poet]+'-'+variant+(view==='face'?'-face':'')+'.webp';
 }
 function heroArt(poet,formId){return formId?poetArtwork(poet,'original','face',formId):poetArtwork(poet,equippedPoetStyles()[poet],'face')}
@@ -230,10 +228,14 @@ function syncFormChoice(){
     card.classList.toggle('sel',picked);
     card.setAttribute('aria-pressed',String(picked));
   }
-  const study=poetArtwork(build.poet,'original','study',form.id);
-  $('#poetGrid .sel img').src=study;
+  $('#poetGrid .sel img').src=heroArt(build.poet,form.id);
   const portrait=$('#currentFormArt');
-  portrait.src=study;portrait.alt=build.poet+' · '+form.name;
+  portrait.src=poetArtwork(build.poet,'original','full',form.id);
+  portrait.alt=build.poet+' · '+form.name;
+  const title=window.POEM63_PRESETS?.[form.id]?.[0]?.titles?.[0]||config[build.poet].poems[0]?.title;
+  const landscape=$('#currentFormLandscape');
+  landscape.hidden=!title;
+  if(title)landscape.src=artFor(build.poet,title);
   $('#currentFormName').textContent=form.name;
   $('#currentFormPoet').textContent=build.poet;
   const skill=Poetry65.skills[form.id];
@@ -253,11 +255,11 @@ function renderHeroPage(){
   $('#folioPoet').textContent=build.poet;
   $('#poetGrid').innerHTML=Object.keys(config).map(p=>`
     <button type="button" class="poetCard secondary ${p===build.poet?'sel':''}" data-poet="${escAttr(p)}" aria-pressed="${p===build.poet}">
-      <img src="${escAttr(poetArtwork(p,'original','study',heroesFor(p)[0]?.id))}" alt=""><span>${escAttr(p)}</span>
+      <img src="${escAttr(heroArt(p,heroesFor(p)[0]?.id))}" alt=""><span>${escAttr(p)}</span>
     </button>`).join('');
   $('#heroForms').innerHTML=list.map(h=>{
     return `<button type="button" class="heroCard secondary" data-hero="${escAttr(h.id)}" aria-pressed="false">
-      <img src="${escAttr(poetArtwork(build.poet,'original','study',h.id))}" alt=""><strong>${escAttr(h.name)}</strong>
+      <img src="${escAttr(heroArt(build.poet,h.id))}" alt=""><strong>${escAttr(h.name)}</strong>
     </button>`;
   }).join('');
   syncFormChoice();

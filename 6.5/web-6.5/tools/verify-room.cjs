@@ -79,7 +79,7 @@ async function description(kind){
     await host.evaluate(archiveFixture);
     for(const [p,own,other] of [[host,1,2],[guest,2,1]]){
       for(const [side,form] of [['player',own],['enemy',other]]){
-        const face='art/folio-edition/avatars/li-bai-'+form+'.webp';
+        const face='art/poet-forms/li-bai-'+form+'-face.webp';
         await p.waitForFunction(([side,face])=>document.getElementById(side+'HudPortrait').getAttribute('src')?.endsWith(face),[side,face]);
         assert((await p.locator('#'+side+'Portrait').evaluate(el=>el.style.backgroundImage)).includes(face));
       }

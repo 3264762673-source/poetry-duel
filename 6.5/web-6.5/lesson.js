@@ -43,7 +43,7 @@
     try{seen=Boolean(localStorage.getItem(storageKey))}catch{}
     if(!seen){
       const invite=document.createElement('aside');invite.id='lessonInvite';
-      invite.innerHTML='<button type="button" class="lesson-join"><img src="art/folio-edition/avatars/li-bai-3.webp" alt=""><span><b>第一次来？</b><small>跟李白练一局 →</small></span></button><button type="button" class="lesson-later" aria-label="稍后学习">×</button>';
+      invite.innerHTML='<button type="button" class="lesson-join"><img src="art/poet-forms/li-bai-3-face.webp" alt=""><span><b>第一次来？</b><small>跟李白练一局 →</small></span></button><button type="button" class="lesson-later" aria-label="稍后学习">×</button>';
       byId('page-home').querySelector('.spring-top').append(invite);
       invite.querySelector('.lesson-join').onclick=openLesson;
       invite.querySelector('.lesson-later').onclick=()=>{save('later');invite.remove();byId('homeGuide').focus()};
