@@ -114,7 +114,7 @@
   Pages.show=function(id){
     if(id!=='battle' && mode==='battle')closeLoad();
     const result=switchPage.call(this,id);
-    if(id==='battle' && !load.open && !byId('page-battle').classList.contains('show')){
+    if(id==='battle' && !state?.lesson && !load.open && !byId('page-battle').classList.contains('show')){
       const snapshot=PoemTableBridge.getPublicState();
       if(snapshot)prepare(snapshot);
     }

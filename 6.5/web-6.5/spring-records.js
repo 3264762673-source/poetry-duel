@@ -76,7 +76,7 @@
     return (a>>>0).toString(36)+"-"+b.toString(36);
   }
   function capture() {
-    if (!state || archived.has(state)) return;
+    if (!state || state.lesson || archived.has(state)) return;
     const pub=window.PoemTableBridge?.getPublicState();
     if (!pub) return;
     // A guest replaces its state object on each packet, within the same connection.

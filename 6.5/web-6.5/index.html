@@ -54,7 +54,7 @@
     <header class="spring-top">
       <div class="spring-brand"><i class="spring-sprite" data-sprite="badge" aria-hidden="true"></i><span class="spring-monogram" aria-hidden="true">詩</span><div><h1>千秋诗宴</h1><small>诗战 · 六点五版</small></div></div>
       <div class="spring-stats" aria-label="我的钱囊"><div class="tang-balance" data-currency="gold"><i class="yy-icon" data-glyph="gold" aria-hidden="true"></i><span>金币</span><b data-balance="gold">360</b></div><div class="tang-balance" data-currency="ink" title="墨宝 · 稀有货币"><i class="yy-icon" data-glyph="ink" aria-hidden="true"></i><span>墨宝</span><b data-balance="ink">6</b></div></div>
-      <div class="spring-tags"><button id="homeGuide"><i class="spring-sprite" data-sprite="tag-coral"></i><span>教学</span></button><button id="springBacks"><i class="spring-sprite" data-sprite="tag-jade"></i><span>卡背</span></button><button id="springSettings" aria-haspopup="dialog" aria-label="大厅设置" title="大厅设置"><i class="yy-icon" data-glyph="settings" aria-hidden="true"></i><span>设置</span></button></div>
+      <div class="spring-tags"><button id="homeGuide" aria-label="新手教学"><i class="spring-sprite" data-sprite="tag-coral"></i><span>教学</span></button><button id="springBacks"><i class="spring-sprite" data-sprite="tag-jade"></i><span>卡背</span></button><button id="springSettings" aria-haspopup="dialog" aria-label="大厅设置" title="大厅设置"><i class="yy-icon" data-glyph="settings" aria-hidden="true"></i><span>设置</span></button></div>
     </header>
     <div class="spring-host-painting" hidden><img id="springHostArt" alt=""></div>
     <button id="springHostName" class="spring-host-label" data-page="residence" aria-label="前往诗人居所"><strong>李白</strong><span>举杯邀明月，对影成三人。</span></button>
@@ -259,16 +259,25 @@
 
 <!-- ============ 教学 ============ -->
 <section class="page" id="page-guide">
+  <div class="lesson-welcome">
+    <img src="art/poet-forms/li-bai-3.webp" alt="" class="lesson-host-art">
+    <div class="lesson-intro"><span>李白的对局课</span><h1>你的第一场诗战</h1>
+      <p>陪我走完三轮。先用一句诗进攻，再挡下一击，最后由你决定用哪张牌取胜。</p>
+      <button id="guideStart" type="button">开始实战教学</button>
+      <button id="guideSkip" type="button">返回大厅</button>
+    </div>
+  </div>
+  <details class="lesson-manual"><summary>查阅完整规则</summary>
   <div class="guideWrap">
     <div class="panel guideCard">
       <h3>一 · 牌库即生命</h3>
-      <p>你的<b>牌库就是生命值</b>。受到攻击先扣<b>护甲</b>，再从牌库顶弃牌；牌库空了改弃手牌。<b>牌库与手牌都归零＝败北</b>。所以多带诗更耐打，抽牌则是把生命换成手上的选择。</p>
-      <p><b>手牌上限由诗人形态固定（7—9张）</b>——手满后抽牌与寻句不再入手（牌留在牌库），别囤牌。<b>护甲上限12点</b>，叠不出无敌城墙。</p>
+      <p>你的<b>文心等于牌库张数加手牌张数</b>。受到攻击先扣<b>护甲</b>，再从牌库顶弃牌；牌库空了改弃手牌。<b>牌库与手牌都归零＝败北</b>。所以多带诗更耐打，抽牌只把牌库里的牌移到手中，文心总数相同。</p>
+      <p><b>手牌上限由诗人形态决定</b>——手满后抽牌与寻句不再入手（牌留在牌库），别囤牌。<b>护甲上限12点</b>，叠不出无敌城墙。</p>
       <div class="demo"><div class="tutMini">牌库＝命</div><span class="tutArrow">⚔</span><div class="tutMini">护甲先挡</div><span class="tutArrow">→</span><div class="tutMini">库空弃手</div></div>
     </div>
     <div class="panel guideCard">
       <h3>二 · 五行连携</h3>
-      <p>每张牌左上是<b>自身色</b>玉佩，右下「接」后的彩珠是<b>可接色</b>。上一张的可接色包含下一张的自身色，即可连成一串一起打出——<b>可以跨诗连</b>！选牌不用管顺序，系统自动找链；<b style="color:#9fe0b0">绿光呼吸高亮</b>＝当前可接，接不上的牌会自动压暗。</p>
+      <p>每张牌左上是<b>自身色</b>玉佩，右下「接」后的彩珠是<b>可接色</b>。上一张的可接色包含下一张的自身色，即可连成一串一起打出——<b>可以跨诗连</b>！选牌不用管顺序，系统自动找链；<b style="color:#9fe0b0">金框提示</b>＝当前可接，接不上的牌会自动压暗。</p>
       <p><b>连携上限4张</b>：一次最多打出4张（一首诗恰好4句）。链要精，不要贪。</p>
       <p><b class="kw" data-kw="light">携诗取舍</b>：至少4首，上限由形态固定。少带更易集中抽取，多带增加开局牌量与工具句；本版不触发旧版轻装锐气。</p>
       <div class="demo">
@@ -289,7 +298,7 @@
       <table class="kwTable">
         <tr><td><span class="kw" data-kw="attack">攻击N</span></td><td>对敌方造成N点伤害（先破护甲，再削牌库/手牌）。</td></tr>
         <tr><td><span class="kw" data-kw="defense">护甲N</span></td><td>为自己叠N点护甲。</td></tr>
-        <tr><td><span class="kw" data-kw="draw">抽N</span></td><td>从牌库抽N张（也在消耗生命，换取选择）。</td></tr>
+        <tr><td><span class="kw" data-kw="draw">抽N</span></td><td>从牌库移 N 张到手里，文心总数相同。</td></tr>
         <tr><td><span class="kw" data-kw="pierce">破军N</span></td><td><b>无视护甲</b>，直接削对方牌库N张。克制乌龟流。</td></tr>
         <tr><td><span class="kw" data-kw="mend">归卷N</span></td><td>从墓地取N张放回牌库底——等于<b>回血</b>。</td></tr>
         <tr><td><span class="kw" data-kw="seek">寻句N</span></td><td>从牌库检索<b>本诗的</b>N张其他诗句入手——凑整诗神器。</td></tr>
@@ -307,9 +316,10 @@
       <h3>六 · 英雄与构筑</h3>
       <p>每位诗人有<b>青年 / 中年 / 晚年三个人生形态</b>：基础起手分别为5 / 4 / 4张，手牌上限为7 / 8 / 9张；每回合均抽2张。按形态携带<b>4–5首；仅两形态可携6首</b>，各项数值随诗人形态固定，不再自由加点。</p>
       <p>六位诗人套路各异：<b>李白</b>豪放爆发 · <b>杜甫</b>沉郁守御 · <b>王维</b>禅心绝技 · <b>白居易</b>跨诗叙事 · <b>贾岛</b>苦吟凑句 · <b>高适</b>边塞破军。去图鉴逐一品读，去工坊亲手改卡！</p>
-      <div style="display:flex;justify-content:center;margin-top:12px"><button id="guideStart" class="big">这就开战 →</button></div>
+      <div style="display:flex;justify-content:center;margin-top:12px"><button id="guideBuild" class="big">选将配卡</button></div>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- 结束浮层 -->
@@ -376,6 +386,6 @@
 <script src="card-backs.js"></script>
 <script defer src="table3d.bundle.js"></script>
 <dialog id="largeDialog" class="table-dialog"><header><h2 id="largeTitle">卡牌大图</h2><button id="largeClose" aria-label="关闭大图">×</button></header><div id="largeImageArea"></div><footer><span id="largeStatus" role="status"></span><div><button id="largeZoomOut" aria-label="缩小">−</button><button id="largeZoomReset"><span id="imageZoomValue">100%</span></button><button id="largeZoomIn" aria-label="放大">＋</button></div></footer></dialog><dialog id="graveDialog" class="table-dialog"><header><h2 id="graveDialogTitle">墓地</h2><button id="graveClose" aria-label="关闭墓地">×</button></header><div id="graveCards"></div></dialog>
-<script defer src="art/moonlight.js"></script><script defer src="moon.js"></script><script defer src="table-skin.js"></script><script defer src="spring-rooms.js"></script><script defer src="spring-records.js"></script><script defer src="spring-hall.js"></script><script defer src="tang-portrait.js"></script><script defer src="tang-market.js"></script><link rel="stylesheet" href="quick65.css"><link rel="stylesheet" href="readability.css"><script defer src="quick-draft.js"></script><script defer src="verse-bank.js"></script></body>
+<script defer src="art/moonlight.js"></script><script defer src="moon.js"></script><script defer src="table-skin.js"></script><script defer src="spring-rooms.js"></script><script defer src="spring-records.js"></script><script defer src="spring-hall.js"></script><script defer src="tang-portrait.js"></script><script defer src="tang-market.js"></script><link rel="stylesheet" href="quick65.css"><link rel="stylesheet" href="readability.css"><script defer src="quick-draft.js"></script><script defer src="verse-bank.js"></script><link rel="stylesheet" href="lesson.css"><script defer src="seat-strokes.js"></script><script defer src="lesson.js"></script></body>
 </html>
 

@@ -1,0 +1,94 @@
+/* The invitation sits beneath the hall controls; the complete rules remain available in the guide. */
+#lessonWindow{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#10252b;overflow:hidden}
+#lessonWindow::backdrop{background:#10252b}
+#lessonWindow iframe{display:block;border:0;width:100%;height:100%}
+#lessonInvite{position:absolute;z-index:7;right:2%;top:clamp(78px,11vh,116px);display:flex;align-items:center;border:1px solid #b49a67;border-radius:5px;background:#142a2bed;box-shadow:0 4px 18px #14202454}
+#lessonInvite button{background:none;border:0;color:#f9ead0;box-shadow:none;cursor:pointer}
+#lessonInvite .lesson-join{display:flex;align-items:center;gap:7px;text-align:left;padding:4px 9px 4px 4px}
+.lesson-join img{width:40px;height:42px;object-fit:cover;background:#4a5751}
+.lesson-join b,.lesson-join small{display:block;font-size:14px;line-height:1.4}
+#lessonInvite .lesson-later{align-self:stretch;padding:0 10px;font-size:19px;color:#e1d1ad}
+#page-guide .lesson-welcome,#page-guide .lesson-manual{width:min(100% - 24px,920px);margin:20px auto;box-sizing:border-box}
+.lesson-welcome{position:relative;isolation:isolate;overflow:hidden;min-height:310px;display:flex;align-items:center;border:1px solid #a98c5e;background:linear-gradient(90deg,#102329 10%,#183538dd 55%,#23373d66),url("art/ink-table/lake-lacquer.webp") center/cover;color:#f2e7ce}
+.lesson-host-art{position:absolute;right:2%;height:162%;top:1%;width:36%;object-fit:cover;object-position:center top;z-index:-1}
+.lesson-intro{width:min(66%,495px);padding:clamp(16px,3.5vw,42px)}
+.lesson-intro>span{font-size:15px;color:#edcc8b}.lesson-intro h1{font-size:clamp(27px,4.1vw,48px);line-height:1.23;margin:8px 0}
+.lesson-intro p{font-size:clamp(15px,1.55vw,20px);line-height:1.7;margin:0 0 23px}
+.lesson-intro button,.lesson-manual summary,.lesson-head button,.lesson-coach button,#lessonEndActions button{font:inherit;cursor:pointer}
+#guideStart,#lessonNext,#lessonDuel{background:#f0ce89;border:1px solid #ffe5a7;color:#30271a;font-weight:700;border-radius:3px;padding:10px 17px;min-height:44px}
+#guideSkip,#lessonHint,#lessonReplay,#lessonExit{background:#132b2f;color:#eedec1;border:1px solid #8a8068;padding:8px 14px;border-radius:3px;min-height:40px}
+#guideSkip{margin-left:6px}
+.lesson-manual{border-block:1px solid #897c59;color:#edd3a3}.lesson-manual summary{padding:14px 4px;font-weight:650}
+body.first-lesson{margin:0;overflow:hidden;background:#102328}
+.first-lesson :is(#nav,#verseBank,#legacyBattle,#springLoad,#inkWipe,#fxCanvas,#roundSplash,#toast){display:none!important}
+.first-lesson #page-battle.show{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;width:100%!important;height:100dvh!important;overflow:hidden!important}
+body.first-lesson #page-battle.show #tableExperience{
+ display:grid!important;position:absolute!important;inset:0!important;max-width:none!important;height:100%!important;box-sizing:border-box;
+ grid-template-columns:clamp(220px,25vw,365px) minmax(0,1fr);grid-template-rows:52px auto minmax(75px,1fr) minmax(157px,26vh) 54px;
+ gap:8px 14px;padding:0 14px 8px;background:radial-gradient(ellipse at 75% 50%,#25413e 0,#11282d 52%,#091a20 100%);color:#f5ebd6;--hand-height:clamp(130px,22vh,230px)
+}
+body.first-lesson #tableExperience>:is(.table-top,.sideStrip,.table-round,.table-controls,.yy-chain,#poemGoals,#tableInspector,#tableJournal,#tableHelpPanel,#tableWelcome){display:none!important}
+.lesson-head{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #8c7854;gap:10px}
+.lesson-head>strong{font-size:clamp(18px,2vw,29px);color:#f5dca5;letter-spacing:.08em}.lesson-head ol{display:flex;gap:clamp(7px,2vw,22px);margin:0;padding:0;list-style:none}
+.lesson-head li{color:#a7b2a8;padding:4px 0;border-bottom:2px solid transparent;font-size:15px}
+.lesson-head li[aria-current]{color:#ffe0a3;border-color:#e6b861;font-weight:700}.lesson-head li.finished{color:#9ccec1}
+.lesson-coach{grid-column:1;grid-row:2/6;align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;padding:clamp(14px,2vw,29px);overflow:auto;
+ border:1px solid #95805b;background:linear-gradient(165deg,#233b3e,#10262c 72%);box-shadow:inset 0 2px #d8b47522}
+.lesson-guide-face{position:relative;flex:none;width:min(100%,164px);aspect-ratio:1;background:radial-gradient(ellipse at center,#697468,#334a48 75%);border:1px solid #a69571;overflow:hidden}
+.lesson-guide-face img{width:100%;height:100%;object-fit:cover}.lesson-guide-face b{position:absolute;right:0;bottom:0;background:#183237ee;border-top:1px solid #a69571;color:#f5dfb6;padding:2px 8px;font-size:14px}
+.lesson-lines h1{font-size:clamp(22px,2.25vw,35px);line-height:1.25;color:#ffe1a6;margin:3px 0 9px}
+.lesson-lines p{font-size:clamp(16px,1.4vw,21px);line-height:1.62;letter-spacing:.01em;color:#f3eddd;margin:0}
+#lessonCorrection:not(:empty){font-size:15px;line-height:1.4;color:#ffd391;margin-top:9px;padding-left:9px;border-left:3px solid #d5a761}
+.lesson-coach-actions{margin-top:5px}.first-lesson [hidden]{display:none!important}
+#lessonSeats{grid-column:2;grid-row:2;display:flex;justify-content:space-between;gap:8px}
+#lessonSeats>div{display:flex;align-items:center;gap:8px;border:1px solid #94876b;padding:4px 10px;background:#172c30;color:#e8e4d4;border-radius:3px;font-size:14px}
+#lessonSeats b{color:#edcc91}#lessonSeats strong{font-size:20px;padding-inline:2px;color:#fff3d1}
+body.first-lesson #page-battle #tableExperience #tableStage{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0;margin:0;grid-column:2;grid-row:3;border:1px solid #807358;box-sizing:border-box;order:0;background:linear-gradient(#142a31d9,#14282ee8),url("art/ink-table/lake-lacquer.webp") center/cover}
+.first-lesson #tableStage .table-caption{display:none!important}
+body.first-lesson #page-battle #tableExperience #tableHandFan{
+ display:flex!important;grid-column:2;grid-row:4;pointer-events:auto;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
+ min-height:0;max-width:none!important;margin:0;align-items:flex-end;justify-content:safe center;gap:10px;padding:22px 6px 4px;box-sizing:border-box;
+}
+body.first-lesson #page-battle #tableHandFan .fan-card{flex:0 0 clamp(106px,12vw,178px);height:min(100%,var(--hand-height));min-height:0}
+body.first-lesson #page-battle #tableExperience #tablePlay{
+ position:static!important;display:block!important;grid-column:2;grid-row:5;justify-self:center;align-self:center;width:clamp(145px,19vw,245px)!important;height:43px;min-height:40px;padding:2px 14px;
+ font-size:18px!important;margin:0!important;color:#ffe5ac;border:1px solid #a28d60!important;background:#1c3739!important
+}
+body.first-lesson #page-battle #tableExperience #tablePlay:enabled{background:#edca83!important;color:#342719!important;box-shadow:0 2px 12px #ebc17048!important}
+body.first-lesson #page-battle #tableHandFan .lesson-target{border:3px solid #ffe2a0;box-shadow:0 0 0 2px #bf8d40,0 0 18px #edc17066}
+.lesson-target .fan-effect{box-shadow:inset 0 0 0 2px #805c27}
+#lessonEndActions{display:flex;justify-content:center;gap:12px;margin-top:15px;position:relative;z-index:4;flex-wrap:wrap}
+.first-lesson #endOverlay .endBtns,.first-lesson #endRestart,.first-lesson #endClose{display:none!important}
+.first-lesson #endOverlay.show{z-index:90}
+body.first-lesson #clashReceipt{left:64%;top:26%}
+@media(max-width:700px){
+ #lessonInvite{top:73px;right:7px}#lessonInvite .lesson-join img{width:30px;height:34px}
+ .lesson-welcome{min-height:270px}.lesson-host-art{right:0;width:32%;height:125%;top:10%}.lesson-intro{width:73%}#guideSkip{margin:6px 0 0}
+ body.first-lesson #page-battle.show #tableExperience{grid-template-columns:minmax(0,1fr);grid-template-rows:43px auto auto minmax(50px,1fr) minmax(147px,23vh) 47px;gap:6px;padding:0 7px 6px;--hand-height:clamp(125px,20vh,174px)}
+ .lesson-head{grid-column:1}.lesson-head li{font-size:13px}.lesson-head>strong{font-size:18px}#lessonExit{font-size:13px;padding:4px 8px;min-height:36px}
+ .lesson-coach{grid-column:1;grid-row:2;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 11px;align-items:start;padding:10px;max-height:31dvh}
+ .lesson-guide-face{width:52px}.lesson-guide-face b{font-size:11px;padding:0 3px}
+ .lesson-lines h1{font-size:20px;margin:0 0 3px}.lesson-lines p{font-size:15px;line-height:1.48}
+ .lesson-coach-actions{grid-column:2;margin:0}.lesson-coach-actions:has(button:not([hidden])){padding-top:3px}.lesson-coach-actions button{min-height:34px!important;padding:4px 10px!important}
+ #lessonSeats{grid-column:1;grid-row:3}#lessonSeats>div{gap:4px;padding:3px 6px;font-size:12px}#lessonSeats strong{font-size:16px}
+ body.first-lesson #page-battle #tableExperience #tableStage{grid-column:1;grid-row:4}
+ body.first-lesson #page-battle #tableExperience #tableHandFan{grid-column:1;grid-row:5;gap:6px;padding:16px 3px 2px}
+ body.first-lesson #page-battle #tableHandFan .fan-card{flex-basis:clamp(92px,28vw,134px)}
+ body.first-lesson #page-battle #tableExperience #tablePlay{grid-column:1;grid-row:6;width:65%!important}
+ body.first-lesson #clashReceipt{top:46%;left:50%}
+}
+@media(max-height:540px) and (min-width:600px){
+ body.first-lesson #page-battle.show #tableExperience{grid-template-columns:230px minmax(0,1fr);grid-template-rows:36px 27px minmax(40px,1fr) 120px 36px;gap:3px 9px;--hand-height:107px}
+ .lesson-coach{display:block;grid-column:1;grid-row:2/6;padding:10px;max-height:none}.lesson-guide-face{width:51px;margin-bottom:6px}.lesson-lines h1{font-size:18px}.lesson-lines p{font-size:14px}
+ #lessonSeats{grid-column:2;grid-row:2}body.first-lesson #page-battle #tableExperience #tableStage{grid-column:2;grid-row:3}
+ body.first-lesson #page-battle #tableExperience #tableHandFan{grid-column:2;grid-row:4;padding-top:12px}
+ body.first-lesson #page-battle #tableExperience #tablePlay{grid-column:2;grid-row:5;height:31px;min-height:31px}
+}
+#tableStage canvas.seat-strokes,#arena canvas.seat-strokes{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:1}
+.first-lesson .lesson-flat{display:none}
+body.first-lesson.table-failed #page-battle #tableExperience #tableStage{background:linear-gradient(#12282ed9,#142b30ed),url("art/ink-table/lake-lacquer.webp") center/cover}
+.first-lesson.table-failed .lesson-flat{position:absolute;inset:5% 8%;display:grid;grid-template-rows:1fr 1fr;gap:6%;align-items:stretch}
+.lesson-flat>div{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #bc9c6866;background:#132b2f8c;color:#e8dfc7}
+.lesson-flat b{color:#d7b782}
+body.first-lesson #page-battle #tableHandFan .lesson-target::before{content:'▼ 选这张';position:absolute;right:4px;top:46%;z-index:3;padding:2px 6px;border-radius:3px;background:#f8d488;color:#382e1e;font-weight:700;font-size:12px;line-height:1.35;text-shadow:none;pointer-events:none}
+@media(min-width:701px){.first-lesson .lesson-coach{background:linear-gradient(155deg,#243b3ef7 0%,#10262cf5 68%,#11272bdd),url("art/ink-table/lake-lacquer.webp") bottom/cover}}

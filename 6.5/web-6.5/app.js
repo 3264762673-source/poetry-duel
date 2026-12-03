@@ -212,7 +212,7 @@ function renderHome(){
 $('#homeSolo').onclick=()=>Pages.show('hero');
 $('#homeOnline').onclick=()=>Pages.show('online');
 $('#homeGuide').onclick=()=>Pages.show('guide');
-$('#guideStart').onclick=()=>Pages.show('hero');
+$('#guideBuild').onclick=()=>Pages.show('hero');
 
 /* ===== 选将页 ===== */
 function selectPoet(p){
