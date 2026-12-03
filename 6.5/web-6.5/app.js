@@ -21,6 +21,7 @@ function poetArtwork(poet,style,view,formId=hallForm(poet)){
   if(!Object.hasOwn(poetArtNames,poet))return heroArtGen(poet);
   const forms=POOLS.find(pool=>pool.poet===poet).heroes;
   const variant=style==='spring'?'spring':1+Math.max(0,forms.findIndex(h=>h.id===formId));
+  if(view==='showcase'&&poet==='李白'&&variant===1)return 'art/poet-forms/li-bai-1-teahouse.webp';
   return 'art/poet-forms/'+poetArtNames[poet]+'-'+variant+(view==='face'?'-face':'')+'.webp';
 }
 function heroArt(poet,formId){return formId?poetArtwork(poet,'original','face',formId):poetArtwork(poet,equippedPoetStyles()[poet],'face')}
@@ -973,7 +974,7 @@ function showEndOverlay(){
   if(o.classList.contains('show')&&o.classList.contains(state.outcome))return;
   const figure=o.querySelector('.victory-figure');
   figure.hidden=state.outcome!=='win';
-  if(!figure.hidden)figure.src=poetArtwork(state.player.poet,'original','full',state.player.hero);
+  if(!figure.hidden)figure.src=poetArtwork(state.player.poet,'original','showcase',state.player.hero);
   o.classList.remove('win','lose','draw');
   o.classList.add(state.outcome||'draw');
   $('#endSeal').textContent = state.outcome==='win'?'勝':state.outcome==='lose'?'負':'和';

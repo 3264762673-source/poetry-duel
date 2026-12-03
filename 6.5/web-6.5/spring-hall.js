@@ -18,7 +18,7 @@
     const frame = home.querySelector('.spring-host-painting');
     frame.hidden = false;
     const portrait = byId('springHostArt');
-    const source = poetArtwork(poet,dressed?'spring':'original','full');
+    const source = poetArtwork(poet,dressed?'spring':'original','showcase');
     portrait.dataset.cut = 'illustrated';
     portrait.dataset.poet = poet;
     if (portrait.getAttribute('src') !== source) portrait.src = source;

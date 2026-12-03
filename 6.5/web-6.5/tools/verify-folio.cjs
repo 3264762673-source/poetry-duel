@@ -17,6 +17,11 @@ async function verify(browser, width, height) {
   await ui('hallQuick').waitFor();
   await page.evaluate(()=>document.fonts.ready);
   await page.locator('#springHostArt').evaluate(img=>img.decode());
+  assert.equal(await ui('springHostArt').getAttribute('src'),'art/poet-forms/li-bai-1-teahouse.webp');
+  assert(await page.evaluate(()=>POOLS.every(pool=>pool.heroes.every((form,index)=>
+    (poetArtwork(pool.poet,'original','showcase',form.id)!==poetArtwork(pool.poet,'original','full',form.id))===(pool.poet==='李白'&&index===0) &&
+    poetArtwork(pool.poet,'spring','showcase',form.id)===poetArtwork(pool.poet,'spring','full',form.id)
+  ))));
   const invite=await ui('lessonInvite').boundingBox(),purse=await page.locator('.spring-stats').boundingBox();
   assert(invite.y>=purse.y+purse.height || invite.x>=purse.x+purse.width);
   await capture('分层大厅');

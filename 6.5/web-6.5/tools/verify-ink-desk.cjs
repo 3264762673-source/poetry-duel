@@ -29,6 +29,7 @@ fs.mkdirSync(out,{recursive:true});
   await p.waitForFunction(()=>PoemTable.view().desk.player.fissures===0&&PoemTable.view().desk.enemy.fissures===8);
   await p.locator('#tableHandFan .fan-card').click();await p.locator('#tablePlay').click();
   await p.locator('#endOverlay.win.show').waitFor();
+  assert.equal(await p.locator('.victory-figure').getAttribute('src'),'art/poet-forms/li-bai-1-teahouse.webp');
   await p.waitForFunction(()=>document.querySelector('.victory-figure').naturalWidth>0&&document.querySelector('.victory-script').naturalWidth>0);
   await p.waitForTimeout(850);await p.screenshot({path:path.join(out,'胜利题字.png')});
   await p.setViewportSize({width:390,height:844});
